@@ -1,0 +1,141 @@
+diff --git a/04-v20/package.json b/05-v21/package.json
+index 6530d50..cf01fa7 100644
+--- a/04-v20/package.json
++++ b/05-v21/package.json
+@@ -10,22 +10,22 @@
+   },
+   "private": true,
+   "dependencies": {
+-    "@angular/animations": "^20.3.35",
+-    "@angular/common": "^20.3.35",
+-    "@angular/compiler": "^20.3.35",
+-    "@angular/core": "^20.3.35",
+-    "@angular/forms": "^20.3.35",
+-    "@angular/platform-browser": "^20.3.35",
+-    "@angular/platform-browser-dynamic": "^20.3.35",
+-    "@angular/router": "^20.3.35",
++    "@angular/animations": "^21.2.26",
++    "@angular/common": "^21.2.26",
++    "@angular/compiler": "^21.2.26",
++    "@angular/core": "^21.2.26",
++    "@angular/forms": "^21.2.26",
++    "@angular/platform-browser": "^21.2.26",
++    "@angular/platform-browser-dynamic": "^21.2.26",
++    "@angular/router": "^21.2.26",
+     "rxjs": "~7.8.0",
+     "tslib": "^2.3.0",
+     "zone.js": "~0.15.1"
+   },
+   "devDependencies": {
+-    "@angular-devkit/build-angular": "^20.3.43",
+-    "@angular/cli": "^20.3.43",
+-    "@angular/compiler-cli": "^20.3.35",
++    "@angular-devkit/build-angular": "^21.2.31",
++    "@angular/cli": "^21.2.31",
++    "@angular/compiler-cli": "^21.2.26",
+     "@types/jasmine": "~4.3.0",
+     "jasmine-core": "~4.6.0",
+     "karma": "~6.4.0",
+@@ -33,6 +33,6 @@
+     "karma-coverage": "~2.2.0",
+     "karma-jasmine": "~5.1.0",
+     "karma-jasmine-html-reporter": "~2.1.0",
+-    "typescript": "~5.8.3"
++    "typescript": "~5.9.3"
+   }
+ }
+\ No newline at end of file
+diff --git a/04-v20/src/app/products/product-detail.component.html b/05-v21/src/app/products/product-detail.component.html
+index ea0d53f..225ab89 100644
+--- a/04-v20/src/app/products/product-detail.component.html
++++ b/05-v21/src/app/products/product-detail.component.html
+@@ -1,7 +1,10 @@
+-<div *ngIf="product; else missing">
+-  <h2>{{ product.name }}</h2>
+-  <p>{{ product.description }}</p>
+-  <p [ngClass]="{ 'low-stock': product.stock < 5 }">{{ product.price | priceFormat }} ({{ product.stock }} left)</p>
+-  <a routerLink="/products">Back</a>
+-</div>
+-<ng-template #missing><p>No product.</p></ng-template>
++@if (product) {
++  <div>
++    <h2>{{ product.name }}</h2>
++    <p>{{ product.description }}</p>
++    <p [ngClass]="{ 'low-stock': product.stock < 5 }">{{ product.price | priceFormat }} ({{ product.stock }} left)</p>
++    <a routerLink="/products">Back</a>
++  </div>
++} @else {
++  <p>No product.</p>
++}
+diff --git a/04-v20/src/app/products/product-list.component.html b/05-v21/src/app/products/product-list.component.html
+index 6dc9999..6ad20ca 100644
+--- a/04-v20/src/app/products/product-list.component.html
++++ b/05-v21/src/app/products/product-list.component.html
+@@ -1,13 +1,25 @@
+ <h2>Products (cart: {{ cart.count | async }})</h2>
+-<div [ngSwitch]="state">
+-  <p *ngSwitchCase="'loading'">Loading...</p>
+-  <p *ngSwitchCase="'error'">Could not load products.</p>
+-  <ul *ngSwitchDefault>
+-    <li *ngFor="let p of products" [ngClass]="{ 'low-stock': p.stock < 5 }">
+-      <a [routerLink]="['/products', p.id]">{{ p.name }}</a>
+-      - {{ p.price | priceFormat }}
+-      <span *ngIf="p.stock < 5">(low stock)</span>
+-      <button (click)="add(p)">Add</button>
+-    </li>
+-  </ul>
++<div>
++  @switch (state) {
++    @case ('loading') {
++      <p>Loading...</p>
++    }
++    @case ('error') {
++      <p>Could not load products.</p>
++    }
++    @default {
++      <ul>
++        @for (p of products; track p) {
++          <li [ngClass]="{ 'low-stock': p.stock < 5 }">
++            <a [routerLink]="['/products', p.id]">{{ p.name }}</a>
++            - {{ p.price | priceFormat }}
++            @if (p.stock < 5) {
++              <span>(low stock)</span>
++            }
++            <button (click)="add(p)">Add</button>
++          </li>
++        }
++      </ul>
++    }
++  }
+ </div>
+diff --git a/04-v20/src/main.ts b/05-v21/src/main.ts
+index c58dc05..1c92c66 100644
+--- a/04-v20/src/main.ts
++++ b/05-v21/src/main.ts
+@@ -1,7 +1,8 @@
++import { provideZoneChangeDetection } from "@angular/core";
+ import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+ 
+ import { AppModule } from './app/app.module';
+ 
+ 
+-platformBrowserDynamic().bootstrapModule(AppModule)
++platformBrowserDynamic().bootstrapModule(AppModule, { applicationProviders: [provideZoneChangeDetection()], })
+   .catch(err => console.error(err));
+diff --git a/04-v20/tsconfig.json b/05-v21/tsconfig.json
+index d08db24..ef5c88b 100644
+--- a/04-v20/tsconfig.json
++++ b/05-v21/tsconfig.json
+@@ -18,11 +18,7 @@
+     "importHelpers": true,
+     "target": "ES2022",
+     "module": "ES2022",
+-    "useDefineForClassFields": false,
+-    "lib": [
+-      "ES2022",
+-      "dom"
+-    ]
++    "useDefineForClassFields": false
+   },
+   "angularCompilerOptions": {
+     "enableI18nLegacyMessageIdFormat": false,

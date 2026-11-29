@@ -1,0 +1,17 @@
+[1m[33mRepository is not clean. Update changes will be mixed with pre-existing changes.[39m[22m
+Using package manager: [90mnpm[39m
+Collecting installed dependencies...
+Found 23 dependencies.
+[36m** Executing 'use-application-builder' of package '@angular/cli' **
+[39m
+[36m❯[39m [1mMigrate application projects to the new build system.[22m
+  Application projects that are using the '@angular-devkit/build-angular' package's 'browser' and/or 'browser-esbuild' builders will be migrated to use the new 'application' builder.
+  You can read more about this, including known issues and limitations, here: https://angular.dev/tools/cli/build-system-migration
+[1m[33m    The output location of the browser build has been updated from "dist/legacy-shop" to "dist/legacy-shop/browser". You might need to adjust your deployment pipeline or, as an alternative, set outputPath.browser to "" in order to maintain the previous functionality.[39m[22m
+[36mUPDATE[39m angular.json (3218 bytes)
+[36mUPDATE[39m package.json (1037 bytes)
+[36mUPDATE[39m tsconfig.json (853 bytes)
+- Installing packages (npm)...
+[32m✔[39m Packages installed successfully.
+  Migration completed (3 files modified).
+

@@ -1,0 +1,87 @@
+diff --git a/03-v19/angular.json b/04-v20/angular.json
+index 6979689..1d9f732 100644
+--- a/03-v19/angular.json
++++ b/04-v20/angular.json
+@@ -94,5 +94,31 @@
+         }
+       }
+     }
++  },
++  "schematics": {
++    "@schematics/angular:component": {
++      "type": "component"
++    },
++    "@schematics/angular:directive": {
++      "type": "directive"
++    },
++    "@schematics/angular:service": {
++      "type": "service"
++    },
++    "@schematics/angular:guard": {
++      "typeSeparator": "."
++    },
++    "@schematics/angular:interceptor": {
++      "typeSeparator": "."
++    },
++    "@schematics/angular:module": {
++      "typeSeparator": "."
++    },
++    "@schematics/angular:pipe": {
++      "typeSeparator": "."
++    },
++    "@schematics/angular:resolver": {
++      "typeSeparator": "."
++    }
+   }
+ }
+diff --git a/03-v19/package.json b/04-v20/package.json
+index 72e5c05..6530d50 100644
+--- a/03-v19/package.json
++++ b/04-v20/package.json
+@@ -10,22 +10,22 @@
+   },
+   "private": true,
+   "dependencies": {
+-    "@angular/animations": "^19.2.25",
+-    "@angular/common": "^19.2.25",
+-    "@angular/compiler": "^19.2.25",
+-    "@angular/core": "^19.2.25",
+-    "@angular/forms": "^19.2.25",
+-    "@angular/platform-browser": "^19.2.25",
+-    "@angular/platform-browser-dynamic": "^19.2.25",
+-    "@angular/router": "^19.2.25",
++    "@angular/animations": "^20.3.35",
++    "@angular/common": "^20.3.35",
++    "@angular/compiler": "^20.3.35",
++    "@angular/core": "^20.3.35",
++    "@angular/forms": "^20.3.35",
++    "@angular/platform-browser": "^20.3.35",
++    "@angular/platform-browser-dynamic": "^20.3.35",
++    "@angular/router": "^20.3.35",
+     "rxjs": "~7.8.0",
+     "tslib": "^2.3.0",
+     "zone.js": "~0.15.1"
+   },
+   "devDependencies": {
+-    "@angular-devkit/build-angular": "^19.2.27",
+-    "@angular/cli": "^19.2.27",
+-    "@angular/compiler-cli": "^19.2.25",
++    "@angular-devkit/build-angular": "^20.3.43",
++    "@angular/cli": "^20.3.43",
++    "@angular/compiler-cli": "^20.3.35",
+     "@types/jasmine": "~4.3.0",
+     "jasmine-core": "~4.6.0",
+     "karma": "~6.4.0",
+diff --git a/03-v19/tsconfig.json b/04-v20/tsconfig.json
+index ed966d4..d08db24 100644
+--- a/03-v19/tsconfig.json
++++ b/04-v20/tsconfig.json
+@@ -14,7 +14,7 @@
+     "declaration": false,
+     "downlevelIteration": true,
+     "experimentalDecorators": true,
+-    "moduleResolution": "node",
++    "moduleResolution": "bundler",
+     "importHelpers": true,
+     "target": "ES2022",
+     "module": "ES2022",

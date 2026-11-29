@@ -1,0 +1,8 @@
+### ng generate @angular/core:cleanup-unused-imports
+    Preparing analysis for: tsconfig.app.json...
+    Scanning for unused imports using tsconfig.app.json
+    Preparing analysis for: tsconfig.spec.json...
+    Scanning for unused imports using tsconfig.spec.json
+    
+    Schematic could not find unused imports in the project
+Nothing to be done.

@@ -1,0 +1,10 @@
+ {07c-standalone-bootstrap => 08-inject}/src/app/admin/admin.component.ts             | 4 ++--
+ {07c-standalone-bootstrap => 08-inject}/src/app/admin/login.component.ts             | 6 ++++--
+ {07c-standalone-bootstrap => 08-inject}/src/app/core/auth.guard.ts                   | 6 ++++--
+ {07c-standalone-bootstrap => 08-inject}/src/app/core/auth.interceptor.ts             | 5 +++--
+ {07c-standalone-bootstrap => 08-inject}/src/app/core/auth.service.ts                 | 6 +++---
+ {07c-standalone-bootstrap => 08-inject}/src/app/products/product-detail.component.ts | 6 +++---
+ {07c-standalone-bootstrap => 08-inject}/src/app/products/product-list.component.ts   | 7 ++++---
+ {07c-standalone-bootstrap => 08-inject}/src/app/products/product.resolver.ts         | 5 +++--
+ {07c-standalone-bootstrap => 08-inject}/src/app/products/product.service.ts          | 6 +++---
+ 9 files changed, 29 insertions(+), 22 deletions(-)

@@ -1,0 +1,8 @@
+ {02-v18 => 03-v19}/package.json                                 | 26 +++++++++++++-------------
+ {02-v18 => 03-v19}/src/app/admin/admin.component.ts             |  5 +++--
+ {02-v18 => 03-v19}/src/app/admin/login.component.ts             |  5 +++--
+ {02-v18 => 03-v19}/src/app/app.component.ts                     |  7 ++++---
+ {02-v18 => 03-v19}/src/app/products/product-detail.component.ts |  5 +++--
+ {02-v18 => 03-v19}/src/app/products/product-list.component.ts   |  5 +++--
+ {02-v18 => 03-v19}/src/app/shared/price-format.pipe.ts          |  5 ++++-
+ 7 files changed, 33 insertions(+), 25 deletions(-)

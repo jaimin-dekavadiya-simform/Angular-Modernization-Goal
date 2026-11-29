@@ -1,0 +1,5 @@
+ {07b-standalone-prune => 07c-standalone-bootstrap}/src/app/app.component.spec.ts |  3 +--
+ {07b-standalone-prune => 07c-standalone-bootstrap}/src/app/app.component.ts      |  3 ++-
+ 07b-standalone-prune/src/app/app.module.ts => /dev/null                          | 12 ------------
+ {07b-standalone-prune => 07c-standalone-bootstrap}/src/main.ts                   | 16 +++++++++++++---
+ 4 files changed, 16 insertions(+), 18 deletions(-)

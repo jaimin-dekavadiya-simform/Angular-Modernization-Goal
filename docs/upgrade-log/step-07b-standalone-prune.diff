@@ -1,0 +1,32 @@
+diff --git a/07a-standalone-convert/src/app/products/products.module.ts b/07b-standalone-prune/src/app/products/products.module.ts
+index 46c7722..0683e05 100644
+--- a/07a-standalone-convert/src/app/products/products.module.ts
++++ b/07b-standalone-prune/src/app/products/products.module.ts
+@@ -1,10 +1,10 @@
+ import { NgModule } from '@angular/core';
+-import { SharedModule } from '../shared/shared.module';
++
+ import { ProductsRoutingModule } from './products-routing.module';
+ import { ProductListComponent } from './product-list.component';
+ import { ProductDetailComponent } from './product-detail.component';
+ 
+ @NgModule({
+-    imports: [SharedModule, ProductsRoutingModule, ProductListComponent, ProductDetailComponent],
++    imports: [ProductsRoutingModule, ProductListComponent, ProductDetailComponent],
+ })
+ export class ProductsModule {}
+diff --git a/07a-standalone-convert/src/app/shared/shared.module.ts b/07a-standalone-convert/src/app/shared/shared.module.ts
+deleted file mode 100644
+index 1e2867d..0000000
+--- a/07a-standalone-convert/src/app/shared/shared.module.ts
++++ /dev/null
+@@ -1,9 +0,0 @@
+-import { NgModule } from '@angular/core';
+-import { CommonModule } from '@angular/common';
+-import { PriceFormatPipe } from './price-format.pipe';
+-
+-@NgModule({
+-    imports: [CommonModule, PriceFormatPipe],
+-    exports: [PriceFormatPipe, CommonModule],
+-})
+-export class SharedModule {}

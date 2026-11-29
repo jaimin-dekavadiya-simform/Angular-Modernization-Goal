@@ -1,0 +1,17 @@
+[33m❯[39m Building...
+[32m✔[39m Building...
+[1mInitial chunk files[22m  [2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m
+[32mchunk-IX23IF2M.js[39m    [2m | [22m[2m-[22m              [2m | [22m[36m254.03 kB[39m[2m | [22m               [36m67.98 kB[39m
+[32mpolyfills-5CFQRCPP.js[39m[2m | [22m[2mpolyfills[22m      [2m | [22m [36m34.59 kB[39m[2m | [22m               [36m11.33 kB[39m
+[32mmain-B2IQ3HO5.js[39m     [2m | [22m[2mmain[22m           [2m | [22m  [36m3.26 kB[39m[2m | [22m                [36m1.04 kB[39m
+[32mstyles-5INURTSO.css[39m  [2m | [22m[2mstyles[22m         [2m | [22m  [36m0 bytes[39m[2m | [22m                [36m0 bytes[39m
+
+[1m [22m                    [2m | [22m[1mInitial total[22m  [2m | [22m[1m291.88 kB[22m[2m | [22m               [1m80.35 kB[22m
+
+[1mLazy chunk files[22m     [2m | [22m[1mNames[22m          [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m
+[32mchunk-3YUFWX7K.js[39m    [2m | [22m[2mproducts-module[22m[2m | [22m  [36m4.37 kB[39m[2m | [22m                [36m1.42 kB[39m
+
+Application bundle generation complete. [37.138 seconds] - 2026-11-29T16:58:36.292Z
+
+Output location: C:\Users\jashd\Desktop\Angular-Modernization-Goal\legacy-shop\dist\legacy-shop
+

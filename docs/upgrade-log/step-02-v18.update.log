@@ -1,0 +1,49 @@
+npm warn deprecated tar@6.2.1: Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+Repository is not clean. Update changes will be mixed with pre-existing changes.
+The installed Angular CLI version is outdated.
+Installing a temporary Angular CLI versioned 18.2.21 to perform the update.
+- Installing packages...
+✔ Packages successfully installed.
+[1m[33mRepository is not clean. Update changes will be mixed with pre-existing changes.[39m[22m
+Using package manager: [90mnpm[39m
+Collecting installed dependencies...
+Found 22 dependencies.
+Fetching dependency metadata from registry...
+    Updating package.json with dependency @angular-devkit/build-angular @ "18.2.21" (was "17.3.17")...
+    Updating package.json with dependency @angular/cli @ "18.2.21" (was "17.3.17")...
+    Updating package.json with dependency @angular/compiler-cli @ "18.2.14" (was "17.3.12")...
+    Updating package.json with dependency @angular/animations @ "18.2.14" (was "17.3.12")...
+    Updating package.json with dependency @angular/common @ "18.2.14" (was "17.3.12")...
+    Updating package.json with dependency @angular/compiler @ "18.2.14" (was "17.3.12")...
+    Updating package.json with dependency @angular/core @ "18.2.14" (was "17.3.12")...
+    Updating package.json with dependency @angular/forms @ "18.2.14" (was "17.3.12")...
+    Updating package.json with dependency @angular/platform-browser @ "18.2.14" (was "17.3.12")...
+    Updating package.json with dependency @angular/platform-browser-dynamic @ "18.2.14" (was "17.3.12")...
+    Updating package.json with dependency @angular/router @ "18.2.14" (was "17.3.12")...
+[36mUPDATE[39m package.json (1053 bytes)
+[33m❯[39m Cleaning node modules directory
+[32m✔[39m Cleaning node modules directory
+[33m❯[39m Installing packages
+[32m✔[39m Installing packages
+[35m** Optional migrations of package '@angular/cli' **
+[39m
+This package has 1 optional migration that can be executed.
+[36m❯[39m [1mMigrate application projects to the new build system.[22m
+[90m  ng update @angular/cli --name use-application-builder[39m
+
+[36m** Executing migrations of package '@angular/core' **
+[39m
+[36m❯[39m [1mUpdates two-way bindings that have an invalid expression to use the longform expression instead.[22m
+  Migration completed (No changes made).
+
+[36m❯[39m [1mReplace deprecated HTTP related modules with provider functions.[22m
+[36mUPDATE[39m src/app/app.module.ts (791 bytes)
+  Migration completed (1 file modified).
+
+[36m❯[39m [1mUpdates calls to afterRender with an explicit phase to the new API.[22m
+  Migration completed (No changes made).
+
+[36m❯[39m [1mAdds `BootstrapContext` to `bootstrapApplication` calls in `main.server.ts` to support server rendering.[22m
+  Migration completed (No changes made).
+

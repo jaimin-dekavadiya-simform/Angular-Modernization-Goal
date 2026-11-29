@@ -1,0 +1,76 @@
+[1m[33mRepository is not clean. Update changes will be mixed with pre-existing changes.[39m[22m
+[1m[33mThe installed Angular CLI version is outdated.
+Installing a temporary Angular CLI versioned 20.3.43 to perform the update.[39m[22m
+[1m[31m(node:15736) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)[39m[22m
+[1m[33mRepository is not clean. Update changes will be mixed with pre-existing changes.[39m[22m
+Using package manager: [90mnpm[39m
+Collecting installed dependencies...
+Found 22 dependencies.
+Fetching dependency metadata from registry...
+    Updating package.json with dependency @angular-devkit/build-angular @ "20.3.43" (was "19.2.27")...
+    Updating package.json with dependency @angular/cli @ "20.3.43" (was "19.2.27")...
+    Updating package.json with dependency @angular/compiler-cli @ "20.3.35" (was "19.2.25")...
+    Updating package.json with dependency @angular/animations @ "20.3.35" (was "19.2.25")...
+    Updating package.json with dependency @angular/common @ "20.3.35" (was "19.2.25")...
+    Updating package.json with dependency @angular/compiler @ "20.3.35" (was "19.2.25")...
+    Updating package.json with dependency @angular/core @ "20.3.35" (was "19.2.25")...
+    Updating package.json with dependency @angular/forms @ "20.3.35" (was "19.2.25")...
+    Updating package.json with dependency @angular/platform-browser @ "20.3.35" (was "19.2.25")...
+    Updating package.json with dependency @angular/platform-browser-dynamic @ "20.3.35" (was "19.2.25")...
+    Updating package.json with dependency @angular/router @ "20.3.35" (was "19.2.25")...
+[36mUPDATE[39m package.json (1052 bytes)
+[33m❯[39m Cleaning node modules directory
+[32m✔[39m Cleaning node modules directory
+[33m❯[39m Installing packages
+[32m✔[39m Installing packages
+[36m** Executing migrations of package '@angular/cli' **
+[39m
+[36m❯[39m [1mUpdate workspace generation defaults to maintain previous style guide behavior.[22m
+[36mUPDATE[39m angular.json (3307 bytes)
+  Migration completed (1 file modified).
+
+[36m❯[39m [1mMigrate imports of 'provideServerRendering' from '@angular/platform-server' to '@angular/ssr'.[22m
+  Migration completed (No changes made).
+
+[36m❯[39m [1mMigrate 'provideServerRendering' to use 'withRoutes', and remove 'provideServerRouting' and 'provideServerRoutesConfig' from '@angular/ssr'.[22m
+  Migration completed (No changes made).
+
+[36m❯[39m [1mUpdate 'moduleResolution' to 'bundler' in TypeScript configurations.[22m
+  You can read more about this, here: https://www.typescriptlang.org/tsconfig/#moduleResolution
+[36mUPDATE[39m tsconfig.json (904 bytes)
+  Migration completed (1 file modified).
+
+[36m❯[39m [1mRemove any karma configuration files that only contain the default content.[22m
+  The default configuration is automatically available without a specific project file.
+  Migration completed (No changes made).
+
+[35m** Optional migrations of package '@angular/cli' **
+[39m
+This package has 1 optional migration that can be executed.
+[36m❯[39m [1mMigrate application projects to the new build system.[22m
+[90m  ng update @angular/cli --name use-application-builder[39m
+
+[36m** Executing migrations of package '@angular/core' **
+[39m
+[36m❯[39m [1mMoves imports of `DOCUMENT` from `@angular/common` to `@angular/core`.[22m
+  Migration completed (No changes made).
+
+[36m❯[39m [1mReplaces usages of the deprecated InjectFlags enum.[22m
+  Migration completed (No changes made).
+
+[36m❯[39m [1mReplaces usages of the deprecated TestBed.get method with TestBed.inject.[22m
+  Migration completed (No changes made).
+
+[36m❯[39m [1mAdds `BootstrapContext` to `bootstrapApplication` calls in `main.server.ts` to support server rendering.[22m
+  Migration completed (No changes made).
+
+[35m** Optional migrations of package '@angular/core' **
+[39m
+This package has 2 optional migrations that can be executed.
+[36m❯[39m [1mConverts the entire application to block control flow syntax.[22m
+[90m  ng update @angular/core --name control-flow-migration[39m
+
+[36m❯[39m [1mReplaces usages of the deprecated Router.getCurrentNavigation method with the Router.currentNavigation signal.[22m
+[90m  ng update @angular/core --name router-current-navigation[39m
+

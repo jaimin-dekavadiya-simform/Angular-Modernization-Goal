@@ -1,0 +1,98 @@
+diff --git a/05-v21/angular.json b/06-appbuilder/angular.json
+index 1d9f732..9d5e455 100644
+--- a/05-v21/angular.json
++++ b/06-appbuilder/angular.json
+@@ -11,11 +11,12 @@
+       "prefix": "app",
+       "architect": {
+         "build": {
+-          "builder": "@angular-devkit/build-angular:browser",
++          "builder": "@angular/build:application",
+           "options": {
+-            "outputPath": "dist/legacy-shop",
++            "outputPath": {
++              "base": "dist/legacy-shop"
++            },
+             "index": "src/index.html",
+-            "main": "src/main.ts",
+             "polyfills": [
+               "zone.js"
+             ],
+@@ -27,7 +28,8 @@
+             "styles": [
+               "src/styles.css"
+             ],
+-            "scripts": []
++            "scripts": [],
++            "browser": "src/main.ts"
+           },
+           "configurations": {
+             "production": {
+@@ -46,9 +48,7 @@
+               "outputHashing": "all"
+             },
+             "development": {
+-              "buildOptimizer": false,
+               "optimization": false,
+-              "vendorChunk": true,
+               "extractLicenses": false,
+               "sourceMap": true,
+               "namedChunks": true
+@@ -57,7 +57,7 @@
+           "defaultConfiguration": "production"
+         },
+         "serve": {
+-          "builder": "@angular-devkit/build-angular:dev-server",
++          "builder": "@angular/build:dev-server",
+           "configurations": {
+             "production": {
+               "buildTarget": "legacy-shop:build:production"
+@@ -69,13 +69,13 @@
+           "defaultConfiguration": "development"
+         },
+         "extract-i18n": {
+-          "builder": "@angular-devkit/build-angular:extract-i18n",
++          "builder": "@angular/build:extract-i18n",
+           "options": {
+             "buildTarget": "legacy-shop:build"
+           }
+         },
+         "test": {
+-          "builder": "@angular-devkit/build-angular:karma",
++          "builder": "@angular/build:karma",
+           "options": {
+             "polyfills": [
+               "zone.js",
+diff --git a/05-v21/package.json b/06-appbuilder/package.json
+index cf01fa7..64b3cb1 100644
+--- a/05-v21/package.json
++++ b/06-appbuilder/package.json
+@@ -23,7 +23,7 @@
+     "zone.js": "~0.15.1"
+   },
+   "devDependencies": {
+-    "@angular-devkit/build-angular": "^21.2.31",
++    "@angular/build": "^21.2.31",
+     "@angular/cli": "^21.2.31",
+     "@angular/compiler-cli": "^21.2.26",
+     "@types/jasmine": "~4.3.0",
+diff --git a/05-v21/tsconfig.json b/06-appbuilder/tsconfig.json
+index ef5c88b..b8eb1d3 100644
+--- a/05-v21/tsconfig.json
++++ b/06-appbuilder/tsconfig.json
+@@ -5,6 +5,7 @@
+     "baseUrl": "./",
+     "outDir": "./dist/out-tsc",
+     "forceConsistentCasingInFileNames": true,
++    "esModuleInterop": true,
+     "strict": true,
+     "noImplicitOverride": true,
+     "noPropertyAccessFromIndexSignature": true,
+@@ -12,7 +13,6 @@
+     "noFallthroughCasesInSwitch": true,
+     "sourceMap": true,
+     "declaration": false,
+-    "downlevelIteration": true,
+     "experimentalDecorators": true,
+     "moduleResolution": "bundler",
+     "importHelpers": true,

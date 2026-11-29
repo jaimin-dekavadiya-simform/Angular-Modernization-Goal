@@ -1,0 +1,20 @@
+- Generating browser application bundles (phase: setup)...
+✔ Browser application bundle generation complete.
+✔ Browser application bundle generation complete.
+- Copying assets...
+✔ Copying assets complete.
+- Generating index html...
+✔ Index html generation complete.
+
+[1mInitial chunk files[22m          [2m | [22m[1mNames[22m                   [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m
+[32mmain.5b824608ed5649da.js[39m     [2m | [22m[2mmain[22m                    [2m | [22m[36m383.57 kB[39m[2m | [22m              [36m105.70 kB[39m
+[32mpolyfills.a5ebd8f42496f01b.js[39m[2m | [22m[2mpolyfills[22m               [2m | [22m [36m34.84 kB[39m[2m | [22m               [36m11.33 kB[39m
+[32mruntime.43ad8f5c4c411c2e.js[39m  [2m | [22m[2mruntime[22m                 [2m | [22m  [36m2.67 kB[39m[2m | [22m                [36m1.23 kB[39m
+[32mstyles.ef46db3751d8e999.css[39m  [2m | [22m[2mstyles[22m                  [2m | [22m  [36m0 bytes[39m[2m | [22m                      [36m-[39m
+
+[1m [22m                            [2m | [22m[1mInitial total[22m           [2m | [22m[1m421.09 kB[22m[2m | [22m              [1m118.26 kB[22m
+
+[1mLazy chunk files[22m             [2m | [22m[1mNames[22m                   [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m
+[32m327.b46d61da8b7473db.js[39m      [2m | [22m[2mproducts-products-module[22m[2m | [22m  [36m5.08 kB[39m[2m | [22m                [36m1.61 kB[39m
+
+Build at: 2026-11-29T15:50:59.341Z - Hash: 00f68df0ac537f6e - Time: 16697ms

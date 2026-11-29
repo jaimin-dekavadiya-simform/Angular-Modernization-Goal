@@ -1,0 +1,140 @@
+diff --git a/06-appbuilder/src/app/admin/admin.component.ts b/07a-standalone-convert/src/app/admin/admin.component.ts
+index 1c3bd6d..2f3cc41 100644
+--- a/06-appbuilder/src/app/admin/admin.component.ts
++++ b/07a-standalone-convert/src/app/admin/admin.component.ts
+@@ -3,8 +3,7 @@ import { AuthService } from '../core/auth.service';
+ 
+ @Component({
+     selector: 'app-admin',
+-    template: '<h2>Admin</h2><button (click)="auth.logout()">Logout</button>',
+-    standalone: false
++    template: '<h2>Admin</h2><button (click)="auth.logout()">Logout</button>'
+ })
+ export class AdminComponent {
+   constructor(public auth: AuthService) {}
+diff --git a/06-appbuilder/src/app/admin/login.component.ts b/07a-standalone-convert/src/app/admin/login.component.ts
+index d8ac398..4a579bf 100644
+--- a/06-appbuilder/src/app/admin/login.component.ts
++++ b/07a-standalone-convert/src/app/admin/login.component.ts
+@@ -4,8 +4,7 @@ import { AuthService } from '../core/auth.service';
+ 
+ @Component({
+     selector: 'app-login',
+-    template: '<h2>Login</h2><button (click)="login()">Login as demo</button>',
+-    standalone: false
++    template: '<h2>Login</h2><button (click)="login()">Login as demo</button>'
+ })
+ export class LoginComponent {
+   constructor(private auth: AuthService, private router: Router) {}
+diff --git a/06-appbuilder/src/app/app.component.spec.ts b/07a-standalone-convert/src/app/app.component.spec.ts
+index aa77b9e..e40cf66 100644
+--- a/06-appbuilder/src/app/app.component.spec.ts
++++ b/07a-standalone-convert/src/app/app.component.spec.ts
+@@ -5,9 +5,9 @@ import { AppComponent } from './app.component';
+ describe('AppComponent', () => {
+   beforeEach(() =>
+     TestBed.configureTestingModule({
+-      imports: [RouterTestingModule],
+-      declarations: [AppComponent],
+-    })
++    imports: [RouterTestingModule],
++    declarations: [AppComponent],
++})
+   );
+ 
+   it('should create the app', () => {
+diff --git a/06-appbuilder/src/app/app.module.ts b/07a-standalone-convert/src/app/app.module.ts
+index 027b515..92168f9 100644
+--- a/06-appbuilder/src/app/app.module.ts
++++ b/07a-standalone-convert/src/app/app.module.ts
+@@ -8,6 +8,5 @@ import { AdminComponent } from './admin/admin.component';
+ import { LoginComponent } from './admin/login.component';
+ import { AuthInterceptor } from './core/auth.interceptor';
+ 
+-@NgModule({ declarations: [AppComponent, AdminComponent, LoginComponent],
+-    bootstrap: [AppComponent], imports: [BrowserModule, AppRoutingModule], providers: [{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }, provideHttpClient(withInterceptorsFromDi())] })
++@NgModule({ declarations: [AppComponent], bootstrap: [AppComponent], imports: [BrowserModule, AppRoutingModule, AdminComponent, LoginComponent], providers: [{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }, provideHttpClient(withInterceptorsFromDi())] })
+ export class AppModule {}
+diff --git a/06-appbuilder/src/app/products/product-detail.component.ts b/07a-standalone-convert/src/app/products/product-detail.component.ts
+index 4d846ee..593a8bf 100644
+--- a/06-appbuilder/src/app/products/product-detail.component.ts
++++ b/07a-standalone-convert/src/app/products/product-detail.component.ts
+@@ -1,11 +1,13 @@
+ import { Component, OnInit } from '@angular/core';
+-import { ActivatedRoute } from '@angular/router';
++import { ActivatedRoute, RouterLink } from '@angular/router';
+ import { Product } from '../core/models';
++import { NgClass } from '@angular/common';
++import { PriceFormatPipe } from '../shared/price-format.pipe';
+ 
+ @Component({
+     selector: 'app-product-detail',
+     templateUrl: './product-detail.component.html',
+-    standalone: false
++    imports: [NgClass, RouterLink, PriceFormatPipe]
+ })
+ export class ProductDetailComponent implements OnInit {
+   product?: Product;
+diff --git a/06-appbuilder/src/app/products/product-list.component.ts b/07a-standalone-convert/src/app/products/product-list.component.ts
+index 808c5e6..eb43f46 100644
+--- a/06-appbuilder/src/app/products/product-list.component.ts
++++ b/07a-standalone-convert/src/app/products/product-list.component.ts
+@@ -2,11 +2,14 @@ import { Component, OnInit } from '@angular/core';
+ import { Product } from '../core/models';
+ import { CartService } from '../core/cart.service';
+ import { ProductService } from './product.service';
++import { NgClass, AsyncPipe } from '@angular/common';
++import { RouterLink } from '@angular/router';
++import { PriceFormatPipe } from '../shared/price-format.pipe';
+ 
+ @Component({
+     selector: 'app-product-list',
+     templateUrl: './product-list.component.html',
+-    standalone: false
++    imports: [NgClass, RouterLink, PriceFormatPipe, AsyncPipe]
+ })
+ export class ProductListComponent implements OnInit {
+   products: Product[] = [];
+diff --git a/06-appbuilder/src/app/products/products.module.ts b/07a-standalone-convert/src/app/products/products.module.ts
+index 37a8aad..46c7722 100644
+--- a/06-appbuilder/src/app/products/products.module.ts
++++ b/07a-standalone-convert/src/app/products/products.module.ts
+@@ -5,7 +5,6 @@ import { ProductListComponent } from './product-list.component';
+ import { ProductDetailComponent } from './product-detail.component';
+ 
+ @NgModule({
+-  declarations: [ProductListComponent, ProductDetailComponent],
+-  imports: [SharedModule, ProductsRoutingModule],
++    imports: [SharedModule, ProductsRoutingModule, ProductListComponent, ProductDetailComponent],
+ })
+ export class ProductsModule {}
+diff --git a/06-appbuilder/src/app/shared/price-format.pipe.ts b/07a-standalone-convert/src/app/shared/price-format.pipe.ts
+index 3ae4988..bb0bdbb 100644
+--- a/06-appbuilder/src/app/shared/price-format.pipe.ts
++++ b/07a-standalone-convert/src/app/shared/price-format.pipe.ts
+@@ -1,9 +1,6 @@
+ import { Pipe, PipeTransform } from '@angular/core';
+ 
+-@Pipe({
+-    name: 'priceFormat',
+-    standalone: false
+-})
++@Pipe({ name: 'priceFormat' })
+ export class PriceFormatPipe implements PipeTransform {
+   transform(value: number | null | undefined): string {
+     return value == null ? 'n/a' : '$' + value.toFixed(2);
+diff --git a/06-appbuilder/src/app/shared/shared.module.ts b/07a-standalone-convert/src/app/shared/shared.module.ts
+index a098b7c..1e2867d 100644
+--- a/06-appbuilder/src/app/shared/shared.module.ts
++++ b/07a-standalone-convert/src/app/shared/shared.module.ts
+@@ -3,8 +3,7 @@ import { CommonModule } from '@angular/common';
+ import { PriceFormatPipe } from './price-format.pipe';
+ 
+ @NgModule({
+-  declarations: [PriceFormatPipe],
+-  imports: [CommonModule],
+-  exports: [PriceFormatPipe, CommonModule],
++    imports: [CommonModule, PriceFormatPipe],
++    exports: [PriceFormatPipe, CommonModule],
+ })
+ export class SharedModule {}

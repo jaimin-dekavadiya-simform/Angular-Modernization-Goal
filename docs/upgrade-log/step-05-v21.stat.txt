@@ -1,0 +1,6 @@
+ {04-v20 => 05-v21}/package.json                                   | 24 ++++++++++++------------
+ {04-v20 => 05-v21}/src/app/products/product-detail.component.html | 17 ++++++++++-------
+ {04-v20 => 05-v21}/src/app/products/product-list.component.html   | 34 +++++++++++++++++++++++-----------
+ {04-v20 => 05-v21}/src/main.ts                                    |  3 ++-
+ {04-v20 => 05-v21}/tsconfig.json                                  |  6 +-----
+ 5 files changed, 48 insertions(+), 36 deletions(-)

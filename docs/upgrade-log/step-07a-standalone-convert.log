@@ -1,0 +1,13 @@
+### ng generate @angular/core:standalone --mode=convert-to-standalone --path=src
+    🎉 Automated migration step has finished! 🎉
+    IMPORTANT! Please verify manually that your application builds and behaves as expected.
+    See https://angular.dev/reference/migrations/standalone for more information.
+[36mUPDATE[39m src/app/shared/price-format.pipe.ts (262 bytes)
+[36mUPDATE[39m src/app/products/product-list.component.ts (1015 bytes)
+[36mUPDATE[39m src/app/products/product-detail.component.ts (628 bytes)
+[36mUPDATE[39m src/app/admin/admin.component.ts (292 bytes)
+[36mUPDATE[39m src/app/admin/login.component.ts (480 bytes)
+[36mUPDATE[39m src/app/shared/shared.module.ts (282 bytes)
+[36mUPDATE[39m src/app/products/products.module.ts (444 bytes)
+[36mUPDATE[39m src/app/app.module.ts (787 bytes)
+[36mUPDATE[39m src/app/app.component.spec.ts (488 bytes)

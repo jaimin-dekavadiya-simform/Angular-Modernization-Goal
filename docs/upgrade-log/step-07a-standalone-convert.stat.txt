@@ -1,0 +1,10 @@
+ {06-appbuilder => 07a-standalone-convert}/src/app/admin/admin.component.ts             | 3 +--
+ {06-appbuilder => 07a-standalone-convert}/src/app/admin/login.component.ts             | 3 +--
+ {06-appbuilder => 07a-standalone-convert}/src/app/app.component.spec.ts                | 6 +++---
+ {06-appbuilder => 07a-standalone-convert}/src/app/app.module.ts                        | 3 +--
+ {06-appbuilder => 07a-standalone-convert}/src/app/products/product-detail.component.ts | 6 ++++--
+ {06-appbuilder => 07a-standalone-convert}/src/app/products/product-list.component.ts   | 5 ++++-
+ {06-appbuilder => 07a-standalone-convert}/src/app/products/products.module.ts          | 3 +--
+ {06-appbuilder => 07a-standalone-convert}/src/app/shared/price-format.pipe.ts          | 5 +----
+ {06-appbuilder => 07a-standalone-convert}/src/app/shared/shared.module.ts              | 5 ++---
+ 9 files changed, 18 insertions(+), 21 deletions(-)

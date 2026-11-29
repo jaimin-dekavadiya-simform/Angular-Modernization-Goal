@@ -1,0 +1,63 @@
+diff --git a/01-v17/package.json b/02-v18/package.json
+index 065665f..e6fd03c 100644
+--- a/01-v17/package.json
++++ b/02-v18/package.json
+@@ -10,22 +10,22 @@
+   },
+   "private": true,
+   "dependencies": {
+-    "@angular/animations": "^17.3.12",
+-    "@angular/common": "^17.3.12",
+-    "@angular/compiler": "^17.3.12",
+-    "@angular/core": "^17.3.12",
+-    "@angular/forms": "^17.3.12",
+-    "@angular/platform-browser": "^17.3.12",
+-    "@angular/platform-browser-dynamic": "^17.3.12",
+-    "@angular/router": "^17.3.12",
++    "@angular/animations": "^18.2.14",
++    "@angular/common": "^18.2.14",
++    "@angular/compiler": "^18.2.14",
++    "@angular/core": "^18.2.14",
++    "@angular/forms": "^18.2.14",
++    "@angular/platform-browser": "^18.2.14",
++    "@angular/platform-browser-dynamic": "^18.2.14",
++    "@angular/router": "^18.2.14",
+     "rxjs": "~7.8.0",
+     "tslib": "^2.3.0",
+     "zone.js": "~0.14.10"
+   },
+   "devDependencies": {
+-    "@angular-devkit/build-angular": "^17.3.17",
+-    "@angular/cli": "^17.3.17",
+-    "@angular/compiler-cli": "^17.3.12",
++    "@angular-devkit/build-angular": "^18.2.21",
++    "@angular/cli": "^18.2.21",
++    "@angular/compiler-cli": "^18.2.14",
+     "@types/jasmine": "~4.3.0",
+     "jasmine-core": "~4.6.0",
+     "karma": "~6.4.0",
+diff --git a/01-v17/src/app/app.module.ts b/02-v18/src/app/app.module.ts
+index ec89ecb..027b515 100644
+--- a/01-v17/src/app/app.module.ts
++++ b/02-v18/src/app/app.module.ts
+@@ -1,6 +1,6 @@
+ import { NgModule } from '@angular/core';
+ import { BrowserModule } from '@angular/platform-browser';
+-import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
++import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+ 
+ import { AppRoutingModule } from './app-routing.module';
+ import { AppComponent } from './app.component';
+@@ -8,10 +8,6 @@ import { AdminComponent } from './admin/admin.component';
+ import { LoginComponent } from './admin/login.component';
+ import { AuthInterceptor } from './core/auth.interceptor';
+ 
+-@NgModule({
+-  declarations: [AppComponent, AdminComponent, LoginComponent],
+-  imports: [BrowserModule, HttpClientModule, AppRoutingModule],
+-  providers: [{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }],
+-  bootstrap: [AppComponent],
+-})
++@NgModule({ declarations: [AppComponent, AdminComponent, LoginComponent],
++    bootstrap: [AppComponent], imports: [BrowserModule, AppRoutingModule], providers: [{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }, provideHttpClient(withInterceptorsFromDi())] })
+ export class AppModule {}

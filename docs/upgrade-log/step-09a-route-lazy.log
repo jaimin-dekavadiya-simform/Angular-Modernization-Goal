@@ -1,0 +1,8 @@
+### ng generate @angular/core:route-lazy-loading --path=src
+    🎉 Automated migration step has finished! 🎉
+    Number of updated routes: 8
+    Number of skipped routes: 0
+    IMPORTANT! Please verify manually that your application builds and behaves as expected.
+    See https://angular.dev/reference/migrations/route-lazy-loading for more information.
+[36mUPDATE[39m src/app/products/products-routing.module.ts (568 bytes)
+[36mUPDATE[39m src/app/app-routing.module.ts (702 bytes)

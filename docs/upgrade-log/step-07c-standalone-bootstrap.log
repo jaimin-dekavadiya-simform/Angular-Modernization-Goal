@@ -1,0 +1,8 @@
+### ng generate @angular/core:standalone --mode=standalone-bootstrap --path=src
+    🎉 Automated migration step has finished! 🎉
+    IMPORTANT! Please verify manually that your application builds and behaves as expected.
+    See https://angular.dev/reference/migrations/standalone for more information.
+[33mDELETE[39m src/app/app.module.ts
+[36mUPDATE[39m src/main.ts (805 bytes)
+[36mUPDATE[39m src/app/app.component.ts (322 bytes)
+[36mUPDATE[39m src/app/app.component.spec.ts (468 bytes)

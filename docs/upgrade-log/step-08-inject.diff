@@ -1,0 +1,185 @@
+diff --git a/07c-standalone-bootstrap/src/app/admin/admin.component.ts b/08-inject/src/app/admin/admin.component.ts
+index 2f3cc41..4882c05 100644
+--- a/07c-standalone-bootstrap/src/app/admin/admin.component.ts
++++ b/08-inject/src/app/admin/admin.component.ts
+@@ -1,4 +1,4 @@
+-import { Component } from '@angular/core';
++import { Component, inject } from '@angular/core';
+ import { AuthService } from '../core/auth.service';
+ 
+ @Component({
+@@ -6,5 +6,5 @@ import { AuthService } from '../core/auth.service';
+     template: '<h2>Admin</h2><button (click)="auth.logout()">Logout</button>'
+ })
+ export class AdminComponent {
+-  constructor(public auth: AuthService) {}
++  auth = inject(AuthService);
+ }
+diff --git a/07c-standalone-bootstrap/src/app/admin/login.component.ts b/08-inject/src/app/admin/login.component.ts
+index 4a579bf..89dfdc7 100644
+--- a/07c-standalone-bootstrap/src/app/admin/login.component.ts
++++ b/08-inject/src/app/admin/login.component.ts
+@@ -1,4 +1,4 @@
+-import { Component } from '@angular/core';
++import { Component, inject } from '@angular/core';
+ import { Router } from '@angular/router';
+ import { AuthService } from '../core/auth.service';
+ 
+@@ -7,7 +7,9 @@ import { AuthService } from '../core/auth.service';
+     template: '<h2>Login</h2><button (click)="login()">Login as demo</button>'
+ })
+ export class LoginComponent {
+-  constructor(private auth: AuthService, private router: Router) {}
++  private auth = inject(AuthService);
++  private router = inject(Router);
++
+ 
+   login(): void {
+     this.auth.login('demo@shop.test', 'demo').subscribe(() => this.router.navigate(['/admin']));
+diff --git a/07c-standalone-bootstrap/src/app/core/auth.guard.ts b/08-inject/src/app/core/auth.guard.ts
+index e3c485a..2e8014d 100644
+--- a/07c-standalone-bootstrap/src/app/core/auth.guard.ts
++++ b/08-inject/src/app/core/auth.guard.ts
+@@ -1,10 +1,12 @@
+-import { Injectable } from '@angular/core';
++import { Injectable, inject } from '@angular/core';
+ import { CanActivate, Router, UrlTree } from '@angular/router';
+ import { AuthService } from './auth.service';
+ 
+ @Injectable({ providedIn: 'root' })
+ export class AuthGuard implements CanActivate {
+-  constructor(private auth: AuthService, private router: Router) {}
++  private auth = inject(AuthService);
++  private router = inject(Router);
++
+ 
+   canActivate(): boolean | UrlTree {
+     return this.auth.isLoggedIn() ? true : this.router.parseUrl('/login');
+diff --git a/07c-standalone-bootstrap/src/app/core/auth.interceptor.ts b/08-inject/src/app/core/auth.interceptor.ts
+index 00464c7..9f95448 100644
+--- a/07c-standalone-bootstrap/src/app/core/auth.interceptor.ts
++++ b/08-inject/src/app/core/auth.interceptor.ts
+@@ -1,11 +1,12 @@
+-import { Injectable } from '@angular/core';
++import { Injectable, inject } from '@angular/core';
+ import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
+ import { Observable } from 'rxjs';
+ import { AuthService } from './auth.service';
+ 
+ @Injectable()
+ export class AuthInterceptor implements HttpInterceptor {
+-  constructor(private auth: AuthService) {}
++  private auth = inject(AuthService);
++
+ 
+   intercept(req: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
+     const token = this.auth.token;
+diff --git a/07c-standalone-bootstrap/src/app/core/auth.service.ts b/08-inject/src/app/core/auth.service.ts
+index 6e20fc4..708cca0 100644
+--- a/07c-standalone-bootstrap/src/app/core/auth.service.ts
++++ b/08-inject/src/app/core/auth.service.ts
+@@ -1,13 +1,13 @@
+-import { Injectable } from '@angular/core';
++import { Injectable, inject } from '@angular/core';
+ import { HttpClient } from '@angular/common/http';
+ import { BehaviorSubject, Observable, tap } from 'rxjs';
+ import { LoginResponse } from './models';
+ 
+ @Injectable({ providedIn: 'root' })
+ export class AuthService {
+-  private token$ = new BehaviorSubject<string | null>(null);
++  private http = inject(HttpClient);
+ 
+-  constructor(private http: HttpClient) {}
++  private token$ = new BehaviorSubject<string | null>(null);
+ 
+   get token(): string | null {
+     return this.token$.value;
+diff --git a/07c-standalone-bootstrap/src/app/products/product-detail.component.ts b/08-inject/src/app/products/product-detail.component.ts
+index 593a8bf..3997cb8 100644
+--- a/07c-standalone-bootstrap/src/app/products/product-detail.component.ts
++++ b/08-inject/src/app/products/product-detail.component.ts
+@@ -1,4 +1,4 @@
+-import { Component, OnInit } from '@angular/core';
++import { Component, OnInit, inject } from '@angular/core';
+ import { ActivatedRoute, RouterLink } from '@angular/router';
+ import { Product } from '../core/models';
+ import { NgClass } from '@angular/common';
+@@ -10,9 +10,9 @@ import { PriceFormatPipe } from '../shared/price-format.pipe';
+     imports: [NgClass, RouterLink, PriceFormatPipe]
+ })
+ export class ProductDetailComponent implements OnInit {
+-  product?: Product;
++  private route = inject(ActivatedRoute);
+ 
+-  constructor(private route: ActivatedRoute) {}
++  product?: Product;
+ 
+   ngOnInit(): void {
+     this.product = this.route.snapshot.data['product'];
+diff --git a/07c-standalone-bootstrap/src/app/products/product-list.component.ts b/08-inject/src/app/products/product-list.component.ts
+index eb43f46..14233ed 100644
+--- a/07c-standalone-bootstrap/src/app/products/product-list.component.ts
++++ b/08-inject/src/app/products/product-list.component.ts
+@@ -1,4 +1,4 @@
+-import { Component, OnInit } from '@angular/core';
++import { Component, OnInit, inject } from '@angular/core';
+ import { Product } from '../core/models';
+ import { CartService } from '../core/cart.service';
+ import { ProductService } from './product.service';
+@@ -12,11 +12,12 @@ import { PriceFormatPipe } from '../shared/price-format.pipe';
+     imports: [NgClass, RouterLink, PriceFormatPipe, AsyncPipe]
+ })
+ export class ProductListComponent implements OnInit {
++  private productService = inject(ProductService);
++  cart = inject(CartService);
++
+   products: Product[] = [];
+   state: 'loading' | 'ready' | 'error' = 'loading';
+ 
+-  constructor(private productService: ProductService, public cart: CartService) {}
+-
+   ngOnInit(): void {
+     this.productService.list(12).subscribe({
+       next: (res) => {
+diff --git a/07c-standalone-bootstrap/src/app/products/product.resolver.ts b/08-inject/src/app/products/product.resolver.ts
+index bab001d..66f9c19 100644
+--- a/07c-standalone-bootstrap/src/app/products/product.resolver.ts
++++ b/08-inject/src/app/products/product.resolver.ts
+@@ -1,4 +1,4 @@
+-import { Injectable } from '@angular/core';
++import { Injectable, inject } from '@angular/core';
+ import { ActivatedRouteSnapshot, Resolve } from '@angular/router';
+ import { Observable } from 'rxjs';
+ import { Product } from '../core/models';
+@@ -6,7 +6,8 @@ import { ProductService } from './product.service';
+ 
+ @Injectable({ providedIn: 'root' })
+ export class ProductResolver implements Resolve<Product> {
+-  constructor(private products: ProductService) {}
++  private products = inject(ProductService);
++
+ 
+   resolve(route: ActivatedRouteSnapshot): Observable<Product> {
+     return this.products.get(route.paramMap.get('id') as string);
+diff --git a/07c-standalone-bootstrap/src/app/products/product.service.ts b/08-inject/src/app/products/product.service.ts
+index de5f4d7..787a615 100644
+--- a/07c-standalone-bootstrap/src/app/products/product.service.ts
++++ b/08-inject/src/app/products/product.service.ts
+@@ -1,13 +1,13 @@
+-import { Injectable } from '@angular/core';
++import { Injectable, inject } from '@angular/core';
+ import { HttpClient } from '@angular/common/http';
+ import { Observable } from 'rxjs';
+ import { Product, ProductListResponse } from '../core/models';
+ 
+ @Injectable({ providedIn: 'root' })
+ export class ProductService {
+-  private base = 'http://localhost:3000/api';
++  private http = inject(HttpClient);
+ 
+-  constructor(private http: HttpClient) {}
++  private base = 'http://localhost:3000/api';
+ 
+   list(limit = 12): Observable<ProductListResponse> {
+     return this.http.get<ProductListResponse>(this.base + '/products?limit=' + limit);

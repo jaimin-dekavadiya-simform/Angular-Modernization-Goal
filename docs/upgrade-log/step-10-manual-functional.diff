@@ -1,0 +1,253 @@
+diff --git a/09-other-schematics/src/app/app-routing.module.ts b/09-other-schematics/src/app/app-routing.module.ts
+deleted file mode 100644
+index da7c140..0000000
+--- a/09-other-schematics/src/app/app-routing.module.ts
++++ /dev/null
+@@ -1,18 +0,0 @@
+-import { NgModule } from '@angular/core';
+-import { RouterModule, Routes } from '@angular/router';
+-import { AuthGuard } from './core/auth.guard';
+-
+-
+-
+-const routes: Routes = [
+-  { path: '', pathMatch: 'full', redirectTo: 'products' },
+-  { path: 'products', loadChildren: () => import('./products/products.module').then((m) => m.ProductsModule) },
+-  { path: 'admin', loadComponent: () => import('./admin/admin.component').then(m => m.AdminComponent), canActivate: [AuthGuard] },
+-  { path: 'login', loadComponent: () => import('./admin/login.component').then(m => m.LoginComponent) },
+-];
+-
+-@NgModule({
+-  imports: [RouterModule.forRoot(routes)],
+-  exports: [RouterModule],
+-})
+-export class AppRoutingModule {}
+diff --git a/09-other-schematics/src/app/app.component.spec.ts b/10-functional-manual/src/app/app.component.spec.ts
+index 9995c06..3bb6e79 100644
+--- a/09-other-schematics/src/app/app.component.spec.ts
++++ b/10-functional-manual/src/app/app.component.spec.ts
+@@ -1,12 +1,13 @@
+-import { RouterModule } from '@angular/router';
+ import { TestBed } from '@angular/core/testing';
++import { provideRouter } from '@angular/router';
+ import { AppComponent } from './app.component';
+ 
+ describe('AppComponent', () => {
+   beforeEach(() =>
+     TestBed.configureTestingModule({
+-    imports: [AppComponent, RouterModule],
+-})
++      imports: [AppComponent],
++      providers: [provideRouter([])],
++    })
+   );
+ 
+   it('should create the app', () => {
+diff --git a/10-functional-manual/src/app/app.config.ts b/10-functional-manual/src/app/app.config.ts
+new file mode 100644
+index 0000000..5ca4869
+--- /dev/null
++++ b/10-functional-manual/src/app/app.config.ts
+@@ -0,0 +1,13 @@
++import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
++import { provideHttpClient, withInterceptors } from '@angular/common/http';
++import { provideRouter } from '@angular/router';
++import { routes } from './app.routes';
++import { authInterceptor } from './core/auth.interceptor';
++
++export const appConfig: ApplicationConfig = {
++  providers: [
++    provideZoneChangeDetection(),
++    provideRouter(routes),
++    provideHttpClient(withInterceptors([authInterceptor])),
++  ],
++};
+diff --git a/10-functional-manual/src/app/app.routes.ts b/10-functional-manual/src/app/app.routes.ts
+new file mode 100644
+index 0000000..151d853
+--- /dev/null
++++ b/10-functional-manual/src/app/app.routes.ts
+@@ -0,0 +1,9 @@
++import { Routes } from '@angular/router';
++import { authGuard } from './core/auth.guard';
++
++export const routes: Routes = [
++  { path: '', pathMatch: 'full', redirectTo: 'products' },
++  { path: 'products', loadChildren: () => import('./products/products.routes').then((m) => m.PRODUCT_ROUTES) },
++  { path: 'admin', loadComponent: () => import('./admin/admin.component').then((m) => m.AdminComponent), canActivate: [authGuard] },
++  { path: 'login', loadComponent: () => import('./admin/login.component').then((m) => m.LoginComponent) },
++];
+diff --git a/09-other-schematics/src/app/core/auth.guard.ts b/10-functional-manual/src/app/core/auth.guard.ts
+index 2e8014d..f9ebb23 100644
+--- a/09-other-schematics/src/app/core/auth.guard.ts
++++ b/10-functional-manual/src/app/core/auth.guard.ts
+@@ -1,14 +1,9 @@
+-import { Injectable, inject } from '@angular/core';
+-import { CanActivate, Router, UrlTree } from '@angular/router';
++import { inject } from '@angular/core';
++import { CanActivateFn, Router } from '@angular/router';
+ import { AuthService } from './auth.service';
+ 
+-@Injectable({ providedIn: 'root' })
+-export class AuthGuard implements CanActivate {
+-  private auth = inject(AuthService);
+-  private router = inject(Router);
+-
+-
+-  canActivate(): boolean | UrlTree {
+-    return this.auth.isLoggedIn() ? true : this.router.parseUrl('/login');
+-  }
+-}
++export const authGuard: CanActivateFn = () => {
++  const auth = inject(AuthService);
++  const router = inject(Router);
++  return auth.isLoggedIn() ? true : router.parseUrl('/login');
++};
+diff --git a/09-other-schematics/src/app/core/auth.interceptor.ts b/10-functional-manual/src/app/core/auth.interceptor.ts
+index 9f95448..a86bd2d 100644
+--- a/09-other-schematics/src/app/core/auth.interceptor.ts
++++ b/10-functional-manual/src/app/core/auth.interceptor.ts
+@@ -1,18 +1,8 @@
+-import { Injectable, inject } from '@angular/core';
+-import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
+-import { Observable } from 'rxjs';
++import { inject } from '@angular/core';
++import { HttpInterceptorFn } from '@angular/common/http';
+ import { AuthService } from './auth.service';
+ 
+-@Injectable()
+-export class AuthInterceptor implements HttpInterceptor {
+-  private auth = inject(AuthService);
+-
+-
+-  intercept(req: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
+-    const token = this.auth.token;
+-    if (!token) {
+-      return next.handle(req);
+-    }
+-    return next.handle(req.clone({ setHeaders: { Authorization: 'Bearer ' + token } }));
+-  }
+-}
++export const authInterceptor: HttpInterceptorFn = (req, next) => {
++  const token = inject(AuthService).token;
++  return token ? next(req.clone({ setHeaders: { Authorization: 'Bearer ' + token } })) : next(req);
++};
+diff --git a/09-other-schematics/src/app/products/product-list.component.html b/10-functional-manual/src/app/products/product-list.component.html
+index 82b5c59..8a2a647 100644
+--- a/09-other-schematics/src/app/products/product-list.component.html
++++ b/10-functional-manual/src/app/products/product-list.component.html
+@@ -9,7 +9,7 @@
+     }
+     @default {
+       <ul>
+-        @for (p of products; track p) {
++        @for (p of products; track p.id) {
+           <li [class.low-stock]="p.stock < 5">
+             <a [routerLink]="['/products', p.id]">{{ p.name }}</a>
+             - {{ p.price | priceFormat }}
+diff --git a/09-other-schematics/src/app/products/product.resolver.ts b/10-functional-manual/src/app/products/product.resolver.ts
+index 66f9c19..8d8d808 100644
+--- a/09-other-schematics/src/app/products/product.resolver.ts
++++ b/10-functional-manual/src/app/products/product.resolver.ts
+@@ -1,15 +1,7 @@
+-import { Injectable, inject } from '@angular/core';
+-import { ActivatedRouteSnapshot, Resolve } from '@angular/router';
+-import { Observable } from 'rxjs';
++import { inject } from '@angular/core';
++import { ResolveFn } from '@angular/router';
+ import { Product } from '../core/models';
+ import { ProductService } from './product.service';
+ 
+-@Injectable({ providedIn: 'root' })
+-export class ProductResolver implements Resolve<Product> {
+-  private products = inject(ProductService);
+-
+-
+-  resolve(route: ActivatedRouteSnapshot): Observable<Product> {
+-    return this.products.get(route.paramMap.get('id') as string);
+-  }
+-}
++export const productResolver: ResolveFn<Product> = (route) =>
++  inject(ProductService).get(route.paramMap.get('id') as string);
+diff --git a/09-other-schematics/src/app/products/products-routing.module.ts b/09-other-schematics/src/app/products/products-routing.module.ts
+deleted file mode 100644
+index 2555703..0000000
+--- a/09-other-schematics/src/app/products/products-routing.module.ts
++++ /dev/null
+@@ -1,16 +0,0 @@
+-import { NgModule } from '@angular/core';
+-import { RouterModule, Routes } from '@angular/router';
+-
+-
+-import { ProductResolver } from './product.resolver';
+-
+-const routes: Routes = [
+-  { path: '', loadComponent: () => import('./product-list.component').then(m => m.ProductListComponent) },
+-  { path: ':id', loadComponent: () => import('./product-detail.component').then(m => m.ProductDetailComponent), resolve: { product: ProductResolver } },
+-];
+-
+-@NgModule({
+-  imports: [RouterModule.forChild(routes)],
+-  exports: [RouterModule],
+-})
+-export class ProductsRoutingModule {}
+diff --git a/09-other-schematics/src/app/products/products.module.ts b/09-other-schematics/src/app/products/products.module.ts
+deleted file mode 100644
+index 0683e05..0000000
+--- a/09-other-schematics/src/app/products/products.module.ts
++++ /dev/null
+@@ -1,10 +0,0 @@
+-import { NgModule } from '@angular/core';
+-
+-import { ProductsRoutingModule } from './products-routing.module';
+-import { ProductListComponent } from './product-list.component';
+-import { ProductDetailComponent } from './product-detail.component';
+-
+-@NgModule({
+-    imports: [ProductsRoutingModule, ProductListComponent, ProductDetailComponent],
+-})
+-export class ProductsModule {}
+diff --git a/10-functional-manual/src/app/products/products.routes.ts b/10-functional-manual/src/app/products/products.routes.ts
+new file mode 100644
+index 0000000..b1b60ca
+--- /dev/null
++++ b/10-functional-manual/src/app/products/products.routes.ts
+@@ -0,0 +1,11 @@
++import { Routes } from '@angular/router';
++import { productResolver } from './product.resolver';
++
++export const PRODUCT_ROUTES: Routes = [
++  { path: '', loadComponent: () => import('./product-list.component').then((m) => m.ProductListComponent) },
++  {
++    path: ':id',
++    loadComponent: () => import('./product-detail.component').then((m) => m.ProductDetailComponent),
++    resolve: { product: productResolver },
++  },
++];
+diff --git a/09-other-schematics/src/main.ts b/10-functional-manual/src/main.ts
+index 92b8c6c..7205a13 100644
+--- a/09-other-schematics/src/main.ts
++++ b/10-functional-manual/src/main.ts
+@@ -1,18 +1,5 @@
+-import { provideZoneChangeDetection, importProvidersFrom } from "@angular/core";
+-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
++import { bootstrapApplication } from '@angular/platform-browser';
++import { AppComponent } from './app/app.component';
++import { appConfig } from './app/app.config';
+ 
+-
+-import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
+-import { AuthInterceptor } from "./app/core/auth.interceptor";
+-import { BrowserModule, bootstrapApplication } from "@angular/platform-browser";
+-import { AppRoutingModule } from "./app/app-routing.module";
+-import { AppComponent } from "./app/app.component";
+-
+-
+-bootstrapApplication(AppComponent, {
+-    providers: [
+-        importProvidersFrom(BrowserModule, AppRoutingModule),
+-        { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }, provideHttpClient(withInterceptorsFromDi())
+-    ]
+-})
+-  .catch(err => console.error(err));
++bootstrapApplication(AppComponent, appConfig).catch((err) => console.error(err));

@@ -1,0 +1,9 @@
+ {08-inject => 09-other-schematics}/src/app/app-routing.module.ts                  | 8 ++++----
+ {08-inject => 09-other-schematics}/src/app/app.component.html                     | 2 +-
+ {08-inject => 09-other-schematics}/src/app/app.component.spec.ts                  | 4 ++--
+ {08-inject => 09-other-schematics}/src/app/products/product-detail.component.html | 2 +-
+ {08-inject => 09-other-schematics}/src/app/products/product-detail.component.ts   | 4 ++--
+ {08-inject => 09-other-schematics}/src/app/products/product-list.component.html   | 2 +-
+ {08-inject => 09-other-schematics}/src/app/products/product-list.component.ts     | 4 ++--
+ {08-inject => 09-other-schematics}/src/app/products/products-routing.module.ts    | 8 ++++----
+ 8 files changed, 17 insertions(+), 17 deletions(-)

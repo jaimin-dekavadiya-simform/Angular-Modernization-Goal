@@ -1,0 +1,10 @@
+@if (product) {
+  <div>
+    <h2>{{ product.name }}</h2>
+    <p>{{ product.description }}</p>
+    <p [class.low-stock]="product.stock < 5">{{ product.price | priceFormat }} ({{ product.stock }} left)</p>
+    <a routerLink="/products">Back</a>
+  </div>
+} @else {
+  <p>No product.</p>
+}

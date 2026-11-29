@@ -1,0 +1,10 @@
+### ng generate @angular/core:inject --path=src
+[36mUPDATE[39m src/app/core/auth.service.ts (794 bytes)
+[36mUPDATE[39m src/app/core/auth.interceptor.ts (616 bytes)
+[36mUPDATE[39m src/app/core/auth.guard.ts (440 bytes)
+[36mUPDATE[39m src/app/admin/admin.component.ts (287 bytes)
+[36mUPDATE[39m src/app/admin/login.component.ts (494 bytes)
+[36mUPDATE[39m src/app/products/product.service.ts (612 bytes)
+[36mUPDATE[39m src/app/products/product-list.component.ts (1021 bytes)
+[36mUPDATE[39m src/app/products/product-detail.component.ts (630 bytes)
+[36mUPDATE[39m src/app/products/product.resolver.ts (527 bytes)

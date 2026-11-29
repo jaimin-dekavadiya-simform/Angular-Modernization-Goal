@@ -1,0 +1,6 @@
+### ng generate @angular/core:standalone --mode=prune-ng-modules --path=src
+    🎉 Automated migration step has finished! 🎉
+    IMPORTANT! Please verify manually that your application builds and behaves as expected.
+    See https://angular.dev/reference/migrations/standalone for more information.
+[33mDELETE[39m src/app/shared/shared.module.ts
+[36mUPDATE[39m src/app/products/products.module.ts (375 bytes)

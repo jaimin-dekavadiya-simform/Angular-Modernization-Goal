@@ -1,0 +1,25 @@
+<h2>Products (cart: {{ cart.count | async }})</h2>
+<div>
+  @switch (state) {
+    @case ('loading') {
+      <p>Loading...</p>
+    }
+    @case ('error') {
+      <p>Could not load products.</p>
+    }
+    @default {
+      <ul>
+        @for (p of products; track p.id) {
+          <li [class.low-stock]="p.stock < 5">
+            <a [routerLink]="['/products', p.id]">{{ p.name }}</a>
+            - {{ p.price | priceFormat }}
+            @if (p.stock < 5) {
+              <span>(low stock)</span>
+            }
+            <button (click)="add(p)">Add</button>
+          </li>
+        }
+      </ul>
+    }
+  }
+</div>

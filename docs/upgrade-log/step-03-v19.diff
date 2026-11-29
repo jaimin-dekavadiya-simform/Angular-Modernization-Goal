@@ -1,0 +1,145 @@
+diff --git a/02-v18/package.json b/03-v19/package.json
+index e6fd03c..72e5c05 100644
+--- a/02-v18/package.json
++++ b/03-v19/package.json
+@@ -10,22 +10,22 @@
+   },
+   "private": true,
+   "dependencies": {
+-    "@angular/animations": "^18.2.14",
+-    "@angular/common": "^18.2.14",
+-    "@angular/compiler": "^18.2.14",
+-    "@angular/core": "^18.2.14",
+-    "@angular/forms": "^18.2.14",
+-    "@angular/platform-browser": "^18.2.14",
+-    "@angular/platform-browser-dynamic": "^18.2.14",
+-    "@angular/router": "^18.2.14",
++    "@angular/animations": "^19.2.25",
++    "@angular/common": "^19.2.25",
++    "@angular/compiler": "^19.2.25",
++    "@angular/core": "^19.2.25",
++    "@angular/forms": "^19.2.25",
++    "@angular/platform-browser": "^19.2.25",
++    "@angular/platform-browser-dynamic": "^19.2.25",
++    "@angular/router": "^19.2.25",
+     "rxjs": "~7.8.0",
+     "tslib": "^2.3.0",
+-    "zone.js": "~0.14.10"
++    "zone.js": "~0.15.1"
+   },
+   "devDependencies": {
+-    "@angular-devkit/build-angular": "^18.2.21",
+-    "@angular/cli": "^18.2.21",
+-    "@angular/compiler-cli": "^18.2.14",
++    "@angular-devkit/build-angular": "^19.2.27",
++    "@angular/cli": "^19.2.27",
++    "@angular/compiler-cli": "^19.2.25",
+     "@types/jasmine": "~4.3.0",
+     "jasmine-core": "~4.6.0",
+     "karma": "~6.4.0",
+@@ -33,6 +33,6 @@
+     "karma-coverage": "~2.2.0",
+     "karma-jasmine": "~5.1.0",
+     "karma-jasmine-html-reporter": "~2.1.0",
+-    "typescript": "~5.4.5"
++    "typescript": "~5.8.3"
+   }
+ }
+\ No newline at end of file
+diff --git a/02-v18/src/app/admin/admin.component.ts b/03-v19/src/app/admin/admin.component.ts
+index 88a11f0..1c3bd6d 100644
+--- a/02-v18/src/app/admin/admin.component.ts
++++ b/03-v19/src/app/admin/admin.component.ts
+@@ -2,8 +2,9 @@ import { Component } from '@angular/core';
+ import { AuthService } from '../core/auth.service';
+ 
+ @Component({
+-  selector: 'app-admin',
+-  template: '<h2>Admin</h2><button (click)="auth.logout()">Logout</button>',
++    selector: 'app-admin',
++    template: '<h2>Admin</h2><button (click)="auth.logout()">Logout</button>',
++    standalone: false
+ })
+ export class AdminComponent {
+   constructor(public auth: AuthService) {}
+diff --git a/02-v18/src/app/admin/login.component.ts b/03-v19/src/app/admin/login.component.ts
+index be0d2f9..d8ac398 100644
+--- a/02-v18/src/app/admin/login.component.ts
++++ b/03-v19/src/app/admin/login.component.ts
+@@ -3,8 +3,9 @@ import { Router } from '@angular/router';
+ import { AuthService } from '../core/auth.service';
+ 
+ @Component({
+-  selector: 'app-login',
+-  template: '<h2>Login</h2><button (click)="login()">Login as demo</button>',
++    selector: 'app-login',
++    template: '<h2>Login</h2><button (click)="login()">Login as demo</button>',
++    standalone: false
+ })
+ export class LoginComponent {
+   constructor(private auth: AuthService, private router: Router) {}
+diff --git a/02-v18/src/app/app.component.ts b/03-v19/src/app/app.component.ts
+index 57fd9d8..6d60735 100644
+--- a/02-v18/src/app/app.component.ts
++++ b/03-v19/src/app/app.component.ts
+@@ -1,9 +1,10 @@
+ import { Component } from '@angular/core';
+ 
+ @Component({
+-  selector: 'app-root',
+-  templateUrl: './app.component.html',
+-  styleUrls: ['./app.component.css']
++    selector: 'app-root',
++    templateUrl: './app.component.html',
++    styleUrls: ['./app.component.css'],
++    standalone: false
+ })
+ export class AppComponent {
+   title = 'legacy-shop';
+diff --git a/02-v18/src/app/products/product-detail.component.ts b/03-v19/src/app/products/product-detail.component.ts
+index ae3e8b7..4d846ee 100644
+--- a/02-v18/src/app/products/product-detail.component.ts
++++ b/03-v19/src/app/products/product-detail.component.ts
+@@ -3,8 +3,9 @@ import { ActivatedRoute } from '@angular/router';
+ import { Product } from '../core/models';
+ 
+ @Component({
+-  selector: 'app-product-detail',
+-  templateUrl: './product-detail.component.html',
++    selector: 'app-product-detail',
++    templateUrl: './product-detail.component.html',
++    standalone: false
+ })
+ export class ProductDetailComponent implements OnInit {
+   product?: Product;
+diff --git a/02-v18/src/app/products/product-list.component.ts b/03-v19/src/app/products/product-list.component.ts
+index 611c3fd..808c5e6 100644
+--- a/02-v18/src/app/products/product-list.component.ts
++++ b/03-v19/src/app/products/product-list.component.ts
+@@ -4,8 +4,9 @@ import { CartService } from '../core/cart.service';
+ import { ProductService } from './product.service';
+ 
+ @Component({
+-  selector: 'app-product-list',
+-  templateUrl: './product-list.component.html',
++    selector: 'app-product-list',
++    templateUrl: './product-list.component.html',
++    standalone: false
+ })
+ export class ProductListComponent implements OnInit {
+   products: Product[] = [];
+diff --git a/02-v18/src/app/shared/price-format.pipe.ts b/03-v19/src/app/shared/price-format.pipe.ts
+index bb0bdbb..3ae4988 100644
+--- a/02-v18/src/app/shared/price-format.pipe.ts
++++ b/03-v19/src/app/shared/price-format.pipe.ts
+@@ -1,6 +1,9 @@
+ import { Pipe, PipeTransform } from '@angular/core';
+ 
+-@Pipe({ name: 'priceFormat' })
++@Pipe({
++    name: 'priceFormat',
++    standalone: false
++})
+ export class PriceFormatPipe implements PipeTransform {
+   transform(value: number | null | undefined): string {
+     return value == null ? 'n/a' : '$' + value.toFixed(2);

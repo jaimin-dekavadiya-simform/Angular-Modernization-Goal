@@ -1,0 +1,75 @@
+diff --git a/07b-standalone-prune/src/app/app.component.spec.ts b/07c-standalone-bootstrap/src/app/app.component.spec.ts
+index e40cf66..bb1fa48 100644
+--- a/07b-standalone-prune/src/app/app.component.spec.ts
++++ b/07c-standalone-bootstrap/src/app/app.component.spec.ts
+@@ -5,8 +5,7 @@ import { AppComponent } from './app.component';
+ describe('AppComponent', () => {
+   beforeEach(() =>
+     TestBed.configureTestingModule({
+-    imports: [RouterTestingModule],
+-    declarations: [AppComponent],
++    imports: [RouterTestingModule, AppComponent],
+ })
+   );
+ 
+diff --git a/07b-standalone-prune/src/app/app.component.ts b/07c-standalone-bootstrap/src/app/app.component.ts
+index 6d60735..015ed71 100644
+--- a/07b-standalone-prune/src/app/app.component.ts
++++ b/07c-standalone-bootstrap/src/app/app.component.ts
+@@ -1,10 +1,11 @@
+ import { Component } from '@angular/core';
++import { RouterLink, RouterOutlet } from '@angular/router';
+ 
+ @Component({
+     selector: 'app-root',
+     templateUrl: './app.component.html',
+     styleUrls: ['./app.component.css'],
+-    standalone: false
++    imports: [RouterLink, RouterOutlet]
+ })
+ export class AppComponent {
+   title = 'legacy-shop';
+diff --git a/07b-standalone-prune/src/app/app.module.ts b/07b-standalone-prune/src/app/app.module.ts
+deleted file mode 100644
+index 92168f9..0000000
+--- a/07b-standalone-prune/src/app/app.module.ts
++++ /dev/null
+@@ -1,12 +0,0 @@
+-import { NgModule } from '@angular/core';
+-import { BrowserModule } from '@angular/platform-browser';
+-import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+-
+-import { AppRoutingModule } from './app-routing.module';
+-import { AppComponent } from './app.component';
+-import { AdminComponent } from './admin/admin.component';
+-import { LoginComponent } from './admin/login.component';
+-import { AuthInterceptor } from './core/auth.interceptor';
+-
+-@NgModule({ declarations: [AppComponent], bootstrap: [AppComponent], imports: [BrowserModule, AppRoutingModule, AdminComponent, LoginComponent], providers: [{ provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }, provideHttpClient(withInterceptorsFromDi())] })
+-export class AppModule {}
+diff --git a/07b-standalone-prune/src/main.ts b/07c-standalone-bootstrap/src/main.ts
+index 1c92c66..92b8c6c 100644
+--- a/07b-standalone-prune/src/main.ts
++++ b/07c-standalone-bootstrap/src/main.ts
+@@ -1,8 +1,18 @@
+-import { provideZoneChangeDetection } from "@angular/core";
++import { provideZoneChangeDetection, importProvidersFrom } from "@angular/core";
+ import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+ 
+-import { AppModule } from './app/app.module';
+ 
++import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
++import { AuthInterceptor } from "./app/core/auth.interceptor";
++import { BrowserModule, bootstrapApplication } from "@angular/platform-browser";
++import { AppRoutingModule } from "./app/app-routing.module";
++import { AppComponent } from "./app/app.component";
+ 
+-platformBrowserDynamic().bootstrapModule(AppModule, { applicationProviders: [provideZoneChangeDetection()], })
++
++bootstrapApplication(AppComponent, {
++    providers: [
++        importProvidersFrom(BrowserModule, AppRoutingModule),
++        { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }, provideHttpClient(withInterceptorsFromDi())
++    ]
++})
+   .catch(err => console.error(err));

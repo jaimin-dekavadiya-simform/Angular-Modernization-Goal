@@ -1,0 +1,139 @@
+diff --git a/08-inject/src/app/app-routing.module.ts b/09-other-schematics/src/app/app-routing.module.ts
+index 53e318c..da7c140 100644
+--- a/08-inject/src/app/app-routing.module.ts
++++ b/09-other-schematics/src/app/app-routing.module.ts
+@@ -1,14 +1,14 @@
+ import { NgModule } from '@angular/core';
+ import { RouterModule, Routes } from '@angular/router';
+ import { AuthGuard } from './core/auth.guard';
+-import { AdminComponent } from './admin/admin.component';
+-import { LoginComponent } from './admin/login.component';
++
++
+ 
+ const routes: Routes = [
+   { path: '', pathMatch: 'full', redirectTo: 'products' },
+   { path: 'products', loadChildren: () => import('./products/products.module').then((m) => m.ProductsModule) },
+-  { path: 'admin', component: AdminComponent, canActivate: [AuthGuard] },
+-  { path: 'login', component: LoginComponent },
++  { path: 'admin', loadComponent: () => import('./admin/admin.component').then(m => m.AdminComponent), canActivate: [AuthGuard] },
++  { path: 'login', loadComponent: () => import('./admin/login.component').then(m => m.LoginComponent) },
+ ];
+ 
+ @NgModule({
+diff --git a/08-inject/src/app/app.component.html b/09-other-schematics/src/app/app.component.html
+index 0ac2635..fcb4ad6 100644
+--- a/08-inject/src/app/app.component.html
++++ b/09-other-schematics/src/app/app.component.html
+@@ -2,4 +2,4 @@
+   <a routerLink="/products">Products</a> |
+   <a routerLink="/admin">Admin</a>
+ </nav>
+-<router-outlet></router-outlet>
++<router-outlet />
+diff --git a/08-inject/src/app/app.component.spec.ts b/09-other-schematics/src/app/app.component.spec.ts
+index bb1fa48..9995c06 100644
+--- a/08-inject/src/app/app.component.spec.ts
++++ b/09-other-schematics/src/app/app.component.spec.ts
+@@ -1,11 +1,11 @@
++import { RouterModule } from '@angular/router';
+ import { TestBed } from '@angular/core/testing';
+-import { RouterTestingModule } from '@angular/router/testing';
+ import { AppComponent } from './app.component';
+ 
+ describe('AppComponent', () => {
+   beforeEach(() =>
+     TestBed.configureTestingModule({
+-    imports: [RouterTestingModule, AppComponent],
++    imports: [AppComponent, RouterModule],
+ })
+   );
+ 
+diff --git a/08-inject/src/app/products/product-detail.component.html b/09-other-schematics/src/app/products/product-detail.component.html
+index 225ab89..9594dbd 100644
+--- a/08-inject/src/app/products/product-detail.component.html
++++ b/09-other-schematics/src/app/products/product-detail.component.html
+@@ -2,7 +2,7 @@
+   <div>
+     <h2>{{ product.name }}</h2>
+     <p>{{ product.description }}</p>
+-    <p [ngClass]="{ 'low-stock': product.stock < 5 }">{{ product.price | priceFormat }} ({{ product.stock }} left)</p>
++    <p [class.low-stock]="product.stock < 5">{{ product.price | priceFormat }} ({{ product.stock }} left)</p>
+     <a routerLink="/products">Back</a>
+   </div>
+ } @else {
+diff --git a/08-inject/src/app/products/product-detail.component.ts b/09-other-schematics/src/app/products/product-detail.component.ts
+index 3997cb8..a476c35 100644
+--- a/08-inject/src/app/products/product-detail.component.ts
++++ b/09-other-schematics/src/app/products/product-detail.component.ts
+@@ -1,13 +1,13 @@
+ import { Component, OnInit, inject } from '@angular/core';
+ import { ActivatedRoute, RouterLink } from '@angular/router';
+ import { Product } from '../core/models';
+-import { NgClass } from '@angular/common';
++
+ import { PriceFormatPipe } from '../shared/price-format.pipe';
+ 
+ @Component({
+     selector: 'app-product-detail',
+     templateUrl: './product-detail.component.html',
+-    imports: [NgClass, RouterLink, PriceFormatPipe]
++    imports: [RouterLink, PriceFormatPipe]
+ })
+ export class ProductDetailComponent implements OnInit {
+   private route = inject(ActivatedRoute);
+diff --git a/08-inject/src/app/products/product-list.component.html b/09-other-schematics/src/app/products/product-list.component.html
+index 6ad20ca..82b5c59 100644
+--- a/08-inject/src/app/products/product-list.component.html
++++ b/09-other-schematics/src/app/products/product-list.component.html
+@@ -10,7 +10,7 @@
+     @default {
+       <ul>
+         @for (p of products; track p) {
+-          <li [ngClass]="{ 'low-stock': p.stock < 5 }">
++          <li [class.low-stock]="p.stock < 5">
+             <a [routerLink]="['/products', p.id]">{{ p.name }}</a>
+             - {{ p.price | priceFormat }}
+             @if (p.stock < 5) {
+diff --git a/08-inject/src/app/products/product-list.component.ts b/09-other-schematics/src/app/products/product-list.component.ts
+index 14233ed..d18eb96 100644
+--- a/08-inject/src/app/products/product-list.component.ts
++++ b/09-other-schematics/src/app/products/product-list.component.ts
+@@ -2,14 +2,14 @@ import { Component, OnInit, inject } from '@angular/core';
+ import { Product } from '../core/models';
+ import { CartService } from '../core/cart.service';
+ import { ProductService } from './product.service';
+-import { NgClass, AsyncPipe } from '@angular/common';
++import { AsyncPipe } from '@angular/common';
+ import { RouterLink } from '@angular/router';
+ import { PriceFormatPipe } from '../shared/price-format.pipe';
+ 
+ @Component({
+     selector: 'app-product-list',
+     templateUrl: './product-list.component.html',
+-    imports: [NgClass, RouterLink, PriceFormatPipe, AsyncPipe]
++    imports: [RouterLink, PriceFormatPipe, AsyncPipe]
+ })
+ export class ProductListComponent implements OnInit {
+   private productService = inject(ProductService);
+diff --git a/08-inject/src/app/products/products-routing.module.ts b/09-other-schematics/src/app/products/products-routing.module.ts
+index f095333..2555703 100644
+--- a/08-inject/src/app/products/products-routing.module.ts
++++ b/09-other-schematics/src/app/products/products-routing.module.ts
+@@ -1,12 +1,12 @@
+ import { NgModule } from '@angular/core';
+ import { RouterModule, Routes } from '@angular/router';
+-import { ProductListComponent } from './product-list.component';
+-import { ProductDetailComponent } from './product-detail.component';
++
++
+ import { ProductResolver } from './product.resolver';
+ 
+ const routes: Routes = [
+-  { path: '', component: ProductListComponent },
+-  { path: ':id', component: ProductDetailComponent, resolve: { product: ProductResolver } },
++  { path: '', loadComponent: () => import('./product-list.component').then(m => m.ProductListComponent) },
++  { path: ':id', loadComponent: () => import('./product-detail.component').then(m => m.ProductDetailComponent), resolve: { product: ProductResolver } },
+ ];
+ 
+ @NgModule({
