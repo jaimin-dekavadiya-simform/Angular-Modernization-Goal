@@ -1,3 +1,0 @@
- {07a-standalone-convert => 07b-standalone-prune}/src/app/products/products.module.ts | 4 ++--
- 07a-standalone-convert/src/app/shared/shared.module.ts => /dev/null                  | 9 ---------
- 2 files changed, 2 insertions(+), 11 deletions(-)
