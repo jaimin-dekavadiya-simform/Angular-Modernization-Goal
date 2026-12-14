@@ -1,0 +1,36 @@
+{
+  "name": "rxjs",
+  "root": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace",
+  "modules": {
+    "client": {
+      "/init-compiler.js": "1576dfef29fac130aedda7df5631b3c018dbf4f8",
+      "/init-testbed.js": "cb4ff1b6e03e64cbdc06e5e397ac412d7d61b001",
+      "/chunk-CGZBV6BD.js": "e9e5022a37c51f88b8c4dd3e318be8428023c29c",
+      "/vitest-mock-patch.js": "a9b8739c70d4042001b9469a6bbfa381ca9b56a2",
+      "/projects/rxjs/src/app/11-rxjs-fundamentals/toy-observable.spec.ts": "93b898c1480f7f32ae9e684b7fa438516322ad0a",
+      "/projects/rxjs/src/app/11-rxjs-fundamentals/subjects.spec.ts": "0b8312c57aa5e274d04c44a7d282ff2cacb5b270",
+      "/projects/rxjs/src/app/11-rxjs-fundamentals/multicast.spec.ts": "eb0b20ac1dd4402826a5a6292017f6c23f8d2552",
+      "/projects/rxjs/src/app/11-rxjs-fundamentals/operators.spec.ts": "96f7751f39588617a514dc88abde73303842eeb9",
+      "/projects/rxjs/src/app/app.spec.ts": "f46b8bae6dd9780a79999a140f18e21883973fb1",
+      "/chunk-RSTWSNOR.js": "282a0ed0a20447b562c2120c26797b195662c0c9",
+      "/projects/rxjs/src/app/12-rxjs-advanced-and-interop/higher-order.spec.ts": "f0120147b35f6dfb02c9b27ceddd962a53fc20cf",
+      "/projects/rxjs/src/app/12-rxjs-advanced-and-interop/interop.spec.ts": "f0ed45f348438407e494a8c3ac3bae5c8ab68c21",
+      "/projects/rxjs/src/app/12-rxjs-advanced-and-interop/error-handling.spec.ts": "2786c621e591548937c3ef39384a5998621ca3ad",
+      "/projects/rxjs/src/app/12-rxjs-advanced-and-interop/marbles-parity.spec.ts": "327066df7a2fa9d0695ccb4024b9328619be9280"
+    }
+  },
+  "externalized": {
+    "client": {
+      "/node_modules/@angular/compiler/fesm2022/compiler.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/compiler/fesm2022/compiler.mjs",
+      "/node_modules/@angular/localize/fesm2022/init.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/localize/fesm2022/init.mjs",
+      "/node_modules/@angular/core/fesm2022/core.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/core.mjs",
+      "/node_modules/@angular/core/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/testing.mjs",
+      "/node_modules/@angular/platform-browser/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/platform-browser/fesm2022/testing.mjs",
+      "/node_modules/@angular/common/fesm2022/common.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/common.mjs",
+      "/node_modules/rxjs/dist/cjs/index.js": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/rxjs/dist/cjs/index.js",
+      "/node_modules/@angular/router/fesm2022/router.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/router/fesm2022/router.mjs",
+      "/node_modules/rxjs/dist/cjs/testing/index.js": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/rxjs/dist/cjs/testing/index.js",
+      "/node_modules/@angular/core/fesm2022/rxjs-interop.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/rxjs-interop.mjs"
+    }
+  }
+}

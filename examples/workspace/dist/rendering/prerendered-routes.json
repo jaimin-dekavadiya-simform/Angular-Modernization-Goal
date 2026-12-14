@@ -1,0 +1,13 @@
+{
+  "routes": {
+    "/": {},
+    "/admin": {},
+    "/defer": {},
+    "/legacy-dynamic": {},
+    "/perf/images": {},
+    "/perf/virtual-scroll": {},
+    "/ssr/product/1": {},
+    "/ssr/product/2": {},
+    "/ssr/product/3": {}
+  }
+}

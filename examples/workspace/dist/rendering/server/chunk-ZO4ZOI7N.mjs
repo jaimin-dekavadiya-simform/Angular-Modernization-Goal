@@ -1,0 +1,2 @@
+import './polyfills.server.mjs';
+import{Ab as t,Bb as r,Da as a,Pb as s,Rb as m,Ua as o,hc as i}from"./chunk-TH5O54IP.mjs";import"./chunk-KYQQYI4M.mjs";var p=class n{message=i("Free shipping over $50");static \u0275fac=function(e){return new(e||n)};static \u0275cmp=o({type:n,selectors:[["app-promo-banner"]],inputs:{message:[1,"message"]},decls:2,vars:1,consts:[[1,"promo"]],template:function(e,c){e&1&&(t(0,"p",0),s(1),r()),e&2&&(a(),m("\u{1F389} ",c.message()))},encapsulation:2})};export{p as PromoBanner};

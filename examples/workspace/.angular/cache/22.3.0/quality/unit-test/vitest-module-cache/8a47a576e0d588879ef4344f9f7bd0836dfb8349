@@ -1,0 +1,93 @@
+__vite_ssr_exportName__("ProductDetail", () => { try { return ProductDetail } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-BB67RLIR.js", {"importedNames":["DEMO_PRODUCTS"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","computed","input","numberAttribute"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+// projects/quality/src/app/23-testing/product-detail.ts
+
+
+
+function ProductDetail_Conditional_0_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_4__.\u0275\u0275elementStart(0, "h3");
+    __vite_ssr_import_4__.\u0275\u0275text(1);
+    __vite_ssr_import_4__.\u0275\u0275elementEnd();
+    __vite_ssr_import_4__.\u0275\u0275elementStart(2, "p");
+    __vite_ssr_import_4__.\u0275\u0275text(3);
+    __vite_ssr_import_4__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const p_r1 = ctx;
+    __vite_ssr_import_4__.\u0275\u0275advance();
+    __vite_ssr_import_4__.\u0275\u0275textInterpolate(p_r1.name);
+    __vite_ssr_import_4__.\u0275\u0275advance(2);
+    __vite_ssr_import_4__.\u0275\u0275textInterpolate1("Category: ", p_r1.category);
+  }
+}
+function ProductDetail_Conditional_1_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_4__.\u0275\u0275elementStart(0, "h3");
+    __vite_ssr_import_4__.\u0275\u0275text(1, "Product not found");
+    __vite_ssr_import_4__.\u0275\u0275elementEnd();
+  }
+}
+var ProductDetail = class _ProductDetail {
+  id = __vite_ssr_import_2__.input.required((0,__vite_ssr_import_1__.__spreadProps)((0,__vite_ssr_import_1__.__spreadValues)({}, ngDevMode ? { debugName: "id" } : (
+    /* istanbul ignore next */
+    {}
+  )), { transform: __vite_ssr_import_2__.numberAttribute }));
+  product = (0,__vite_ssr_import_2__.computed)(
+    () => __vite_ssr_import_0__.DEMO_PRODUCTS.find((p) => p.id === this.id()),
+    ...ngDevMode ? [{ debugName: "product" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function ProductDetail_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ProductDetail)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_4__.\u0275\u0275defineComponent({ type: _ProductDetail, selectors: [["app-product-detail"]], inputs: { id: [1, "id"] }, decls: 4, vars: 1, consts: [["routerLink", "../.."]], template: function ProductDetail_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_4__.\u0275\u0275conditionalCreate(0, ProductDetail_Conditional_0_Template, 4, 2)(1, ProductDetail_Conditional_1_Template, 2, 0, "h3");
+      __vite_ssr_import_4__.\u0275\u0275elementStart(2, "a", 0);
+      __vite_ssr_import_4__.\u0275\u0275text(3, "Back to list");
+      __vite_ssr_import_4__.\u0275\u0275elementEnd();
+    };
+    if (rf & 2) {
+      let tmp_0_0;
+      __vite_ssr_import_4__.\u0275\u0275conditional((tmp_0_0 = ctx.product()) ? 0 : 1, tmp_0_0);
+    }
+  }, dependencies: [__vite_ssr_import_3__.RouterLink], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.\u0275setClassMetadata(ProductDetail, [{
+    type: __vite_ssr_import_2__.Component,
+    args: [{
+      selector: "app-product-detail",
+      imports: [__vite_ssr_import_3__.RouterLink],
+      template: `
+    @if (product(); as p) {
+      <h3>{{ p.name }}</h3>
+      <p>Category: {{ p.category }}</p>
+    } @else {
+      <h3>Product not found</h3>
+    }
+    <a routerLink="../..">Back to list</a>
+  `
+    }]
+  }], null, { id: [{ type: __vite_ssr_import_4__.Input, args: [{ isSignal: true, alias: "id", required: true }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.\u0275setClassDebugInfo(ProductDetail, { className: "ProductDetail", filePath: "projects/quality/src/app/23-testing/product-detail.ts", lineNumber: 19 });
+})();
+
+
+//# debugId=fe137a56-c6e4-5f52-9804-4ed499f7c5aa
+//# sourceMappingURL=chunk-DFTOHMOI.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLURGVE9ITU9JLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiXSxbXSxbIjciLCI4IiwiOSIsIjEwIl0se30sIi9jaHVuay1CQjY3UkxJUi5qcyIsIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcm91dGVyL2Zlc20yMDIyL3JvdXRlci5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;AAAA;AACA;;;;;;;;;;;AASM;AAAI;AAAY;AAChB;AAAG;AAA0B;;;;AADzB;AAAA;AACD;AAAA;;;;;AAEH;AAAI;AAAiB;;;AAKrB,IAAO,gBAAP,MAAO,eAAa;EACf,KAAK,4BAAM,SAAQ;;IAAA;MAAA,EAAG,WAAW,sCAAe;EACtC,UAAU;AAAA,IAAS,MAAM,oCAAc,KAAK,CAAC,MAAM,EAAE,OAAO,KAAK,GAAE,CAAE;;;;;;;qCAF7E,gBAAa;EAAA;+FAAb,gBAAa;AAAA;AATtB,yGAAuB;AAMvB;AAAsB;AAAY;;;;AANlC;;oBAFQ,gCAAU;;;kGAWT,eAAa;UAbzB;WAAU;MACT,UAAU;MACV,SAAS,CAAC,gCAAU;MACpB,UAAU;;;;;;;;;KASX;;;;mGACY,eAAa;AAAA","names":[],"ignoreList":[],"sources":["projects/quality/src/app/23-testing/product-detail.ts"],"sourcesContent":["import { Component, computed, input, numberAttribute } from '@angular/core';\nimport { RouterLink } from '@angular/router';\nimport { DEMO_PRODUCTS } from './product';\n\n/** Routed component: `id` comes from the route param via withComponentInputBinding(). */\n@Component({\n  selector: 'app-product-detail',\n  imports: [RouterLink],\n  template: `\n    @if (product(); as p) {\n      <h3>{{ p.name }}</h3>\n      <p>Category: {{ p.category }}</p>\n    } @else {\n      <h3>Product not found</h3>\n    }\n    <a routerLink=\"../..\">Back to list</a>\n  `,\n})\nexport class ProductDetail {\n  readonly id = input.required({ transform: numberAttribute });\n  protected readonly product = computed(() => DEMO_PRODUCTS.find((p) => p.id === this.id()));\n}\n"],"file":"/chunk-DFTOHMOI.js"}

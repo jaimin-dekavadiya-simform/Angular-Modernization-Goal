@@ -1,0 +1,341 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-DKYWTIDV.js", {"importedNames":["DEMO_PRODUCTS","addLine","cartCount","cartTotal","removeLine","setLineQuantity"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-ZP2WWVMR.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["BehaviorSubject","distinctUntilChanged","map"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["map","scan","shareReplay","startWith","Subject"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["AsyncPipe","CurrencyPipe"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectorRef","Component","inject"]});
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/state/src/app/18-state-management/1-legacy/cart-legacy.spec.ts
+
+// projects/state/src/app/18-state-management/1-legacy/cart-legacy.service.ts
+
+
+
+var CartLegacyService = class _CartLegacyService {
+	linesSubject = new __vite_ssr_import_4__.BehaviorSubject([]);
+	/** Consumers can subscribe but cannot call next(). */
+	lines$ = this.linesSubject.asObservable();
+	count$ = this.lines$.pipe((0,__vite_ssr_import_4__.map)((0,__vite_ssr_import_0__.cartCount)), (0,__vite_ssr_import_4__.distinctUntilChanged)());
+	total$ = this.lines$.pipe((0,__vite_ssr_import_4__.map)((0,__vite_ssr_import_0__.cartTotal)), (0,__vite_ssr_import_4__.distinctUntilChanged)());
+	isEmpty$ = this.count$.pipe((0,__vite_ssr_import_4__.map)((c) => c === 0), (0,__vite_ssr_import_4__.distinctUntilChanged)());
+	/** Synchronous snapshot, the "escape hatch" legacy code uses everywhere. */
+	get snapshot() {
+		return this.linesSubject.value;
+	}
+	add(product) {
+		this.linesSubject.next((0,__vite_ssr_import_0__.addLine)(this.linesSubject.value, product));
+	}
+	setQuantity(productId, quantity) {
+		this.linesSubject.next((0,__vite_ssr_import_0__.setLineQuantity)(this.linesSubject.value, productId, quantity));
+	}
+	remove(productId) {
+		this.linesSubject.next((0,__vite_ssr_import_0__.removeLine)(this.linesSubject.value, productId));
+	}
+	clear() {
+		this.linesSubject.next([]);
+	}
+	static ɵfac = function CartLegacyService_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _CartLegacyService)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_5__.ɵɵdefineInjectable({
+		token: _CartLegacyService,
+		factory: _CartLegacyService.ɵfac,
+		providedIn: "root"
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassMetadata(CartLegacyService, [{
+		type: __vite_ssr_import_3__.Injectable,
+		args: [{ providedIn: "root" }]
+	}], null, null);
+})();
+// projects/state/src/app/18-state-management/1-legacy/cart-scan.service.ts
+
+
+
+function cartCommandReducer(lines, cmd) {
+	switch (cmd.type) {
+		case "add": return (0,__vite_ssr_import_0__.addLine)(lines, cmd.product);
+		case "setQuantity": return (0,__vite_ssr_import_0__.setLineQuantity)(lines, cmd.productId, cmd.quantity);
+		case "remove": return (0,__vite_ssr_import_0__.removeLine)(lines, cmd.productId);
+		case "clear": return [];
+	}
+}
+var CartScanService = class _CartScanService {
+	commands = new __vite_ssr_import_7__.Subject();
+	lines$ = this.commands.pipe((0,__vite_ssr_import_7__.scan)(cartCommandReducer, []), (0,__vite_ssr_import_7__.startWith)([]), (0,__vite_ssr_import_7__.shareReplay)({
+		bufferSize: 1,
+		refCount: false
+	}));
+	count$ = this.lines$.pipe((0,__vite_ssr_import_7__.map)((0,__vite_ssr_import_0__.cartCount)));
+	total$ = this.lines$.pipe((0,__vite_ssr_import_7__.map)((0,__vite_ssr_import_0__.cartTotal)));
+	dispatch(cmd) {
+		this.commands.next(cmd);
+	}
+	static ɵfac = function CartScanService_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _CartScanService)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineInjectable({
+		token: _CartScanService,
+		factory: _CartScanService.ɵfac,
+		providedIn: "root"
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(CartScanService, [{
+		type: __vite_ssr_import_6__.Injectable,
+		args: [{ providedIn: "root" }]
+	}], null, null);
+})();
+// projects/state/src/app/18-state-management/1-legacy/cart-legacy.component.ts
+
+
+
+var _forTrack0 = ($index, $item) => $item.id;
+function CartLegacyComponent_For_5_Template(rf, ctx) {
+	if (rf & 1) {
+		const _r1 = __vite_ssr_import_11__.ɵɵgetCurrentView();
+		__vite_ssr_import_11__.ɵɵdomElementStart(0, "button", 4);
+		__vite_ssr_import_11__.ɵɵdomListener("click", function CartLegacyComponent_For_5_Template_button_click_0_listener() {
+			const p_r2 = __vite_ssr_import_11__.ɵɵrestoreView(_r1).$implicit;
+			const ctx_r2 = __vite_ssr_import_11__.ɵɵnextContext();
+			return __vite_ssr_import_11__.ɵɵresetView(ctx_r2.cart.add(p_r2));
+		});
+		__vite_ssr_import_11__.ɵɵtext(1);
+		__vite_ssr_import_11__.ɵɵdomElementEnd();
+	};
+	if (rf & 2) {
+		const p_r2 = ctx.$implicit;
+		__vite_ssr_import_11__.ɵɵadvance();
+		__vite_ssr_import_11__.ɵɵtextInterpolate1("Add ", p_r2.name);
+	}
+}
+function CartLegacyComponent_For_17_Template(rf, ctx) {
+	if (rf & 1) {
+		const _r4 = __vite_ssr_import_11__.ɵɵgetCurrentView();
+		__vite_ssr_import_11__.ɵɵdomElementStart(0, "li");
+		__vite_ssr_import_11__.ɵɵtext(1);
+		__vite_ssr_import_11__.ɵɵdomElementStart(2, "button", 4);
+		__vite_ssr_import_11__.ɵɵdomListener("click", function CartLegacyComponent_For_17_Template_button_click_2_listener() {
+			const line_r5 = __vite_ssr_import_11__.ɵɵrestoreView(_r4).$implicit;
+			const ctx_r2 = __vite_ssr_import_11__.ɵɵnextContext();
+			return __vite_ssr_import_11__.ɵɵresetView(ctx_r2.cart.setQuantity(line_r5.id, line_r5.quantity - 1));
+		});
+		__vite_ssr_import_11__.ɵɵtext(3, "−");
+		__vite_ssr_import_11__.ɵɵdomElementEnd();
+		__vite_ssr_import_11__.ɵɵdomElementStart(4, "button", 4);
+		__vite_ssr_import_11__.ɵɵdomListener("click", function CartLegacyComponent_For_17_Template_button_click_4_listener() {
+			const line_r5 = __vite_ssr_import_11__.ɵɵrestoreView(_r4).$implicit;
+			const ctx_r2 = __vite_ssr_import_11__.ɵɵnextContext();
+			return __vite_ssr_import_11__.ɵɵresetView(ctx_r2.cart.remove(line_r5.id));
+		});
+		__vite_ssr_import_11__.ɵɵtext(5, "Remove");
+		__vite_ssr_import_11__.ɵɵdomElementEnd()();
+	};
+	if (rf & 2) {
+		const line_r5 = ctx.$implicit;
+		__vite_ssr_import_11__.ɵɵadvance();
+		__vite_ssr_import_11__.ɵɵtextInterpolate2(" ", line_r5.name, " × ", line_r5.quantity, " ");
+	}
+}
+var CartLegacyComponent = class _CartLegacyComponent {
+	cart = (0,__vite_ssr_import_10__.inject)(CartLegacyService);
+	cdr = (0,__vite_ssr_import_10__.inject)((0,__vite_ssr_import_10__.ChangeDetectorRef));
+	products = __vite_ssr_import_0__.DEMO_PRODUCTS;
+	badge = 0;
+	sub;
+	ngOnInit() {
+		this.sub = this.cart.count$.subscribe((count) => {
+			this.badge = count;
+			this.cdr.markForCheck();
+		});
+	}
+	ngOnDestroy() {
+		this.sub?.unsubscribe();
+	}
+	static ɵfac = function CartLegacyComponent_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _CartLegacyComponent)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_11__.ɵɵdefineComponent({
+		type: _CartLegacyComponent,
+		selectors: [["app-cart-legacy"]],
+		decls: 19,
+		vars: 9,
+		consts: [
+			[1, "hint"],
+			["type", "button"],
+			["data-testid", "badge"],
+			["data-testid", "total"],
+			[
+				"type",
+				"button",
+				3,
+				"click"
+			]
+		],
+		template: function CartLegacyComponent_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_11__.ɵɵdomElementStart(0, "h2");
+				__vite_ssr_import_11__.ɵɵtext(1, "1 · Legacy: BehaviorSubject service");
+				__vite_ssr_import_11__.ɵɵdomElementEnd();
+				__vite_ssr_import_11__.ɵɵdomElementStart(2, "p", 0);
+				__vite_ssr_import_11__.ɵɵtext(3, "async pipe for lines/total, manual subscribe for the badge.");
+				__vite_ssr_import_11__.ɵɵdomElementEnd();
+				__vite_ssr_import_11__.ɵɵrepeaterCreate(4, CartLegacyComponent_For_5_Template, 2, 1, "button", 1, _forTrack0);
+				__vite_ssr_import_11__.ɵɵdomElementStart(6, "p");
+				__vite_ssr_import_11__.ɵɵtext(7, " Badge: ");
+				__vite_ssr_import_11__.ɵɵdomElementStart(8, "strong", 2);
+				__vite_ssr_import_11__.ɵɵtext(9);
+				__vite_ssr_import_11__.ɵɵdomElementEnd();
+				__vite_ssr_import_11__.ɵɵtext(10, " · Total: ");
+				__vite_ssr_import_11__.ɵɵdomElementStart(11, "strong", 3);
+				__vite_ssr_import_11__.ɵɵtext(12);
+				__vite_ssr_import_11__.ɵɵpipe(13, "async");
+				__vite_ssr_import_11__.ɵɵpipe(14, "currency");
+				__vite_ssr_import_11__.ɵɵdomElementEnd()();
+				__vite_ssr_import_11__.ɵɵdomElementStart(15, "ul");
+				__vite_ssr_import_11__.ɵɵrepeaterCreate(16, CartLegacyComponent_For_17_Template, 6, 2, "li", null, _forTrack0);
+				__vite_ssr_import_11__.ɵɵpipe(18, "async");
+				__vite_ssr_import_11__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_11__.ɵɵadvance(4);
+				__vite_ssr_import_11__.ɵɵrepeater(ctx.products);
+				__vite_ssr_import_11__.ɵɵadvance(5);
+				__vite_ssr_import_11__.ɵɵtextInterpolate(ctx.badge);
+				__vite_ssr_import_11__.ɵɵadvance(3);
+				__vite_ssr_import_11__.ɵɵtextInterpolate(__vite_ssr_import_11__.ɵɵpipeBind2(14, 4, __vite_ssr_import_11__.ɵɵpipeBind1(13, 2, ctx.cart.total$), "USD"));
+				__vite_ssr_import_11__.ɵɵadvance(4);
+				__vite_ssr_import_11__.ɵɵrepeater(__vite_ssr_import_11__.ɵɵpipeBind1(18, 7, ctx.cart.lines$));
+			}
+		},
+		dependencies: [__vite_ssr_import_9__.AsyncPipe, __vite_ssr_import_9__.CurrencyPipe],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.ɵsetClassMetadata(CartLegacyComponent, [{
+		type: __vite_ssr_import_10__.Component,
+		args: [{
+			selector: "app-cart-legacy",
+			imports: [__vite_ssr_import_9__.AsyncPipe, __vite_ssr_import_9__.CurrencyPipe],
+			template: `
+    <h2>1 \xB7 Legacy: BehaviorSubject service</h2>
+    <p class="hint">async pipe for lines/total, manual subscribe for the badge.</p>
+    @for (p of products; track p.id) {
+      <button type="button" (click)="cart.add(p)">Add {{ p.name }}</button>
+    }
+    <p>
+      Badge: <strong data-testid="badge">{{ badge }}</strong> \xB7
+      Total: <strong data-testid="total">{{ cart.total$ | async | currency: 'USD' }}</strong>
+    </p>
+    <ul>
+      @for (line of cart.lines$ | async; track line.id) {
+        <li>
+          {{ line.name }} \xD7 {{ line.quantity }}
+          <button type="button" (click)="cart.setQuantity(line.id, line.quantity - 1)">\u2212</button>
+          <button type="button" (click)="cart.remove(line.id)">Remove</button>
+        </li>
+      }
+    </ul>
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.ɵsetClassDebugInfo(CartLegacyComponent, {
+		className: "CartLegacyComponent",
+		filePath: "projects/state/src/app/18-state-management/1-legacy/cart-legacy.component.ts",
+		lineNumber: 36
+	});
+})();
+// projects/state/src/app/18-state-management/1-legacy/cart-legacy.spec.ts
+var [keyboard, hub] = __vite_ssr_import_0__.DEMO_PRODUCTS;
+describe("CartLegacyService (BehaviorSubject)", () => {
+	let cart;
+	beforeEach(() => cart = __vite_ssr_import_2__.TestBed.inject(CartLegacyService));
+	it("replays the current value to late subscribers", () => {
+		cart.add(keyboard);
+		let seen = [];
+		cart.lines$.subscribe((l) => seen = l).unsubscribe();
+		expect(seen).toEqual([{
+			id: 1,
+			name: "Mechanical Keyboard",
+			price: 89.99,
+			quantity: 1
+		}]);
+	});
+	it("emits SYNCHRONOUSLY inside next()", () => {
+		const log = [];
+		cart.count$.subscribe((c) => log.push(c));
+		cart.add(keyboard);
+		log.push(-1);
+		expect(log).toEqual([
+			0,
+			1,
+			-1
+		]);
+	});
+	it("emits every intermediate value (no coalescing)", () => {
+		const totals = [];
+		cart.total$.subscribe((t) => totals.push(t));
+		cart.add(keyboard);
+		cart.add(hub);
+		cart.remove(keyboard.id);
+		expect(totals).toEqual([
+			0,
+			89.99,
+			124.49,
+			34.5
+		]);
+	});
+	it("distinctUntilChanged suppresses equal derived values", () => {
+		const counts = [];
+		cart.count$.subscribe((c) => counts.push(c));
+		cart.add(keyboard);
+		cart.setQuantity(keyboard.id, 1);
+		expect(counts).toEqual([0, 1]);
+	});
+});
+describe("CartScanService (Subject + scan)", () => {
+	it("LOSES commands dispatched before the first subscriber", () => {
+		const cart = __vite_ssr_import_2__.TestBed.inject(CartScanService);
+		cart.dispatch({
+			type: "add",
+			product: keyboard
+		});
+		let count = -1;
+		cart.count$.subscribe((c) => count = c);
+		expect(count).toBe(0);
+		cart.dispatch({
+			type: "add",
+			product: hub
+		});
+		expect(count).toBe(1);
+	});
+});
+describe("CartLegacyComponent", () => {
+	it("renders async-pipe values and the manually subscribed badge", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent(CartLegacyComponent);
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		el.querySelector("button").click();
+		el.querySelector("button").click();
+		await fixture.whenStable();
+		expect(el.querySelector("[data-testid=badge]")?.textContent).toBe("2");
+		expect(el.querySelector("[data-testid=total]")?.textContent).toContain("$179.98");
+		expect(el.querySelectorAll("li").length).toBe(1);
+	});
+});
+//# debugId=ba0030cf-bcf2-5680-ae3a-b2e89a4d68f9
+//# sourceMappingURL=spec-app-18-state-management-1-legacy-cart-legacy.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3N0YXRlL3NyYy9hcHAvMTgtc3RhdGUtbWFuYWdlbWVudC8xLWxlZ2FjeS9jYXJ0LWxlZ2FjeS5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIl0sW10sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiXSx7fSwiL2NodW5rLURLWVdUSURWLmpzIiwiL2NodW5rLVpQMldXVk1SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9yeGpzL2Rpc3QvY2pzL2luZGV4LmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvY29tbW9uLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275fac","map","Injectable","\\u0275\\u0275domElementStart","\\u0275\\u0275domListener","\\u0275\\u0275restoreView","\\u0275\\u0275nextContext","\\u0275\\u0275resetView","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate1","\\u0275\\u0275textInterpolate2","\\u0275\\u0275repeaterCreate","\\u0275\\u0275repeater","\\u0275\\u0275textInterpolate","\\u0275\\u0275pipeBind2","\\u0275\\u0275pipeBind1"],"ignoreList":[],"sources":["cart-legacy.spec.ts","cart-legacy.service.ts","cart-scan.service.ts","cart-legacy.component.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { CartLegacyService } from './cart-legacy.service';\nimport { CartScanService } from './cart-scan.service';\nimport { CartLegacyComponent } from './cart-legacy.component';\nimport { DEMO_PRODUCTS } from '../shared/cart-api';\nimport { CartLine } from '../shared/cart.models';\n\nconst [keyboard, hub] = DEMO_PRODUCTS;\n\ndescribe('CartLegacyService (BehaviorSubject)', () => {\n  let cart: CartLegacyService;\n  beforeEach(() => (cart = TestBed.inject(CartLegacyService)));\n\n  it('replays the current value to late subscribers', () => {\n    cart.add(keyboard);\n    let seen: CartLine[] = [];\n    cart.lines$.subscribe((l) => (seen = l)).unsubscribe();\n    expect(seen).toEqual([{ id: 1, name: 'Mechanical Keyboard', price: 89.99, quantity: 1 }]);\n  });\n\n  it('emits SYNCHRONOUSLY inside next()', () => {\n    const log: number[] = [];\n    cart.count$.subscribe((c) => log.push(c));\n    cart.add(keyboard);\n    log.push(-1); // marker: runs after add() returns\n    expect(log).toEqual([0, 1, -1]);\n  });\n\n  it('emits every intermediate value (no coalescing)', () => {\n    const totals: number[] = [];\n    cart.total$.subscribe((t) => totals.push(t));\n    cart.add(keyboard);\n    cart.add(hub);\n    cart.remove(keyboard.id);\n    expect(totals).toEqual([0, 89.99, 124.49, 34.5]);\n  });\n\n  it('distinctUntilChanged suppresses equal derived values', () => {\n    const counts: number[] = [];\n    cart.count$.subscribe((c) => counts.push(c));\n    cart.add(keyboard);\n    cart.setQuantity(keyboard.id, 1); // new array, same count\n    expect(counts).toEqual([0, 1]);\n  });\n});\n\ndescribe('CartScanService (Subject + scan)', () => {\n  it('LOSES commands dispatched before the first subscriber', () => {\n    const cart = TestBed.inject(CartScanService);\n    cart.dispatch({ type: 'add', product: keyboard }); // nobody listening yet!\n    let count = -1;\n    cart.count$.subscribe((c) => (count = c));\n    expect(count).toBe(0);\n    cart.dispatch({ type: 'add', product: hub });\n    expect(count).toBe(1);\n  });\n});\n\ndescribe('CartLegacyComponent', () => {\n  it('renders async-pipe values and the manually subscribed badge', async () => {\n    const fixture = TestBed.createComponent(CartLegacyComponent);\n    await fixture.whenStable();\n    const el: HTMLElement = fixture.nativeElement;\n    (el.querySelector('button') as HTMLButtonElement).click();\n    (el.querySelector('button') as HTMLButtonElement).click();\n    await fixture.whenStable();\n    expect(el.querySelector('[data-testid=badge]')?.textContent).toBe('2');\n    expect(el.querySelector('[data-testid=total]')?.textContent).toContain('$179.98');\n    expect(el.querySelectorAll('li').length).toBe(1);\n  });\n});\n","import { Injectable } from '@angular/core';\nimport { BehaviorSubject, distinctUntilChanged, map, Observable } from 'rxjs';\nimport {\n  addLine,\n  CartLine,\n  cartCount,\n  cartTotal,\n  Product,\n  removeLine,\n  setLineQuantity,\n} from '../shared/cart.models';\n\n/**\n * LEGACY pattern (Angular 2 → ~16): \"service with a subject\".\n * - private BehaviorSubject holds the current value\n * - public read-only stream via asObservable()\n * - derived streams via map + distinctUntilChanged\n * - updates read `.value` and call `.next()`\n */\n@Injectable({ providedIn: 'root' })\nexport class CartLegacyService {\n  private readonly linesSubject = new BehaviorSubject<CartLine[]>([]);\n\n  /** Consumers can subscribe but cannot call next(). */\n  readonly lines$: Observable<CartLine[]> = this.linesSubject.asObservable();\n\n  readonly count$ = this.lines$.pipe(map(cartCount), distinctUntilChanged());\n  readonly total$ = this.lines$.pipe(map(cartTotal), distinctUntilChanged());\n  readonly isEmpty$ = this.count$.pipe(map((c) => c === 0), distinctUntilChanged());\n\n  /** Synchronous snapshot, the \"escape hatch\" legacy code uses everywhere. */\n  get snapshot(): CartLine[] {\n    return this.linesSubject.value;\n  }\n\n  add(product: Product): void {\n    this.linesSubject.next(addLine(this.linesSubject.value, product));\n  }\n\n  setQuantity(productId: number, quantity: number): void {\n    this.linesSubject.next(setLineQuantity(this.linesSubject.value, productId, quantity));\n  }\n\n  remove(productId: number): void {\n    this.linesSubject.next(removeLine(this.linesSubject.value, productId));\n  }\n\n  clear(): void {\n    this.linesSubject.next([]);\n  }\n}\n","import { Injectable } from '@angular/core';\nimport { map, Observable, scan, shareReplay, startWith, Subject } from 'rxjs';\nimport {\n  addLine,\n  CartLine,\n  cartCount,\n  cartTotal,\n  Product,\n  removeLine,\n  setLineQuantity,\n} from '../shared/cart.models';\n\n/** Commands (\"actions\") pushed into the stream. */\nexport type CartCommand =\n  | { type: 'add'; product: Product }\n  | { type: 'setQuantity'; productId: number; quantity: number }\n  | { type: 'remove'; productId: number }\n  | { type: 'clear' };\n\nexport function cartCommandReducer(lines: CartLine[], cmd: CartCommand): CartLine[] {\n  switch (cmd.type) {\n    case 'add':\n      return addLine(lines, cmd.product);\n    case 'setQuantity':\n      return setLineQuantity(lines, cmd.productId, cmd.quantity);\n    case 'remove':\n      return removeLine(lines, cmd.productId);\n    case 'clear':\n      return [];\n  }\n}\n\n/**\n * LEGACY variant 2: \"reducer in a stream\" (scan). Popular before NgRx was adopted,\n * or as a \"poor man's Redux\". It has a nasty trap: the scan only runs while\n * somebody is subscribed, so commands sent before the first subscriber are LOST\n * (see the spec).\n */\n@Injectable({ providedIn: 'root' })\nexport class CartScanService {\n  private readonly commands = new Subject<CartCommand>();\n\n  readonly lines$: Observable<CartLine[]> = this.commands.pipe(\n    scan(cartCommandReducer, [] as CartLine[]),\n    startWith([] as CartLine[]),\n    shareReplay({ bufferSize: 1, refCount: false }),\n  );\n\n  readonly count$ = this.lines$.pipe(map(cartCount));\n  readonly total$ = this.lines$.pipe(map(cartTotal));\n\n  dispatch(cmd: CartCommand): void {\n    this.commands.next(cmd);\n  }\n}\n","import { AsyncPipe, CurrencyPipe } from '@angular/common';\nimport { ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from '@angular/core';\nimport { Subscription } from 'rxjs';\nimport { DEMO_PRODUCTS } from '../shared/cart-api';\nimport { CartLegacyService } from './cart-legacy.service';\n\n/**\n * LEGACY consumer: mixes the async pipe (good) with a manual subscribe (common in old code).\n * In Angular 22 components are OnPush by default and this app is zoneless, so a manual\n * subscribe that only assigns a field would NOT refresh the view: markForCheck() is required.\n */\n@Component({\n  selector: 'app-cart-legacy',\n  imports: [AsyncPipe, CurrencyPipe],\n  template: `\n    <h2>1 · Legacy: BehaviorSubject service</h2>\n    <p class=\"hint\">async pipe for lines/total, manual subscribe for the badge.</p>\n    @for (p of products; track p.id) {\n      <button type=\"button\" (click)=\"cart.add(p)\">Add {{ p.name }}</button>\n    }\n    <p>\n      Badge: <strong data-testid=\"badge\">{{ badge }}</strong> ·\n      Total: <strong data-testid=\"total\">{{ cart.total$ | async | currency: 'USD' }}</strong>\n    </p>\n    <ul>\n      @for (line of cart.lines$ | async; track line.id) {\n        <li>\n          {{ line.name }} × {{ line.quantity }}\n          <button type=\"button\" (click)=\"cart.setQuantity(line.id, line.quantity - 1)\">−</button>\n          <button type=\"button\" (click)=\"cart.remove(line.id)\">Remove</button>\n        </li>\n      }\n    </ul>\n  `,\n})\nexport class CartLegacyComponent implements OnInit, OnDestroy {\n  protected readonly cart = inject(CartLegacyService);\n  private readonly cdr = inject(ChangeDetectorRef);\n  protected readonly products = DEMO_PRODUCTS;\n\n  protected badge = 0;\n  private sub?: Subscription;\n\n  ngOnInit(): void {\n    this.sub = this.cart.count$.subscribe((count) => {\n      this.badge = count;\n      this.cdr.markForCheck(); // without this, OnPush + zoneless never re-renders\n    });\n  }\n\n  ngOnDestroy(): void {\n    this.sub?.unsubscribe(); // forget this and you leak a subscription per visit\n  }\n}\n"],"file":"/projects/state/src/app/18-state-management/1-legacy/cart-legacy.spec.ts"}

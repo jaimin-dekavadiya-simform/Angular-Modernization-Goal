@@ -1,0 +1,244 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+
+// projects/internals/src/app/03-zone/mini-zone.ts
+var Zone = class _Zone {
+	constructor(parent, spec) {
+		this.parent = parent;
+		this.spec = spec;
+	}
+	parent;
+	spec;
+	static root = new _Zone(null, { name: "<root>" });
+	static _current = _Zone.root;
+	static get current() {
+		return _Zone._current;
+	}
+	counts = {
+		macroTask: 0,
+		microTask: 0
+	};
+	get name() {
+		return this.spec.name;
+	}
+	fork(spec) {
+		return new _Zone(this, spec);
+	}
+	get(key) {
+		for (let z = this; z; z = z.parent) {
+			if (z.spec.properties && key in z.spec.properties) return z.spec.properties[key];
+		};
+		return void 0;
+	}
+	/** Make this zone "current" while fn runs (zone.js: Zone.run). */
+	run(fn) {
+		const prev = _Zone._current;
+		_Zone._current = this;
+		try {
+			return fn();
+		} finally {
+			_Zone._current = prev;
+		}
+	}
+	/** Register a task; the host (patched timer) calls runTask when it fires. */
+	scheduleTask(type, source, callback) {
+		this.bump(type, 1);
+		return {
+			type,
+			source,
+			zone: this,
+			callback
+		};
+	}
+	/** zone.js: Zone.runTask. Innermost onInvokeTask wraps outer ones; counts drop AFTER the callback. */
+	runTask(task) {
+		const hooks = [];
+		for (let z = this; z; z = z.parent) {
+			if (z.spec.onInvokeTask) hooks.push(z.spec.onInvokeTask.bind(z.spec));
+		};
+		const call = (i) => i < hooks.length ? hooks[i](task, () => call(i + 1)) : this.run(task.callback);
+		try {
+			return call(0);
+		} finally {
+			this.bump(task.type, -1);
+		}
+	}
+	bump(type, delta) {
+		for (let z = this; z; z = z.parent) {
+			const before = z.counts[type] > 0;
+			z.counts[type] += delta;
+			if (before !== z.counts[type] > 0) {
+				z.spec.onHasTask?.({
+					microTask: z.counts.microTask > 0,
+					macroTask: z.counts.macroTask > 0,
+					change: type
+				});
+			}
+		}
+	}
+};
+function patchHost(host) {
+	const orig = {
+		setTimeout: host.setTimeout,
+		queueMicrotask: host.queueMicrotask
+	};
+	host.setTimeout = (cb, ms) => {
+		const task = Zone.current.scheduleTask("macroTask", "setTimeout", cb);
+		return orig.setTimeout.call(host, () => task.zone.runTask(task), ms);
+	};
+	host.queueMicrotask = (cb) => {
+		const task = Zone.current.scheduleTask("microTask", "queueMicrotask", cb);
+		orig.queueMicrotask.call(host, () => task.zone.runTask(task));
+	};
+	return () => Object.assign(host, orig);
+}
+// projects/internals/src/app/03-zone/toy-ng-zone.ts
+var ToyNgZone = class {
+	constructor(host) {
+		this.host = host;
+		this.inner = this.outer.fork({
+			name: "angular",
+			properties: { isAngularZone: true },
+			onInvokeTask: (_task, invoke) => this.enter(invoke),
+			onHasTask: (s) => {
+				this.pendingMicro = s.microTask;
+				this.checkStable();
+			}
+		});
+	}
+	host;
+	isStable = true;
+	cdRuns = 0;
+	log = [];
+	nesting = 0;
+	pendingMicro = false;
+	inner;
+	outer = Zone.current;
+	run(fn) {
+		return this.inner.run(() => this.enter(fn));
+	}
+	runOutsideAngular(fn) {
+		return this.outer.run(fn);
+	}
+	static isInAngularZone() {
+		return Zone.current.get("isAngularZone") === true;
+	}
+	enter(fn) {
+		this.nesting++;
+		this.isStable = false;
+		try {
+			return fn();
+		} finally {
+			this.nesting--;
+			this.checkStable();
+		}
+	}
+	checkStable() {
+		if (this.nesting === 0 && !this.pendingMicro && !this.isStable) {
+			this.cdRuns++;
+			this.log.push("onMicrotaskEmpty -> would run CD");
+			this.isStable = true;
+		}
+	}
+};
+// projects/internals/src/app/03-zone/mini-zone.spec.ts
+var sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function makeHost() {
+	const host = {
+		setTimeout: (cb, ms) => setTimeout(cb, ms),
+		queueMicrotask: (cb) => queueMicrotask(cb)
+	};
+	return {
+		host,
+		restore: patchHost(host)
+	};
+}
+describe("mini-zone", () => {
+	it("propagates the zone that was current at schedule time into the callback", async () => {
+		const { host, restore } = makeHost();
+		const seen = [];
+		Zone.root.fork({ name: "A" }).run(() => host.setTimeout(() => seen.push(Zone.current.name), 1));
+		Zone.root.fork({ name: "B" }).run(() => host.setTimeout(() => seen.push(Zone.current.name), 2));
+		await sleep(20);
+		expect(seen).toEqual(["A", "B"]);
+		expect(Zone.current).toBe(Zone.root);
+		restore();
+	});
+	it("reads properties up the parent chain", () => {
+		const child = Zone.root.fork({
+			name: "p",
+			properties: { user: "ada" }
+		}).fork({ name: "c" });
+		expect(child.get("user")).toBe("ada");
+		expect(child.get("missing")).toBeUndefined();
+	});
+	it("fires onHasTask when pending macro/micro counts flip", async () => {
+		const { host, restore } = makeHost();
+		const events = [];
+		const zone = Zone.root.fork({
+			name: "z",
+			onHasTask: (s) => events.push(`${s.change}:${s.change === "macroTask" ? s.macroTask : s.microTask}`)
+		});
+		zone.run(() => host.setTimeout(() => host.queueMicrotask(() => {}), 1));
+		await sleep(20);
+		expect(events).toEqual([
+			"macroTask:true",
+			"microTask:true",
+			"macroTask:false",
+			"microTask:false"
+		]);
+		restore();
+	});
+	it("does NOT see native await: the zone is lost and no task is counted", async () => {
+		const { restore } = makeHost();
+		const events = [];
+		const zone = Zone.root.fork({
+			name: "z",
+			onHasTask: (s) => events.push(s.change)
+		});
+		const after = await zone.run(async () => {
+			await Promise.resolve();
+			return Zone.current.name;
+		});
+		expect(after).toBe("<root>");
+		expect(events).toEqual([]);
+		restore();
+	});
+	it("ToyNgZone: one \"would run CD\" after a timer and its microtasks drain", async () => {
+		const { host, restore } = makeHost();
+		const ngZone = new ToyNgZone(host);
+		ngZone.run(() => host.setTimeout(() => {
+			expect(ToyNgZone.isInAngularZone()).toBe(true);
+			host.queueMicrotask(() => {});
+		}, 1));
+		await sleep(20);
+		expect(ngZone.cdRuns).toBe(1);
+		expect(ngZone.isStable).toBe(true);
+		restore();
+	});
+	it("ToyNgZone: runOutsideAngular timers never trigger CD", async () => {
+		const { host, restore } = makeHost();
+		const ngZone = new ToyNgZone(host);
+		ngZone.runOutsideAngular(() => host.setTimeout(() => {
+			expect(ToyNgZone.isInAngularZone()).toBe(false);
+		}, 1));
+		await sleep(20);
+		expect(ngZone.cdRuns).toBe(0);
+		restore();
+	});
+	it("ToyNgZone: each separate timer triggers its own CD run", async () => {
+		const { host, restore } = makeHost();
+		const ngZone = new ToyNgZone(host);
+		ngZone.run(() => {
+			host.setTimeout(() => {}, 1);
+			host.setTimeout(() => {}, 8);
+		});
+		await sleep(40);
+		expect(ngZone.cdRuns).toBe(2);
+		restore();
+	});
+});
+//# debugId=534f82c9-f8cf-5a7e-9e0a-215774d8e5eb
+//# sourceMappingURL=spec-app-03-zone-mini-zone.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2ludGVybmFscy9zcmMvYXBwLzAzLXpvbmUvbWluaS16b25lLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3Il0sW10sWyI3Il0se30sIi9jaHVuay1DR1pCVjZCRC5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["mini-zone.ts","toy-ng-zone.ts","mini-zone.spec.ts"],"sourcesContent":["/** A ~70-line mini zone.js: context propagation + task counting. Plain TS, no Angular. */\nexport type TaskType = 'macroTask' | 'microTask';\nexport interface Task { type: TaskType; source: string; zone: Zone; callback: () => unknown }\nexport interface HasTaskState { microTask: boolean; macroTask: boolean; change: TaskType }\nexport interface ZoneSpec {\n  name: string;\n  properties?: Record<string, unknown>;\n  onInvokeTask?(task: Task, invoke: () => unknown): unknown; // like zone.js: wrap the callback run\n  onHasTask?(state: HasTaskState): void;                      // pending macro/micro count flipped 0<->N\n}\n\nexport class Zone {\n  static root: Zone = new Zone(null, { name: '<root>' });\n  private static _current: Zone = Zone.root;\n  static get current(): Zone { return Zone._current; }\n\n  private counts: Record<TaskType, number> = { macroTask: 0, microTask: 0 };\n  constructor(readonly parent: Zone | null, private spec: ZoneSpec) {}\n\n  get name(): string { return this.spec.name; }\n  fork(spec: ZoneSpec): Zone { return new Zone(this, spec); }\n  get(key: string): unknown {\n    for (let z: Zone | null = this; z; z = z.parent) {\n      if (z.spec.properties && key in z.spec.properties) return z.spec.properties[key];\n    }\n    return undefined;\n  }\n  /** Make this zone \"current\" while fn runs (zone.js: Zone.run). */\n  run<T>(fn: () => T): T {\n    const prev = Zone._current;\n    Zone._current = this;\n    try { return fn(); } finally { Zone._current = prev; }\n  }\n  /** Register a task; the host (patched timer) calls runTask when it fires. */\n  scheduleTask(type: TaskType, source: string, callback: () => unknown): Task {\n    this.bump(type, +1);\n    return { type, source, zone: this, callback };\n  }\n  /** zone.js: Zone.runTask. Innermost onInvokeTask wraps outer ones; counts drop AFTER the callback. */\n  runTask(task: Task): unknown {\n    const hooks: ((t: Task, i: () => unknown) => unknown)[] = [];\n    for (let z: Zone | null = this; z; z = z.parent) {\n      if (z.spec.onInvokeTask) hooks.push(z.spec.onInvokeTask.bind(z.spec));\n    }\n    const call = (i: number): unknown =>\n      i < hooks.length ? hooks[i](task, () => call(i + 1)) : this.run(task.callback);\n    try { return call(0); } finally { this.bump(task.type, -1); }\n  }\n  private bump(type: TaskType, delta: number): void {\n    for (let z: Zone | null = this; z; z = z.parent) { // counts bubble up to ancestors\n      const before = z.counts[type] > 0;\n      z.counts[type] += delta;\n      if (before !== z.counts[type] > 0) {\n        z.spec.onHasTask?.({ microTask: z.counts.microTask > 0, macroTask: z.counts.macroTask > 0, change: type });\n      }\n    }\n  }\n}\n\nexport interface Host {\n  setTimeout(cb: () => void, ms?: number): unknown;\n  queueMicrotask(cb: () => void): void;\n}\n/** Monkey-patch a host object (a stand-in for `window`/`globalThis`). Returns an un-patch function. */\nexport function patchHost(host: Host): () => void {\n  const orig = { setTimeout: host.setTimeout, queueMicrotask: host.queueMicrotask };\n  host.setTimeout = (cb, ms) => {\n    const task = Zone.current.scheduleTask('macroTask', 'setTimeout', cb); // capture zone at schedule time\n    return orig.setTimeout.call(host, () => task.zone.runTask(task), ms);\n  };\n  host.queueMicrotask = (cb) => {\n    const task = Zone.current.scheduleTask('microTask', 'queueMicrotask', cb);\n    orig.queueMicrotask.call(host, () => task.zone.runTask(task));\n  };\n  return () => Object.assign(host, orig);\n}\n","import { Host, Zone } from './mini-zone';\n\n/** Toy NgZone: an \"angular\" child zone that reports \"microtasks drained -> would run CD\". */\nexport class ToyNgZone {\n  isStable = true;\n  cdRuns = 0;\n  readonly log: string[] = [];\n  private nesting = 0;\n  private pendingMicro = false;\n  private readonly inner: Zone;\n  private readonly outer = Zone.current;\n\n  constructor(public readonly host: Host) {\n    this.inner = this.outer.fork({\n      name: 'angular',\n      properties: { isAngularZone: true },\n      onInvokeTask: (_task, invoke) => this.enter(invoke),\n      onHasTask: (s) => { this.pendingMicro = s.microTask; this.checkStable(); },\n    });\n  }\n  run<T>(fn: () => T): T { return this.inner.run(() => this.enter(fn)); }\n  runOutsideAngular<T>(fn: () => T): T { return this.outer.run(fn); }\n  static isInAngularZone(): boolean { return Zone.current.get('isAngularZone') === true; }\n\n  private enter<T>(fn: () => T): T {\n    this.nesting++;\n    this.isStable = false;\n    try { return fn(); } finally { this.nesting--; this.checkStable(); }\n  }\n  private checkStable(): void {\n    if (this.nesting === 0 && !this.pendingMicro && !this.isStable) {\n      this.cdRuns++;                                 // NgZone.onMicrotaskEmpty -> ApplicationRef.tick()\n      this.log.push('onMicrotaskEmpty -> would run CD');\n      this.isStable = true;                          // then onStable\n    }\n  }\n}\n","import { Host, Zone, patchHost } from './mini-zone';\nimport { ToyNgZone } from './toy-ng-zone';\n\nconst sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));\nfunction makeHost(): { host: Host; restore: () => void } {\n  const host: Host = {\n    setTimeout: (cb, ms) => setTimeout(cb, ms),\n    queueMicrotask: (cb) => queueMicrotask(cb),\n  };\n  return { host, restore: patchHost(host) };\n}\n\ndescribe('mini-zone', () => {\n  it('propagates the zone that was current at schedule time into the callback', async () => {\n    const { host, restore } = makeHost();\n    const seen: string[] = [];\n    Zone.root.fork({ name: 'A' }).run(() => host.setTimeout(() => seen.push(Zone.current.name), 1));\n    Zone.root.fork({ name: 'B' }).run(() => host.setTimeout(() => seen.push(Zone.current.name), 2));\n    await sleep(20);\n    expect(seen).toEqual(['A', 'B']);\n    expect(Zone.current).toBe(Zone.root);\n    restore();\n  });\n\n  it('reads properties up the parent chain', () => {\n    const child = Zone.root.fork({ name: 'p', properties: { user: 'ada' } }).fork({ name: 'c' });\n    expect(child.get('user')).toBe('ada');\n    expect(child.get('missing')).toBeUndefined();\n  });\n\n  it('fires onHasTask when pending macro/micro counts flip', async () => {\n    const { host, restore } = makeHost();\n    const events: string[] = [];\n    const zone = Zone.root.fork({\n      name: 'z',\n      onHasTask: (s) => events.push(`${s.change}:${s.change === 'macroTask' ? s.macroTask : s.microTask}`),\n    });\n    zone.run(() => host.setTimeout(() => host.queueMicrotask(() => {}), 1));\n    await sleep(20);\n    expect(events).toEqual(['macroTask:true', 'microTask:true', 'macroTask:false', 'microTask:false']);\n    restore();\n  });\n\n  it('does NOT see native await: the zone is lost and no task is counted', async () => {\n    const { restore } = makeHost();\n    const events: string[] = [];\n    const zone = Zone.root.fork({ name: 'z', onHasTask: (s) => events.push(s.change) });\n    const after = await zone.run(async () => {\n      await Promise.resolve(); // a native promise job, not our patched queueMicrotask\n      return Zone.current.name;\n    });\n    expect(after).toBe('<root>');\n    expect(events).toEqual([]);\n    restore();\n  });\n\n  it('ToyNgZone: one \"would run CD\" after a timer and its microtasks drain', async () => {\n    const { host, restore } = makeHost();\n    const ngZone = new ToyNgZone(host);\n    ngZone.run(() => host.setTimeout(() => {\n      expect(ToyNgZone.isInAngularZone()).toBe(true);\n      host.queueMicrotask(() => {});\n    }, 1));\n    await sleep(20);\n    expect(ngZone.cdRuns).toBe(1);\n    expect(ngZone.isStable).toBe(true);\n    restore();\n  });\n\n  it('ToyNgZone: runOutsideAngular timers never trigger CD', async () => {\n    const { host, restore } = makeHost();\n    const ngZone = new ToyNgZone(host);\n    ngZone.runOutsideAngular(() => host.setTimeout(() => {\n      expect(ToyNgZone.isInAngularZone()).toBe(false);\n    }, 1));\n    await sleep(20);\n    expect(ngZone.cdRuns).toBe(0);\n    restore();\n  });\n\n  it('ToyNgZone: each separate timer triggers its own CD run', async () => {\n    const { host, restore } = makeHost();\n    const ngZone = new ToyNgZone(host);\n    ngZone.run(() => { host.setTimeout(() => {}, 1); host.setTimeout(() => {}, 8); });\n    await sleep(40);\n    expect(ngZone.cdRuns).toBe(2);\n    restore();\n  });\n});\n"],"file":"/projects/internals/src/app/03-zone/mini-zone.spec.ts"}

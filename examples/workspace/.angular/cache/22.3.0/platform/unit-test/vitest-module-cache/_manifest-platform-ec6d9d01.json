@@ -1,0 +1,39 @@
+{
+  "name": "platform",
+  "root": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace",
+  "modules": {
+    "client": {
+      "/init-compiler.js": "1576dfef29fac130aedda7df5631b3c018dbf4f8",
+      "/init-testbed.js": "cb4ff1b6e03e64cbdc06e5e397ac412d7d61b001",
+      "/chunk-RSTWSNOR.js": "282a0ed0a20447b562c2120c26797b195662c0c9",
+      "/vitest-mock-patch.js": "a9b8739c70d4042001b9469a6bbfa381ca9b56a2",
+      "/projects/platform/src/app/27-security/xsrf-auth.spec.ts": "1518104660ce08c190863b5cce084e0e90458f50",
+      "/projects/platform/src/app/28-pwa/update.service.spec.ts": "a661d578db3164041e426bcb4144fcedd48b9a8a",
+      "/projects/platform/src/app/app.spec.ts": "59b0a2d997d5c82b251eb193acac73f25c52cfe8",
+      "/projects/platform/src/app/26-i18n/cart-summary.spec.ts": "65953e0ad0851fd4ce122ddb825be25151d36793",
+      "/projects/platform/src/app/29-error-handling/error-handling.spec.ts": "36286f409b9054de51bcd57e9d78b28f2000a619",
+      "/projects/platform/src/app/27-security/html-sanitization.spec.ts": "834cbe97c1b7fb03d82f539be50492322fe628bf",
+      "/projects/platform/src/app/27-security/csp-nonce.spec.ts": "a91d43a46979c2a7e52af74f3bd362984d79fdf5"
+    }
+  },
+  "externalized": {
+    "client": {
+      "/node_modules/@angular/compiler/fesm2022/compiler.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/compiler/fesm2022/compiler.mjs",
+      "/node_modules/@angular/localize/fesm2022/init.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/localize/fesm2022/init.mjs",
+      "/node_modules/@angular/core/fesm2022/core.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/core.mjs",
+      "/node_modules/@angular/core/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/testing.mjs",
+      "/node_modules/@angular/platform-browser/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/platform-browser/fesm2022/testing.mjs",
+      "/node_modules/@angular/common/fesm2022/common.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/common.mjs",
+      "/node_modules/@angular/common/fesm2022/http.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/http.mjs",
+      "/node_modules/@angular/common/fesm2022/http-testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/http-testing.mjs",
+      "/node_modules/rxjs/dist/cjs/index.js": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/rxjs/dist/cjs/index.js",
+      "/node_modules/@angular/service-worker/fesm2022/service-worker.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/service-worker/fesm2022/service-worker.mjs",
+      "/node_modules/@angular/router/fesm2022/router.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/router/fesm2022/router.mjs",
+      "/node_modules/@angular/localize/fesm2022/localize.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/localize/fesm2022/localize.mjs",
+      "/node_modules/@angular/common/locales/ar.js": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/locales/ar.js",
+      "/node_modules/@angular/common/locales/de.js": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/locales/de.js",
+      "/node_modules/@angular/common/locales/fr.js": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/locales/fr.js",
+      "/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs"
+    }
+  }
+}

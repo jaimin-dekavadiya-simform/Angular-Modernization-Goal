@@ -1,0 +1,217 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-XSFPLP6P.js", {"importedNames":["CommunicationPage"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-E6S3EOWY.js", {"importedNames":["ClassicParent","LifecycleLog","SignalParent"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink","RouterOutlet"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","inject","signal"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+// projects/components/src/app/app.spec.ts
+
+
+// projects/components/src/app/app.ts
+
+
+
+var App = class _App {
+	title = (0,__vite_ssr_import_5__.signal)("components", ...ngDevMode ? [{ debugName: "title" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function App_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _App)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_7__.ɵɵdefineComponent({
+		type: _App,
+		selectors: [["app-root"]],
+		decls: 14,
+		vars: 1,
+		consts: [["routerLink", "/07-component-communication"], ["routerLink", "/08-lifecycle-hooks"]],
+		template: function App_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_7__.ɵɵelementStart(0, "main")(1, "h1");
+				__vite_ssr_import_7__.ɵɵtext(2);
+				__vite_ssr_import_7__.ɵɵelementEnd();
+				__vite_ssr_import_7__.ɵɵelementStart(3, "p");
+				__vite_ssr_import_7__.ɵɵtext(4, "Module 03 examples: components, communication and lifecycle.");
+				__vite_ssr_import_7__.ɵɵelementEnd();
+				__vite_ssr_import_7__.ɵɵelementStart(5, "nav")(6, "ul")(7, "li")(8, "a", 0);
+				__vite_ssr_import_7__.ɵɵtext(9, "07 Component communication");
+				__vite_ssr_import_7__.ɵɵelementEnd()();
+				__vite_ssr_import_7__.ɵɵelementStart(10, "li")(11, "a", 1);
+				__vite_ssr_import_7__.ɵɵtext(12, "08 Lifecycle hooks");
+				__vite_ssr_import_7__.ɵɵelementEnd()()()()();
+				__vite_ssr_import_7__.ɵɵelement(13, "router-outlet");
+			};
+			if (rf & 2) {
+				__vite_ssr_import_7__.ɵɵadvance(2);
+				__vite_ssr_import_7__.ɵɵtextInterpolate1("Hello, ", ctx.title());
+			}
+		},
+		dependencies: [__vite_ssr_import_6__.RouterOutlet, __vite_ssr_import_6__.RouterLink],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassMetadata(App, [{
+		type: __vite_ssr_import_5__.Component,
+		args: [{
+			imports: [__vite_ssr_import_6__.RouterOutlet, __vite_ssr_import_6__.RouterLink],
+			selector: "app-root",
+			template: "<main>\n  <h1>Hello, {{ title() }}</h1>\n  <p>Module 03 examples: components, communication and lifecycle.</p>\n  <nav>\n    <ul>\n      <li><a routerLink=\"/07-component-communication\">07 Component communication</a></li>\n      <li><a routerLink=\"/08-lifecycle-hooks\">08 Lifecycle hooks</a></li>\n    </ul>\n  </nav>\n</main>\n\n<router-outlet />\n",
+			styles: ["/* projects/components/src/app/app.css */\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassDebugInfo(App, {
+		className: "App",
+		filePath: "projects/components/src/app/app.ts",
+		lineNumber: 10
+	});
+})();
+// projects/components/src/app/08-lifecycle-hooks/lifecycle-page.ts
+
+
+function LifecyclePage_Conditional_8_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_9__.ɵɵelement(0, "lc-classic-parent");
+	}
+}
+function LifecyclePage_Conditional_9_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_9__.ɵɵelement(0, "lc-signal-parent");
+	}
+}
+var LifecyclePage = class _LifecyclePage {
+	log = (0,__vite_ssr_import_8__.inject)((0,__vite_ssr_import_1__.LifecycleLog));
+	mode = (0,__vite_ssr_import_8__.signal)("classic", ...ngDevMode ? [{ debugName: "mode" }] : 
+	/* istanbul ignore next */
+	[]);
+	entries = (0,__vite_ssr_import_8__.signal)([], ...ngDevMode ? [{ debugName: "entries" }] : 
+	/* istanbul ignore next */
+	[]);
+	refresh() {
+		this.entries.set(this.log.snapshot());
+	}
+	static ɵfac = function LifecyclePage_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _LifecyclePage)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_9__.ɵɵdefineComponent({
+		type: _LifecyclePage,
+		selectors: [["lc-page"]],
+		decls: 12,
+		vars: 2,
+		consts: [[
+			"type",
+			"button",
+			3,
+			"click"
+		], ["id", "log"]],
+		template: function LifecyclePage_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_9__.ɵɵelementStart(0, "h1");
+				__vite_ssr_import_9__.ɵɵtext(1, "Lifecycle hooks");
+				__vite_ssr_import_9__.ɵɵelementEnd();
+				__vite_ssr_import_9__.ɵɵelementStart(2, "button", 0);
+				__vite_ssr_import_9__.ɵɵlistener("click", function LifecyclePage_Template_button_click_2_listener() {
+					return ctx.mode.set("classic");
+				});
+				__vite_ssr_import_9__.ɵɵtext(3, "Classic");
+				__vite_ssr_import_9__.ɵɵelementEnd();
+				__vite_ssr_import_9__.ɵɵelementStart(4, "button", 0);
+				__vite_ssr_import_9__.ɵɵlistener("click", function LifecyclePage_Template_button_click_4_listener() {
+					return ctx.mode.set("signal");
+				});
+				__vite_ssr_import_9__.ɵɵtext(5, "Signal-era");
+				__vite_ssr_import_9__.ɵɵelementEnd();
+				__vite_ssr_import_9__.ɵɵelementStart(6, "button", 0);
+				__vite_ssr_import_9__.ɵɵlistener("click", function LifecyclePage_Template_button_click_6_listener() {
+					return ctx.refresh();
+				});
+				__vite_ssr_import_9__.ɵɵtext(7, "Refresh log");
+				__vite_ssr_import_9__.ɵɵelementEnd();
+				__vite_ssr_import_9__.ɵɵconditionalCreate(8, LifecyclePage_Conditional_8_Template, 1, 0, "lc-classic-parent")(9, LifecyclePage_Conditional_9_Template, 1, 0, "lc-signal-parent");
+				__vite_ssr_import_9__.ɵɵelementStart(10, "pre", 1);
+				__vite_ssr_import_9__.ɵɵtext(11);
+				__vite_ssr_import_9__.ɵɵelementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_9__.ɵɵadvance(8);
+				__vite_ssr_import_9__.ɵɵconditional(ctx.mode() === "classic" ? 8 : 9);
+				__vite_ssr_import_9__.ɵɵadvance(3);
+				__vite_ssr_import_9__.ɵɵtextInterpolate(ctx.entries().join("\n"));
+			}
+		},
+		dependencies: [__vite_ssr_import_1__.ClassicParent, __vite_ssr_import_1__.SignalParent],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.ɵsetClassMetadata(LifecyclePage, [{
+		type: __vite_ssr_import_8__.Component,
+		args: [{
+			selector: "lc-page",
+			imports: [__vite_ssr_import_1__.ClassicParent, __vite_ssr_import_1__.SignalParent],
+			template: `
+    <h1>Lifecycle hooks</h1>
+    <button type="button" (click)="mode.set('classic')">Classic</button>
+    <button type="button" (click)="mode.set('signal')">Signal-era</button>
+    <button type="button" (click)="refresh()">Refresh log</button>
+
+    @if (mode() === 'classic') {
+      <lc-classic-parent />
+    } @else {
+      <lc-signal-parent />
+    }
+
+    <pre id="log">{{ entries().join('
+') }}</pre>
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.ɵsetClassDebugInfo(LifecyclePage, {
+		className: "LifecyclePage",
+		filePath: "projects/components/src/app/08-lifecycle-hooks/lifecycle-page.ts",
+		lineNumber: 25
+	});
+})();
+// projects/components/src/app/app.routes.ts
+var routes = [{
+	path: "07-component-communication",
+	component: __vite_ssr_import_0__.CommunicationPage
+}, {
+	path: "08-lifecycle-hooks",
+	component: LifecyclePage
+}];
+// projects/components/src/app/app.spec.ts
+describe("App", () => {
+	beforeEach(async () => {
+		await __vite_ssr_import_3__.TestBed.configureTestingModule({
+			imports: [App],
+			providers: [(0,__vite_ssr_import_4__.provideRouter)(routes)]
+		}).compileComponents();
+	});
+	it("should create the app", () => {
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent(App);
+		expect(fixture.componentInstance).toBeTruthy();
+	});
+	it("should render title and doc links", async () => {
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent(App);
+		await fixture.whenStable();
+		const compiled = fixture.nativeElement;
+		expect(compiled.querySelector("h1")?.textContent).toContain("Hello, components");
+		expect(compiled.querySelectorAll("nav a").length).toBe(2);
+	});
+});
+//# debugId=5fba611d-8f99-5c6f-bf21-fee0e4c08a1e
+//# sourceMappingURL=spec-app-app.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2NvbXBvbmVudHMvc3JjL2FwcC9hcHAuc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIl0se30sIi9jaHVuay1YU0ZQTFA2UC5qcyIsIi9jaHVuay1FNlMzRU9XWS5qcyIsIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcm91dGVyL2Zlc20yMDIyL3JvdXRlci5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275\\u0275elementStart","\\u0275\\u0275text","\\u0275\\u0275elementEnd","\\u0275\\u0275element","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate1","signal","\\u0275\\u0275listener","\\u0275\\u0275conditionalCreate","\\u0275\\u0275conditional","\\u0275\\u0275textInterpolate","Component"],"ignoreList":[],"sources":["app.spec.ts","app.ts","08-lifecycle-hooks/lifecycle-page.ts","app.html","app.routes.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { provideRouter } from '@angular/router';\nimport { App } from './app';\nimport { routes } from './app.routes';\n\ndescribe('App', () => {\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      imports: [App],\n      providers: [provideRouter(routes)],\n    }).compileComponents();\n  });\n\n  it('should create the app', () => {\n    const fixture = TestBed.createComponent(App);\n    expect(fixture.componentInstance).toBeTruthy();\n  });\n\n  it('should render title and doc links', async () => {\n    const fixture = TestBed.createComponent(App);\n    await fixture.whenStable();\n    const compiled = fixture.nativeElement as HTMLElement;\n    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, components');\n    expect(compiled.querySelectorAll('nav a').length).toBe(2);\n  });\n});\n","import { Component, signal } from '@angular/core';\nimport { RouterLink, RouterOutlet } from '@angular/router';\n\n@Component({\n  imports: [RouterOutlet, RouterLink],\n  selector: 'app-root',\n  styleUrl: './app.css',\n  templateUrl: './app.html',\n})\nexport class App {\n  protected readonly title = signal('components');\n}\n","import { Component, inject, signal } from '@angular/core';\nimport { ClassicParent } from './classic-hooks';\nimport { LifecycleLog } from './lifecycle-log';\nimport { SignalParent } from './signal-hooks';\n\n/** Route page for doc 08: mount either parent, poke it, read the recorded order. */\n@Component({\n  selector: 'lc-page',\n  imports: [ClassicParent, SignalParent],\n  template: `\n    <h1>Lifecycle hooks</h1>\n    <button type=\"button\" (click)=\"mode.set('classic')\">Classic</button>\n    <button type=\"button\" (click)=\"mode.set('signal')\">Signal-era</button>\n    <button type=\"button\" (click)=\"refresh()\">Refresh log</button>\n\n    @if (mode() === 'classic') {\n      <lc-classic-parent />\n    } @else {\n      <lc-signal-parent />\n    }\n\n    <pre id=\"log\">{{ entries().join('\\n') }}</pre>\n  `,\n})\nexport class LifecyclePage {\n  private readonly log = inject(LifecycleLog);\n  readonly mode = signal<'classic' | 'signal'>('classic');\n  readonly entries = signal<string[]>([]);\n\n  refresh(): void {\n    this.entries.set(this.log.snapshot());\n  }\n}\n","<main>\n  <h1>Hello, {{ title() }}</h1>\n  <p>Module 03 examples: components, communication and lifecycle.</p>\n  <nav>\n    <ul>\n      <li><a routerLink=\"/07-component-communication\">07 Component communication</a></li>\n      <li><a routerLink=\"/08-lifecycle-hooks\">08 Lifecycle hooks</a></li>\n    </ul>\n  </nav>\n</main>\n\n<router-outlet />\n","import { Routes } from '@angular/router';\nimport { CommunicationPage } from './07-component-communication/communication-page';\nimport { LifecyclePage } from './08-lifecycle-hooks/lifecycle-page';\n\nexport const routes: Routes = [\n  { path: '07-component-communication', component: CommunicationPage },\n  { path: '08-lifecycle-hooks', component: LifecyclePage },\n];\n"],"file":"/projects/components/src/app/app.spec.ts"}

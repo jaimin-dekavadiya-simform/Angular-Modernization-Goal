@@ -1,0 +1,15 @@
+__vite_ssr_exportName__("PRODUCTS", () => { try { return PRODUCTS } catch {} });
+// projects/basics/src/app/shared/product.ts
+var PRODUCTS = [
+  { id: 1, name: "Noise-cancelling Headphones", slug: "nc-headphones", price: 199, stock: 12, rating: 4.6, category: "audio", imageUrl: null },
+  { id: 2, name: "Bluetooth Speaker", slug: "bt-speaker", price: 59, stock: 0, rating: 4.1, category: "audio", imageUrl: null },
+  { id: 3, name: "Angular in Depth (book)", slug: "angular-in-depth", price: 39, stock: 3, rating: 4.8, category: "books", imageUrl: null },
+  { id: 4, name: "Ceramic Mug", slug: "ceramic-mug", price: 12, stock: 140, rating: 3.9, category: "home", imageUrl: null }
+];
+
+
+//# debugId=d077663b-3d7a-53dd-b1ab-191b71781f2d
+//# sourceMappingURL=chunk-GLHD4LAO.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUdMSEQ0TEFPLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFtdLFtdLFtdLHt9XQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAgBO,IAAM,WAA+B;AAAA,EAC1C,EAAE,IAAI,GAAG,MAAM,+BAA+B,MAAM,iBAAiB,OAAO,KAAK,OAAO,IAAI,QAAQ,KAAK,UAAU,SAAS,UAAU,KAAK;AAAA,EAC3I,EAAE,IAAI,GAAG,MAAM,qBAAqB,MAAM,cAAc,OAAO,IAAI,OAAO,GAAG,QAAQ,KAAK,UAAU,SAAS,UAAU,KAAK;AAAA,EAC5H,EAAE,IAAI,GAAG,MAAM,2BAA2B,MAAM,oBAAoB,OAAO,IAAI,OAAO,GAAG,QAAQ,KAAK,UAAU,SAAS,UAAU,KAAK;AAAA,EACxI,EAAE,IAAI,GAAG,MAAM,eAAe,MAAM,eAAe,OAAO,IAAI,OAAO,KAAK,QAAQ,KAAK,UAAU,QAAQ,UAAU,KAAK;AAC1H","names":[],"ignoreList":[],"sources":["projects/basics/src/app/shared/product.ts"],"sourcesContent":["/**\n * A trimmed-down version of the ShopLab API `Product` entity\n * (shoplab-api/src/products/product.entity.ts). The basics app keeps the data\n * in memory so it builds and tests without the API running.\n */\nexport interface Product {\n  id: number;\n  name: string;\n  slug: string;\n  price: number;\n  stock: number;\n  rating: number;\n  category: 'audio' | 'books' | 'home';\n  imageUrl: string | null;\n}\n\nexport const PRODUCTS: readonly Product[] = [\n  { id: 1, name: 'Noise-cancelling Headphones', slug: 'nc-headphones', price: 199, stock: 12, rating: 4.6, category: 'audio', imageUrl: null },\n  { id: 2, name: 'Bluetooth Speaker', slug: 'bt-speaker', price: 59, stock: 0, rating: 4.1, category: 'audio', imageUrl: null },\n  { id: 3, name: 'Angular in Depth (book)', slug: 'angular-in-depth', price: 39, stock: 3, rating: 4.8, category: 'books', imageUrl: null },\n  { id: 4, name: 'Ceramic Mug', slug: 'ceramic-mug', price: 12, stock: 140, rating: 3.9, category: 'home', imageUrl: null },\n];\n"],"file":"/chunk-GLHD4LAO.js"}

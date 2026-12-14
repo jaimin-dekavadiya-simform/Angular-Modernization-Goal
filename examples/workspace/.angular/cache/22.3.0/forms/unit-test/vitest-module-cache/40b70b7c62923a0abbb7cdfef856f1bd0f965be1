@@ -1,0 +1,99 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink","RouterOutlet"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/forms/src/app/app.spec.ts
+
+
+// projects/forms/src/app/app.ts
+
+
+
+var App = class _App {
+	static ɵfac = function App_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _App)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_5__.ɵɵdefineComponent({
+		type: _App,
+		selectors: [["app-root"]],
+		decls: 11,
+		vars: 0,
+		consts: [
+			["routerLink", "/"],
+			["routerLink", "/forms-14"],
+			["routerLink", "/forms-15"]
+		],
+		template: function App_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_5__.ɵɵelementStart(0, "nav")(1, "a", 0);
+				__vite_ssr_import_5__.ɵɵtext(2, "Home");
+				__vite_ssr_import_5__.ɵɵelementEnd();
+				__vite_ssr_import_5__.ɵɵtext(3, " · ");
+				__vite_ssr_import_5__.ɵɵelementStart(4, "a", 1);
+				__vite_ssr_import_5__.ɵɵtext(5, "14 Reactive");
+				__vite_ssr_import_5__.ɵɵelementEnd();
+				__vite_ssr_import_5__.ɵɵtext(6, " · ");
+				__vite_ssr_import_5__.ɵɵelementStart(7, "a", 2);
+				__vite_ssr_import_5__.ɵɵtext(8, "15 Signal");
+				__vite_ssr_import_5__.ɵɵelementEnd()();
+				__vite_ssr_import_5__.ɵɵelementStart(9, "main");
+				__vite_ssr_import_5__.ɵɵelement(10, "router-outlet");
+				__vite_ssr_import_5__.ɵɵelementEnd();
+			}
+		},
+		dependencies: [__vite_ssr_import_4__.RouterOutlet, __vite_ssr_import_4__.RouterLink],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassMetadata(App, [{
+		type: __vite_ssr_import_3__.Component,
+		args: [{
+			imports: [__vite_ssr_import_4__.RouterOutlet, __vite_ssr_import_4__.RouterLink],
+			selector: "app-root",
+			template: "<nav>\n  <a routerLink=\"/\">Home</a> · <a routerLink=\"/forms-14\">14 Reactive</a> ·\n  <a routerLink=\"/forms-15\">15 Signal</a>\n</nav>\n<main>\n  <router-outlet />\n</main>\n"
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassDebugInfo(App, {
+		className: "App",
+		filePath: "projects/forms/src/app/app.ts",
+		lineNumber: 9
+	});
+})();
+// projects/forms/src/app/app.routes.ts
+var routes = [
+	{
+		path: "",
+		pathMatch: "full",
+		loadComponent: () => __vite_ssr_dynamic_import__("/chunk-SKV7TPXG.js").then((m) => m.HomePage)
+	},
+	{
+		path: "forms-14",
+		loadComponent: () => __vite_ssr_dynamic_import__("/chunk-P7ESB5JM.js")
+	},
+	{
+		path: "forms-15",
+		loadComponent: () => __vite_ssr_dynamic_import__("/chunk-RVLWXQYQ.js")
+	}
+];
+// projects/forms/src/app/app.spec.ts
+describe("App shell", () => {
+	it("renders the home page with links to both form docs", async () => {
+		__vite_ssr_import_1__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_2__.provideRouter)(routes)] });
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(App);
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		expect(el.querySelector("nav")).toBeTruthy();
+		expect(el.querySelector("router-outlet")).toBeTruthy();
+	});
+});
+//# debugId=17229dca-2d5e-51a8-9b14-7f59da159c94
+//# sourceMappingURL=spec-app-app.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2Zvcm1zL3NyYy9hcHAvYXBwLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCJdLFsiMTEiLCIxMiIsIjEzIl0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiLCIxMyJdLHt9LCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL3JvdXRlci9mZXNtMjAyMi9yb3V0ZXIubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL2NodW5rLVNLVjdUUFhHLmpzIiwiL2NodW5rLVA3RVNCNUpNLmpzIiwiL2NodW5rLVJWTFdYUVlRLmpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;ACDA;AACA;;;;;;;;;;AAOM,IAAO,MAAP,MAAO,KAAG;;mCAAH,MAAG;CAAA;;QAAH;EAAG;EAAA;EAAA;EAAA;GAAA;GAAA;GAAA;EAAA;EAAA;GAAA;ICRhB,sBAAAA,eAAA,UAAK;IACe,sBAAAC,OAAA;IAAI,sBAAAC,aAAA;IAAK,sBAAAD,OAAA;IAAE,sBAAAD,eAAA;IAA0B,sBAAAC,OAAA;IAAW,sBAAAC,aAAA;IAAK,sBAAAD,OAAA;IACvE,sBAAAD,eAAA;IAA0B,sBAAAC,OAAA;IAAS,sBAAAC,aAAA,EAAI;IAEzC,sBAAAF,eAAA;IACE,sBAAAG,UAAA;IACF,sBAAAD,aAAA;;;iBDFY,oCAAc,gCAAU;EAAA;CAAA;;;4FAIvB,KAAG;QALf;;YACU,CAAC,oCAAc,gCAAU;GAAC,UACzB;GAAU;EAAA;;;;6FAGT,KAAG;EAAA;EAAA;EAAA;CAAA;AAAA;;AENT,IAAM,SAAiB;CAC5B;EACE,MAAM;EACN,WAAW;EACX,qBAAqB,4BAAO,sBAAa,IAAE,GAAM,MAAM,SAAE;CAC3D;CACA;EACE,MAAM;EACN,qBAAqB,4BAAO;CAC9B;CACA;EACE,MAAM;EACN,qBAAqB,4BAAO;CAC9B;AACF;;AHXA,SAAS,mBAAmB;CAC1B,GAAG,sDAAsD,YAAY;EACnE,8BAAQ,uBAAuB,EAAE,WAAW,CAAC,wCAAc,MAAM,CAAC,EAAE,CAAC;EACrE,MAAM,UAAU,8BAAQ,gBAAgB,GAAG;EAC3C,MAAM,QAAQ,WAAW;EACzB,MAAM,KAAK,QAAQ;EACnB,OAAO,GAAG,cAAc,KAAK,CAAC,EAAE,WAAW;EAE3C,OAAO,GAAG,cAAc,eAAe,CAAC,EAAE,WAAW;CACvD,CAAC;AACH,CAAC","names":["\\u0275\\u0275elementStart","\\u0275\\u0275text","\\u0275\\u0275elementEnd","\\u0275\\u0275element"],"ignoreList":[],"sources":["app.spec.ts","app.ts","app.html","app.routes.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { provideRouter } from '@angular/router';\nimport { App } from './app';\nimport { routes } from './app.routes';\n\ndescribe('App shell', () => {\n  it('renders the home page with links to both form docs', async () => {\n    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });\n    const fixture = TestBed.createComponent(App);\n    await fixture.whenStable();\n    const el = fixture.nativeElement as HTMLElement;\n    expect(el.querySelector('nav')).toBeTruthy();\n    // The routed home page is lazy; just assert the router outlet exists.\n    expect(el.querySelector('router-outlet')).toBeTruthy();\n  });\n});\n","import { Component } from '@angular/core';\nimport { RouterLink, RouterOutlet } from '@angular/router';\n\n@Component({\n  imports: [RouterOutlet, RouterLink],\n  selector: 'app-root',\n  templateUrl: './app.html',\n})\nexport class App {}\n","<nav>\n  <a routerLink=\"/\">Home</a> · <a routerLink=\"/forms-14\">14 Reactive</a> ·\n  <a routerLink=\"/forms-15\">15 Signal</a>\n</nav>\n<main>\n  <router-outlet />\n</main>\n","import { Routes } from '@angular/router';\n\nexport const routes: Routes = [\n  {\n    path: '',\n    pathMatch: 'full',\n    loadComponent: () => import('./home.page').then((m) => m.HomePage),\n  },\n  {\n    path: 'forms-14',\n    loadComponent: () => import('./14-forms-template-and-reactive/forms-page'),\n  },\n  {\n    path: 'forms-15',\n    loadComponent: () => import('./15-signal-forms/signal-forms-page'),\n  },\n];\n"],"file":"/projects/forms/src/app/app.spec.ts"}

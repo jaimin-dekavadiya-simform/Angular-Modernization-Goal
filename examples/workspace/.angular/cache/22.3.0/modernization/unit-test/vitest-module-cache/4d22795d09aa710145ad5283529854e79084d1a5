@@ -1,0 +1,29 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-6J76OQ5Y.js", {"importedNames":["GreetingService","LegacyPricePipe","LegacyProductCardComponent","LegacyShopModule","PricePipe","ProductCard"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+
+
+// projects/modernization/src/app/02-history/ivy-peek/ivy-static-fields.spec.ts
+var def = (type, field) => type[field];
+describe("Ivy static definitions (locality)", () => {
+	it("puts a component definition and a factory on the component class", () => {
+		expect(def((0,__vite_ssr_import_0__.ProductCard), "ɵcmp")).toBeTruthy();
+		expect(typeof def((0,__vite_ssr_import_0__.ProductCard), "ɵfac")).toBe("function");
+		expect(def((0,__vite_ssr_import_0__.ProductCard), "ɵcmp").selectors).toEqual([["app-product-card"]]);
+	});
+	it("marks standalone vs NgModule-declared components in the definition", () => {
+		expect(def((0,__vite_ssr_import_0__.ProductCard), "ɵcmp").standalone).toBe(true);
+		expect(def((0,__vite_ssr_import_0__.LegacyProductCardComponent), "ɵcmp").standalone).toBe(false);
+	});
+	it("puts module, injector, pipe and provider definitions on their classes", () => {
+		expect(def((0,__vite_ssr_import_0__.LegacyShopModule), "ɵmod")).toBeTruthy();
+		expect(def((0,__vite_ssr_import_0__.LegacyShopModule), "ɵinj")).toBeTruthy();
+		expect(def((0,__vite_ssr_import_0__.LegacyPricePipe), "ɵpipe").name).toBe("legacyPrice");
+		expect(def((0,__vite_ssr_import_0__.PricePipe), "ɵpipe").name).toBe("price");
+		expect(def((0,__vite_ssr_import_0__.GreetingService), "ɵprov")).toBeTruthy();
+	});
+});
+//# debugId=f5c71904-2ccf-54ce-bed3-267c25ace44a
+//# sourceMappingURL=spec-app-02-history-ivy-peek-ivy-static-fields.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL21vZGVybml6YXRpb24vc3JjL2FwcC8wMi1oaXN0b3J5L2l2eS1wZWVrL2l2eS1zdGF0aWMtZmllbGRzLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCJdLFtdLFsiNyIsIjgiXSx7fSwiL2NodW5rLTZKNzZPUTVZLmpzIiwiL2NodW5rLVJTVFdTTk9SLmpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;;;AAcA,IAAM,OAAO,MAAe,UAAwB,KAAiC;AAErF,SAAS,2CAA2C;CAClD,GAAG,0EAA0E;EAC3E,OAAO,OAAI,oCAAa,MAAM,CAAC,EAAE,WAAW;EAC5C,OAAO,OAAO,OAAI,oCAAa,MAAM,CAAC,EAAE,KAAK,UAAU;EACvD,OAAO,OAAI,oCAAa,MAAM,EAAE,SAAS,EAAE,QAAQ,CAAC,CAAC,kBAAkB,CAAC,CAAC;CAC3E,CAAC;CAED,GAAG,4EAA4E;EAC7E,OAAO,OAAI,oCAAa,MAAM,EAAE,UAAU,EAAE,KAAK,IAAI;EACrD,OAAO,OAAI,mDAA4B,MAAM,EAAE,UAAU,EAAE,KAAK,KAAK;CACvE,CAAC;CAED,GAAG,+EAA+E;EAChF,OAAO,OAAI,yCAAkB,MAAM,CAAC,EAAE,WAAW;EACjD,OAAO,OAAI,yCAAkB,MAAM,CAAC,EAAE,WAAW;EACjD,OAAO,OAAI,wCAAiB,OAAO,EAAE,IAAI,EAAE,KAAK,aAAa;EAC7D,OAAO,OAAI,kCAAW,OAAO,EAAE,IAAI,EAAE,KAAK,OAAO;EACjD,OAAO,OAAI,wCAAiB,OAAO,CAAC,EAAE,WAAW;CACnD,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["ivy-static-fields.spec.ts"],"sourcesContent":["import { LegacyPricePipe } from '../legacy-ngmodule/legacy-price.pipe';\nimport { LegacyProductCardComponent } from '../legacy-ngmodule/legacy-product-card.component';\nimport { LegacyShopModule } from '../legacy-ngmodule/legacy-shop.module';\nimport { GreetingService } from '../standalone/greeting';\nimport { PricePipe } from '../standalone/price.pipe';\nimport { ProductCard } from '../standalone/product-card';\n\n/**\n * Doc 02/03 (View Engine → Ivy): with Ivy, the compiler attaches its output to the class itself\n * as static fields (ɵcmp, ɵfac, ɵmod, ɵinj, ɵpipe, ɵprov). View Engine generated separate\n * *.ngfactory.js files instead. These fields are PRIVATE API (the ɵ prefix) — we read them here\n * only to see the \"locality\" principle, never do this in app code.\n */\n// eslint-disable-next-line @typescript-eslint/no-explicit-any\nconst def = (type: unknown, field: string): any => (type as Record<string, unknown>)[field];\n\ndescribe('Ivy static definitions (locality)', () => {\n  it('puts a component definition and a factory on the component class', () => {\n    expect(def(ProductCard, 'ɵcmp')).toBeTruthy();\n    expect(typeof def(ProductCard, 'ɵfac')).toBe('function');\n    expect(def(ProductCard, 'ɵcmp').selectors).toEqual([['app-product-card']]);\n  });\n\n  it('marks standalone vs NgModule-declared components in the definition', () => {\n    expect(def(ProductCard, 'ɵcmp').standalone).toBe(true);\n    expect(def(LegacyProductCardComponent, 'ɵcmp').standalone).toBe(false);\n  });\n\n  it('puts module, injector, pipe and provider definitions on their classes', () => {\n    expect(def(LegacyShopModule, 'ɵmod')).toBeTruthy();\n    expect(def(LegacyShopModule, 'ɵinj')).toBeTruthy();\n    expect(def(LegacyPricePipe, 'ɵpipe').name).toBe('legacyPrice');\n    expect(def(PricePipe, 'ɵpipe').name).toBe('price');\n    expect(def(GreetingService, 'ɵprov')).toBeTruthy();\n  });\n});\n"],"file":"/projects/modernization/src/app/02-history/ivy-peek/ivy-static-fields.spec.ts"}

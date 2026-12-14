@@ -1,0 +1,609 @@
+__vite_ssr_exportName__("emptySignalCheckout", () => { try { return emptySignalCheckout } catch {} });
+__vite_ssr_exportName__("createCheckoutSchema", () => { try { return createCheckoutSchema } catch {} });
+__vite_ssr_exportName__("CompatCheckout", () => { try { return CompatCheckout } catch {} });
+__vite_ssr_exportName__("SignalCheckout", () => { try { return SignalCheckout } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-QEPJRJLG.js", {"importedNames":["formatCard"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-4LNB2WEF.js", {"importedNames":["CheckoutApi","PostalCodeLookup","RULES","isExpired"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["resource"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/signals.mjs", {"importedNames":["applyEach","disabled","maxLength","minLength","pattern","required","schema","validate","validateAsync"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/forms.mjs", {"importedNames":["FormControl","Validators"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/signals.mjs", {"importedNames":["FormField","required"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/signals-compat.mjs", {"importedNames":["compatForm","extractValue"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","computed","inject","signal"]});
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/signals.mjs", {"importedNames":["FormField","FormRoot","form"]});
+const __vite_ssr_import_12__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","input","model","output"]});
+const __vite_ssr_import_13__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/signals.mjs", {"importedNames":["transformedValue"]});
+const __vite_ssr_import_14__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_15__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","input"]});
+const __vite_ssr_import_16__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_17__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+
+// projects/forms/src/app/15-signal-forms/checkout-schema.ts
+
+
+function emptySignalCheckout() {
+  return {
+    shippingAddress: { fullName: "", line1: "", city: "", postalCode: "", country: "India" },
+    payment: { cardNumber: "", expiry: "", cvc: "" },
+    promoCodes: []
+  };
+}
+function createCheckoutSchema(lookup) {
+  return (0,__vite_ssr_import_4__.schema)((p) => {
+    const a = p.shippingAddress;
+    (0,__vite_ssr_import_4__.required)(a.fullName, { message: "Full name is required." });
+    (0,__vite_ssr_import_4__.minLength)(a.fullName, __vite_ssr_import_1__.RULES.fullName.min, { message: "At least 2 characters." });
+    (0,__vite_ssr_import_4__.maxLength)(a.fullName, __vite_ssr_import_1__.RULES.fullName.max);
+    (0,__vite_ssr_import_4__.required)(a.line1);
+    (0,__vite_ssr_import_4__.minLength)(a.line1, __vite_ssr_import_1__.RULES.line1.min);
+    (0,__vite_ssr_import_4__.required)(a.city);
+    (0,__vite_ssr_import_4__.minLength)(a.city, __vite_ssr_import_1__.RULES.city.min);
+    (0,__vite_ssr_import_4__.required)(a.country);
+    (0,__vite_ssr_import_4__.required)(a.postalCode);
+    (0,__vite_ssr_import_4__.pattern)(a.postalCode, __vite_ssr_import_1__.RULES.postalCode, { message: "3 to 10 letters, digits, spaces or dashes." });
+    (0,__vite_ssr_import_4__.validate)(a.postalCode, ({ value, valueOf }) => {
+      const country = valueOf(a.country).trim().toLowerCase();
+      if (!value() || country !== "india") return void 0;
+      return __vite_ssr_import_1__.RULES.indianPin.test(value()) ? void 0 : { kind: "indianPin", message: "Indian PIN codes have 6 digits." };
+    });
+    (0,__vite_ssr_import_4__.validateAsync)(a.postalCode, {
+      params: ({ value }) => __vite_ssr_import_1__.RULES.postalCode.test(value()) ? value() : void 0,
+      factory: (params) => (0,__vite_ssr_import_3__.resource)({ params, loader: ({ params: code }) => lookup.isDeliverable(code) }),
+      onSuccess: (ok) => ok ? void 0 : { kind: "notDeliverable", message: "We don't deliver there yet." },
+      onError: () => ({ kind: "lookupFailed", message: "Could not check the postal code." })
+    });
+    const pay = p.payment;
+    (0,__vite_ssr_import_4__.required)(pay.cardNumber);
+    (0,__vite_ssr_import_4__.pattern)(pay.cardNumber, __vite_ssr_import_1__.RULES.cardNumber, { message: "Card number must be 16 digits." });
+    (0,__vite_ssr_import_4__.required)(pay.expiry);
+    (0,__vite_ssr_import_4__.pattern)(pay.expiry, __vite_ssr_import_1__.RULES.expiry, { message: "Use MM/YY." });
+    (0,__vite_ssr_import_4__.validate)(
+      pay.expiry,
+      ({ value }) => (0,__vite_ssr_import_1__.isExpired)(value()) ? { kind: "expired", message: "This card has expired." } : void 0
+    );
+    (0,__vite_ssr_import_4__.pattern)(pay.cvc, __vite_ssr_import_1__.RULES.cvc);
+    (0,__vite_ssr_import_4__.required)(pay.cvc);
+    (0,__vite_ssr_import_4__.disabled)(pay.cvc, { when: ({ valueOf }) => !__vite_ssr_import_1__.RULES.cardNumber.test(valueOf(pay.cardNumber)) });
+    (0,__vite_ssr_import_4__.applyEach)(p.promoCodes, (code) => {
+      (0,__vite_ssr_import_4__.pattern)(code, /^[A-Z0-9]{4,12}$/, { message: "4-12 capital letters or digits." });
+    });
+  });
+}
+
+// projects/forms/src/app/15-signal-forms/compat-checkout.ts
+
+
+
+
+
+var legacyCard = () => new __vite_ssr_import_6__.FormControl("", { nonNullable: true, validators: [__vite_ssr_import_6__.Validators.required, __vite_ssr_import_6__.Validators.pattern(/^\d{16}$/)] });
+var CompatCheckout = class _CompatCheckout {
+  model = (0,__vite_ssr_import_5__.signal)(
+    { fullName: "", card: legacyCard() },
+    ...ngDevMode ? [{ debugName: "model" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  f = (0,__vite_ssr_import_8__.compatForm)(this.model, (p) => {
+    (0,__vite_ssr_import_7__.required)(p.fullName);
+  });
+  json() {
+    return JSON.stringify((0,__vite_ssr_import_8__.extractValue)(this.f));
+  }
+  static \u0275fac = function CompatCheckout_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _CompatCheckout)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_9__.\u0275\u0275defineComponent({ type: _CompatCheckout, selectors: [["app-compat-checkout"]], decls: 10, vars: 4, consts: [[3, "formField"], ["data-testid", "compat-card", 3, "formField"], ["data-testid", "compat-state"]], template: function CompatCheckout_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_9__.\u0275\u0275elementStart(0, "h2");
+      __vite_ssr_import_9__.\u0275\u0275text(1, "Compat: Reactive control inside a Signal Form");
+      __vite_ssr_import_9__.\u0275\u0275elementEnd();
+      __vite_ssr_import_9__.\u0275\u0275elementStart(2, "label");
+      __vite_ssr_import_9__.\u0275\u0275text(3, "Full name (signal field) ");
+      __vite_ssr_import_9__.\u0275\u0275elementStart(4, "input", 0);
+      __vite_ssr_import_9__.\u0275\u0275controlCreate();
+      __vite_ssr_import_9__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_9__.\u0275\u0275elementStart(5, "label");
+      __vite_ssr_import_9__.\u0275\u0275text(6, "Card (legacy FormControl) ");
+      __vite_ssr_import_9__.\u0275\u0275elementStart(7, "input", 1);
+      __vite_ssr_import_9__.\u0275\u0275controlCreate();
+      __vite_ssr_import_9__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_9__.\u0275\u0275elementStart(8, "p", 2);
+      __vite_ssr_import_9__.\u0275\u0275text(9);
+      __vite_ssr_import_9__.\u0275\u0275elementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_9__.\u0275\u0275advance(4);
+      __vite_ssr_import_9__.\u0275\u0275property("formField", ctx.f.fullName);
+      __vite_ssr_import_9__.\u0275\u0275control();
+      __vite_ssr_import_9__.\u0275\u0275advance(3);
+      __vite_ssr_import_9__.\u0275\u0275property("formField", ctx.f.card);
+      __vite_ssr_import_9__.\u0275\u0275control();
+      __vite_ssr_import_9__.\u0275\u0275advance(2);
+      __vite_ssr_import_9__.\u0275\u0275textInterpolate2("valid: ", ctx.f().valid(), " \xB7 value: ", ctx.json());
+    }
+  }, dependencies: [__vite_ssr_import_7__.FormField], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.\u0275setClassMetadata(CompatCheckout, [{
+    type: __vite_ssr_import_5__.Component,
+    args: [{
+      selector: "app-compat-checkout",
+      imports: [__vite_ssr_import_7__.FormField],
+      template: `
+    <h2>Compat: Reactive control inside a Signal Form</h2>
+    <label>Full name (signal field) <input [formField]="f.fullName" /></label>
+    <label>Card (legacy FormControl) <input [formField]="f.card" data-testid="compat-card" /></label>
+    <p data-testid="compat-state">valid: {{ f().valid() }} \xB7 value: {{ json() }}</p>
+  `
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.\u0275setClassDebugInfo(CompatCheckout, { className: "CompatCheckout", filePath: "projects/forms/src/app/15-signal-forms/compat-checkout.ts", lineNumber: 23 });
+})();
+
+// projects/forms/src/app/15-signal-forms/signal-checkout.ts
+
+
+
+// projects/forms/src/app/15-signal-forms/card-number-control.ts
+
+
+
+var CardNumberControl = class _CardNumberControl {
+  /** The one required member of the contract: a model() the directive keeps in sync. */
+  value = (0,__vite_ssr_import_12__.model)(
+    "",
+    ...ngDevMode ? [{ debugName: "value" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  /** Optional members: if present, the directive pushes field state into them. */
+  disabled = (0,__vite_ssr_import_12__.input)(
+    false,
+    ...ngDevMode ? [{ debugName: "disabled" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  errors = (0,__vite_ssr_import_12__.input)(
+    [],
+    ...ngDevMode ? [{ debugName: "errors" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  /** Emit on blur so the field becomes `touched`. */
+  touch = (0,__vite_ssr_import_12__.output)();
+  /** Digits go to the model; the user sees groups of four. */
+  raw = (0,__vite_ssr_import_13__.transformedValue)(this.value, {
+    parse: (text) => ({ value: text.replace(/\D/g, "").slice(0, 16) }),
+    format: __vite_ssr_import_0__.formatCard
+  });
+  onInput(input3) {
+    const formatted = (0,__vite_ssr_import_0__.formatCard)(input3.value.replace(/\D/g, "").slice(0, 16));
+    input3.value = formatted;
+    this.raw.set(formatted);
+  }
+  static \u0275fac = function CardNumberControl_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _CardNumberControl)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_14__.\u0275\u0275defineComponent({ type: _CardNumberControl, selectors: [["app-card-number-control"]], inputs: { value: [1, "value"], disabled: [1, "disabled"], errors: [1, "errors"] }, outputs: { value: "valueChange", touch: "touch" }, decls: 1, vars: 3, consts: [["inputmode", "numeric", "autocomplete", "cc-number", 3, "input", "blur", "value", "disabled"]], template: function CardNumberControl_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_14__.\u0275\u0275domElementStart(0, "input", 0);
+      __vite_ssr_import_14__.\u0275\u0275domListener("input", function CardNumberControl_Template_input_input_0_listener($event) {
+        return ctx.onInput($event.target);
+      })("blur", function CardNumberControl_Template_input_blur_0_listener() {
+        return ctx.touch.emit();
+      });
+      __vite_ssr_import_14__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_14__.\u0275\u0275domProperty("value", ctx.raw())("disabled", ctx.disabled());
+      __vite_ssr_import_14__.\u0275\u0275attribute("aria-invalid", ctx.errors().length > 0);
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.\u0275setClassMetadata(CardNumberControl, [{
+    type: __vite_ssr_import_12__.Component,
+    args: [{
+      selector: "app-card-number-control",
+      template: `
+    <input
+      inputmode="numeric"
+      autocomplete="cc-number"
+      [value]="raw()"
+      [disabled]="disabled()"
+      [attr.aria-invalid]="errors().length > 0"
+      (input)="onInput($any($event.target))"
+      (blur)="touch.emit()"
+    />
+  `
+    }]
+  }], null, { value: [{ type: __vite_ssr_import_14__.Input, args: [{ isSignal: true, alias: "value", required: false }] }, { type: __vite_ssr_import_14__.Output, args: ["valueChange"] }], disabled: [{ type: __vite_ssr_import_14__.Input, args: [{ isSignal: true, alias: "disabled", required: false }] }], errors: [{ type: __vite_ssr_import_14__.Input, args: [{ isSignal: true, alias: "errors", required: false }] }], touch: [{ type: __vite_ssr_import_14__.Output, args: ["touch"] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.\u0275setClassDebugInfo(CardNumberControl, { className: "CardNumberControl", filePath: "projects/forms/src/app/15-signal-forms/card-number-control.ts", lineNumber: 25 });
+})();
+
+// projects/forms/src/app/15-signal-forms/field-errors.ts
+
+
+var _forTrack0 = ($index, $item) => $item.kind;
+function FieldErrors_Conditional_0_For_1_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_16__.\u0275\u0275domElementStart(0, "small", 0);
+    __vite_ssr_import_16__.\u0275\u0275text(1);
+    __vite_ssr_import_16__.\u0275\u0275domElementEnd();
+  };
+  if (rf & 2) {
+    const e_r1 = ctx.$implicit;
+    __vite_ssr_import_16__.\u0275\u0275attribute("data-kind", e_r1.kind);
+    __vite_ssr_import_16__.\u0275\u0275advance();
+    __vite_ssr_import_16__.\u0275\u0275textInterpolate(e_r1.message ?? e_r1.kind);
+  }
+}
+function FieldErrors_Conditional_0_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_16__.\u0275\u0275repeaterCreate(0, FieldErrors_Conditional_0_For_1_Template, 2, 2, "small", 0, _forTrack0);
+  };
+  if (rf & 2) {
+    const ctx_r1 = __vite_ssr_import_16__.\u0275\u0275nextContext();
+    __vite_ssr_import_16__.\u0275\u0275repeater(ctx_r1.errors());
+  }
+}
+function FieldErrors_Conditional_1_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_16__.\u0275\u0275domElementStart(0, "small");
+    __vite_ssr_import_16__.\u0275\u0275text(1, "Checking\u2026");
+    __vite_ssr_import_16__.\u0275\u0275domElementEnd();
+  }
+}
+var FieldErrors = class _FieldErrors {
+  errors = __vite_ssr_import_15__.input.required(
+    ...ngDevMode ? [{ debugName: "errors" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  touched = (0,__vite_ssr_import_15__.input)(
+    false,
+    ...ngDevMode ? [{ debugName: "touched" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  pending = (0,__vite_ssr_import_15__.input)(
+    false,
+    ...ngDevMode ? [{ debugName: "pending" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function FieldErrors_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _FieldErrors)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_16__.\u0275\u0275defineComponent({ type: _FieldErrors, selectors: [["app-field-errors"]], inputs: { errors: [1, "errors"], touched: [1, "touched"], pending: [1, "pending"] }, decls: 2, vars: 2, consts: [[1, "error"]], template: function FieldErrors_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_16__.\u0275\u0275conditionalCreate(0, FieldErrors_Conditional_0_Template, 2, 0);
+      __vite_ssr_import_16__.\u0275\u0275conditionalCreate(1, FieldErrors_Conditional_1_Template, 2, 0, "small");
+    };
+    if (rf & 2) {
+      __vite_ssr_import_16__.\u0275\u0275conditional(ctx.touched() ? 0 : -1);
+      __vite_ssr_import_16__.\u0275\u0275advance();
+      __vite_ssr_import_16__.\u0275\u0275conditional(ctx.pending() ? 1 : -1);
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_16__.\u0275setClassMetadata(FieldErrors, [{
+    type: __vite_ssr_import_15__.Component,
+    args: [{
+      selector: "app-field-errors",
+      template: `
+    @if (touched()) {
+      @for (e of errors(); track e.kind) {
+        <small class="error" [attr.data-kind]="e.kind">{{ e.message ?? e.kind }}</small>
+      }
+    }
+    @if (pending()) { <small>Checking\u2026</small> }
+  `
+    }]
+  }], null, { errors: [{ type: __vite_ssr_import_16__.Input, args: [{ isSignal: true, alias: "errors", required: true }] }], touched: [{ type: __vite_ssr_import_16__.Input, args: [{ isSignal: true, alias: "touched", required: false }] }], pending: [{ type: __vite_ssr_import_16__.Input, args: [{ isSignal: true, alias: "pending", required: false }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_16__.\u0275setClassDebugInfo(FieldErrors, { className: "FieldErrors", filePath: "projects/forms/src/app/15-signal-forms/field-errors.ts", lineNumber: 16 });
+})();
+
+// projects/forms/src/app/15-signal-forms/signal-checkout.ts
+
+function SignalCheckout_For_41_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r1 = __vite_ssr_import_17__.\u0275\u0275getCurrentView();
+    __vite_ssr_import_17__.\u0275\u0275elementStart(0, "input", 1);
+    __vite_ssr_import_17__.\u0275\u0275controlCreate();
+    __vite_ssr_import_17__.\u0275\u0275elementEnd();
+    __vite_ssr_import_17__.\u0275\u0275element(1, "app-field-errors", 7);
+    __vite_ssr_import_17__.\u0275\u0275elementStart(2, "button", 9);
+    __vite_ssr_import_17__.\u0275\u0275listener("click", function SignalCheckout_For_41_Template_button_click_2_listener() {
+      const \u0275$index_69_r2 = __vite_ssr_import_17__.\u0275\u0275restoreView(_r1).$index;
+      const ctx_r2 = __vite_ssr_import_17__.\u0275\u0275nextContext();
+      return __vite_ssr_import_17__.\u0275\u0275resetView(ctx_r2.removePromo(\u0275$index_69_r2));
+    });
+    __vite_ssr_import_17__.\u0275\u0275text(3, "Remove");
+    __vite_ssr_import_17__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const code_r4 = ctx.$implicit;
+    const \u0275$index_69_r2 = ctx.$index;
+    __vite_ssr_import_17__.\u0275\u0275property("formField", code_r4);
+    __vite_ssr_import_17__.\u0275\u0275attribute("aria-label", "Promo code " + (\u0275$index_69_r2 + 1));
+    __vite_ssr_import_17__.\u0275\u0275control();
+    __vite_ssr_import_17__.\u0275\u0275advance();
+    __vite_ssr_import_17__.\u0275\u0275property("errors", code_r4().errors())("touched", code_r4().touched());
+  }
+}
+var SignalCheckout = class _SignalCheckout {
+  api = (0,__vite_ssr_import_10__.inject)((0,__vite_ssr_import_1__.CheckoutApi));
+  /** The single source of truth: a plain signal of plain data. */
+  model = (0,__vite_ssr_import_10__.signal)(
+    emptySignalCheckout(),
+    ...ngDevMode ? [{ debugName: "model" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  message = (0,__vite_ssr_import_10__.signal)(
+    "",
+    ...ngDevMode ? [{ debugName: "message" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  f = (0,__vite_ssr_import_11__.form)(this.model, createCheckoutSchema((0,__vite_ssr_import_10__.inject)((0,__vite_ssr_import_1__.PostalCodeLookup))), {
+    submission: {
+      // 'none': pending async validators BLOCK submit too (the default lets pending through).
+      ignoreValidators: "none",
+      onInvalid: () => this.message.set("Please fix the errors above."),
+      action: () => this.send()
+    }
+  });
+  last4 = (0,__vite_ssr_import_10__.computed)(
+    () => this.f.payment.cardNumber().value().slice(-4) || "\u2014",
+    ...ngDevMode ? [{ debugName: "last4" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  addPromo() {
+    this.model.update((m) => (0,__vite_ssr_import_2__.__spreadProps)((0,__vite_ssr_import_2__.__spreadValues)({}, m), { promoCodes: [...m.promoCodes, ""] }));
+  }
+  removePromo(i) {
+    this.model.update((m) => (0,__vite_ssr_import_2__.__spreadProps)((0,__vite_ssr_import_2__.__spreadValues)({}, m), { promoCodes: m.promoCodes.filter((_, j) => j !== i) }));
+  }
+  /** The submit action. It returns server errors; the library attaches them to the right field. */
+  async send() {
+    const { shippingAddress, payment } = this.model();
+    const result = await this.api.placeOrder({ shippingAddress, payment });
+    if (result.ok) {
+      this.message.set(`Order #${result.order.id} placed`);
+      this.f().reset(emptySignalCheckout());
+      return void 0;
+    };
+    if (result.status === 402) {
+      this.message.set("Payment failed.");
+      return { fieldTree: this.f.payment.cardNumber, kind: "declined", message: "Card declined by the bank." };
+    };
+    this.message.set(result.message);
+    return void 0;
+  }
+  static \u0275fac = function SignalCheckout_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _SignalCheckout)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_17__.\u0275\u0275defineComponent({ type: _SignalCheckout, selectors: [["app-signal-checkout"]], decls: 50, vars: 23, consts: [[3, "formRoot"], [3, "formField"], ["data-testid", "fullName-error", 3, "errors", "touched"], ["data-testid", "postal", 3, "formField"], ["data-testid", "postal-error", 3, "errors", "touched", "pending"], ["data-testid", "card-error", 3, "errors", "touched"], ["data-testid", "expiry", 3, "formField"], [3, "errors", "touched"], ["data-testid", "cvc", 3, "formField"], ["type", "button", 3, "click"], ["type", "submit", 3, "disabled"], ["data-testid", "status"]], template: function SignalCheckout_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_17__.\u0275\u0275elementStart(0, "h2");
+      __vite_ssr_import_17__.\u0275\u0275text(1, "Signal Forms checkout");
+      __vite_ssr_import_17__.\u0275\u0275elementEnd();
+      __vite_ssr_import_17__.\u0275\u0275elementStart(2, "form", 0)(3, "fieldset")(4, "legend");
+      __vite_ssr_import_17__.\u0275\u0275text(5, "Shipping address");
+      __vite_ssr_import_17__.\u0275\u0275elementEnd();
+      __vite_ssr_import_17__.\u0275\u0275elementStart(6, "label");
+      __vite_ssr_import_17__.\u0275\u0275text(7, "Full name ");
+      __vite_ssr_import_17__.\u0275\u0275elementStart(8, "input", 1);
+      __vite_ssr_import_17__.\u0275\u0275controlCreate();
+      __vite_ssr_import_17__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_17__.\u0275\u0275element(9, "app-field-errors", 2);
+      __vite_ssr_import_17__.\u0275\u0275elementStart(10, "label");
+      __vite_ssr_import_17__.\u0275\u0275text(11, "Address line 1 ");
+      __vite_ssr_import_17__.\u0275\u0275elementStart(12, "input", 1);
+      __vite_ssr_import_17__.\u0275\u0275controlCreate();
+      __vite_ssr_import_17__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_17__.\u0275\u0275elementStart(13, "label");
+      __vite_ssr_import_17__.\u0275\u0275text(14, "City ");
+      __vite_ssr_import_17__.\u0275\u0275elementStart(15, "input", 1);
+      __vite_ssr_import_17__.\u0275\u0275controlCreate();
+      __vite_ssr_import_17__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_17__.\u0275\u0275elementStart(16, "label");
+      __vite_ssr_import_17__.\u0275\u0275text(17, " Postal code ");
+      __vite_ssr_import_17__.\u0275\u0275elementStart(18, "input", 3);
+      __vite_ssr_import_17__.\u0275\u0275controlCreate();
+      __vite_ssr_import_17__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_17__.\u0275\u0275element(19, "app-field-errors", 4);
+      __vite_ssr_import_17__.\u0275\u0275elementStart(20, "label");
+      __vite_ssr_import_17__.\u0275\u0275text(21, "Country ");
+      __vite_ssr_import_17__.\u0275\u0275elementStart(22, "input", 1);
+      __vite_ssr_import_17__.\u0275\u0275controlCreate();
+      __vite_ssr_import_17__.\u0275\u0275elementEnd()()();
+      __vite_ssr_import_17__.\u0275\u0275elementStart(23, "fieldset")(24, "legend");
+      __vite_ssr_import_17__.\u0275\u0275text(25, "Payment");
+      __vite_ssr_import_17__.\u0275\u0275elementEnd();
+      __vite_ssr_import_17__.\u0275\u0275elementStart(26, "label");
+      __vite_ssr_import_17__.\u0275\u0275text(27, "Card number ");
+      __vite_ssr_import_17__.\u0275\u0275elementStart(28, "app-card-number-control", 1);
+      __vite_ssr_import_17__.\u0275\u0275controlCreate();
+      __vite_ssr_import_17__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_17__.\u0275\u0275element(29, "app-field-errors", 5);
+      __vite_ssr_import_17__.\u0275\u0275elementStart(30, "label");
+      __vite_ssr_import_17__.\u0275\u0275text(31, "Expiry (MM/YY) ");
+      __vite_ssr_import_17__.\u0275\u0275elementStart(32, "input", 6);
+      __vite_ssr_import_17__.\u0275\u0275controlCreate();
+      __vite_ssr_import_17__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_17__.\u0275\u0275element(33, "app-field-errors", 7);
+      __vite_ssr_import_17__.\u0275\u0275elementStart(34, "label");
+      __vite_ssr_import_17__.\u0275\u0275text(35, "CVC ");
+      __vite_ssr_import_17__.\u0275\u0275elementStart(36, "input", 8);
+      __vite_ssr_import_17__.\u0275\u0275controlCreate();
+      __vite_ssr_import_17__.\u0275\u0275elementEnd()()();
+      __vite_ssr_import_17__.\u0275\u0275elementStart(37, "fieldset")(38, "legend");
+      __vite_ssr_import_17__.\u0275\u0275text(39, "Promo codes");
+      __vite_ssr_import_17__.\u0275\u0275elementEnd();
+      __vite_ssr_import_17__.\u0275\u0275repeaterCreate(40, SignalCheckout_For_41_Template, 4, 4, null, null, __vite_ssr_import_17__.\u0275\u0275repeaterTrackByIndex);
+      __vite_ssr_import_17__.\u0275\u0275elementStart(42, "button", 9);
+      __vite_ssr_import_17__.\u0275\u0275listener("click", function SignalCheckout_Template_button_click_42_listener() {
+        return ctx.addPromo();
+      });
+      __vite_ssr_import_17__.\u0275\u0275text(43, "Add promo code");
+      __vite_ssr_import_17__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_17__.\u0275\u0275elementStart(44, "p");
+      __vite_ssr_import_17__.\u0275\u0275text(45);
+      __vite_ssr_import_17__.\u0275\u0275elementEnd();
+      __vite_ssr_import_17__.\u0275\u0275elementStart(46, "button", 10);
+      __vite_ssr_import_17__.\u0275\u0275text(47, "Place order");
+      __vite_ssr_import_17__.\u0275\u0275elementEnd();
+      __vite_ssr_import_17__.\u0275\u0275elementStart(48, "p", 11);
+      __vite_ssr_import_17__.\u0275\u0275text(49);
+      __vite_ssr_import_17__.\u0275\u0275elementEnd()();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_17__.\u0275\u0275advance(2);
+      __vite_ssr_import_17__.\u0275\u0275property("formRoot", ctx.f);
+      __vite_ssr_import_17__.\u0275\u0275advance(6);
+      __vite_ssr_import_17__.\u0275\u0275property("formField", ctx.f.shippingAddress.fullName);
+      __vite_ssr_import_17__.\u0275\u0275control();
+      __vite_ssr_import_17__.\u0275\u0275advance();
+      __vite_ssr_import_17__.\u0275\u0275property("errors", ctx.f.shippingAddress.fullName().errors())("touched", ctx.f.shippingAddress.fullName().touched());
+      __vite_ssr_import_17__.\u0275\u0275advance(3);
+      __vite_ssr_import_17__.\u0275\u0275property("formField", ctx.f.shippingAddress.line1);
+      __vite_ssr_import_17__.\u0275\u0275control();
+      __vite_ssr_import_17__.\u0275\u0275advance(3);
+      __vite_ssr_import_17__.\u0275\u0275property("formField", ctx.f.shippingAddress.city);
+      __vite_ssr_import_17__.\u0275\u0275control();
+      __vite_ssr_import_17__.\u0275\u0275advance(3);
+      __vite_ssr_import_17__.\u0275\u0275property("formField", ctx.f.shippingAddress.postalCode);
+      __vite_ssr_import_17__.\u0275\u0275control();
+      __vite_ssr_import_17__.\u0275\u0275advance();
+      __vite_ssr_import_17__.\u0275\u0275property("errors", ctx.f.shippingAddress.postalCode().errors())("touched", ctx.f.shippingAddress.postalCode().touched())("pending", ctx.f.shippingAddress.postalCode().pending());
+      __vite_ssr_import_17__.\u0275\u0275advance(3);
+      __vite_ssr_import_17__.\u0275\u0275property("formField", ctx.f.shippingAddress.country);
+      __vite_ssr_import_17__.\u0275\u0275control();
+      __vite_ssr_import_17__.\u0275\u0275advance(6);
+      __vite_ssr_import_17__.\u0275\u0275property("formField", ctx.f.payment.cardNumber);
+      __vite_ssr_import_17__.\u0275\u0275control();
+      __vite_ssr_import_17__.\u0275\u0275advance();
+      __vite_ssr_import_17__.\u0275\u0275property("errors", ctx.f.payment.cardNumber().errors())("touched", ctx.f.payment.cardNumber().touched());
+      __vite_ssr_import_17__.\u0275\u0275advance(3);
+      __vite_ssr_import_17__.\u0275\u0275property("formField", ctx.f.payment.expiry);
+      __vite_ssr_import_17__.\u0275\u0275control();
+      __vite_ssr_import_17__.\u0275\u0275advance();
+      __vite_ssr_import_17__.\u0275\u0275property("errors", ctx.f.payment.expiry().errors())("touched", ctx.f.payment.expiry().touched());
+      __vite_ssr_import_17__.\u0275\u0275advance(3);
+      __vite_ssr_import_17__.\u0275\u0275property("formField", ctx.f.payment.cvc);
+      __vite_ssr_import_17__.\u0275\u0275control();
+      __vite_ssr_import_17__.\u0275\u0275advance(4);
+      __vite_ssr_import_17__.\u0275\u0275repeater(ctx.f.promoCodes);
+      __vite_ssr_import_17__.\u0275\u0275advance(5);
+      __vite_ssr_import_17__.\u0275\u0275textInterpolate3("Card ending: ", ctx.last4(), " \xB7 valid: ", ctx.f().valid(), " \xB7 pending: ", ctx.f().pending());
+      __vite_ssr_import_17__.\u0275\u0275advance();
+      __vite_ssr_import_17__.\u0275\u0275property("disabled", ctx.f().submitting());
+      __vite_ssr_import_17__.\u0275\u0275advance(3);
+      __vite_ssr_import_17__.\u0275\u0275textInterpolate(ctx.message());
+    }
+  }, dependencies: [__vite_ssr_import_11__.FormField, __vite_ssr_import_11__.FormRoot, CardNumberControl, FieldErrors], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_17__.\u0275setClassMetadata(SignalCheckout, [{
+    type: __vite_ssr_import_10__.Component,
+    args: [{
+      selector: "app-signal-checkout",
+      imports: [__vite_ssr_import_11__.FormField, __vite_ssr_import_11__.FormRoot, CardNumberControl, FieldErrors],
+      template: `
+    <h2>Signal Forms checkout</h2>
+    <form [formRoot]="f">
+      <fieldset>
+        <legend>Shipping address</legend>
+        <label>Full name <input [formField]="f.shippingAddress.fullName" /></label>
+        <app-field-errors
+          data-testid="fullName-error"
+          [errors]="f.shippingAddress.fullName().errors()"
+          [touched]="f.shippingAddress.fullName().touched()"
+        />
+        <label>Address line 1 <input [formField]="f.shippingAddress.line1" /></label>
+        <label>City <input [formField]="f.shippingAddress.city" /></label>
+        <label>
+          Postal code
+          <input [formField]="f.shippingAddress.postalCode" data-testid="postal" />
+        </label>
+        <app-field-errors
+          data-testid="postal-error"
+          [errors]="f.shippingAddress.postalCode().errors()"
+          [touched]="f.shippingAddress.postalCode().touched()"
+          [pending]="f.shippingAddress.postalCode().pending()"
+        />
+        <label>Country <input [formField]="f.shippingAddress.country" /></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Payment</legend>
+        <label>Card number <app-card-number-control [formField]="f.payment.cardNumber" /></label>
+        <app-field-errors
+          data-testid="card-error"
+          [errors]="f.payment.cardNumber().errors()"
+          [touched]="f.payment.cardNumber().touched()"
+        />
+        <label>Expiry (MM/YY) <input [formField]="f.payment.expiry" data-testid="expiry" /></label>
+        <app-field-errors
+          [errors]="f.payment.expiry().errors()"
+          [touched]="f.payment.expiry().touched()"
+        />
+        <label>CVC <input [formField]="f.payment.cvc" data-testid="cvc" /></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Promo codes</legend>
+        @for (code of f.promoCodes; track $index; let i = $index) {
+          <input [formField]="code" [attr.aria-label]="'Promo code ' + (i + 1)" />
+          <app-field-errors [errors]="code().errors()" [touched]="code().touched()" />
+          <button type="button" (click)="removePromo(i)">Remove</button>
+        }
+        <button type="button" (click)="addPromo()">Add promo code</button>
+      </fieldset>
+
+      <p>Card ending: {{ last4() }} \xB7 valid: {{ f().valid() }} \xB7 pending: {{ f().pending() }}</p>
+      <button type="submit" [disabled]="f().submitting()">Place order</button>
+      <p data-testid="status">{{ message() }}</p>
+    </form>
+  `
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_17__.\u0275setClassDebugInfo(SignalCheckout, { className: "SignalCheckout", filePath: "projects/forms/src/app/15-signal-forms/signal-checkout.ts", lineNumber: 69 });
+})();
+
+
+//# debugId=4b4740b8-5446-5f2e-9c0b-b1c7de6c87ec
+//# sourceMappingURL=chunk-HAIAKZRX.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUhBSUFLWlJYLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiXSxbXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiIsIjEzIl0se30sIi9jaHVuay1RRVBKUkpMRy5qcyIsIi9jaHVuay00TE5CMldFRi5qcyIsIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvZm9ybXMvZmVzbTIwMjIvc2lnbmFscy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2Zvcm1zL2Zlc20yMDIyL2Zvcm1zLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvZm9ybXMvZmVzbTIwMjIvc2lnbmFscy1jb21wYXQubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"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","names":["required","input","Component","signal","FormField"],"ignoreList":[],"sources":["projects/forms/src/app/15-signal-forms/checkout-schema.ts","projects/forms/src/app/15-signal-forms/compat-checkout.ts","projects/forms/src/app/15-signal-forms/signal-checkout.ts","projects/forms/src/app/15-signal-forms/card-number-control.ts","projects/forms/src/app/15-signal-forms/field-errors.ts"],"sourcesContent":["import { resource } from '@angular/core';\nimport {\n  applyEach,\n  disabled,\n  maxLength,\n  minLength,\n  pattern,\n  required,\n  schema,\n  validate,\n  validateAsync,\n} from '@angular/forms/signals';\nimport { PostalCodeLookup } from '../shared/checkout-api';\nimport { CheckoutRequest, RULES, isExpired } from '../shared/checkout.model';\n\n/** The Signal Forms model is plain data (a signal holding an object). No FormControl anywhere. */\nexport interface SignalCheckoutModel extends CheckoutRequest {\n  promoCodes: string[]; // client-only demo, not sent to the API\n}\n\nexport function emptySignalCheckout(): SignalCheckoutModel {\n  return {\n    shippingAddress: { fullName: '', line1: '', city: '', postalCode: '', country: 'India' },\n    payment: { cardNumber: '', expiry: '', cvc: '' },\n    promoCodes: [],\n  };\n}\n\n/**\n * ALL the rules in one place, separate from the template and from the data.\n * Same rules as doc 14's reactive form, so the two can be compared line by line.\n * The lookup service is passed in because the schema function itself must not use `inject()`.\n */\nexport function createCheckoutSchema(lookup: PostalCodeLookup) {\n  return schema<SignalCheckoutModel>((p) => {\n    const a = p.shippingAddress;\n    required(a.fullName, { message: 'Full name is required.' });\n    minLength(a.fullName, RULES.fullName.min, { message: 'At least 2 characters.' });\n    maxLength(a.fullName, RULES.fullName.max);\n    required(a.line1);\n    minLength(a.line1, RULES.line1.min);\n    required(a.city);\n    minLength(a.city, RULES.city.min);\n    required(a.country);\n\n    required(a.postalCode);\n    pattern(a.postalCode, RULES.postalCode, { message: '3 to 10 letters, digits, spaces or dashes.' });\n\n    // Cross-field rule: it lives on postalCode but READS country through valueOf().\n    // Re-runs automatically when either changes (no manual updateValueAndValidity()).\n    validate(a.postalCode, ({ value, valueOf }) => {\n      const country = valueOf(a.country).trim().toLowerCase();\n      if (!value() || country !== 'india') return undefined;\n      return RULES.indianPin.test(value())\n        ? undefined\n        : { kind: 'indianPin', message: 'Indian PIN codes have 6 digits.' };\n    });\n\n    // Async rule via a resource: only runs when params() is defined (format already OK).\n    validateAsync(a.postalCode, {\n      params: ({ value }) => (RULES.postalCode.test(value()) ? value() : undefined),\n      factory: (params) =>\n        resource({ params, loader: ({ params: code }) => lookup.isDeliverable(code) }),\n      onSuccess: (ok) =>\n        ok ? undefined : { kind: 'notDeliverable', message: \"We don't deliver there yet.\" },\n      onError: () => ({ kind: 'lookupFailed', message: 'Could not check the postal code.' }),\n    });\n\n    const pay = p.payment;\n    required(pay.cardNumber);\n    pattern(pay.cardNumber, RULES.cardNumber, { message: 'Card number must be 16 digits.' });\n    required(pay.expiry);\n    pattern(pay.expiry, RULES.expiry, { message: 'Use MM/YY.' });\n    validate(pay.expiry, ({ value }) =>\n      isExpired(value()) ? { kind: 'expired', message: 'This card has expired.' } : undefined,\n    );\n    pattern(pay.cvc, RULES.cvc);\n    required(pay.cvc);\n\n    // CVC is disabled until the card number looks complete. Disabled fields are excluded from\n    // validity but (unlike getRawValue's problem in Reactive Forms) the value stays in the model.\n    disabled(pay.cvc, { when: ({ valueOf }) => !RULES.cardNumber.test(valueOf(pay.cardNumber)) });\n\n    // Dynamic array: one rule applied to every element, however many there are.\n    applyEach(p.promoCodes, (code) => {\n      pattern(code, /^[A-Z0-9]{4,12}$/, { message: '4-12 capital letters or digits.' });\n    });\n  });\n}\n","import { Component, signal } from '@angular/core';\nimport { FormControl, Validators } from '@angular/forms';\nimport { FormField, required } from '@angular/forms/signals';\nimport { compatForm, extractValue } from '@angular/forms/signals/compat';\n\n/**\n * Migration bridge: a Signal Form that CONTAINS an existing Reactive FormControl.\n * New fields are signal-form fields; the old control (with its own validators) keeps working\n * and its validity feeds the signal form's validity.\n */\nexport const legacyCard = () => new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.pattern(/^\\d{16}$/)] });\n\n@Component({\n  selector: 'app-compat-checkout',\n  imports: [FormField],\n  template: `\n    <h2>Compat: Reactive control inside a Signal Form</h2>\n    <label>Full name (signal field) <input [formField]=\"f.fullName\" /></label>\n    <label>Card (legacy FormControl) <input [formField]=\"f.card\" data-testid=\"compat-card\" /></label>\n    <p data-testid=\"compat-state\">valid: {{ f().valid() }} · value: {{ json() }}</p>\n  `,\n})\nexport class CompatCheckout {\n  readonly model = signal({ fullName: '', card: legacyCard() });\n  readonly f = compatForm(this.model, (p) => {\n    required(p.fullName);\n  });\n  protected json() {\n    return JSON.stringify(extractValue(this.f));\n  }\n}\n","import { Component, computed, inject, signal } from '@angular/core';\nimport { FormField, FormRoot, TreeValidationResult, form } from '@angular/forms/signals';\nimport { CheckoutApi, PostalCodeLookup } from '../shared/checkout-api';\nimport { CardNumberControl } from './card-number-control';\nimport { createCheckoutSchema, emptySignalCheckout } from './checkout-schema';\nimport { FieldErrors } from './field-errors';\n\n@Component({\n  selector: 'app-signal-checkout',\n  imports: [FormField, FormRoot, CardNumberControl, FieldErrors],\n  template: `\n    <h2>Signal Forms checkout</h2>\n    <form [formRoot]=\"f\">\n      <fieldset>\n        <legend>Shipping address</legend>\n        <label>Full name <input [formField]=\"f.shippingAddress.fullName\" /></label>\n        <app-field-errors\n          data-testid=\"fullName-error\"\n          [errors]=\"f.shippingAddress.fullName().errors()\"\n          [touched]=\"f.shippingAddress.fullName().touched()\"\n        />\n        <label>Address line 1 <input [formField]=\"f.shippingAddress.line1\" /></label>\n        <label>City <input [formField]=\"f.shippingAddress.city\" /></label>\n        <label>\n          Postal code\n          <input [formField]=\"f.shippingAddress.postalCode\" data-testid=\"postal\" />\n        </label>\n        <app-field-errors\n          data-testid=\"postal-error\"\n          [errors]=\"f.shippingAddress.postalCode().errors()\"\n          [touched]=\"f.shippingAddress.postalCode().touched()\"\n          [pending]=\"f.shippingAddress.postalCode().pending()\"\n        />\n        <label>Country <input [formField]=\"f.shippingAddress.country\" /></label>\n      </fieldset>\n\n      <fieldset>\n        <legend>Payment</legend>\n        <label>Card number <app-card-number-control [formField]=\"f.payment.cardNumber\" /></label>\n        <app-field-errors\n          data-testid=\"card-error\"\n          [errors]=\"f.payment.cardNumber().errors()\"\n          [touched]=\"f.payment.cardNumber().touched()\"\n        />\n        <label>Expiry (MM/YY) <input [formField]=\"f.payment.expiry\" data-testid=\"expiry\" /></label>\n        <app-field-errors\n          [errors]=\"f.payment.expiry().errors()\"\n          [touched]=\"f.payment.expiry().touched()\"\n        />\n        <label>CVC <input [formField]=\"f.payment.cvc\" data-testid=\"cvc\" /></label>\n      </fieldset>\n\n      <fieldset>\n        <legend>Promo codes</legend>\n        @for (code of f.promoCodes; track $index; let i = $index) {\n          <input [formField]=\"code\" [attr.aria-label]=\"'Promo code ' + (i + 1)\" />\n          <app-field-errors [errors]=\"code().errors()\" [touched]=\"code().touched()\" />\n          <button type=\"button\" (click)=\"removePromo(i)\">Remove</button>\n        }\n        <button type=\"button\" (click)=\"addPromo()\">Add promo code</button>\n      </fieldset>\n\n      <p>Card ending: {{ last4() }} · valid: {{ f().valid() }} · pending: {{ f().pending() }}</p>\n      <button type=\"submit\" [disabled]=\"f().submitting()\">Place order</button>\n      <p data-testid=\"status\">{{ message() }}</p>\n    </form>\n  `,\n})\nexport class SignalCheckout {\n  private readonly api = inject(CheckoutApi);\n\n  /** The single source of truth: a plain signal of plain data. */\n  readonly model = signal(emptySignalCheckout());\n  readonly message = signal('');\n\n  readonly f = form(this.model, createCheckoutSchema(inject(PostalCodeLookup)), {\n    submission: {\n      // 'none': pending async validators BLOCK submit too (the default lets pending through).\n      ignoreValidators: 'none',\n      onInvalid: () => this.message.set('Please fix the errors above.'),\n      action: () => this.send(),\n    },\n  });\n\n  protected readonly last4 = computed(() => this.f.payment.cardNumber().value().slice(-4) || '—');\n\n  addPromo() {\n    this.model.update((m) => ({ ...m, promoCodes: [...m.promoCodes, ''] }));\n  }\n  removePromo(i: number) {\n    this.model.update((m) => ({ ...m, promoCodes: m.promoCodes.filter((_, j) => j !== i) }));\n  }\n\n  /** The submit action. It returns server errors; the library attaches them to the right field. */\n  private async send(): Promise<TreeValidationResult> {\n    const { shippingAddress, payment } = this.model();\n    const result = await this.api.placeOrder({ shippingAddress, payment });\n    if (result.ok) {\n      this.message.set(`Order #${result.order.id} placed`);\n      this.f().reset(emptySignalCheckout());\n      return undefined;\n    }\n    if (result.status === 402) {\n      this.message.set('Payment failed.');\n      return { fieldTree: this.f.payment.cardNumber, kind: 'declined', message: 'Card declined by the bank.' };\n    }\n    this.message.set(result.message);\n    return undefined;\n  }\n}\n","import { Component, input, model, output } from '@angular/core';\r\nimport { FormValueControl, ValidationError, transformedValue } from '@angular/forms/signals';\r\nimport { formatCard } from '../14-forms-template-and-reactive/card-number-input';\r\n\r\n/**\r\n * The Signal Forms version of the card-number control from doc 14.\r\n * No ControlValueAccessor, no NG_VALUE_ACCESSOR provider, no forwardRef:\r\n * a component that has a `value` model() and implements FormValueControl is a form control.\r\n * The [formField] directive wires `value`, `disabled`, `errors` and `touch` for us.\r\n */\r\n@Component({\r\n  selector: 'app-card-number-control',\r\n  template: `\r\n    <input\r\n      inputmode=\"numeric\"\r\n      autocomplete=\"cc-number\"\r\n      [value]=\"raw()\"\r\n      [disabled]=\"disabled()\"\r\n      [attr.aria-invalid]=\"errors().length > 0\"\r\n      (input)=\"onInput($any($event.target))\"\r\n      (blur)=\"touch.emit()\"\r\n    />\r\n  `,\r\n})\r\nexport class CardNumberControl implements FormValueControl<string> {\r\n  /** The one required member of the contract: a model() the directive keeps in sync. */\r\n  readonly value = model('');\r\n  /** Optional members: if present, the directive pushes field state into them. */\r\n  readonly disabled = input(false);\r\n  readonly errors = input<readonly ValidationError.WithOptionalFieldTree[]>([]);\r\n  /** Emit on blur so the field becomes `touched`. */\r\n  readonly touch = output<void>();\r\n\r\n  /** Digits go to the model; the user sees groups of four. */\r\n  protected readonly raw = transformedValue(this.value, {\r\n    parse: (text) => ({ value: text.replace(/\\D/g, '').slice(0, 16) }),\r\n    format: formatCard,\r\n  });\r\n\r\n  protected onInput(input: HTMLInputElement) {\r\n    // Re-format what the user typed. `transformedValue` only formats when the MODEL changes from\r\n    // outside, so we write the formatted text back to both the signal and the DOM element.\r\n    const formatted = formatCard(input.value.replace(/\\D/g, '').slice(0, 16));\r\n    input.value = formatted;\r\n    this.raw.set(formatted); // parse() turns it back into digits for the model\r\n  }\r\n}\r\n","import { Component, input } from '@angular/core';\nimport { ValidationError } from '@angular/forms/signals';\n\n/** Shows a field's error messages once it was touched. Receives just the pieces it needs. */\n@Component({\n  selector: 'app-field-errors',\n  template: `\n    @if (touched()) {\n      @for (e of errors(); track e.kind) {\n        <small class=\"error\" [attr.data-kind]=\"e.kind\">{{ e.message ?? e.kind }}</small>\n      }\n    }\n    @if (pending()) { <small>Checking…</small> }\n  `,\n})\nexport class FieldErrors {\n  readonly errors = input.required<readonly ValidationError.WithOptionalFieldTree[]>();\n  readonly touched = input(false);\n  readonly pending = input(false);\n}\n"],"file":"/chunk-HAIAKZRX.js"}

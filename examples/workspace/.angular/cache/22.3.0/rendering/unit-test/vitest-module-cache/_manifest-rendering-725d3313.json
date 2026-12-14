@@ -1,0 +1,48 @@
+{
+  "name": "rendering",
+  "root": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace",
+  "modules": {
+    "client": {
+      "/init-compiler.js": "1576dfef29fac130aedda7df5631b3c018dbf4f8",
+      "/init-testbed.js": "cb4ff1b6e03e64cbdc06e5e397ac412d7d61b001",
+      "/chunk-RSTWSNOR.js": "282a0ed0a20447b562c2120c26797b195662c0c9",
+      "/vitest-mock-patch.js": "a9b8739c70d4042001b9469a6bbfa381ca9b56a2",
+      "/projects/rendering/src/app/20-defer-and-lazy-loading/legacy-and-routing.spec.ts": "8320ddffe2dabb861ab214c493940fea700b16dd",
+      "/chunk-RGOCDDYS.js": "adc576b25074b321d2e68e244ee6e8270cfea312",
+      "/projects/rendering/src/app/app.spec.ts": "14f8b433f183373876e0d3b9811266fe6a572d5f",
+      "/projects/rendering/src/app/21-ssr-and-hydration/ssr.spec.ts": "05861a6aeba8ca3505c248ded3a6409011193214",
+      "/chunk-PERJBGJ4.js": "7ed3ca1e8747b7207f88cf0fb272f4c14d7f3f4d",
+      "/chunk-POWJIAN5.js": "26dfb20adad22a693b1696562782c96c7af4727e",
+      "/chunk-CZ3HFWH4.js": "48199badec6983ecd88b8d9a8795154a358a8283",
+      "/chunk-E4DIHDEF.js": "f87c171c9a38574a9bea0d1ad8274455b227c62f",
+      "/projects/rendering/src/app/20-defer-and-lazy-loading/defer-demo.spec.ts": "0ca34d3855f5ebd33f5521a1c3dcda61b98bfd6e",
+      "/chunk-GIMT3FZF.js": "5986105d2503b388cb6b994e338473963cce5260",
+      "/chunk-DGROTL2S.js": "6cacfe4bdf26f00bd16dedeef4828d944f63f1a9",
+      "/chunk-GGRB6SDU.js": "8e637738d42cfd3cc3bf496783886b72d6e17bfc",
+      "/chunk-F475XKQN.js": "6b9ace020cc98ec4a91f72c943704257affe4451",
+      "/chunk-IDF56Q5S.js": "0f6f544e76df7cf0e9759802a40855d34e4a94c9",
+      "/projects/rendering/src/app/22-performance/performance.spec.ts": "0695a3f6b511aec410d2b8179d5e0a70e8e22ded",
+      "/chunk-NFSALD2X.js": "6d517497fe6902057a89d4abdb6c0d1f690a0fbe",
+      "/chunk-NJ77TAIJ.js": "7864e0ee20fc865cdc073e1f288d52e1ec7daec8",
+      "/chunk-JCHBOGJ3.js": "88baef04a2accbf09f2c9c85045ccc2df91d521f",
+      "/chunk-Y32KJADN.js": "aa12f70f3a83461a66c636892840edbbaab73a6a",
+      "/chunk-MBRBFOA6.js": "0c044b968a9856166477ecf24a8ebb5b4067b0fc"
+    }
+  },
+  "externalized": {
+    "client": {
+      "/node_modules/@angular/compiler/fesm2022/compiler.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/compiler/fesm2022/compiler.mjs",
+      "/node_modules/@angular/localize/fesm2022/init.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/localize/fesm2022/init.mjs",
+      "/node_modules/@angular/core/fesm2022/core.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/core.mjs",
+      "/node_modules/@angular/core/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/testing.mjs",
+      "/node_modules/@angular/platform-browser/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/platform-browser/fesm2022/testing.mjs",
+      "/node_modules/@angular/common/fesm2022/common.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/common.mjs",
+      "/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "/node_modules/@angular/router/fesm2022/router.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/router/fesm2022/router.mjs",
+      "/node_modules/@angular/common/fesm2022/http.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/http.mjs",
+      "/node_modules/@angular/common/fesm2022/http-testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/http-testing.mjs",
+      "/node_modules/rxjs/dist/cjs/index.js": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/rxjs/dist/cjs/index.js",
+      "/node_modules/@angular/cdk/fesm2022/scrolling.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/cdk/fesm2022/scrolling.mjs"
+    }
+  }
+}

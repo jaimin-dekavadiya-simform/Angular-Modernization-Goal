@@ -1,0 +1,199 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-NR4O27JE.js", {"importedNames":["ProductResources","sleep"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-TNHX2WMH.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["provideHttpClient"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http-testing.mjs", {"importedNames":["HttpTestingController","provideHttpClientTesting"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["resource","signal"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+
+
+
+// projects/routing-http/src/app/17-resource/resource.spec.ts
+
+
+
+
+function setup() {
+	__vite_ssr_import_6__.TestBed.configureTestingModule({ providers: [
+		(0,__vite_ssr_import_3__.provideHttpClient)(),
+		(0,__vite_ssr_import_4__.provideHttpClientTesting)(),
+		__vite_ssr_import_0__.ProductResources
+	] });
+	return {
+		r: __vite_ssr_import_6__.TestBed.inject((0,__vite_ssr_import_0__.ProductResources)),
+		mock: __vite_ssr_import_6__.TestBed.inject((0,__vite_ssr_import_4__.HttpTestingController))
+	};
+}
+var TRAIL = {
+	id: 1,
+	name: "Trail Runner",
+	price: 89,
+	stock: 12,
+	rating: 4.5,
+	category: {
+		id: 1,
+		name: "Shoes",
+		slug: "shoes"
+	}
+};
+describe("17 resource / httpResource", () => {
+	afterEach(() => vi.useRealTimers());
+	it("is idle while params/url return undefined (no request is sent)", () => {
+		const { r, mock } = setup();
+		__vite_ssr_import_6__.TestBed.tick();
+		expect(r.product.status()).toBe("idle");
+		mock.expectNone("/api/products/1");
+	});
+	it("loading → resolved, and exposes value/isLoading/hasValue", () => {
+		const { r, mock } = setup();
+		r.selectedId.set(1);
+		__vite_ssr_import_6__.TestBed.tick();
+		expect(r.product.status()).toBe("loading");
+		expect(r.product.isLoading()).toBe(true);
+		expect(r.product.hasValue()).toBe(false);
+		mock.expectOne("/api/products/1").flush(TRAIL);
+		expect(r.product.status()).toBe("resolved");
+		expect(r.product.value()?.name).toBe("Trail Runner");
+		expect(r.product.hasValue()).toBe(true);
+		expect(r.product.statusCode()).toBe(200);
+	});
+	it("error state: value() would throw, so check hasValue()/error() first", () => {
+		const { r, mock } = setup();
+		r.selectedId.set(999);
+		__vite_ssr_import_6__.TestBed.tick();
+		mock.expectOne("/api/products/999").flush({ message: "nope" }, {
+			status: 404,
+			statusText: "Not Found"
+		});
+		expect(r.product.status()).toBe("error");
+		expect(r.product.error()).toBeTruthy();
+		expect(r.product.hasValue()).toBe(false);
+		expect(() => r.product.value()).toThrow();
+	});
+	it("changing the signal re-fetches; reload() keeps the old value while \"reloading\"", () => {
+		const { r, mock } = setup();
+		r.selectedId.set(1);
+		__vite_ssr_import_6__.TestBed.tick();
+		mock.expectOne("/api/products/1").flush(TRAIL);
+		r.product.reload();
+		__vite_ssr_import_6__.TestBed.tick();
+		expect(r.product.status()).toBe("reloading");
+		expect(r.product.value()?.name).toBe("Trail Runner");
+		mock.expectOne("/api/products/1").flush((0,__vite_ssr_import_2__.__spreadProps)((0,__vite_ssr_import_2__.__spreadValues)({}, TRAIL), { price: 79 }));
+		expect(r.product.value()?.price).toBe(79);
+	});
+	it("set() writes a local value and the status becomes \"local\"", () => {
+		const { r, mock } = setup();
+		r.selectedId.set(1);
+		__vite_ssr_import_6__.TestBed.tick();
+		mock.expectOne("/api/products/1").flush(TRAIL);
+		r.product.update((p) => p ? (0,__vite_ssr_import_2__.__spreadProps)((0,__vite_ssr_import_2__.__spreadValues)({}, p), { name: "Renamed" }) : p);
+		expect(r.product.status()).toBe("local");
+		expect(r.product.value()?.name).toBe("Renamed");
+	});
+	it("parse() can reshape or reject the payload", () => {
+		const { r, mock } = setup();
+		r.selectedId.set(1);
+		__vite_ssr_import_6__.TestBed.tick();
+		mock.expectOne("/api/products/1").flush(TRAIL);
+		mock.expectOne("/api/products/1?fields=name").flush({ unexpected: true });
+		expect(r.productName.status()).toBe("error");
+		expect(r.productName.error()?.message).toContain("Bad product payload");
+		expect(r.product.status()).toBe("resolved");
+	});
+	it("rxResource loads through an Observable (`stream`)", () => {
+		const { r, mock } = setup();
+		r.selectedId.set(1);
+		__vite_ssr_import_6__.TestBed.tick();
+		mock.expectOne("/api/products/1/reviews").flush([{
+			id: 1,
+			rating: 5,
+			comment: "Great"
+		}]);
+		__vite_ssr_import_6__.TestBed.tick();
+		expect(r.reviews.value()).toHaveLength(1);
+		expect(r.reviews.status()).toBe("resolved");
+	});
+	it("resourceFromSnapshots: derived resource follows the source snapshot", () => {
+		const { r, mock } = setup();
+		expect(r.productLabel.status()).toBe("idle");
+		r.selectedId.set(1);
+		__vite_ssr_import_6__.TestBed.tick();
+		expect(r.productLabel.status()).toBe("loading");
+		mock.expectOne("/api/products/1").flush(TRAIL);
+		__vite_ssr_import_6__.TestBed.tick();
+		expect(r.productLabel.value()).toBe("Trail Runner (89 €)");
+	});
+	it("debounced(): the products request waits until typing pauses for 300 ms", async () => {
+		vi.useFakeTimers();
+		const { r, mock } = setup();
+		__vite_ssr_import_6__.TestBed.tick();
+		mock.expectOne((q) => q.url === "/api/products").flush({
+			data: [],
+			meta: {
+				page: 1,
+				limit: 20,
+				total: 0
+			}
+		});
+		r.search.set("t");
+		__vite_ssr_import_6__.TestBed.tick();
+		await vi.advanceTimersByTimeAsync(100);
+		r.search.set("tr");
+		__vite_ssr_import_6__.TestBed.tick();
+		await vi.advanceTimersByTimeAsync(299);
+		__vite_ssr_import_6__.TestBed.tick();
+		mock.expectNone((q) => q.url === "/api/products");
+		await vi.advanceTimersByTimeAsync(2);
+		__vite_ssr_import_6__.TestBed.tick();
+		const req = mock.expectOne((q) => q.url === "/api/products");
+		expect(req.request.params.get("search")).toBe("tr");
+		req.flush({
+			data: [],
+			meta: {
+				page: 1,
+				limit: 20,
+				total: 0
+			}
+		});
+	});
+	it("resource(): abortSignal is aborted when params change mid-flight", async () => {
+		vi.useFakeTimers();
+		const aborted = [];
+		const delay = (0,__vite_ssr_import_5__.signal)(100, ...ngDevMode ? [{ debugName: "delay" }] : 
+		/* istanbul ignore next */
+		[]);
+		const res = __vite_ssr_import_6__.TestBed.runInInjectionContext(() => (0,__vite_ssr_import_5__.resource)({
+			params: () => delay(),
+			loader: async ({ params, abortSignal }) => {
+				abortSignal.addEventListener("abort", () => aborted.push(params));
+				return (0,__vite_ssr_import_0__.sleep)(params, abortSignal);
+			}
+		}));
+		__vite_ssr_import_6__.TestBed.tick();
+		expect(res.status()).toBe("loading");
+		delay.set(200);
+		__vite_ssr_import_6__.TestBed.tick();
+		expect(aborted).toEqual([100]);
+		await vi.advanceTimersByTimeAsync(250);
+		expect(res.value()).toBe(200);
+		expect(res.status()).toBe("resolved");
+	});
+	it("a mutation is plain HttpClient + local set, not a resource", () => {
+		const { r, mock } = setup();
+		r.selectedId.set(1);
+		__vite_ssr_import_6__.TestBed.tick();
+		mock.expectOne("/api/products/1").flush(TRAIL);
+		r.rename("Trail Runner 2");
+		const post = mock.expectOne("/api/products/1");
+		expect(post.request.method).toBe("POST");
+		post.flush((0,__vite_ssr_import_2__.__spreadProps)((0,__vite_ssr_import_2__.__spreadValues)({}, TRAIL), { name: "Trail Runner 2" }));
+		expect(r.product.status()).toBe("local");
+		expect(r.product.value()?.name).toBe("Trail Runner 2");
+	});
+});
+//# debugId=bafefb70-cb39-5188-bd33-b7423a186962
+//# sourceMappingURL=spec-app-17-resource-resource.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3JvdXRpbmctaHR0cC9zcmMvYXBwLzE3LXJlc291cmNlL3Jlc291cmNlLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiLCIxMyJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiXSx7fSwiL2NodW5rLU5SNE8yN0pFLmpzIiwiL2NodW5rLVROSFgyV01ILmpzIiwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvaHR0cC5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9odHRwLXRlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["resource.spec.ts"],"sourcesContent":["import { provideHttpClient } from '@angular/common/http';\r\nimport { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';\r\nimport { ResourceStatus, resource, signal } from '@angular/core';\r\nimport { TestBed } from '@angular/core/testing';\r\nimport { ProductResources, sleep } from './product-resources';\r\n\r\nfunction setup() {\r\n  TestBed.configureTestingModule({\r\n    providers: [provideHttpClient(), provideHttpClientTesting(), ProductResources],\r\n  });\r\n  return { r: TestBed.inject(ProductResources), mock: TestBed.inject(HttpTestingController) };\r\n}\r\n\r\nconst TRAIL = { id: 1, name: 'Trail Runner', price: 89, stock: 12, rating: 4.5, category: { id: 1, name: 'Shoes', slug: 'shoes' } };\r\n\r\ndescribe('17 resource / httpResource', () => {\r\n  afterEach(() => vi.useRealTimers());\r\n\r\n  it('is idle while params/url return undefined (no request is sent)', () => {\r\n    const { r, mock } = setup();\r\n    TestBed.tick();\r\n    expect(r.product.status()).toBe('idle');\r\n    mock.expectNone('/api/products/1');\r\n  });\r\n\r\n  it('loading → resolved, and exposes value/isLoading/hasValue', () => {\r\n    const { r, mock } = setup();\r\n    r.selectedId.set(1);\r\n    TestBed.tick();\r\n    expect(r.product.status()).toBe('loading');\r\n    expect(r.product.isLoading()).toBe(true);\r\n    expect(r.product.hasValue()).toBe(false);\r\n\r\n    mock.expectOne('/api/products/1').flush(TRAIL);\r\n    expect(r.product.status()).toBe('resolved');\r\n    expect(r.product.value()?.name).toBe('Trail Runner');\r\n    expect(r.product.hasValue()).toBe(true);\r\n    expect(r.product.statusCode()).toBe(200);\r\n  });\r\n\r\n  it('error state: value() would throw, so check hasValue()/error() first', () => {\r\n    const { r, mock } = setup();\r\n    r.selectedId.set(999);\r\n    TestBed.tick();\r\n    mock.expectOne('/api/products/999').flush({ message: 'nope' }, { status: 404, statusText: 'Not Found' });\r\n    expect(r.product.status()).toBe('error');\r\n    expect(r.product.error()).toBeTruthy();\r\n    expect(r.product.hasValue()).toBe(false);\r\n    expect(() => r.product.value()).toThrow();\r\n  });\r\n\r\n  it('changing the signal re-fetches; reload() keeps the old value while \"reloading\"', () => {\r\n    const { r, mock } = setup();\r\n    r.selectedId.set(1);\r\n    TestBed.tick();\r\n    mock.expectOne('/api/products/1').flush(TRAIL);\r\n\r\n    r.product.reload();\r\n    TestBed.tick();\r\n    expect(r.product.status()).toBe('reloading');\r\n    expect(r.product.value()?.name).toBe('Trail Runner'); // previous value still readable\r\n    mock.expectOne('/api/products/1').flush({ ...TRAIL, price: 79 });\r\n    expect(r.product.value()?.price).toBe(79);\r\n  });\r\n\r\n  it('set() writes a local value and the status becomes \"local\"', () => {\r\n    const { r, mock } = setup();\r\n    r.selectedId.set(1);\r\n    TestBed.tick();\r\n    mock.expectOne('/api/products/1').flush(TRAIL);\r\n    r.product.update((p) => (p ? { ...p, name: 'Renamed' } : p));\r\n    expect(r.product.status()).toBe('local');\r\n    expect(r.product.value()?.name).toBe('Renamed');\r\n  });\r\n\r\n  it('parse() can reshape or reject the payload', () => {\r\n    const { r, mock } = setup();\r\n    r.selectedId.set(1);\r\n    TestBed.tick();\r\n    mock.expectOne('/api/products/1').flush(TRAIL);\r\n    mock.expectOne('/api/products/1?fields=name').flush({ unexpected: true });\r\n    // productName (with parse) rejected the payload; product (no parse) accepted its own\r\n    expect(r.productName.status()).toBe('error');\r\n    expect(r.productName.error()?.message).toContain('Bad product payload');\r\n    expect(r.product.status()).toBe('resolved');\r\n  });\r\n\r\n  it('rxResource loads through an Observable (`stream`)', () => {\r\n    const { r, mock } = setup();\r\n    r.selectedId.set(1);\r\n    TestBed.tick();\r\n    mock.expectOne('/api/products/1/reviews').flush([{ id: 1, rating: 5, comment: 'Great' }]);\r\n    TestBed.tick();\r\n    expect(r.reviews.value()).toHaveLength(1);\r\n    expect(r.reviews.status()).toBe('resolved');\r\n  });\r\n\r\n  it('resourceFromSnapshots: derived resource follows the source snapshot', () => {\r\n    const { r, mock } = setup();\r\n    expect(r.productLabel.status()).toBe('idle');\r\n    r.selectedId.set(1);\r\n    TestBed.tick();\r\n    expect(r.productLabel.status()).toBe('loading');\r\n    mock.expectOne('/api/products/1').flush(TRAIL);\r\n    TestBed.tick();\r\n    expect(r.productLabel.value()).toBe('Trail Runner (89 €)');\r\n  });\r\n\r\n  it('debounced(): the products request waits until typing pauses for 300 ms', async () => {\r\n    vi.useFakeTimers();\r\n    const { r, mock } = setup();\r\n    TestBed.tick();\r\n    mock.expectOne((q) => q.url === '/api/products').flush({ data: [], meta: { page: 1, limit: 20, total: 0 } }); // initial ''\r\n\r\n    r.search.set('t');\r\n    TestBed.tick();\r\n    await vi.advanceTimersByTimeAsync(100);\r\n    r.search.set('tr');\r\n    TestBed.tick();\r\n    await vi.advanceTimersByTimeAsync(299);\r\n    TestBed.tick();\r\n    mock.expectNone((q) => q.url === '/api/products');\r\n\r\n    await vi.advanceTimersByTimeAsync(2);\r\n    TestBed.tick();\r\n    const req = mock.expectOne((q) => q.url === '/api/products');\r\n    expect(req.request.params.get('search')).toBe('tr'); // only the LAST term was sent\r\n    req.flush({ data: [], meta: { page: 1, limit: 20, total: 0 } });\r\n  });\r\n\r\n  it('resource(): abortSignal is aborted when params change mid-flight', async () => {\r\n    vi.useFakeTimers();\r\n    const aborted: number[] = [];\r\n    const delay = signal(100);\r\n    const res = TestBed.runInInjectionContext(() =>\r\n      resource({\r\n        params: () => delay(),\r\n        loader: async ({ params, abortSignal }) => {\r\n          abortSignal.addEventListener('abort', () => aborted.push(params));\r\n          return sleep(params, abortSignal);\r\n        },\r\n      }),\r\n    );\r\n    TestBed.tick();\r\n    expect(res.status()).toBe('loading');\r\n    delay.set(200); // new params while the first load is still running\r\n    TestBed.tick();\r\n    expect(aborted).toEqual([100]);\r\n    await vi.advanceTimersByTimeAsync(250);\r\n    expect(res.value()).toBe(200);\r\n    expect(res.status()).toBe('resolved' satisfies ResourceStatus);\r\n  });\r\n\r\n  it('a mutation is plain HttpClient + local set, not a resource', () => {\r\n    const { r, mock } = setup();\r\n    r.selectedId.set(1);\r\n    TestBed.tick();\r\n    mock.expectOne('/api/products/1').flush(TRAIL);\r\n    r.rename('Trail Runner 2');\r\n    const post = mock.expectOne('/api/products/1');\r\n    expect(post.request.method).toBe('POST');\r\n    post.flush({ ...TRAIL, name: 'Trail Runner 2' });\r\n    expect(r.product.status()).toBe('local');\r\n    expect(r.product.value()?.name).toBe('Trail Runner 2');\r\n  });\r\n});\r\n"],"file":"/projects/routing-http/src/app/17-resource/resource.spec.ts"}

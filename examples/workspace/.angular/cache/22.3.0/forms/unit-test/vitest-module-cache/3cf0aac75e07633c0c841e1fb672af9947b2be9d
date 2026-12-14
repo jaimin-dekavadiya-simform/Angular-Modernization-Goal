@@ -1,0 +1,108 @@
+__vite_ssr_exportName__("API_URL", () => { try { return API_URL } catch {} });
+__vite_ssr_exportName__("CheckoutApi", () => { try { return CheckoutApi } catch {} });
+__vite_ssr_exportName__("PostalCodeLookup", () => { try { return PostalCodeLookup } catch {} });
+__vite_ssr_exportName__("RULES", () => { try { return RULES } catch {} });
+__vite_ssr_exportName__("emptyCheckout", () => { try { return emptyCheckout } catch {} });
+__vite_ssr_exportName__("demoCheckout", () => { try { return demoCheckout } catch {} });
+__vite_ssr_exportName__("isExpired", () => { try { return isExpired } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["HttpClient","HttpErrorResponse"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","inject"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["firstValueFrom"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// projects/forms/src/app/shared/checkout-api.ts
+
+
+
+
+var API_URL = "http://localhost:3000/api";
+var CheckoutApi = class _CheckoutApi {
+  http = (0,__vite_ssr_import_1__.inject)((0,__vite_ssr_import_0__.HttpClient));
+  async placeOrder(body) {
+    try {
+      const order = await (0,__vite_ssr_import_2__.firstValueFrom)(this.http.post(`${API_URL}/orders`, body));
+      return { ok: true, order };
+    } catch (e) {
+      if (e instanceof __vite_ssr_import_0__.HttpErrorResponse) {
+        const msg = e.error?.message;
+        return {
+          ok: false,
+          status: e.status,
+          message: Array.isArray(msg) ? msg.join(", ") : msg ?? e.message
+        };
+      };
+      throw e;
+    }
+  }
+  static \u0275fac = function CheckoutApi_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _CheckoutApi)();
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_3__.\u0275\u0275defineInjectable({ token: _CheckoutApi, factory: _CheckoutApi.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassMetadata(CheckoutApi, [{
+    type: __vite_ssr_import_1__.Injectable,
+    args: [{ providedIn: "root" }]
+  }], null, null);
+})();
+var PostalCodeLookup = class _PostalCodeLookup {
+  delayMs = 300;
+  isDeliverable(postalCode) {
+    return new Promise((resolve) => setTimeout(() => resolve(!postalCode.startsWith("000")), this.delayMs));
+  }
+  static \u0275fac = function PostalCodeLookup_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _PostalCodeLookup)();
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_3__.\u0275\u0275defineInjectable({ token: _PostalCodeLookup, factory: _PostalCodeLookup.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassMetadata(PostalCodeLookup, [{
+    type: __vite_ssr_import_1__.Injectable,
+    args: [{ providedIn: "root" }]
+  }], null, null);
+})();
+
+// projects/forms/src/app/shared/checkout.model.ts
+var RULES = {
+  fullName: { min: 2, max: 80 },
+  line1: { min: 3, max: 120 },
+  city: { min: 2, max: 60 },
+  country: { min: 2, max: 60 },
+  postalCode: /^[A-Za-z0-9 -]{3,10}$/,
+  cardNumber: /^\d{16}$/,
+  expiry: /^(0[1-9]|1[0-2])\/\d{2}$/,
+  cvc: /^\d{3,4}$/,
+  /** Client-only rule used for the cross-field demo: Indian PIN codes are 6 digits. */
+  indianPin: /^\d{6}$/
+};
+function emptyCheckout() {
+  return {
+    shippingAddress: { fullName: "", line1: "", city: "", postalCode: "", country: "India" },
+    payment: { cardNumber: "", expiry: "", cvc: "" }
+  };
+}
+function demoCheckout(cardNumber = "4242424242424242") {
+  return {
+    shippingAddress: {
+      fullName: "Demo User",
+      line1: "1 Main St",
+      city: "Pune",
+      postalCode: "411001",
+      country: "India"
+    },
+    payment: { cardNumber, expiry: "12/30", cvc: "123" }
+  };
+}
+function isExpired(expiry, now = /* @__PURE__ */ new Date()) {
+  const m = RULES.expiry.exec(expiry);
+  if (!m) return false;
+  const [mm, yy] = expiry.split("/").map(Number);
+  const year = 2e3 + yy;
+  return year < now.getFullYear() || year === now.getFullYear() && mm < now.getMonth() + 1;
+}
+
+
+//# debugId=376446b9-1797-5e92-8fec-04a58310565e
+//# sourceMappingURL=chunk-4LNB2WEF.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLTRMTkIyV0VGLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5Il0sW10sWyI3IiwiOCIsIjkiXSx7fSwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvaHR0cC5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL3J4anMvZGlzdC9janMvaW5kZXguanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;;;;;AAAA;AACA;AACA;;;;;;;AAcO,IAAM,UAAU;AAQjB,IAAO,cAAP,MAAO,aAAW;EACL,OAAO,oCAAO,iCAAU;EAEzC,MAAM,WAAW,MAA+C;AAC9D,QAAI;AACF,YAAM,QAAQ,MAAM,yCAAe,KAAK,KAAK,KAAmB,GAAG,OAAO,WAAW,IAAI,CAAC;AAC1F,aAAO,EAAE,IAAI,MAAM,MAAK;IAC1B,SAAS,GAAG;AACV,UAAI,aAAa,yCAAmB;AAClC,cAAM,MAAM,EAAE,OAAO;AACrB,eAAO;UACL,IAAI;UACJ,QAAQ,EAAE;UACV,SAAS,MAAM,QAAQ,GAAG,IAAI,IAAI,KAAK,IAAI,IAAK,OAAO,EAAE;;MAE7D;AACA,YAAM;IACR;EACF;;qCAlBW,cAAW;EAAA;kGAAX,cAAW,SAAX,aAAW,uBADE,OAAM;;;kGACnB,aAAW;UADvB;WAAW,EAAE,YAAY,OAAM,CAAE;;;AA2B5B,IAAO,mBAAP,MAAO,kBAAgB;EAC3B,UAAU;EAEV,cAAc,YAAqC;AACjD,WAAO,IAAI,QAAQ,CAAC,YAClB,WAAW,MAAM,QAAQ,CAAC,WAAW,WAAW,KAAK,CAAC,GAAG,KAAK,OAAO,CAAC;EAE1E;;qCAPW,mBAAgB;EAAA;kGAAhB,mBAAgB,SAAhB,kBAAgB,uBADH,OAAM;;;kGACnB,kBAAgB;UAD5B;WAAW,EAAE,YAAY,OAAM,CAAE;;;;;ACxB3B,IAAM,QAAQ;AAAA,EACnB,UAAU,EAAE,KAAK,GAAG,KAAK,GAAG;AAAA,EAC5B,OAAO,EAAE,KAAK,GAAG,KAAK,IAAI;AAAA,EAC1B,MAAM,EAAE,KAAK,GAAG,KAAK,GAAG;AAAA,EACxB,SAAS,EAAE,KAAK,GAAG,KAAK,GAAG;AAAA,EAC3B,YAAY;AAAA,EACZ,YAAY;AAAA,EACZ,QAAQ;AAAA,EACR,KAAK;AAAA;AAAA,EAEL,WAAW;AACb;AAEO,SAAS,gBAAiC;AAC/C,SAAO;AAAA,IACL,iBAAiB,EAAE,UAAU,IAAI,OAAO,IAAI,MAAM,IAAI,YAAY,IAAI,SAAS,QAAQ;AAAA,IACvF,SAAS,EAAE,YAAY,IAAI,QAAQ,IAAI,KAAK,GAAG;AAAA,EACjD;AACF;AAGO,SAAS,aAAa,aAAa,oBAAqC;AAC7E,SAAO;AAAA,IACL,iBAAiB;AAAA,MACf,UAAU;AAAA,MACV,OAAO;AAAA,MACP,MAAM;AAAA,MACN,YAAY;AAAA,MACZ,SAAS;AAAA,IACX;AAAA,IACA,SAAS,EAAE,YAAY,QAAQ,SAAS,KAAK,MAAM;AAAA,EACrD;AACF;AAGO,SAAS,UAAU,QAAgB,MAAM,oBAAI,KAAK,GAAY;AACnE,QAAM,IAAI,MAAM,OAAO,KAAK,MAAM;AAClC,MAAI,CAAC,EAAG,QAAO;AACf,QAAM,CAAC,IAAI,EAAE,IAAI,OAAO,MAAM,GAAG,EAAE,IAAI,MAAM;AAC7C,QAAM,OAAO,MAAO;AAEpB,SAAO,OAAO,IAAI,YAAY,KAAM,SAAS,IAAI,YAAY,KAAK,KAAK,IAAI,SAAS,IAAI;AAC1F","names":[],"ignoreList":[],"sources":["projects/forms/src/app/shared/checkout-api.ts","projects/forms/src/app/shared/checkout.model.ts"],"sourcesContent":["import { HttpClient, HttpErrorResponse } from '@angular/common/http';\nimport { Injectable, inject } from '@angular/core';\nimport { firstValueFrom } from 'rxjs';\nimport { CheckoutRequest } from './checkout.model';\n\nexport interface OrderCreated {\n  id: number;\n  status: string;\n  total: number;\n}\n\n/** The result every checkout form maps into its own error display. */\nexport type CheckoutResult =\n  | { ok: true; order: OrderCreated }\n  | { ok: false; status: number; message: string };\n\nexport const API_URL = 'http://localhost:3000/api';\n\n/**\n * Thin wrapper over POST /api/orders. In the real app an auth interceptor adds the\n * Bearer token (see 03-core-angular/16-http-and-interceptors.md). Tests use\n * provideHttpClientTesting, so nothing here needs the API running.\n */\n@Injectable({ providedIn: 'root' })\nexport class CheckoutApi {\n  private readonly http = inject(HttpClient);\n\n  async placeOrder(body: CheckoutRequest): Promise<CheckoutResult> {\n    try {\n      const order = await firstValueFrom(this.http.post<OrderCreated>(`${API_URL}/orders`, body));\n      return { ok: true, order };\n    } catch (e) {\n      if (e instanceof HttpErrorResponse) {\n        const msg = e.error?.message;\n        return {\n          ok: false,\n          status: e.status,\n          message: Array.isArray(msg) ? msg.join(', ') : (msg ?? e.message),\n        };\n      }\n      throw e;\n    }\n  }\n}\n\n/**\n * Fake \"is this postal code deliverable?\" lookup, used to demo async validators.\n * Pretend it calls a server; here it waits 300 ms and rejects codes starting with 000.\n */\n@Injectable({ providedIn: 'root' })\nexport class PostalCodeLookup {\n  delayMs = 300;\n\n  isDeliverable(postalCode: string): Promise<boolean> {\n    return new Promise((resolve) =>\n      setTimeout(() => resolve(!postalCode.startsWith('000')), this.delayMs),\n    );\n  }\n}\n","// Shared ShopLab checkout types. They mirror shoplab-api/src/orders/dto/order.dto.ts.\n// The server rules are repeated here as constants so all three form flavours\n// (template-driven, reactive, signal) validate exactly the same way.\n\nexport interface ShippingAddress {\n  fullName: string;\n  line1: string;\n  city: string;\n  postalCode: string;\n  country: string;\n}\n\nexport interface Payment {\n  cardNumber: string;\n  expiry: string; // MM/YY\n  cvc: string;\n}\n\n/** Body of POST /api/orders. */\nexport interface CheckoutRequest {\n  shippingAddress: ShippingAddress;\n  payment: Payment;\n}\n\n/** Same regexes as the NestJS DTO (class-validator @Matches). */\nexport const RULES = {\n  fullName: { min: 2, max: 80 },\n  line1: { min: 3, max: 120 },\n  city: { min: 2, max: 60 },\n  country: { min: 2, max: 60 },\n  postalCode: /^[A-Za-z0-9 -]{3,10}$/,\n  cardNumber: /^\\d{16}$/,\n  expiry: /^(0[1-9]|1[0-2])\\/\\d{2}$/,\n  cvc: /^\\d{3,4}$/,\n  /** Client-only rule used for the cross-field demo: Indian PIN codes are 6 digits. */\n  indianPin: /^\\d{6}$/,\n} as const;\n\nexport function emptyCheckout(): CheckoutRequest {\n  return {\n    shippingAddress: { fullName: '', line1: '', city: '', postalCode: '', country: 'India' },\n    payment: { cardNumber: '', expiry: '', cvc: '' },\n  };\n}\n\n/** A valid order, handy in tests and the \"fill demo data\" buttons. */\nexport function demoCheckout(cardNumber = '4242424242424242'): CheckoutRequest {\n  return {\n    shippingAddress: {\n      fullName: 'Demo User',\n      line1: '1 Main St',\n      city: 'Pune',\n      postalCode: '411001',\n      country: 'India',\n    },\n    payment: { cardNumber, expiry: '12/30', cvc: '123' },\n  };\n}\n\n/** True when an MM/YY expiry is in the past relative to `now`. */\nexport function isExpired(expiry: string, now = new Date()): boolean {\n  const m = RULES.expiry.exec(expiry);\n  if (!m) return false; // format errors are reported by the pattern rule\n  const [mm, yy] = expiry.split('/').map(Number);\n  const year = 2000 + yy;\n  // A card is valid until the end of its expiry month.\n  return year < now.getFullYear() || (year === now.getFullYear() && mm < now.getMonth() + 1);\n}\n"],"file":"/chunk-4LNB2WEF.js"}

@@ -1,0 +1,459 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-D475GJGK.js", {"importedNames":["HttpLog","toApiError"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-TNHX2WMH.js", {"importedNames":["API_BASE_URL","ProductApi","RETRY_BASE_DELAY_MS","RETRY_COUNT","SKIP_AUTH","SKIP_REFRESH"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-QJCJOAD5.js", {"importedNames":["SessionStore"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["HTTP_INTERCEPTORS","HttpClient","HttpContext","HttpErrorResponse","provideHttpClient","withInterceptors","withInterceptorsFromDi"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http-testing.mjs", {"importedNames":["HttpTestingController","provideHttpClientTesting"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["HttpErrorResponse","HttpEventType"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["inject"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["catchError","finalize","retry","switchMap","tap","throwError","timer"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["HttpClient","HttpContext"]});
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","inject"]});
+const __vite_ssr_import_12__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["finalize","map","shareReplay","tap"]});
+const __vite_ssr_import_13__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_14__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["HTTP_INTERCEPTORS","HttpClientModule"]});
+const __vite_ssr_import_15__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","NgModule"]});
+const __vite_ssr_import_16__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+
+// projects/routing-http/src/app/16-http/http.spec.ts
+
+
+
+// projects/routing-http/src/app/16-http/interceptors.ts
+
+
+
+// projects/routing-http/src/app/16-http/token-refresher.ts
+
+
+
+
+var TokenRefresher = class _TokenRefresher {
+	http = (0,__vite_ssr_import_11__.inject)((0,__vite_ssr_import_10__.HttpClient));
+	session = (0,__vite_ssr_import_11__.inject)((0,__vite_ssr_import_2__.SessionStore));
+	base = (0,__vite_ssr_import_11__.inject)((0,__vite_ssr_import_1__.API_BASE_URL));
+	inFlight = null;
+	refresh() {
+		this.inFlight ??= this.http.post(
+			`${this.base}/auth/refresh`,
+			{ refreshToken: this.session.refreshToken() },
+			// The refresh call itself must not get a (stale) bearer token nor trigger another refresh.
+			{ context: new __vite_ssr_import_10__.HttpContext().set((0,__vite_ssr_import_1__.SKIP_AUTH), true).set((0,__vite_ssr_import_1__.SKIP_REFRESH), true) }
+		).pipe((0,__vite_ssr_import_12__.tap)((t) => {
+			this.session.accessToken.set(t.accessToken);
+			this.session.refreshToken.set(t.refreshToken);
+		}), (0,__vite_ssr_import_12__.map)((t) => t.accessToken), (0,__vite_ssr_import_12__.tap)({ error: () => this.session.logOut() }), (0,__vite_ssr_import_12__.finalize)(() => this.inFlight = null), (0,__vite_ssr_import_12__.shareReplay)({
+			bufferSize: 1,
+			refCount: false
+		}));
+		return this.inFlight;
+	}
+	static ɵfac = function TokenRefresher_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _TokenRefresher)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_13__.ɵɵdefineInjectable({
+		token: _TokenRefresher,
+		factory: _TokenRefresher.ɵfac,
+		providedIn: "root"
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_13__.ɵsetClassMetadata(TokenRefresher, [{
+		type: __vite_ssr_import_11__.Injectable,
+		args: [{ providedIn: "root" }]
+	}], null, null);
+})();
+// projects/routing-http/src/app/16-http/interceptors.ts
+function withBearer(req, token) {
+	return req.clone({ setHeaders: { Authorization: `Bearer ${token}` } });
+}
+var authInterceptor = (req, next) => {
+	const token = (0,__vite_ssr_import_8__.inject)((0,__vite_ssr_import_2__.SessionStore)).accessToken();
+	const base = (0,__vite_ssr_import_8__.inject)((0,__vite_ssr_import_1__.API_BASE_URL));
+	if (!token || req.context.get((0,__vite_ssr_import_1__.SKIP_AUTH)) || !req.url.startsWith(base)) return next(req);
+	return next(withBearer(req, token));
+};
+var refreshInterceptor = (req, next) => {
+	const session = (0,__vite_ssr_import_8__.inject)((0,__vite_ssr_import_2__.SessionStore));
+	const refresher = (0,__vite_ssr_import_8__.inject)(TokenRefresher);
+	return next(req).pipe((0,__vite_ssr_import_9__.catchError)((err) => {
+		const is401 = err instanceof __vite_ssr_import_7__.HttpErrorResponse && err.status === 401;
+		if (!is401 || req.context.get((0,__vite_ssr_import_1__.SKIP_REFRESH)) || !session.refreshToken()) {
+			return (0,__vite_ssr_import_9__.throwError)(() => err);
+		};
+		return refresher.refresh().pipe(
+			(0,__vite_ssr_import_9__.switchMap)(() => next(req))
+			// replay; authInterceptor now reads the NEW token
+		);
+	}));
+};
+var retryInterceptor = (req, next) => {
+	const baseDelay = (0,__vite_ssr_import_8__.inject)((0,__vite_ssr_import_1__.RETRY_BASE_DELAY_MS));
+	if (req.method !== "GET") return next(req);
+	return next(req).pipe((0,__vite_ssr_import_9__.retry)({
+		count: req.context.get((0,__vite_ssr_import_1__.RETRY_COUNT)),
+		delay: (err, attempt) => {
+			const retryable = err instanceof __vite_ssr_import_7__.HttpErrorResponse && (err.status === 0 || err.status >= 500);
+			return retryable ? (0,__vite_ssr_import_9__.timer)(baseDelay * 2 ** (attempt - 1)) : (0,__vite_ssr_import_9__.throwError)(() => err);
+		}
+	}));
+};
+var loggingInterceptor = (req, next) => {
+	const log = (0,__vite_ssr_import_8__.inject)((0,__vite_ssr_import_0__.HttpLog));
+	const started = performance.now();
+	let status = "pending";
+	return next(req).pipe((0,__vite_ssr_import_9__.tap)({
+		next: (event) => {
+			if (event.type === __vite_ssr_import_7__.HttpEventType.Response) status = event.status;
+		},
+		error: (e) => status = e instanceof __vite_ssr_import_7__.HttpErrorResponse ? e.status : "error"
+	}), (0,__vite_ssr_import_9__.finalize)(() => log.add(`${req.method} ${req.urlWithParams} \u2192 ${status} (${Math.round(performance.now() - started)} ms)`)));
+};
+// projects/routing-http/src/app/16-http/legacy/legacy-http.module.ts
+
+
+
+var LegacyAuthInterceptor = class _LegacyAuthInterceptor {
+	constructor(session) {
+		this.session = session;
+	}
+	session;
+	intercept(req, next) {
+		const token = this.session.accessToken();
+		return next.handle(token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req);
+	}
+	static ɵfac = function LegacyAuthInterceptor_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _LegacyAuthInterceptor)(__vite_ssr_import_16__.ɵɵinject((0,__vite_ssr_import_2__.SessionStore)));
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_16__.ɵɵdefineInjectable({
+		token: _LegacyAuthInterceptor,
+		factory: _LegacyAuthInterceptor.ɵfac
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_16__.ɵsetClassMetadata(LegacyAuthInterceptor, [{ type: __vite_ssr_import_15__.Injectable }], () => [{ type: __vite_ssr_import_2__.SessionStore }], null);
+})();
+var LEGACY_INTERCEPTOR_PROVIDERS = [{
+	provide: __vite_ssr_import_14__.HTTP_INTERCEPTORS,
+	useClass: LegacyAuthInterceptor,
+	multi: true
+}];
+var LegacyHttpModule = class _LegacyHttpModule {
+	static ɵfac = function LegacyHttpModule_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _LegacyHttpModule)();
+	};
+	static ɵmod = /* @__PURE__ */ __vite_ssr_import_16__.ɵɵdefineNgModule({ type: _LegacyHttpModule });
+	static ɵinj = /* @__PURE__ */ __vite_ssr_import_16__.ɵɵdefineInjector({
+		providers: LEGACY_INTERCEPTOR_PROVIDERS,
+		imports: [__vite_ssr_import_14__.HttpClientModule]
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_16__.ɵsetClassMetadata(LegacyHttpModule, [{
+		type: __vite_ssr_import_15__.NgModule,
+		args: [{
+			imports: [__vite_ssr_import_14__.HttpClientModule],
+			providers: LEGACY_INTERCEPTOR_PROVIDERS
+		}]
+	}], null, null);
+})();
+// projects/routing-http/src/app/16-http/http.spec.ts
+var current;
+function setup() {
+	__vite_ssr_import_6__.TestBed.configureTestingModule({ providers: [
+		(0,__vite_ssr_import_4__.provideHttpClient)((0,__vite_ssr_import_4__.withInterceptors)([
+			loggingInterceptor,
+			refreshInterceptor,
+			authInterceptor,
+			retryInterceptor
+		])),
+		(0,__vite_ssr_import_5__.provideHttpClientTesting)(),
+		{
+			provide: __vite_ssr_import_1__.RETRY_BASE_DELAY_MS,
+			useValue: 0
+		}
+	] });
+	current = __vite_ssr_import_6__.TestBed.inject((0,__vite_ssr_import_5__.HttpTestingController));
+	return {
+		http: __vite_ssr_import_6__.TestBed.inject((0,__vite_ssr_import_4__.HttpClient)),
+		api: __vite_ssr_import_6__.TestBed.inject((0,__vite_ssr_import_1__.ProductApi)),
+		mock: current,
+		session: __vite_ssr_import_6__.TestBed.inject((0,__vite_ssr_import_2__.SessionStore)),
+		log: __vite_ssr_import_6__.TestBed.inject((0,__vite_ssr_import_0__.HttpLog))
+	};
+}
+var tick = () => new Promise((r) => setTimeout(r, 5));
+describe("16 HttpClient + interceptors", () => {
+	afterEach(() => {
+		current?.verify();
+		current = void 0;
+	});
+	describe("typed requests", () => {
+		it("HttpParams: undefined/empty values are skipped", () => {
+			const { api, mock } = setup();
+			api.list({
+				search: "bag",
+				category: "",
+				page: 2
+			}).subscribe();
+			const req = mock.expectOne((r) => r.url === "/api/products");
+			expect(req.request.params.toString()).toBe("search=bag&page=2");
+			req.flush({
+				data: [],
+				meta: {
+					page: 2,
+					limit: 20,
+					total: 0
+				}
+			});
+		});
+		it("the plain-object params form works too", () => {
+			const { api, mock } = setup();
+			api.listSimple("x").subscribe();
+			expect(mock.expectOne((r) => r.params.get("search") === "x").request.method).toBe("GET");
+		});
+		it("observe: response exposes status and headers", () => {
+			const { api, mock } = setup();
+			let status = 0;
+			api.getWithResponse(1).subscribe((r) => status = r.status);
+			mock.expectOne("/api/products/1").flush({ id: 1 }, {
+				status: 200,
+				statusText: "OK",
+				headers: { ETag: "abc" }
+			});
+			expect(status).toBe(200);
+		});
+		it("HttpClient.query() (22.3) sends the QUERY method with a body", () => {
+			const { api, mock } = setup();
+			api.searchWithBody({ minPrice: 10 }).subscribe();
+			const req = mock.expectOne("/api/products/search");
+			expect(req.request.method).toBe("QUERY");
+			expect(req.request.body).toEqual({ minPrice: 10 });
+			req.flush({
+				data: [],
+				meta: {
+					page: 1,
+					limit: 20,
+					total: 0
+				}
+			});
+		});
+	});
+	describe("authInterceptor", () => {
+		it("adds the bearer token to our API only", () => {
+			const { http, mock, session } = setup();
+			session.logIn("customer");
+			http.get("/api/products").subscribe();
+			http.get("https://thirdparty.example/x").subscribe();
+			expect(mock.expectOne("/api/products").request.headers.get("Authorization")).toBe("Bearer access-customer-1");
+			expect(mock.expectOne("https://thirdparty.example/x").request.headers.has("Authorization")).toBe(false);
+		});
+		it("HttpContext SKIP_AUTH opts a request out", () => {
+			const { http, mock, session } = setup();
+			session.logIn("customer");
+			http.get("/api/health", { context: new __vite_ssr_import_4__.HttpContext().set((0,__vite_ssr_import_1__.SKIP_AUTH), true) }).subscribe();
+			expect(mock.expectOne("/api/health").request.headers.has("Authorization")).toBe(false);
+		});
+	});
+	describe("refreshInterceptor (single-flight)", () => {
+		it("3 parallel 401s cause ONE refresh call, then all 3 are replayed with the new token", () => {
+			const { api, mock, session } = setup();
+			session.logIn("customer");
+			session.accessToken.set("access-expired");
+			const results = [];
+			for (let i = 0; i < 3; i++) api.cart().subscribe((c) => results.push(c));
+			const first = mock.match("/api/cart");
+			expect(first.length).toBe(3);
+			first.forEach((r) => r.flush({
+				statusCode: 401,
+				message: "Unauthorized",
+				error: "Unauthorized"
+			}, {
+				status: 401,
+				statusText: "Unauthorized"
+			}));
+			const refresh = mock.expectOne("/api/auth/refresh");
+			expect(refresh.request.body).toEqual({ refreshToken: "refresh-customer-1" });
+			expect(refresh.request.headers.has("Authorization")).toBe(false);
+			refresh.flush({
+				accessToken: "access-new",
+				refreshToken: "refresh-new",
+				expiresIn: 900
+			});
+			const replays = mock.match("/api/cart");
+			expect(replays.length).toBe(3);
+			replays.forEach((r) => {
+				expect(r.request.headers.get("Authorization")).toBe("Bearer access-new");
+				r.flush({
+					items: [],
+					itemCount: 0,
+					total: 0
+				});
+			});
+			expect(results.length).toBe(3);
+			expect(session.refreshToken()).toBe("refresh-new");
+		});
+		it("if the refresh itself fails, the user is logged out and the error propagates", () => {
+			const { api, mock, session } = setup();
+			session.logIn("customer");
+			let error;
+			api.cart().subscribe({ error: (e) => error = e });
+			mock.expectOne("/api/cart").flush({}, {
+				status: 401,
+				statusText: "Unauthorized"
+			});
+			mock.expectOne("/api/auth/refresh").flush({}, {
+				status: 401,
+				statusText: "Unauthorized"
+			});
+			expect(session.isLoggedIn()).toBe(false);
+			expect(error).toBeInstanceOf((0,__vite_ssr_import_4__.HttpErrorResponse));
+		});
+		it("does not try to refresh when there is no refresh token", () => {
+			const { api, mock } = setup();
+			let status = 0;
+			api.cart().subscribe({ error: (e) => status = e.status });
+			mock.expectOne("/api/cart").flush({}, {
+				status: 401,
+				statusText: "Unauthorized"
+			});
+			expect(status).toBe(401);
+			mock.expectNone("/api/auth/refresh");
+		});
+	});
+	describe("retryInterceptor", () => {
+		it("retries a GET 500 twice, then succeeds", async () => {
+			const { api, mock } = setup();
+			let name = "";
+			api.get(1).subscribe((p) => name = p.name);
+			mock.expectOne("/api/products/1").flush({}, {
+				status: 500,
+				statusText: "Server Error"
+			});
+			await tick();
+			mock.expectOne("/api/products/1").flush({}, {
+				status: 503,
+				statusText: "Unavailable"
+			});
+			await tick();
+			mock.expectOne("/api/products/1").flush({
+				id: 1,
+				name: "Trail Runner"
+			});
+			expect(name).toBe("Trail Runner");
+		});
+		it("gives up after the retry count and surfaces the error", async () => {
+			const { api, mock } = setup();
+			let status = 0;
+			api.get(1).subscribe({ error: (e) => status = e.status });
+			for (let i = 0; i < 3; i++) {
+				mock.expectOne("/api/products/1").flush({}, {
+					status: 500,
+					statusText: "x"
+				});
+				await tick();
+			};
+			expect(status).toBe(500);
+		});
+		it("does not retry a 404, and never retries a POST", () => {
+			const { api, http, mock } = setup();
+			api.get(9).subscribe({ error: () => void 0 });
+			mock.expectOne("/api/products/9").flush({}, {
+				status: 404,
+				statusText: "Not Found"
+			});
+			mock.expectNone("/api/products/9");
+			http.post("/api/orders", {}).subscribe({ error: () => void 0 });
+			mock.expectOne("/api/orders").flush({}, {
+				status: 500,
+				statusText: "x"
+			});
+			mock.expectNone("/api/orders");
+		});
+		it("the per-request RETRY_COUNT context overrides the default", () => {
+			const { api, mock } = setup();
+			api.getNoRetry(1).subscribe({ error: () => void 0 });
+			mock.expectOne("/api/products/1").flush({}, {
+				status: 500,
+				statusText: "x"
+			});
+			mock.expectNone("/api/products/1");
+		});
+	});
+	it("loggingInterceptor records the FINAL outcome, once per request", async () => {
+		const { api, mock, log } = setup();
+		api.get(1).subscribe({ error: () => void 0 });
+		mock.expectOne("/api/products/1").flush({}, {
+			status: 500,
+			statusText: "x"
+		});
+		await tick();
+		mock.expectOne("/api/products/1").flush({}, {
+			status: 500,
+			statusText: "x"
+		});
+		await tick();
+		mock.expectOne("/api/products/1").flush({}, {
+			status: 500,
+			statusText: "x"
+		});
+		expect(log.lines().length).toBe(1);
+		expect(log.lines()[0]).toMatch(/^GET \/api\/products\/1 → 500/);
+	});
+	describe("toApiError (ShopLab error shape)", () => {
+		it("validation errors carry message: string[]", () => {
+			const e = new __vite_ssr_import_4__.HttpErrorResponse({
+				status: 400,
+				error: {
+					statusCode: 400,
+					message: ["email must be an email", "password too short"],
+					error: "Bad Request"
+				}
+			});
+			expect((0,__vite_ssr_import_0__.toApiError)(e)).toEqual({
+				status: 400,
+				kind: "validation",
+				messages: ["email must be an email", "password too short"]
+			});
+		});
+		it("other errors carry a single string; status 0 means network", () => {
+			expect((0,__vite_ssr_import_0__.toApiError)(new __vite_ssr_import_4__.HttpErrorResponse({
+				status: 409,
+				error: {
+					statusCode: 409,
+					message: "Out of stock",
+					error: "Conflict"
+				}
+			})).messages).toEqual(["Out of stock"]);
+			expect((0,__vite_ssr_import_0__.toApiError)(new __vite_ssr_import_4__.HttpErrorResponse({ status: 0 })).kind).toBe("network");
+			expect((0,__vite_ssr_import_0__.toApiError)(new Error("x")).kind).toBe("client");
+		});
+	});
+});
+describe("16 legacy class interceptor", () => {
+	it("HTTP_INTERCEPTORS + withInterceptorsFromDi() keeps old class interceptors working", () => {
+		__vite_ssr_import_6__.TestBed.configureTestingModule({ providers: [
+			(0,__vite_ssr_import_4__.provideHttpClient)((0,__vite_ssr_import_4__.withInterceptorsFromDi)()),
+			(0,__vite_ssr_import_5__.provideHttpClientTesting)(),
+			{
+				provide: __vite_ssr_import_4__.HTTP_INTERCEPTORS,
+				useClass: LegacyAuthInterceptor,
+				multi: true
+			}
+		] });
+		__vite_ssr_import_6__.TestBed.inject((0,__vite_ssr_import_2__.SessionStore)).logIn("admin");
+		__vite_ssr_import_6__.TestBed.inject((0,__vite_ssr_import_4__.HttpClient)).get("/api/x").subscribe();
+		const mock = __vite_ssr_import_6__.TestBed.inject((0,__vite_ssr_import_5__.HttpTestingController));
+		expect(mock.expectOne("/api/x").request.headers.get("Authorization")).toBe("Bearer access-admin-1");
+		mock.verify();
+	});
+});
+//# debugId=baf39643-aab1-51ef-99fc-4fb5a7dd3017
+//# sourceMappingURL=spec-app-16-http-http.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3JvdXRpbmctaHR0cC9zcmMvYXBwLzE2LWh0dHAvaHR0cC5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCIsIjE1Il0sW10sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiLCIxMyIsIjE0IiwiMTUiXSx7fSwiL2NodW5rLUQ0NzVHSkdLLmpzIiwiL2NodW5rLVROSFgyV01ILmpzIiwiL2NodW5rLVFKQ0pPQUQ1LmpzIiwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvaHR0cC5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9odHRwLXRlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9yeGpzL2Rpc3QvY2pzL2luZGV4LmpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275fac","inject","tap","finalize","\\u0275\\u0275inject","Injectable","HttpClient","HttpContext","HttpErrorResponse","HTTP_INTERCEPTORS"],"ignoreList":[],"sources":["http.spec.ts","interceptors.ts","token-refresher.ts","legacy/legacy-http.module.ts"],"sourcesContent":["import {\r\n  HTTP_INTERCEPTORS,\r\n  HttpClient,\r\n  HttpContext,\r\n  HttpErrorResponse,\r\n  provideHttpClient,\r\n  withInterceptors,\r\n  withInterceptorsFromDi,\r\n} from '@angular/common/http';\r\nimport { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';\r\nimport { TestBed } from '@angular/core/testing';\r\nimport { SessionStore } from '../shared/session.store';\r\nimport { toApiError } from './api-error';\r\nimport { HttpLog } from './http-log';\r\nimport { RETRY_BASE_DELAY_MS, SKIP_AUTH } from './http-context';\r\nimport { authInterceptor, loggingInterceptor, refreshInterceptor, retryInterceptor } from './interceptors';\r\nimport { LegacyAuthInterceptor } from './legacy/legacy-http.module';\r\nimport { ProductApi } from './product-api.service';\r\n\r\n/** Same order as app.config.ts, minus the fake backend: HttpTestingController plays the server. */\r\nlet current: HttpTestingController | undefined;\r\n\r\nfunction setup() {\r\n  TestBed.configureTestingModule({\r\n    providers: [\r\n      provideHttpClient(\r\n        withInterceptors([loggingInterceptor, refreshInterceptor, authInterceptor, retryInterceptor]),\r\n      ),\r\n      provideHttpClientTesting(),\r\n      { provide: RETRY_BASE_DELAY_MS, useValue: 0 },\r\n    ],\r\n  });\r\n  current = TestBed.inject(HttpTestingController);\r\n  return {\r\n    http: TestBed.inject(HttpClient),\r\n    api: TestBed.inject(ProductApi),\r\n    mock: current,\r\n    session: TestBed.inject(SessionStore),\r\n    log: TestBed.inject(HttpLog),\r\n  };\r\n}\r\n\r\nconst tick = () => new Promise((r) => setTimeout(r, 5)); // let a timer(0) in the retry backoff fire\r\n\r\ndescribe('16 HttpClient + interceptors', () => {\r\n  afterEach(() => {\r\n    current?.verify(); // fails the test if a request was left unanswered\r\n    current = undefined;\r\n  });\r\n\r\n  describe('typed requests', () => {\r\n    it('HttpParams: undefined/empty values are skipped', () => {\r\n      const { api, mock } = setup();\r\n      api.list({ search: 'bag', category: '', page: 2 }).subscribe();\r\n      const req = mock.expectOne((r) => r.url === '/api/products');\r\n      expect(req.request.params.toString()).toBe('search=bag&page=2');\r\n      req.flush({ data: [], meta: { page: 2, limit: 20, total: 0 } });\r\n    });\r\n\r\n    it('the plain-object params form works too', () => {\r\n      const { api, mock } = setup();\r\n      api.listSimple('x').subscribe();\r\n      expect(mock.expectOne((r) => r.params.get('search') === 'x').request.method).toBe('GET');\r\n    });\r\n\r\n    it('observe: response exposes status and headers', () => {\r\n      const { api, mock } = setup();\r\n      let status = 0;\r\n      api.getWithResponse(1).subscribe((r) => (status = r.status));\r\n      mock.expectOne('/api/products/1').flush({ id: 1 }, { status: 200, statusText: 'OK', headers: { ETag: 'abc' } });\r\n      expect(status).toBe(200);\r\n    });\r\n\r\n    it('HttpClient.query() (22.3) sends the QUERY method with a body', () => {\r\n      const { api, mock } = setup();\r\n      api.searchWithBody({ minPrice: 10 }).subscribe();\r\n      const req = mock.expectOne('/api/products/search');\r\n      expect(req.request.method).toBe('QUERY');\r\n      expect(req.request.body).toEqual({ minPrice: 10 });\r\n      req.flush({ data: [], meta: { page: 1, limit: 20, total: 0 } });\r\n    });\r\n  });\r\n\r\n  describe('authInterceptor', () => {\r\n    it('adds the bearer token to our API only', () => {\r\n      const { http, mock, session } = setup();\r\n      session.logIn('customer');\r\n      http.get('/api/products').subscribe();\r\n      http.get('https://thirdparty.example/x').subscribe();\r\n      expect(mock.expectOne('/api/products').request.headers.get('Authorization')).toBe('Bearer access-customer-1');\r\n      expect(mock.expectOne('https://thirdparty.example/x').request.headers.has('Authorization')).toBe(false);\r\n    });\r\n\r\n    it('HttpContext SKIP_AUTH opts a request out', () => {\r\n      const { http, mock, session } = setup();\r\n      session.logIn('customer');\r\n      http.get('/api/health', { context: new HttpContext().set(SKIP_AUTH, true) }).subscribe();\r\n      expect(mock.expectOne('/api/health').request.headers.has('Authorization')).toBe(false);\r\n    });\r\n  });\r\n\r\n  describe('refreshInterceptor (single-flight)', () => {\r\n    it('3 parallel 401s cause ONE refresh call, then all 3 are replayed with the new token', () => {\r\n      const { api, mock, session } = setup();\r\n      session.logIn('customer');\r\n      session.accessToken.set('access-expired');\r\n      const results: unknown[] = [];\r\n      for (let i = 0; i < 3; i++) api.cart().subscribe((c) => results.push(c));\r\n\r\n      const first = mock.match('/api/cart');\r\n      expect(first.length).toBe(3);\r\n      first.forEach((r) => r.flush({ statusCode: 401, message: 'Unauthorized', error: 'Unauthorized' }, { status: 401, statusText: 'Unauthorized' }));\r\n\r\n      const refresh = mock.expectOne('/api/auth/refresh'); // exactly one\r\n      expect(refresh.request.body).toEqual({ refreshToken: 'refresh-customer-1' });\r\n      expect(refresh.request.headers.has('Authorization')).toBe(false); // SKIP_AUTH\r\n      refresh.flush({ accessToken: 'access-new', refreshToken: 'refresh-new', expiresIn: 900 });\r\n\r\n      const replays = mock.match('/api/cart');\r\n      expect(replays.length).toBe(3);\r\n      replays.forEach((r) => {\r\n        expect(r.request.headers.get('Authorization')).toBe('Bearer access-new');\r\n        r.flush({ items: [], itemCount: 0, total: 0 });\r\n      });\r\n      expect(results.length).toBe(3);\r\n      expect(session.refreshToken()).toBe('refresh-new');\r\n    });\r\n\r\n    it('if the refresh itself fails, the user is logged out and the error propagates', () => {\r\n      const { api, mock, session } = setup();\r\n      session.logIn('customer');\r\n      let error: unknown;\r\n      api.cart().subscribe({ error: (e) => (error = e) });\r\n      mock.expectOne('/api/cart').flush({}, { status: 401, statusText: 'Unauthorized' });\r\n      mock.expectOne('/api/auth/refresh').flush({}, { status: 401, statusText: 'Unauthorized' });\r\n      expect(session.isLoggedIn()).toBe(false);\r\n      expect(error).toBeInstanceOf(HttpErrorResponse);\r\n    });\r\n\r\n    it('does not try to refresh when there is no refresh token', () => {\r\n      const { api, mock } = setup();\r\n      let status = 0;\r\n      api.cart().subscribe({ error: (e: HttpErrorResponse) => (status = e.status) });\r\n      mock.expectOne('/api/cart').flush({}, { status: 401, statusText: 'Unauthorized' });\r\n      expect(status).toBe(401);\r\n      mock.expectNone('/api/auth/refresh');\r\n    });\r\n  });\r\n\r\n  describe('retryInterceptor', () => {\r\n    it('retries a GET 500 twice, then succeeds', async () => {\r\n      const { api, mock } = setup();\r\n      let name = '';\r\n      api.get(1).subscribe((p) => (name = p.name));\r\n      mock.expectOne('/api/products/1').flush({}, { status: 500, statusText: 'Server Error' });\r\n      await tick();\r\n      mock.expectOne('/api/products/1').flush({}, { status: 503, statusText: 'Unavailable' });\r\n      await tick();\r\n      mock.expectOne('/api/products/1').flush({ id: 1, name: 'Trail Runner' });\r\n      expect(name).toBe('Trail Runner');\r\n    });\r\n\r\n    it('gives up after the retry count and surfaces the error', async () => {\r\n      const { api, mock } = setup();\r\n      let status = 0;\r\n      api.get(1).subscribe({ error: (e: HttpErrorResponse) => (status = e.status) });\r\n      for (let i = 0; i < 3; i++) {\r\n        mock.expectOne('/api/products/1').flush({}, { status: 500, statusText: 'x' });\r\n        await tick();\r\n      }\r\n      expect(status).toBe(500);\r\n    });\r\n\r\n    it('does not retry a 404, and never retries a POST', () => {\r\n      const { api, http, mock } = setup();\r\n      api.get(9).subscribe({ error: () => undefined });\r\n      mock.expectOne('/api/products/9').flush({}, { status: 404, statusText: 'Not Found' });\r\n      mock.expectNone('/api/products/9');\r\n\r\n      http.post('/api/orders', {}).subscribe({ error: () => undefined });\r\n      mock.expectOne('/api/orders').flush({}, { status: 500, statusText: 'x' });\r\n      mock.expectNone('/api/orders');\r\n    });\r\n\r\n    it('the per-request RETRY_COUNT context overrides the default', () => {\r\n      const { api, mock } = setup();\r\n      api.getNoRetry(1).subscribe({ error: () => undefined });\r\n      mock.expectOne('/api/products/1').flush({}, { status: 500, statusText: 'x' });\r\n      mock.expectNone('/api/products/1');\r\n    });\r\n  });\r\n\r\n  it('loggingInterceptor records the FINAL outcome, once per request', async () => {\r\n    const { api, mock, log } = setup();\r\n    api.get(1).subscribe({ error: () => undefined });\r\n    mock.expectOne('/api/products/1').flush({}, { status: 500, statusText: 'x' });\r\n    await tick();\r\n    mock.expectOne('/api/products/1').flush({}, { status: 500, statusText: 'x' });\r\n    await tick();\r\n    mock.expectOne('/api/products/1').flush({}, { status: 500, statusText: 'x' });\r\n    expect(log.lines().length).toBe(1);\r\n    expect(log.lines()[0]).toMatch(/^GET \\/api\\/products\\/1 → 500/);\r\n  });\r\n\r\n  describe('toApiError (ShopLab error shape)', () => {\r\n    it('validation errors carry message: string[]', () => {\r\n      const e = new HttpErrorResponse({\r\n        status: 400,\r\n        error: { statusCode: 400, message: ['email must be an email', 'password too short'], error: 'Bad Request' },\r\n      });\r\n      expect(toApiError(e)).toEqual({\r\n        status: 400,\r\n        kind: 'validation',\r\n        messages: ['email must be an email', 'password too short'],\r\n      });\r\n    });\r\n\r\n    it('other errors carry a single string; status 0 means network', () => {\r\n      expect(toApiError(new HttpErrorResponse({ status: 409, error: { statusCode: 409, message: 'Out of stock', error: 'Conflict' } })).messages).toEqual(['Out of stock']);\r\n      expect(toApiError(new HttpErrorResponse({ status: 0 })).kind).toBe('network');\r\n      expect(toApiError(new Error('x')).kind).toBe('client');\r\n    });\r\n  });\r\n});\r\n\r\ndescribe('16 legacy class interceptor', () => {\r\n  it('HTTP_INTERCEPTORS + withInterceptorsFromDi() keeps old class interceptors working', () => {\r\n    TestBed.configureTestingModule({\r\n      providers: [\r\n        provideHttpClient(withInterceptorsFromDi()),\r\n        provideHttpClientTesting(),\r\n        { provide: HTTP_INTERCEPTORS, useClass: LegacyAuthInterceptor, multi: true },\r\n      ],\r\n    });\r\n    TestBed.inject(SessionStore).logIn('admin');\r\n    TestBed.inject(HttpClient).get('/api/x').subscribe();\r\n    const mock = TestBed.inject(HttpTestingController);\r\n    expect(mock.expectOne('/api/x').request.headers.get('Authorization')).toBe('Bearer access-admin-1');\r\n    mock.verify();\r\n  });\r\n});\r\n","import {\n  HttpErrorResponse,\n  HttpEvent,\n  HttpEventType,\n  HttpInterceptorFn,\n  HttpRequest,\n} from '@angular/common/http';\nimport { inject } from '@angular/core';\nimport { catchError, finalize, retry, switchMap, tap, throwError, timer } from 'rxjs';\nimport { API_BASE_URL } from '../shared/api-base-url';\nimport { SessionStore } from '../shared/session.store';\nimport { HttpLog } from './http-log';\nimport { RETRY_BASE_DELAY_MS, RETRY_COUNT, SKIP_AUTH, SKIP_REFRESH } from './http-context';\nimport { TokenRefresher } from './token-refresher';\n\n/** Requests are immutable: to change one you `clone()` it. */\nfunction withBearer(req: HttpRequest<unknown>, token: string): HttpRequest<unknown> {\n  return req.clone({ setHeaders: { Authorization: `Bearer ${token}` } });\n}\n\n/**\n * Adds `Authorization: Bearer <token>` to calls to OUR api only (never leak the token to third\n * parties) unless the request opted out with `context: new HttpContext().set(SKIP_AUTH, true)`.\n */\nexport const authInterceptor: HttpInterceptorFn = (req, next) => {\n  const token = inject(SessionStore).accessToken();\n  const base = inject(API_BASE_URL);\n  if (!token || req.context.get(SKIP_AUTH) || !req.url.startsWith(base)) return next(req);\n  return next(withBearer(req, token));\n};\n\n/**\n * On 401: refresh the token ONCE (all concurrent 401s share the same refresh call, see\n * TokenRefresher), then replay the request. Order matters: this must sit OUTSIDE authInterceptor so\n * that the replayed `next(req)` passes through authInterceptor again and picks up the new token.\n */\nexport const refreshInterceptor: HttpInterceptorFn = (req, next) => {\n  const session = inject(SessionStore);\n  const refresher = inject(TokenRefresher);\n  return next(req).pipe(\n    catchError((err: unknown) => {\n      const is401 = err instanceof HttpErrorResponse && err.status === 401;\n      if (!is401 || req.context.get(SKIP_REFRESH) || !session.refreshToken()) {\n        return throwError(() => err);\n      }\n      return refresher.refresh().pipe(\n        switchMap(() => next(req)), // replay; authInterceptor now reads the NEW token\n      );\n    }),\n  );\n};\n\n/**\n * Retry idempotent requests on network errors / 5xx with exponential backoff.\n * Never retry POST/PATCH/DELETE blindly: they may have side effects.\n */\nexport const retryInterceptor: HttpInterceptorFn = (req, next) => {\n  const baseDelay = inject(RETRY_BASE_DELAY_MS);\n  if (req.method !== 'GET') return next(req);\n  return next(req).pipe(\n    retry({\n      count: req.context.get(RETRY_COUNT),\n      delay: (err: unknown, attempt: number) => {\n        const retryable = err instanceof HttpErrorResponse && (err.status === 0 || err.status >= 500);\n        return retryable ? timer(baseDelay * 2 ** (attempt - 1)) : throwError(() => err);\n      },\n    }),\n  );\n};\n\n/** Logs method, url, status and duration. Outermost interceptor so it sees the final outcome. */\nexport const loggingInterceptor: HttpInterceptorFn = (req, next) => {\n  const log = inject(HttpLog);\n  const started = performance.now();\n  let status: number | string = 'pending';\n  return next(req).pipe(\n    tap({\n      next: (event: HttpEvent<unknown>) => {\n        if (event.type === HttpEventType.Response) status = event.status;\n      },\n      error: (e: unknown) => (status = e instanceof HttpErrorResponse ? e.status : 'error'),\n    }),\n    finalize(() =>\n      log.add(\n        `${req.method} ${req.urlWithParams} → ${status} (${Math.round(performance.now() - started)} ms)`,\n      ),\n    ),\n  );\n};\n\nexport { SKIP_REFRESH };\n","import { HttpClient, HttpContext } from '@angular/common/http';\nimport { Injectable, inject } from '@angular/core';\nimport { Observable, finalize, map, shareReplay, tap } from 'rxjs';\nimport { API_BASE_URL } from '../shared/api-base-url';\nimport { AuthTokens } from '../shared/shoplab.models';\nimport { SessionStore } from '../shared/session.store';\nimport { SKIP_AUTH, SKIP_REFRESH } from './http-context';\n\n/**\n * Single-flight token refresh. While one refresh call is in flight, every caller gets the SAME\n * observable (`shareReplay`), so 5 parallel 401s cause exactly ONE `POST /auth/refresh`.\n * ShopLab rotates refresh tokens: the old one stops working after the first use, so a second\n * parallel refresh would FAIL and log the user out. That is why queueing is mandatory, not a nicety.\n */\n@Injectable({ providedIn: 'root' })\nexport class TokenRefresher {\n  private readonly http = inject(HttpClient);\n  private readonly session = inject(SessionStore);\n  private readonly base = inject(API_BASE_URL);\n  private inFlight: Observable<string> | null = null;\n\n  refresh(): Observable<string> {\n    this.inFlight ??= this.http\n      .post<AuthTokens>(\n        `${this.base}/auth/refresh`,\n        { refreshToken: this.session.refreshToken() },\n        // The refresh call itself must not get a (stale) bearer token nor trigger another refresh.\n        { context: new HttpContext().set(SKIP_AUTH, true).set(SKIP_REFRESH, true) },\n      )\n      .pipe(\n        tap((t) => {\n          this.session.accessToken.set(t.accessToken);\n          this.session.refreshToken.set(t.refreshToken);\n        }),\n        map((t) => t.accessToken),\n        tap({ error: () => this.session.logOut() }),\n        finalize(() => (this.inFlight = null)),\n        shareReplay({ bufferSize: 1, refCount: false }),\n      );\n    return this.inFlight;\n  }\n}\n","// LEGACY STYLE (Angular 4 – 14 era). Compiled and tested only through provideHttpClient(withInterceptorsFromDi()).\n// Do not write new code like this. Modern equivalents: ../interceptors.ts (functional) and\n// provideHttpClient(withInterceptors([...])) in app.config.ts.\nimport {\n  HTTP_INTERCEPTORS,\n  HttpClientModule,\n  HttpEvent,\n  HttpHandler,\n  HttpInterceptor,\n  HttpRequest,\n} from '@angular/common/http';\nimport { Injectable, NgModule } from '@angular/core';\nimport { Observable } from 'rxjs';\nimport { SessionStore } from '../../shared/session.store';\n\n/** A class interceptor: DI injects the constructor params, `intercept` is the whole contract. */\n@Injectable()\nexport class LegacyAuthInterceptor implements HttpInterceptor {\n  constructor(private session: SessionStore) {}\n\n  intercept(req: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {\n    const token = this.session.accessToken();\n    return next.handle(token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req);\n  }\n}\n\n/** Interceptors were registered as a MULTI provider on the HTTP_INTERCEPTORS token. */\nexport const LEGACY_INTERCEPTOR_PROVIDERS = [\n  { provide: HTTP_INTERCEPTORS, useClass: LegacyAuthInterceptor, multi: true },\n];\n\n/** `HttpClientModule` is deprecated since 18.0: use provideHttpClient(withInterceptorsFromDi()). */\n@NgModule({\n  imports: [HttpClientModule],\n  providers: LEGACY_INTERCEPTOR_PROVIDERS,\n})\nexport class LegacyHttpModule {}\n"],"file":"/projects/routing-http/src/app/16-http/http.spec.ts"}

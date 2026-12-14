@@ -1,0 +1,455 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-XSFPLP6P.js", {"importedNames":["CommunicationPage","LegacyCard","LegacyItem","LegacyList","ProductCard","QuantityStepper","SAMPLE_PRODUCT","Tab","Tabs"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal","viewChild"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/rxjs-interop.mjs", {"importedNames":["outputToObservable"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","afterNextRender","signal","viewChild","viewChildren"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/rxjs-interop.mjs", {"importedNames":["outputFromObservable"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["Subject"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/components/src/app/07-component-communication/communication.spec.ts
+
+
+
+// projects/components/src/app/07-component-communication/query-demo.ts
+
+
+var _c0 = ["box"];
+var _c1 = ["row"];
+function QueryDemo_Conditional_3_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_6__.ɵɵelement(0, "shop-quantity-stepper");
+	}
+}
+function QueryDemo_For_5_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_6__.ɵɵelementStart(0, "li", null, 1);
+		__vite_ssr_import_6__.ɵɵtext(2);
+		__vite_ssr_import_6__.ɵɵelementEnd();
+	};
+	if (rf & 2) {
+		const r_r1 = ctx.$implicit;
+		__vite_ssr_import_6__.ɵɵadvance(2);
+		__vite_ssr_import_6__.ɵɵtextInterpolate(r_r1);
+	}
+}
+var QueryDemo = class _QueryDemo {
+	showStepper = (0,__vite_ssr_import_5__.signal)(false, ...ngDevMode ? [{ debugName: "showStepper" }] : 
+	/* istanbul ignore next */
+	[]);
+	rows = (0,__vite_ssr_import_5__.signal)(["a", "b"], ...ngDevMode ? [{ debugName: "rows" }] : 
+	/* istanbul ignore next */
+	[]);
+	box = __vite_ssr_import_5__.viewChild.required("box", ...ngDevMode ? [{ debugName: "box" }] : 
+	/* istanbul ignore next */
+	[]);
+	stepper = (0,__vite_ssr_import_5__.viewChild)((0,__vite_ssr_import_0__.QuantityStepper), ...ngDevMode ? [{ debugName: "stepper" }] : 
+	/* istanbul ignore next */
+	[]);
+	rowEls = (0,__vite_ssr_import_5__.viewChildren)("row", ...ngDevMode ? [{ debugName: "rowEls" }] : 
+	/* istanbul ignore next */
+	[]);
+	boxTextAfterRender = "";
+	constructor() {
+		(0,__vite_ssr_import_5__.afterNextRender)(() => {
+			this.boxTextAfterRender = this.box().nativeElement.textContent ?? "";
+		});
+	}
+	static ɵfac = function QueryDemo_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _QueryDemo)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_6__.ɵɵdefineComponent({
+		type: _QueryDemo,
+		selectors: [["shop-query-demo"]],
+		viewQuery: function QueryDemo_Query(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_6__.ɵɵviewQuerySignal(ctx.box, _c0, 5)(ctx.stepper, (0,__vite_ssr_import_0__.QuantityStepper), 5)(ctx.rowEls, _c1, 5);
+			};
+			if (rf & 2) {
+				__vite_ssr_import_6__.ɵɵqueryAdvance(3);
+			}
+		},
+		decls: 6,
+		vars: 1,
+		consts: [["box", ""], ["row", ""]],
+		template: function QueryDemo_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_6__.ɵɵelementStart(0, "div", null, 0);
+				__vite_ssr_import_6__.ɵɵtext(2, "box");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+				__vite_ssr_import_6__.ɵɵconditionalCreate(3, QueryDemo_Conditional_3_Template, 1, 0, "shop-quantity-stepper");
+				__vite_ssr_import_6__.ɵɵrepeaterCreate(4, QueryDemo_For_5_Template, 3, 1, "li", null, __vite_ssr_import_6__.ɵɵrepeaterTrackByIdentity);
+			};
+			if (rf & 2) {
+				__vite_ssr_import_6__.ɵɵadvance(3);
+				__vite_ssr_import_6__.ɵɵconditional(ctx.showStepper() ? 3 : -1);
+				__vite_ssr_import_6__.ɵɵadvance();
+				__vite_ssr_import_6__.ɵɵrepeater(ctx.rows());
+			}
+		},
+		dependencies: [__vite_ssr_import_0__.QuantityStepper],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassMetadata(QueryDemo, [{
+		type: __vite_ssr_import_5__.Component,
+		args: [{
+			selector: "shop-query-demo",
+			imports: [__vite_ssr_import_0__.QuantityStepper],
+			template: `
+    <div #box>box</div>
+    @if (showStepper()) {
+      <shop-quantity-stepper />
+    }
+    @for (r of rows(); track r) {
+      <li #row>{{ r }}</li>
+    }
+  `
+		}]
+	}], () => [], {
+		box: [{
+			type: __vite_ssr_import_6__.ViewChild,
+			args: ["box", { isSignal: true }]
+		}],
+		stepper: [{
+			type: __vite_ssr_import_6__.ViewChild,
+			args: [__vite_ssr_import_6__.forwardRef(() => __vite_ssr_import_0__.QuantityStepper), { isSignal: true }]
+		}],
+		rowEls: [{
+			type: __vite_ssr_import_6__.ViewChildren,
+			args: ["row", { isSignal: true }]
+		}]
+	});
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassDebugInfo(QueryDemo, {
+		className: "QueryDemo",
+		filePath: "projects/components/src/app/07-component-communication/query-demo.ts",
+		lineNumber: 30
+	});
+})();
+// projects/components/src/app/07-component-communication/output-interop.ts
+
+
+
+
+var SearchBox = class _SearchBox {
+	terms = new __vite_ssr_import_9__.Subject();
+	search = (0,__vite_ssr_import_8__.outputFromObservable)(this.terms);
+	static ɵfac = function SearchBox_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _SearchBox)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_10__.ɵɵdefineComponent({
+		type: _SearchBox,
+		selectors: [["shop-search-box"]],
+		outputs: { search: "search" },
+		decls: 2,
+		vars: 0,
+		consts: [["q", ""], [3, "input"]],
+		template: function SearchBox_Template(rf, ctx) {
+			if (rf & 1) {
+				const _r1 = __vite_ssr_import_10__.ɵɵgetCurrentView();
+				__vite_ssr_import_10__.ɵɵdomElementStart(0, "input", 1, 0);
+				__vite_ssr_import_10__.ɵɵdomListener("input", function SearchBox_Template_input_input_0_listener() {
+					__vite_ssr_import_10__.ɵɵrestoreView(_r1);
+					const q_r2 = __vite_ssr_import_10__.ɵɵreference(1);
+					return __vite_ssr_import_10__.ɵɵresetView(ctx.terms.next(q_r2.value));
+				});
+				__vite_ssr_import_10__.ɵɵdomElementEnd();
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_10__.ɵsetClassMetadata(SearchBox, [{
+		type: __vite_ssr_import_7__.Component,
+		args: [{
+			selector: "shop-search-box",
+			template: `<input #q (input)="terms.next(q.value)" />`
+		}]
+	}], null, { search: [{
+		type: __vite_ssr_import_10__.Output,
+		args: ["search"]
+	}] });
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_10__.ɵsetClassDebugInfo(SearchBox, {
+		className: "SearchBox",
+		filePath: "projects/components/src/app/07-component-communication/output-interop.ts",
+		lineNumber: 10
+	});
+})();
+// projects/components/src/app/07-component-communication/communication.spec.ts
+
+function Host_Conditional_1_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_11__.ɵɵelement(0, "legacy-item");
+	}
+}
+describe("07 component communication", () => {
+	describe("signal inputs and outputs", () => {
+		it("applies defaults, alias and transforms", async () => {
+			const fixture = __vite_ssr_import_4__.TestBed.createComponent((0,__vite_ssr_import_0__.ProductCard));
+			fixture.componentRef.setInput("product", (0,__vite_ssr_import_0__.SAMPLE_PRODUCT));
+			fixture.componentRef.setInput("amount", "3");
+			fixture.componentRef.setInput("compact", "");
+			await fixture.whenStable();
+			const c = fixture.componentInstance;
+			expect(c.currency()).toBe("USD");
+			expect(c.qty()).toBe(3);
+			expect(c.compact()).toBe(true);
+			expect(fixture.nativeElement.querySelector(".price").textContent).toContain("267 USD");
+		});
+		it("input.required throws when read before it is set", () => {
+			const fixture = __vite_ssr_import_4__.TestBed.createComponent((0,__vite_ssr_import_0__.ProductCard));
+			expect(() => fixture.componentInstance.product()).toThrowError(/NG0950/);
+		});
+		it("outputs emit through the aliased name", async () => {
+			const fixture = __vite_ssr_import_4__.TestBed.createComponent((0,__vite_ssr_import_0__.ProductCard));
+			fixture.componentRef.setInput("product", (0,__vite_ssr_import_0__.SAMPLE_PRODUCT));
+			await fixture.whenStable();
+			const emitted = [];
+			fixture.componentInstance.addToCart.subscribe((v) => emitted.push(v));
+			fixture.nativeElement.querySelector("button").click();
+			expect(emitted).toEqual([{
+				id: 1,
+				qty: 1
+			}]);
+		});
+		it("outputToObservable / outputFromObservable bridge to RxJS", () => {
+			const fixture = __vite_ssr_import_4__.TestBed.createComponent(SearchBox);
+			const seen = [];
+			(0,__vite_ssr_import_3__.outputToObservable)(fixture.componentInstance.search).subscribe((v) => seen.push(v));
+			const input = fixture.nativeElement.querySelector("input");
+			input.value = "kb";
+			input.dispatchEvent(new Event("input"));
+			expect(seen).toEqual(["kb"]);
+		});
+	});
+	describe("model() two-way binding", () => {
+		it("keeps parent signal and child in sync both ways", async () => {
+			const fixture = __vite_ssr_import_4__.TestBed.createComponent((0,__vite_ssr_import_0__.CommunicationPage));
+			await fixture.whenStable();
+			const el = fixture.nativeElement;
+			expect(el.querySelector("#parent-qty").textContent).toContain("2");
+			el.querySelector("shop-quantity-stepper button[aria-label=increase]").click();
+			await fixture.whenStable();
+			expect(fixture.componentInstance.qty()).toBe(3);
+			expect(el.querySelector("#parent-qty").textContent).toContain("3");
+			fixture.componentInstance.qty.set(10);
+			await fixture.whenStable();
+			expect(el.querySelector("shop-quantity-stepper output").textContent).toBe("10");
+		});
+		it("model is a writable signal usable without a parent", () => {
+			const fixture = __vite_ssr_import_4__.TestBed.createComponent((0,__vite_ssr_import_0__.QuantityStepper));
+			const emitted = [];
+			fixture.componentInstance.value.subscribe((v) => emitted.push(v));
+			fixture.componentInstance.value.set(5);
+			expect(emitted).toEqual([5]);
+		});
+	});
+	describe("queries", () => {
+		it("viewChild / viewChildren track the view", async () => {
+			const fixture = __vite_ssr_import_4__.TestBed.createComponent(QueryDemo);
+			await fixture.whenStable();
+			const c = fixture.componentInstance;
+			expect(c.stepper()).toBeUndefined();
+			expect(c.rowEls().length).toBe(2);
+			expect(c.boxTextAfterRender).toBe("box");
+			c.showStepper.set(true);
+			c.rows.update((r) => [...r, "c"]);
+			await fixture.whenStable();
+			expect(c.stepper()).toBeInstanceOf((0,__vite_ssr_import_0__.QuantityStepper));
+			expect(c.rowEls().length).toBe(3);
+		});
+		it("contentChildren sees projected tabs; select slot and fallback work", async () => {
+			class Host {
+				tabs = (0,__vite_ssr_import_2__.viewChild)((0,__vite_ssr_import_0__.Tabs), ...ngDevMode ? [{ debugName: "tabs" }] : 
+				/* istanbul ignore next */
+				[]);
+				static ɵfac = function Host_Factory(__ngFactoryType__) {
+					return new (__ngFactoryType__ || Host)();
+				};
+				static ɵcmp = /* @__PURE__ */ __vite_ssr_import_11__.ɵɵdefineComponent({
+					type: Host,
+					selectors: [["ng-component"]],
+					viewQuery: function Host_Query(rf, ctx) {
+						if (rf & 1) {
+							__vite_ssr_import_11__.ɵɵviewQuerySignal(ctx.tabs, (0,__vite_ssr_import_0__.Tabs), 5);
+						};
+						if (rf & 2) {
+							__vite_ssr_import_11__.ɵɵqueryAdvance();
+						}
+					},
+					decls: 10,
+					vars: 0,
+					consts: [
+						["slot", "header"],
+						["label", "A"],
+						["label", "B"],
+						["id", "bare"],
+						["label", "Z"]
+					],
+					template: function Host_Template(rf, ctx) {
+						if (rf & 1) {
+							__vite_ssr_import_11__.ɵɵelementStart(0, "shop-tabs")(1, "h2", 0);
+							__vite_ssr_import_11__.ɵɵtext(2, "H");
+							__vite_ssr_import_11__.ɵɵelementEnd();
+							__vite_ssr_import_11__.ɵɵelementStart(3, "shop-tab", 1);
+							__vite_ssr_import_11__.ɵɵtext(4, "a");
+							__vite_ssr_import_11__.ɵɵelementEnd();
+							__vite_ssr_import_11__.ɵɵelementStart(5, "shop-tab", 2);
+							__vite_ssr_import_11__.ɵɵtext(6, "b");
+							__vite_ssr_import_11__.ɵɵelementEnd()();
+							__vite_ssr_import_11__.ɵɵelementStart(7, "shop-tabs", 3)(8, "shop-tab", 4);
+							__vite_ssr_import_11__.ɵɵtext(9, "z");
+							__vite_ssr_import_11__.ɵɵelementEnd()();
+						}
+					},
+					dependencies: [__vite_ssr_import_0__.Tabs, __vite_ssr_import_0__.Tab],
+					encapsulation: 2
+				});
+			}
+			(() => {
+				(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.ɵsetClassMetadata(Host, [{
+					type: __vite_ssr_import_2__.Component,
+					args: [{
+						imports: [__vite_ssr_import_0__.Tabs, __vite_ssr_import_0__.Tab],
+						template: `
+          <shop-tabs>
+            <h2 slot="header">H</h2>
+            <shop-tab label="A">a</shop-tab>
+            <shop-tab label="B">b</shop-tab>
+          </shop-tabs>
+          <shop-tabs id="bare"><shop-tab label="Z">z</shop-tab></shop-tabs>
+        `
+					}]
+				}], null, { tabs: [{
+					type: __vite_ssr_import_11__.ViewChild,
+					args: [__vite_ssr_import_11__.forwardRef(() => __vite_ssr_import_0__.Tabs), { isSignal: true }]
+				}] });
+			})();
+			(() => {
+				(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.ɵsetClassDebugInfo(Host, {
+					className: "Host",
+					filePath: "projects/components/src/app/07-component-communication/communication.spec.ts",
+					lineNumber: 107
+				});
+			})();
+			const fixture = __vite_ssr_import_4__.TestBed.createComponent(Host);
+			await fixture.whenStable();
+			const el = fixture.nativeElement;
+			expect(fixture.componentInstance.tabs().tabs().map((t) => t.label())).toEqual(["A", "B"]);
+			expect(el.querySelector("header").textContent).toContain("H");
+			expect(el.querySelector("#bare header").textContent).toContain("Default header");
+		});
+		it("ngProjectAs routes an ng-container into a select slot", async () => {
+			const fixture = __vite_ssr_import_4__.TestBed.createComponent((0,__vite_ssr_import_0__.CommunicationPage));
+			await fixture.whenStable();
+			const header = fixture.nativeElement.querySelector("#projected-as header");
+			expect(header.textContent).toContain("Header via ngProjectAs");
+		});
+	});
+	describe("legacy decorators", () => {
+		it("setter, transform, ngOnChanges, EventEmitter, static ViewChild", async () => {
+			const fixture = __vite_ssr_import_4__.TestBed.createComponent((0,__vite_ssr_import_0__.LegacyCard));
+			const c = fixture.componentInstance;
+			expect(c.title.nativeElement.tagName).toBe("H3");
+			fixture.componentRef.setInput("name", "  kb ");
+			fixture.componentRef.setInput("amount", "4");
+			fixture.detectChanges();
+			expect(c._name).toBe("KB");
+			expect(c.qty).toBe(4);
+			expect(c.changesSeen[0]).toBe("name,qty");
+			const out = [];
+			c.amountChange.subscribe((v) => out.push(v));
+			fixture.nativeElement.querySelector(".inc").click();
+			expect(out).toEqual([5]);
+		});
+		it("QueryList via @ContentChildren", async () => {
+			class Host {
+				more = (0,__vite_ssr_import_2__.signal)(false, ...ngDevMode ? [{ debugName: "more" }] : 
+				/* istanbul ignore next */
+				[]);
+				list = (0,__vite_ssr_import_2__.viewChild)((0,__vite_ssr_import_0__.LegacyList), ...ngDevMode ? [{ debugName: "list" }] : 
+				/* istanbul ignore next */
+				[]);
+				static ɵfac = function Host_Factory(__ngFactoryType__) {
+					return new (__ngFactoryType__ || Host)();
+				};
+				static ɵcmp = /* @__PURE__ */ __vite_ssr_import_11__.ɵɵdefineComponent({
+					type: Host,
+					selectors: [["ng-component"]],
+					viewQuery: function Host_Query(rf, ctx) {
+						if (rf & 1) {
+							__vite_ssr_import_11__.ɵɵviewQuerySignal(ctx.list, (0,__vite_ssr_import_0__.LegacyList), 5);
+						};
+						if (rf & 2) {
+							__vite_ssr_import_11__.ɵɵqueryAdvance();
+						}
+					},
+					decls: 3,
+					vars: 1,
+					template: function Host_Template1(rf, ctx) {
+						if (rf & 1) {
+							__vite_ssr_import_11__.ɵɵelementStart(0, "legacy-list");
+							__vite_ssr_import_11__.ɵɵconditionalCreate(1, Host_Conditional_1_Template, 1, 0, "legacy-item");
+							__vite_ssr_import_11__.ɵɵelement(2, "legacy-item");
+							__vite_ssr_import_11__.ɵɵelementEnd();
+						};
+						if (rf & 2) {
+							__vite_ssr_import_11__.ɵɵadvance();
+							__vite_ssr_import_11__.ɵɵconditional(ctx.more() ? 1 : -1);
+						}
+					},
+					dependencies: [__vite_ssr_import_0__.LegacyList, __vite_ssr_import_0__.LegacyItem],
+					encapsulation: 2
+				});
+			}
+			(() => {
+				(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.ɵsetClassMetadata(Host, [{
+					type: __vite_ssr_import_2__.Component,
+					args: [{
+						imports: [__vite_ssr_import_0__.LegacyList, __vite_ssr_import_0__.LegacyItem],
+						template: `<legacy-list>@if (more()) {<legacy-item /> }<legacy-item /></legacy-list>`
+					}]
+				}], null, { list: [{
+					type: __vite_ssr_import_11__.ViewChild,
+					args: [__vite_ssr_import_11__.forwardRef(() => __vite_ssr_import_0__.LegacyList), { isSignal: true }]
+				}] });
+			})();
+			(() => {
+				(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.ɵsetClassDebugInfo(Host, {
+					className: "Host",
+					filePath: "projects/components/src/app/07-component-communication/communication.spec.ts",
+					lineNumber: 148
+				});
+			})();
+			const fixture = __vite_ssr_import_4__.TestBed.createComponent(Host);
+			await fixture.whenStable();
+			expect(fixture.componentInstance.list().count).toBe(1);
+			fixture.componentInstance.more.set(true);
+			await fixture.whenStable();
+			expect(fixture.componentInstance.list().count).toBe(2);
+		});
+		it("legacy [(amount)] pair works in the page", async () => {
+			const fixture = __vite_ssr_import_4__.TestBed.createComponent((0,__vite_ssr_import_0__.CommunicationPage));
+			await fixture.whenStable();
+			fixture.nativeElement.querySelector("legacy-card .inc").click();
+			await fixture.whenStable();
+			expect(fixture.componentInstance.legacyQty()).toBe(2);
+		});
+	});
+});
+//# debugId=cd4f9338-3487-5a50-bafb-89f786d2881a
+//# sourceMappingURL=spec-app-07-component-communication-communication.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2NvbXBvbmVudHMvc3JjL2FwcC8wNy1jb21wb25lbnQtY29tbXVuaWNhdGlvbi9jb21tdW5pY2F0aW9uLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiXSxbXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiJdLHt9LCIvY2h1bmstWFNGUExQNlAuanMiLCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvcnhqcy1pbnRlcm9wLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvcnhqcy9kaXN0L2Nqcy9pbmRleC5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;AACA;AACA;ACFA;;ACAA;AACA;AACA;;;;;;;;;;;;;;;;EDoBM,sBAAAA,UAAA;;;;;EAGA,sBAAAC,eAAA;EAAS,sBAAAC,OAAA;EAAO,sBAAAC,aAAA;;;;EAAP,sBAAAC,UAAA;EAAA,sBAAAC,kBAAA;;;AAIT,IAAO,YAAP,MAAO,WAAS;CACX,cAAc,iCAAO;;;CACrB,OAAO,iCAAO,CAAC,KAAK,GAAG;;;CAEvB,MAAM,gCAAU,SAAqC;;;CACrD,UAAU,uCAAU;;;CACpB,SAAS,uCAAwC;;;CAE1D,qBAAqB;CAErB;EAEE,gDAAqB;GACnB,KAAK,qBAAqB,KAAK,IAAG,EAAG,cAAc,eAAe;EACpE,CAAC;CACH;;mCAfW,YAAS;CAAA;;QAAT;EAAS;EAAA;GAAA;6EAKS,wCAAe;;;;;;;;;;;IAd1C,sBAAAJ,eAAA;IAAU,sBAAAC,OAAA;IAAG,sBAAAC,aAAA;IACb,sBAAAG,oBAAA;IAGA,sBAAAC,iBAAA,qEAAAC,yBAAA;;;IAHA,sBAAAJ,UAAA;IAAA,sBAAAK,cAAA;IAGA,sBAAAL,UAAA;IAAA,sBAAAM,WAAA,UAAM;;;iBANE,qCAAe;EAAA;CAAA;;;4FAWd,WAAS;QAbrB;SAAU;GACT,UAAU;GACV,SAAS,CAAC,qCAAe;GACzB,UAAU;;;;;;;;;GASX;;;;UAK+D,OAAK;EAAA;EAAA;GAAA;GAAA,8CACtC,qCAAe;EAAA;EAAA;GAAA;GAAA,OACc,OAAK;EAAA;CAAA;AAAA;;6FANpD,WAAS;EAAA;EAAA;EAAA;CAAA;AAAA;;;;;;ACpBhB,IAAO,YAAP,MAAO,WAAS;CACD,QAAQ,IAAI,8BAAc;CACpC,SAAS,+CAAqB,KAAK,KAAK;;mCAFtC,YAAS;CAAA;;QAAT;EAAS;EAAA;EAAA;EAAA;EAAA;EAAA;GAAA;;IAFT,uBAAAC,kBAAA;IAAU,uBAAAC,cAAA;KAAA,uBAAAC,cAAA;KAAA,oCAAAC,YAAA;KAAA,8BAAAC,YAAS,0BAAmB;IAAA;IAAtC,uBAAAC,gBAAA;;;;;;;6FAEA,WAAS;QAJrBC;SAAU;GACT,UAAU;GACV,UAAU;GACX;;;;;;;8FACY,WAAS;EAAA;EAAA;EAAA;CAAA;AAAA;;;;;EFwIwB,uBAAAjB,UAAA;;;AArI9C,SAAS,oCAAmC;CAC1C,SAAS,mCAAkC;EACzC,GAAG,0CAA0C,YAAW;GACtD,MAAM,UAAU,8BAAQ,mBAAgB,kCAAW;GACnD,QAAQ,aAAa,SAAS,cAAW,qCAAc;GACvD,QAAQ,aAAa,SAAS,UAAU,GAAG;GAC3C,QAAQ,aAAa,SAAS,WAAW,EAAE;GAC3C,MAAM,QAAQ,WAAU;GACxB,MAAM,IAAI,QAAQ;GAClB,OAAO,EAAE,SAAQ,CAAE,EAAE,KAAK,KAAK;GAC/B,OAAO,EAAE,IAAG,CAAE,EAAE,KAAK,CAAC;GACtB,OAAO,EAAE,QAAO,CAAE,EAAE,KAAK,IAAI;GAC7B,OAAO,QAAQ,cAAc,cAAc,QAAQ,EAAE,WAAW,EAAE,UAAU,SAAS;EACvF,CAAC;EAED,GAAG,0DAAyD;GAC1D,MAAM,UAAU,8BAAQ,mBAAgB,kCAAW;GACnD,aAAa,QAAQ,kBAAkB,QAAO,CAAE,EAAE,aAAa,QAAQ;EACzE,CAAC;EAED,GAAG,yCAAyC,YAAW;GACrD,MAAM,UAAU,8BAAQ,mBAAgB,kCAAW;GACnD,QAAQ,aAAa,SAAS,cAAW,qCAAc;GACvD,MAAM,QAAQ,WAAU;GACxB,MAAM,UAAqB;GAC3B,QAAQ,kBAAkB,UAAU,WAAW,MAAM,QAAQ,KAAK,CAAC,CAAC;GACpE,QAAQ,cAAc,cAAc,QAAQ,EAAE,MAAK;GACnD,OAAO,OAAO,EAAE,QAAQ,CAAC;IAAE,IAAI;IAAG,KAAK;GAAC,CAAE,CAAC;EAC7C,CAAC;EAED,GAAG,kEAAiE;GAClE,MAAM,UAAU,8BAAQ,gBAAgB,SAAS;GACjD,MAAM,OAAiB;GACvB,6CAAmB,QAAQ,kBAAkB,MAAM,EAAE,WAAW,MAAM,KAAK,KAAK,CAAC,CAAC;GAClF,MAAM,QAA0B,QAAQ,cAAc,cAAc,OAAO;GAC3E,MAAM,QAAQ;GACd,MAAM,cAAc,IAAI,MAAM,OAAO,CAAC;GACtC,OAAO,IAAI,EAAE,QAAQ,CAAC,IAAI,CAAC;EAC7B,CAAC;CACH,CAAC;CAED,SAAS,iCAAgC;EACvC,GAAG,mDAAmD,YAAW;GAC/D,MAAM,UAAU,8BAAQ,mBAAgB,wCAAiB;GACzD,MAAM,QAAQ,WAAU;GACxB,MAAM,KAAkB,QAAQ;GAChC,OAAO,GAAG,cAAc,aAAa,EAAG,WAAW,EAAE,UAAU,GAAG;GAElE,GAAG,cAAiC,mDAAmD,EAAG,MAAK;GAC/F,MAAM,QAAQ,WAAU;GACxB,OAAO,QAAQ,kBAAkB,IAAG,CAAE,EAAE,KAAK,CAAC;GAC9C,OAAO,GAAG,cAAc,aAAa,EAAG,WAAW,EAAE,UAAU,GAAG;GAElE,QAAQ,kBAAkB,IAAI,IAAI,EAAE;GACpC,MAAM,QAAQ,WAAU;GACxB,OAAO,GAAG,cAAc,8BAA8B,EAAG,WAAW,EAAE,KAAK,IAAI;EACjF,CAAC;EAED,GAAG,4DAA2D;GAC5D,MAAM,UAAU,8BAAQ,mBAAgB,sCAAe;GACvD,MAAM,UAAoB;GAC1B,QAAQ,kBAAkB,MAAM,WAAW,MAAM,QAAQ,KAAK,CAAC,CAAC;GAChE,QAAQ,kBAAkB,MAAM,IAAI,CAAC;GACrC,OAAO,OAAO,EAAE,QAAQ,CAAC,CAAC,CAAC;EAC7B,CAAC;CACH,CAAC;CAED,SAAS,iBAAgB;EACvB,GAAG,2CAA2C,YAAW;GACvD,MAAM,UAAU,8BAAQ,gBAAgB,SAAS;GACjD,MAAM,QAAQ,WAAU;GACxB,MAAM,IAAI,QAAQ;GAClB,OAAO,EAAE,QAAO,CAAE,EAAE,cAAa;GACjC,OAAO,EAAE,OAAM,EAAG,MAAM,EAAE,KAAK,CAAC;GAChC,OAAO,EAAE,kBAAkB,EAAE,KAAK,KAAK;GACvC,EAAE,YAAY,IAAI,IAAI;GACtB,EAAE,KAAK,QAAQ,MAAM,CAAC,GAAG,GAAG,GAAG,CAAC;GAChC,MAAM,QAAQ,WAAU;GACxB,OAAO,EAAE,QAAO,CAAE,EAAE,kBAAe,sCAAe;GAClD,OAAO,EAAE,OAAM,EAAG,MAAM,EAAE,KAAK,CAAC;EAClC,CAAC;EAED,GAAG,sEAAsE,YAAW;GAClF,MAWM,KAAI;IACC,OAAOkB,uCAAU;;;;sCADtB,MAAI;IAAA;;WAAJ;KAAI;KAAA;MAAA;6DACkB,6BAAI;;;;;;;;;;;;;;;;;OAT5B,uBAAAjB,eAAA,gBAAW;OACS,uBAAAC,OAAA;OAAC,uBAAAC,aAAA;OACnB,uBAAAF,eAAA;OAAoB,uBAAAC,OAAA;OAAC,uBAAAC,aAAA;OACrB,uBAAAF,eAAA;OAAoB,uBAAAC,OAAA;OAAC,uBAAAC,aAAA,EAAW;OAElC,uBAAAF,eAAA,mBAAqB;OAAoB,uBAAAC,OAAA;OAAC,uBAAAC,aAAA,EAAW;;;oBAP7C,4BAAM,yBAAG;KAAA;IAAA;;;gGAUf,MAAI;WAXTc;YAAU;MACT,SAAS,CAAC,4BAAM,yBAAG;MACnB,UAAU;;;;;;;;MAQX;;;oDAE2B,0BAAI;IAAA;GAAA;;iGAD1B,MAAI;KAAA;KAAA;KAAA;IAAA;GAAA;GAGV,MAAM,UAAU,8BAAQ,gBAAgB,IAAI;GAC5C,MAAM,QAAQ,WAAU;GACxB,MAAM,KAAkB,QAAQ;GAChC,OAAO,QAAQ,kBAAkB,KAAI,EAAI,KAAI,EAAG,KAAK,MAAM,EAAE,MAAK,CAAE,CAAC,EAAE,QAAQ,CAAC,KAAK,GAAG,CAAC;GACzF,OAAO,GAAG,cAAc,QAAQ,EAAG,WAAW,EAAE,UAAU,GAAG;GAC7D,OAAO,GAAG,cAAc,cAAc,EAAG,WAAW,EAAE,UAAU,gBAAgB;GACjF;EAED,GAAG,yDAAyD,YAAW;GACrE,MAAM,UAAU,8BAAQ,mBAAgB,wCAAiB;GACzD,MAAM,QAAQ,WAAU;GACxB,MAAM,SAAS,QAAQ,cAAc,cAAc,sBAAsB;GACzE,OAAO,OAAO,WAAW,EAAE,UAAU,wBAAwB;EAC/D,CAAC;CACH,CAAC;CAED,SAAS,2BAA0B;EACjC,GAAG,kEAAkE,YAAW;GAC9E,MAAM,UAAU,8BAAQ,mBAAgB,iCAAU;GAClD,MAAM,IAAI,QAAQ;GAClB,OAAO,EAAE,MAAM,cAAc,OAAO,EAAE,KAAK,IAAI;GAC/C,QAAQ,aAAa,SAAS,QAAQ,OAAO;GAC7C,QAAQ,aAAa,SAAS,UAAU,GAAG;GAC3C,QAAQ,cAAa;GACrB,OAAO,EAAE,KAAK,EAAE,KAAK,IAAI;GACzB,OAAO,EAAE,GAAG,EAAE,KAAK,CAAC;GACpB,OAAO,EAAE,YAAY,EAAE,EAAE,KAAK,UAAU;GACxC,MAAM,MAAgB;GACtB,EAAE,aAAa,WAAW,MAAM,IAAI,KAAK,CAAC,CAAC;GAC3C,QAAQ,cAAc,cAAc,MAAM,EAAE,MAAK;GACjD,OAAO,GAAG,EAAE,QAAQ,CAAC,CAAC,CAAC;EACzB,CAAC;EAED,GAAG,kCAAkC,YAAW;GAC9C,MAIM,KAAI;IACC,OAAOE,iCAAO;;;IACd,OAAOD,uCAAU;;;;sCAFtB,MAAI;IAAA;;WAAJ;KAAI;KAAA;MAAA;6DAEkB,mCAAU;;;;;;;;;;OAJzB,uBAAAjB,eAAA;OAAa,uBAAAK,oBAAA;OAA+B,uBAAAN,UAAA;OAAe,uBAAAG,aAAA;;;OAA9C,uBAAAC,UAAA;OAAA,uBAAAK,cAAA;;;oBADd,kCAAY,gCAAU;KAAA;IAAA;;;gGAG5B,MAAI;WAJTQ;YAAU;MACT,SAAS,CAAC,kCAAY,gCAAU;MAChC,UAAU;MACX;;;oDAG2B,gCAAU;IAAA;GAAA;;iGAFhC,MAAI;KAAA;KAAA;KAAA;IAAA;GAAA;GAIV,MAAM,UAAU,8BAAQ,gBAAgB,IAAI;GAC5C,MAAM,QAAQ,WAAU;GACxB,OAAO,QAAQ,kBAAkB,KAAI,EAAI,KAAK,EAAE,KAAK,CAAC;GACtD,QAAQ,kBAAkB,KAAK,IAAI,IAAI;GACvC,MAAM,QAAQ,WAAU;GACxB,OAAO,QAAQ,kBAAkB,KAAI,EAAI,KAAK,EAAE,KAAK,CAAC;GACvD;EAED,GAAG,4CAA4C,YAAW;GACxD,MAAM,UAAU,8BAAQ,mBAAgB,wCAAiB;GACzD,MAAM,QAAQ,WAAU;GACxB,QAAQ,cAAc,cAAc,kBAAkB,EAAE,MAAK;GAC7D,MAAM,QAAQ,WAAU;GACxB,OAAO,QAAQ,kBAAkB,UAAS,CAAE,EAAE,KAAK,CAAC;EACtD,CAAC;CACH,CAAC;AACH,CAAC","names":["\\u0275\\u0275element","\\u0275\\u0275elementStart","\\u0275\\u0275text","\\u0275\\u0275elementEnd","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate","\\u0275\\u0275conditionalCreate","\\u0275\\u0275repeaterCreate","\\u0275\\u0275repeaterTrackByIdentity","\\u0275\\u0275conditional","\\u0275\\u0275repeater","\\u0275\\u0275domElementStart","\\u0275\\u0275domListener","\\u0275\\u0275restoreView","\\u0275\\u0275reference","\\u0275\\u0275resetView","\\u0275\\u0275domElementEnd","Component","viewChild","signal"],"ignoreList":[],"sources":["communication.spec.ts","query-demo.ts","output-interop.ts"],"sourcesContent":["import { Component, signal, viewChild } from '@angular/core';\nimport { outputToObservable } from '@angular/core/rxjs-interop';\nimport { TestBed } from '@angular/core/testing';\nimport { LegacyCard, LegacyItem, LegacyList } from './legacy/legacy-comm';\nimport { CommunicationPage } from './communication-page';\nimport { SAMPLE_PRODUCT } from './product';\nimport { ProductCard } from './product-card';\nimport { QuantityStepper } from './quantity-stepper';\nimport { QueryDemo } from './query-demo';\nimport { SearchBox } from './output-interop';\nimport { Tab, Tabs } from './tabs';\n\ndescribe('07 component communication', () => {\n  describe('signal inputs and outputs', () => {\n    it('applies defaults, alias and transforms', async () => {\n      const fixture = TestBed.createComponent(ProductCard);\n      fixture.componentRef.setInput('product', SAMPLE_PRODUCT);\n      fixture.componentRef.setInput('amount', '3'); // alias + numberAttribute\n      fixture.componentRef.setInput('compact', ''); // attribute-style value -> true\n      await fixture.whenStable();\n      const c = fixture.componentInstance;\n      expect(c.currency()).toBe('USD');\n      expect(c.qty()).toBe(3);\n      expect(c.compact()).toBe(true);\n      expect(fixture.nativeElement.querySelector('.price').textContent).toContain('267 USD');\n    });\n\n    it('input.required throws when read before it is set', () => {\n      const fixture = TestBed.createComponent(ProductCard);\n      expect(() => fixture.componentInstance.product()).toThrowError(/NG0950/);\n    });\n\n    it('outputs emit through the aliased name', async () => {\n      const fixture = TestBed.createComponent(ProductCard);\n      fixture.componentRef.setInput('product', SAMPLE_PRODUCT);\n      await fixture.whenStable();\n      const emitted: unknown[] = [];\n      fixture.componentInstance.addToCart.subscribe((v) => emitted.push(v));\n      fixture.nativeElement.querySelector('button').click();\n      expect(emitted).toEqual([{ id: 1, qty: 1 }]);\n    });\n\n    it('outputToObservable / outputFromObservable bridge to RxJS', () => {\n      const fixture = TestBed.createComponent(SearchBox);\n      const seen: string[] = [];\n      outputToObservable(fixture.componentInstance.search).subscribe((v) => seen.push(v));\n      const input: HTMLInputElement = fixture.nativeElement.querySelector('input');\n      input.value = 'kb';\n      input.dispatchEvent(new Event('input'));\n      expect(seen).toEqual(['kb']);\n    });\n  });\n\n  describe('model() two-way binding', () => {\n    it('keeps parent signal and child in sync both ways', async () => {\n      const fixture = TestBed.createComponent(CommunicationPage);\n      await fixture.whenStable();\n      const el: HTMLElement = fixture.nativeElement;\n      expect(el.querySelector('#parent-qty')!.textContent).toContain('2');\n      // child -> parent\n      el.querySelector<HTMLButtonElement>('shop-quantity-stepper button[aria-label=increase]')!.click();\n      await fixture.whenStable();\n      expect(fixture.componentInstance.qty()).toBe(3);\n      expect(el.querySelector('#parent-qty')!.textContent).toContain('3');\n      // parent -> child\n      fixture.componentInstance.qty.set(10);\n      await fixture.whenStable();\n      expect(el.querySelector('shop-quantity-stepper output')!.textContent).toBe('10');\n    });\n\n    it('model is a writable signal usable without a parent', () => {\n      const fixture = TestBed.createComponent(QuantityStepper);\n      const emitted: number[] = [];\n      fixture.componentInstance.value.subscribe((v) => emitted.push(v));\n      fixture.componentInstance.value.set(5);\n      expect(emitted).toEqual([5]);\n    });\n  });\n\n  describe('queries', () => {\n    it('viewChild / viewChildren track the view', async () => {\n      const fixture = TestBed.createComponent(QueryDemo);\n      await fixture.whenStable();\n      const c = fixture.componentInstance;\n      expect(c.stepper()).toBeUndefined(); // @if is false\n      expect(c.rowEls().length).toBe(2);\n      expect(c.boxTextAfterRender).toBe('box');\n      c.showStepper.set(true);\n      c.rows.update((r) => [...r, 'c']);\n      await fixture.whenStable();\n      expect(c.stepper()).toBeInstanceOf(QuantityStepper);\n      expect(c.rowEls().length).toBe(3);\n    });\n\n    it('contentChildren sees projected tabs; select slot and fallback work', async () => {\n      @Component({\n        imports: [Tabs, Tab],\n        template: `\n          <shop-tabs>\n            <h2 slot=\"header\">H</h2>\n            <shop-tab label=\"A\">a</shop-tab>\n            <shop-tab label=\"B\">b</shop-tab>\n          </shop-tabs>\n          <shop-tabs id=\"bare\"><shop-tab label=\"Z\">z</shop-tab></shop-tabs>\n        `,\n      })\n      class Host {\n        readonly tabs = viewChild(Tabs);\n      }\n      const fixture = TestBed.createComponent(Host);\n      await fixture.whenStable();\n      const el: HTMLElement = fixture.nativeElement;\n      expect(fixture.componentInstance.tabs()!.tabs().map((t) => t.label())).toEqual(['A', 'B']);\n      expect(el.querySelector('header')!.textContent).toContain('H');\n      expect(el.querySelector('#bare header')!.textContent).toContain('Default header');\n    });\n\n    it('ngProjectAs routes an ng-container into a select slot', async () => {\n      const fixture = TestBed.createComponent(CommunicationPage);\n      await fixture.whenStable();\n      const header = fixture.nativeElement.querySelector('#projected-as header') as HTMLElement;\n      expect(header.textContent).toContain('Header via ngProjectAs');\n    });\n  });\n\n  describe('legacy decorators', () => {\n    it('setter, transform, ngOnChanges, EventEmitter, static ViewChild', async () => {\n      const fixture = TestBed.createComponent(LegacyCard);\n      const c = fixture.componentInstance;\n      expect(c.title.nativeElement.tagName).toBe('H3'); // static:true => available immediately\n      fixture.componentRef.setInput('name', '  kb ');\n      fixture.componentRef.setInput('amount', '4');\n      fixture.detectChanges();\n      expect(c._name).toBe('KB');\n      expect(c.qty).toBe(4);\n      expect(c.changesSeen[0]).toBe('name,qty');\n      const out: number[] = [];\n      c.amountChange.subscribe((v) => out.push(v));\n      fixture.nativeElement.querySelector('.inc').click();\n      expect(out).toEqual([5]);\n    });\n\n    it('QueryList via @ContentChildren', async () => {\n      @Component({\n        imports: [LegacyList, LegacyItem],\n        template: `<legacy-list>@if (more()) {<legacy-item /> }<legacy-item /></legacy-list>`,\n      })\n      class Host {\n        readonly more = signal(false);\n        readonly list = viewChild(LegacyList);\n      }\n      const fixture = TestBed.createComponent(Host);\n      await fixture.whenStable();\n      expect(fixture.componentInstance.list()!.count).toBe(1);\n      fixture.componentInstance.more.set(true);\n      await fixture.whenStable();\n      expect(fixture.componentInstance.list()!.count).toBe(2);\n    });\n\n    it('legacy [(amount)] pair works in the page', async () => {\n      const fixture = TestBed.createComponent(CommunicationPage);\n      await fixture.whenStable();\n      fixture.nativeElement.querySelector('legacy-card .inc').click();\n      await fixture.whenStable();\n      expect(fixture.componentInstance.legacyQty()).toBe(2);\n    });\n  });\n});\n","import {\n  Component,\n  ElementRef,\n  afterNextRender,\n  signal,\n  viewChild,\n  viewChildren,\n} from '@angular/core';\nimport { QuantityStepper } from './quantity-stepper';\n\n/**\n * Signal view queries.\n * - viewChild.required('box'): template reference variable -> ElementRef\n * - viewChild(QuantityStepper): component instance, undefined while @if is false\n * - viewChildren('row'): all matching elements\n */\n@Component({\n  selector: 'shop-query-demo',\n  imports: [QuantityStepper],\n  template: `\n    <div #box>box</div>\n    @if (showStepper()) {\n      <shop-quantity-stepper />\n    }\n    @for (r of rows(); track r) {\n      <li #row>{{ r }}</li>\n    }\n  `,\n})\nexport class QueryDemo {\n  readonly showStepper = signal(false);\n  readonly rows = signal(['a', 'b']);\n\n  readonly box = viewChild.required<ElementRef<HTMLDivElement>>('box');\n  readonly stepper = viewChild(QuantityStepper);\n  readonly rowEls = viewChildren<ElementRef<HTMLLIElement>>('row');\n\n  boxTextAfterRender = '';\n\n  constructor() {\n    // View queries are resolved after the first render, so DOM-ish work goes here.\n    afterNextRender(() => {\n      this.boxTextAfterRender = this.box().nativeElement.textContent ?? '';\n    });\n  }\n}\n","import { Component } from '@angular/core';\nimport { outputFromObservable } from '@angular/core/rxjs-interop';\nimport { Subject } from 'rxjs';\n\n/** outputFromObservable: expose an existing RxJS stream as a component output. */\n@Component({\n  selector: 'shop-search-box',\n  template: `<input #q (input)=\"terms.next(q.value)\" />`,\n})\nexport class SearchBox {\n  protected readonly terms = new Subject<string>();\n  readonly search = outputFromObservable(this.terms);\n}\n"],"file":"/projects/components/src/app/07-component-communication/communication.spec.ts"}

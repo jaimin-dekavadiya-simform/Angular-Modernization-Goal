@@ -1,0 +1,95 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink","RouterOutlet"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/rxjs/src/app/app.spec.ts
+
+// projects/rxjs/src/app/app.ts
+
+
+
+var App = class _App {
+	title = (0,__vite_ssr_import_2__.signal)("rxjs", ...ngDevMode ? [{ debugName: "title" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function App_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _App)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_4__.ɵɵdefineComponent({
+		type: _App,
+		selectors: [["app-root"]],
+		decls: 17,
+		vars: 1,
+		consts: [["routerLink", "/11-rxjs-fundamentals"], ["routerLink", "/12-rxjs-advanced-and-interop"]],
+		template: function App_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_4__.ɵɵelementStart(0, "main")(1, "h1");
+				__vite_ssr_import_4__.ɵɵtext(2);
+				__vite_ssr_import_4__.ɵɵelementEnd();
+				__vite_ssr_import_4__.ɵɵelementStart(3, "p");
+				__vite_ssr_import_4__.ɵɵtext(4, "RxJS examples for Module 03 (docs 11 and 12). Most of the value is in the marble tests: run ");
+				__vite_ssr_import_4__.ɵɵelementStart(5, "code");
+				__vite_ssr_import_4__.ɵɵtext(6, "npx ng test rxjs --no-watch");
+				__vite_ssr_import_4__.ɵɵelementEnd();
+				__vite_ssr_import_4__.ɵɵtext(7, ".");
+				__vite_ssr_import_4__.ɵɵelementEnd();
+				__vite_ssr_import_4__.ɵɵelementStart(8, "nav")(9, "ul")(10, "li")(11, "a", 0);
+				__vite_ssr_import_4__.ɵɵtext(12, "11 · RxJS fundamentals");
+				__vite_ssr_import_4__.ɵɵelementEnd()();
+				__vite_ssr_import_4__.ɵɵelementStart(13, "li")(14, "a", 1);
+				__vite_ssr_import_4__.ɵɵtext(15, "12 · RxJS advanced & interop");
+				__vite_ssr_import_4__.ɵɵelementEnd()()()();
+				__vite_ssr_import_4__.ɵɵelement(16, "router-outlet");
+				__vite_ssr_import_4__.ɵɵelementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_4__.ɵɵadvance(2);
+				__vite_ssr_import_4__.ɵɵtextInterpolate1("Hello, ", ctx.title());
+			}
+		},
+		dependencies: [__vite_ssr_import_3__.RouterOutlet, __vite_ssr_import_3__.RouterLink],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassMetadata(App, [{
+		type: __vite_ssr_import_2__.Component,
+		args: [{
+			imports: [__vite_ssr_import_3__.RouterOutlet, __vite_ssr_import_3__.RouterLink],
+			selector: "app-root",
+			template: "<main>\n  <h1>Hello, {{ title() }}</h1>\n  <p>RxJS examples for Module 03 (docs 11 and 12). Most of the value is in the marble tests: run <code>npx ng test rxjs --no-watch</code>.</p>\n  <nav>\n    <ul>\n      <li><a routerLink=\"/11-rxjs-fundamentals\">11 · RxJS fundamentals</a></li>\n      <li><a routerLink=\"/12-rxjs-advanced-and-interop\">12 · RxJS advanced &amp; interop</a></li>\n    </ul>\n  </nav>\n  <router-outlet />\n</main>\n",
+			styles: ["/* projects/rxjs/src/app/app.css */\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassDebugInfo(App, {
+		className: "App",
+		filePath: "projects/rxjs/src/app/app.ts",
+		lineNumber: 10
+	});
+})();
+// projects/rxjs/src/app/app.spec.ts
+describe("App", () => {
+	beforeEach(async () => {
+		await __vite_ssr_import_1__.TestBed.configureTestingModule({ imports: [App] }).compileComponents();
+	});
+	it("should create the app", () => {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(App);
+		const app = fixture.componentInstance;
+		expect(app).toBeTruthy();
+	});
+	it("should render title", async () => {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(App);
+		await fixture.whenStable();
+		const compiled = fixture.nativeElement;
+		expect(compiled.querySelector("h1")?.textContent).toContain("Hello, rxjs");
+	});
+});
+//# debugId=a2973adf-ef51-59ba-ac3f-d039747ca610
+//# sourceMappingURL=spec-app-app.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3J4anMvc3JjL2FwcC9hcHAuc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIl0sW10sWyI3IiwiOCIsIjkiLCIxMCJdLHt9LCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL3JvdXRlci9mZXNtMjAyMi9yb3V0ZXIubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;ACAA;AACA;;;;;;;;;AAQM,IAAO,MAAP,MAAO,KAAG;CACK,QAAQ,iCAAO;;;;mCADvB,MAAG;CAAA;;QAAH;EAAG;EAAA;EAAA;EAAA;EAAA;GAAA;ICThB,sBAAAA,eAAA,WAAM;IACA,sBAAAC,OAAA;IAAoB,sBAAAC,aAAA;IACxB,sBAAAF,eAAA;IAAG,sBAAAC,OAAA;IAA4F,sBAAAD,eAAA;IAAM,sBAAAC,OAAA;IAA2B,sBAAAC,aAAA;IAAO,sBAAAD,OAAA;IAAC,sBAAAC,aAAA;IACxI,sBAAAF,eAAA,UAAK,SACC,UACE;IAAsC,sBAAAC,OAAA;IAAsB,sBAAAC,aAAA,EAAI;IACpE,sBAAAF,eAAA,UAAI;IAA8C,sBAAAC,OAAA;IAAgC,sBAAAC,aAAA,EAAI,EAAK,EACxF;IAEP,sBAAAC,UAAA;IACF,sBAAAD,aAAA;;;IATM,sBAAAE,UAAA;IAAA,sBAAAC,mBAAA;;;iBDGM,oCAAc,gCAAU;EAAA;CAAA;;;4FAKvB,KAAG;QANf;;YACU,CAAC,oCAAc,gCAAU;GAAC,UACzB;GAAU;GAAA;EAAA;;;;6FAIT,KAAG;EAAA;EAAA;EAAA;CAAA;AAAA;;ADNhB,SAAS,aAAa;CACpB,WAAW,YAAY;EACrB,MAAM,8BAAQ,uBAAuB,EACnC,SAAS,CAAC,GAAG,EACf,CAAC,EAAE,kBAAkB;CACvB,CAAC;CAED,GAAG,+BAA+B;EAChC,MAAM,UAAU,8BAAQ,gBAAgB,GAAG;EAC3C,MAAM,MAAM,QAAQ;EACpB,OAAO,GAAG,EAAE,WAAW;CACzB,CAAC;CAED,GAAG,uBAAuB,YAAY;EACpC,MAAM,UAAU,8BAAQ,gBAAgB,GAAG;EAC3C,MAAM,QAAQ,WAAW;EACzB,MAAM,WAAW,QAAQ;EACzB,OAAO,SAAS,cAAc,IAAI,GAAG,WAAW,EAAE,UAAU,aAAa;CAC3E,CAAC;AACH,CAAC","names":["\\u0275\\u0275elementStart","\\u0275\\u0275text","\\u0275\\u0275elementEnd","\\u0275\\u0275element","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate1"],"ignoreList":[],"sources":["app.spec.ts","app.ts","app.html"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { App } from './app';\n\ndescribe('App', () => {\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      imports: [App],\n    }).compileComponents();\n  });\n\n  it('should create the app', () => {\n    const fixture = TestBed.createComponent(App);\n    const app = fixture.componentInstance;\n    expect(app).toBeTruthy();\n  });\n\n  it('should render title', async () => {\n    const fixture = TestBed.createComponent(App);\n    await fixture.whenStable();\n    const compiled = fixture.nativeElement as HTMLElement;\n    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, rxjs');\n  });\n});\n","import { Component, signal } from '@angular/core';\nimport { RouterLink, RouterOutlet } from '@angular/router';\n\n@Component({\n  imports: [RouterOutlet, RouterLink],\n  selector: 'app-root',\n  styleUrl: './app.css',\n  templateUrl: './app.html',\n})\nexport class App {\n  protected readonly title = signal('rxjs');\n}\n","<main>\n  <h1>Hello, {{ title() }}</h1>\n  <p>RxJS examples for Module 03 (docs 11 and 12). Most of the value is in the marble tests: run <code>npx ng test rxjs --no-watch</code>.</p>\n  <nav>\n    <ul>\n      <li><a routerLink=\"/11-rxjs-fundamentals\">11 · RxJS fundamentals</a></li>\n      <li><a routerLink=\"/12-rxjs-advanced-and-interop\">12 · RxJS advanced &amp; interop</a></li>\n    </ul>\n  </nav>\n  <router-outlet />\n</main>\n"],"file":"/projects/rxjs/src/app/app.spec.ts"}

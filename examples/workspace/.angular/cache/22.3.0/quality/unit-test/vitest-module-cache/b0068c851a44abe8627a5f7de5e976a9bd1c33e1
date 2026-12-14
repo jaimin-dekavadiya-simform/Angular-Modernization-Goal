@@ -1,0 +1,69 @@
+__vite_ssr_exportName__("CART_STORAGE", () => { try { return CART_STORAGE } catch {} });
+__vite_ssr_exportName__("CartStore", () => { try { return CartStore } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","InjectionToken","computed","effect","inject","signal"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/quality/src/app/23-testing/cart-store.ts
+
+
+var CART_STORAGE = new __vite_ssr_import_1__.InjectionToken("CART_STORAGE", {
+  providedIn: "root",
+  factory: () => typeof localStorage === "undefined" ? { setItem: () => {
+  } } : localStorage
+});
+var CartStore = class _CartStore {
+  storage = (0,__vite_ssr_import_1__.inject)(CART_STORAGE);
+  _lines = (0,__vite_ssr_import_1__.signal)(
+    [],
+    ...ngDevMode ? [{ debugName: "_lines" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  lines = this._lines.asReadonly();
+  count = (0,__vite_ssr_import_1__.computed)(
+    () => this._lines().reduce((n, l) => n + l.qty, 0),
+    ...ngDevMode ? [{ debugName: "count" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  totalCents = (0,__vite_ssr_import_1__.computed)(
+    () => this._lines().reduce((sum, l) => sum + l.qty * l.product.price, 0),
+    ...ngDevMode ? [{ debugName: "totalCents" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  constructor() {
+    (0,__vite_ssr_import_1__.effect)(() => this.storage.setItem("shoplab-cart", JSON.stringify(this._lines())));
+  }
+  add(product) {
+    this._lines.update((lines) => {
+      const existing = lines.find((l) => l.product.id === product.id);
+      return existing ? lines.map((l) => l === existing ? (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, l), { qty: l.qty + 1 }) : l) : [...lines, { product, qty: 1 }];
+    });
+  }
+  clear() {
+    this._lines.set([]);
+  }
+  static \u0275fac = function CartStore_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _CartStore)();
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineInjectable({ token: _CartStore, factory: _CartStore.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(CartStore, [{
+    type: __vite_ssr_import_1__.Injectable,
+    args: [{ providedIn: "root" }]
+  }], () => [], null);
+})();
+
+
+//# debugId=6f3006d5-f14f-5ac0-b64c-2a18d65dfd2f
+//# sourceMappingURL=chunk-SXKY2JSX.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLVNYS1kySlNYLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;AAAA;;;;;;;AAOO,IAAM,eAAe,IAAI,qCAAgC,gBAAgB;EAC9E,YAAY;EACZ,SAAS,MAAO,OAAO,iBAAiB,cAAc,EAAE,SAAS,MAAK;EAAE,EAAC,IAAK;CAC/E;AASK,IAAO,YAAP,MAAO,WAAS;EACH,UAAU,iCAAO,YAAY;EAC7B,SAAS;AAAA,IAAmB;;;;;;EAEpC,QAAQ,KAAK,OAAO,WAAU;EAC9B,QAAQ;AAAA,IAAS,MAAM,KAAK,OAAM,EAAG,OAAO,CAAC,GAAG,MAAM,IAAI,EAAE,KAAK,CAAC;;;;;;EAClE,aAAa;AAAA,IAAS,MAC7B,KAAK,OAAM,EAAG,OAAO,CAAC,KAAK,MAAM,MAAM,EAAE,MAAM,EAAE,QAAQ,OAAO,CAAC;;;;;;EAGnE;AAGE,qCAAO,MAAM,KAAK,QAAQ,QAAQ,gBAAgB,KAAK,UAAU,KAAK,OAAM,CAAE,CAAC,CAAC;EAClF;EAEA,IAAI,SAAuB;AACzB,SAAK,OAAO,OAAO,CAAC,UAAS;AAC3B,YAAM,WAAW,MAAM,KAAK,CAAC,MAAM,EAAE,QAAQ,OAAO,QAAQ,EAAE;AAC9D,aAAO,WACH,MAAM,IAAI,CAAC,MAAO,MAAM,WAAW,qFAAK,IAAL,EAAQ,KAAK,EAAE,MAAM,EAAC,KAAK,CAAE,IAChE,CAAC,GAAG,OAAO,EAAE,SAAS,KAAK,EAAC,CAAE;IACpC,CAAC;EACH;EAEA,QAAa;AACX,SAAK,OAAO,IAAI,EAAE;EACpB;;qCA3BW,YAAS;EAAA;kGAAT,YAAS,SAAT,WAAS,uBADI,OAAM;;;kGACnB,WAAS;UADrB;WAAW,EAAE,YAAY,OAAM,CAAE","names":[],"ignoreList":[],"sources":["projects/quality/src/app/23-testing/cart-store.ts"],"sourcesContent":["import { Injectable, InjectionToken, computed, effect, inject, signal } from '@angular/core';\nimport { Product } from './product';\n\n/** A tiny storage abstraction so tests can pass a fake instead of the real localStorage. */\nexport interface KeyValueStorage {\n  setItem(key: string, value: string): void;\n}\nexport const CART_STORAGE = new InjectionToken<KeyValueStorage>('CART_STORAGE', {\n  providedIn: 'root',\n  factory: () => (typeof localStorage === 'undefined' ? { setItem: () => {} } : localStorage),\n});\n\nexport interface CartLine {\n  product: Product;\n  qty: number;\n}\n\n/** Signal-based cart state: plain signals + computed + one effect for persistence. */\n@Injectable({ providedIn: 'root' })\nexport class CartStore {\n  private readonly storage = inject(CART_STORAGE);\n  private readonly _lines = signal<CartLine[]>([]);\n\n  readonly lines = this._lines.asReadonly();\n  readonly count = computed(() => this._lines().reduce((n, l) => n + l.qty, 0));\n  readonly totalCents = computed(() =>\n    this._lines().reduce((sum, l) => sum + l.qty * l.product.price, 0),\n  );\n\n  constructor() {\n    // Side effect: persist the cart whenever it changes. Effects run asynchronously,\n    // so a test must call TestBed.tick() before asserting on the storage.\n    effect(() => this.storage.setItem('shoplab-cart', JSON.stringify(this._lines())));\n  }\n\n  add(product: Product): void {\n    this._lines.update((lines) => {\n      const existing = lines.find((l) => l.product.id === product.id);\n      return existing\n        ? lines.map((l) => (l === existing ? { ...l, qty: l.qty + 1 } : l))\n        : [...lines, { product, qty: 1 }];\n    });\n  }\n\n  clear(): void {\n    this._lines.set([]);\n  }\n}\n"],"file":"/chunk-SXKY2JSX.js"}

@@ -1,0 +1,535 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","EnvironmentInjector","INJECTOR","Injector","createEnvironmentInjector","inject","runInInjectionContext"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","EnvironmentInjector","inject","signal"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","Directive","inject","input"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","InjectionToken","inject"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/internals/src/app/06-di/di-internals.spec.ts
+
+
+// projects/internals/src/app/06-di/di-demo.ts
+
+// projects/internals/src/app/06-di/di-host.ts
+
+// projects/internals/src/app/06-di/di-probe.ts
+
+// projects/internals/src/app/06-di/di-tokens.ts
+
+
+var GREETING = new __vite_ssr_import_6__.InjectionToken("GREETING");
+var SECRET = new __vite_ssr_import_6__.InjectionToken("SECRET");
+var LAZY_NUMBER = new __vite_ssr_import_6__.InjectionToken("LAZY_NUMBER", {
+	providedIn: "root",
+	factory: () => 42
+});
+var RootCounter = class _RootCounter {
+	n = 0;
+	next() {
+		return ++this.n;
+	}
+	static ɵfac = function RootCounter_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _RootCounter)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_7__.ɵɵdefineInjectable({
+		token: _RootCounter,
+		factory: _RootCounter.ɵfac,
+		providedIn: "root"
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassMetadata(RootCounter, [{
+		type: __vite_ssr_import_6__.Injectable,
+		args: [{ providedIn: "root" }]
+	}], null, null);
+})();
+var ScopedService = class _ScopedService {
+	id = Math.random().toString(36).slice(2, 6);
+	static ɵfac = function ScopedService_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _ScopedService)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_7__.ɵɵdefineInjectable({
+		token: _ScopedService,
+		factory: _ScopedService.ɵfac
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassMetadata(ScopedService, [{ type: __vite_ssr_import_6__.Injectable }], null, null);
+})();
+var NeedsScoped = class _NeedsScoped {
+	scoped = (0,__vite_ssr_import_6__.inject)(ScopedService);
+	static ɵfac = function NeedsScoped_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _NeedsScoped)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_7__.ɵɵdefineInjectable({
+		token: _NeedsScoped,
+		factory: _NeedsScoped.ɵfac,
+		providedIn: "root"
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassMetadata(NeedsScoped, [{
+		type: __vite_ssr_import_6__.Injectable,
+		args: [{ providedIn: "root" }]
+	}], null, null);
+})();
+// projects/internals/src/app/06-di/di-probe.ts
+
+var OwnGreeting = class _OwnGreeting {
+	static ɵfac = function OwnGreeting_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _OwnGreeting)();
+	};
+	static ɵdir = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineDirective({
+		type: _OwnGreeting,
+		selectors: [[
+			"",
+			"appOwnGreeting",
+			""
+		]],
+		features: [__vite_ssr_import_8__.ɵɵProvidersFeature([{
+			provide: GREETING,
+			useValue: "directive on the probe element"
+		}])]
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(OwnGreeting, [{
+		type: __vite_ssr_import_5__.Directive,
+		args: [{
+			selector: "[appOwnGreeting]",
+			providers: [{
+				provide: GREETING,
+				useValue: "directive on the probe element"
+			}]
+		}]
+	}], null, null);
+})();
+var DiProbe = class _DiProbe {
+	label = __vite_ssr_import_5__.input.required(...ngDevMode ? [{ debugName: "label" }] : 
+	/* istanbul ignore next */
+	[]);
+	greeting = (0,__vite_ssr_import_5__.inject)(GREETING, { optional: true });
+	selfOnly = (0,__vite_ssr_import_5__.inject)(GREETING, {
+		optional: true,
+		self: true
+	});
+	skipSelf = (0,__vite_ssr_import_5__.inject)(GREETING, {
+		optional: true,
+		skipSelf: true
+	});
+	host = (0,__vite_ssr_import_5__.inject)(GREETING, {
+		optional: true,
+		host: true
+	});
+	secret = (0,__vite_ssr_import_5__.inject)(SECRET, { optional: true });
+	static ɵfac = function DiProbe_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _DiProbe)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineComponent({
+		type: _DiProbe,
+		selectors: [["app-di-probe"]],
+		inputs: { label: [1, "label"] },
+		decls: 13,
+		vars: 6,
+		template: function DiProbe_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_8__.ɵɵdomElementStart(0, "strong");
+				__vite_ssr_import_8__.ɵɵtext(1);
+				__vite_ssr_import_8__.ɵɵdomElementEnd();
+				__vite_ssr_import_8__.ɵɵdomElementStart(2, "ul")(3, "li");
+				__vite_ssr_import_8__.ɵɵtext(4);
+				__vite_ssr_import_8__.ɵɵdomElementEnd();
+				__vite_ssr_import_8__.ɵɵdomElementStart(5, "li");
+				__vite_ssr_import_8__.ɵɵtext(6);
+				__vite_ssr_import_8__.ɵɵdomElementEnd();
+				__vite_ssr_import_8__.ɵɵdomElementStart(7, "li");
+				__vite_ssr_import_8__.ɵɵtext(8);
+				__vite_ssr_import_8__.ɵɵdomElementEnd();
+				__vite_ssr_import_8__.ɵɵdomElementStart(9, "li");
+				__vite_ssr_import_8__.ɵɵtext(10);
+				__vite_ssr_import_8__.ɵɵdomElementEnd();
+				__vite_ssr_import_8__.ɵɵdomElementStart(11, "li");
+				__vite_ssr_import_8__.ɵɵtext(12);
+				__vite_ssr_import_8__.ɵɵdomElementEnd()();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_8__.ɵɵadvance();
+				__vite_ssr_import_8__.ɵɵtextInterpolate(ctx.label());
+				__vite_ssr_import_8__.ɵɵadvance(3);
+				__vite_ssr_import_8__.ɵɵtextInterpolate1("default: ", ctx.greeting ?? "∅");
+				__vite_ssr_import_8__.ɵɵadvance(2);
+				__vite_ssr_import_8__.ɵɵtextInterpolate1("self: ", ctx.selfOnly ?? "∅");
+				__vite_ssr_import_8__.ɵɵadvance(2);
+				__vite_ssr_import_8__.ɵɵtextInterpolate1("skipSelf: ", ctx.skipSelf ?? "∅");
+				__vite_ssr_import_8__.ɵɵadvance(2);
+				__vite_ssr_import_8__.ɵɵtextInterpolate1("host: ", ctx.host ?? "∅");
+				__vite_ssr_import_8__.ɵɵadvance(2);
+				__vite_ssr_import_8__.ɵɵtextInterpolate1("SECRET (viewProviders): ", ctx.secret ?? "∅ (not visible)");
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(DiProbe, [{
+		type: __vite_ssr_import_5__.Component,
+		args: [{
+			selector: "app-di-probe",
+			template: `
+    <strong>{{ label() }}</strong>
+    <ul>
+      <li>default: {{ greeting ?? '\u2205' }}</li>
+      <li>self: {{ selfOnly ?? '\u2205' }}</li>
+      <li>skipSelf: {{ skipSelf ?? '\u2205' }}</li>
+      <li>host: {{ host ?? '\u2205' }}</li>
+      <li>SECRET (viewProviders): {{ secret ?? '\u2205 (not visible)' }}</li>
+    </ul>
+  `
+		}]
+	}], null, { label: [{
+		type: __vite_ssr_import_8__.Input,
+		args: [{
+			isSignal: true,
+			alias: "label",
+			required: true
+		}]
+	}] });
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassDebugInfo(DiProbe, {
+		className: "DiProbe",
+		filePath: "projects/internals/src/app/06-di/di-probe.ts",
+		lineNumber: 29
+	});
+})();
+// projects/internals/src/app/06-di/di-host.ts
+
+var _c0 = ["*"];
+var DiHost = class _DiHost {
+	static ɵfac = function DiHost_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _DiHost)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_9__.ɵɵdefineComponent({
+		type: _DiHost,
+		selectors: [["app-di-host"]],
+		features: [__vite_ssr_import_9__.ɵɵProvidersFeature([{
+			provide: GREETING,
+			useValue: "host providers"
+		}], [{
+			provide: SECRET,
+			useValue: "host viewProviders"
+		}])],
+		ngContentSelectors: _c0,
+		decls: 7,
+		vars: 0,
+		consts: [["label", "view child"], [
+			"appOwnGreeting",
+			"",
+			"label",
+			"view child + own directive provider"
+		]],
+		template: function DiHost_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_9__.ɵɵprojectionDef();
+				__vite_ssr_import_9__.ɵɵelementStart(0, "h3");
+				__vite_ssr_import_9__.ɵɵtext(1, "Inside the host's own view");
+				__vite_ssr_import_9__.ɵɵelementEnd();
+				__vite_ssr_import_9__.ɵɵelement(2, "app-di-probe", 0)(3, "app-di-probe", 1);
+				__vite_ssr_import_9__.ɵɵelementStart(4, "h3");
+				__vite_ssr_import_9__.ɵɵtext(5, "Projected content (declared by the parent)");
+				__vite_ssr_import_9__.ɵɵelementEnd();
+				__vite_ssr_import_9__.ɵɵprojection(6);
+			}
+		},
+		dependencies: [DiProbe, OwnGreeting],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.ɵsetClassMetadata(DiHost, [{
+		type: __vite_ssr_import_4__.Component,
+		args: [{
+			selector: "app-di-host",
+			imports: [DiProbe, OwnGreeting],
+			providers: [{
+				provide: GREETING,
+				useValue: "host providers"
+			}],
+			viewProviders: [{
+				provide: SECRET,
+				useValue: "host viewProviders"
+			}],
+			template: `
+    <h3>Inside the host's own view</h3>
+    <app-di-probe label="view child" />
+    <app-di-probe appOwnGreeting label="view child + own directive provider" />
+    <h3>Projected content (declared by the parent)</h3>
+    <ng-content />
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.ɵsetClassDebugInfo(DiHost, {
+		className: "DiHost",
+		filePath: "projects/internals/src/app/06-di/di-host.ts",
+		lineNumber: 22
+	});
+})();
+// projects/internals/src/app/06-di/di-demo.ts
+
+var DiDemo = class _DiDemo {
+	rootCounter = (0,__vite_ssr_import_3__.inject)(RootCounter);
+	lazy = (0,__vite_ssr_import_3__.inject)(LAZY_NUMBER);
+	env = (0,__vite_ssr_import_3__.inject)((0,__vite_ssr_import_3__.EnvironmentInjector));
+	counter = (0,__vite_ssr_import_3__.signal)(0, ...ngDevMode ? [{ debugName: "counter" }] : 
+	/* istanbul ignore next */
+	[]);
+	bump() {
+		this.counter.set(this.rootCounter.next());
+	}
+	static ɵfac = function DiDemo_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _DiDemo)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_10__.ɵɵdefineComponent({
+		type: _DiDemo,
+		selectors: [["app-di-demo"]],
+		decls: 8,
+		vars: 2,
+		consts: [[
+			"type",
+			"button",
+			3,
+			"click"
+		], ["label", "projected content"]],
+		template: function DiDemo_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_10__.ɵɵelementStart(0, "h2");
+				__vite_ssr_import_10__.ɵɵtext(1, "DI internals lab");
+				__vite_ssr_import_10__.ɵɵelementEnd();
+				__vite_ssr_import_10__.ɵɵelementStart(2, "p");
+				__vite_ssr_import_10__.ɵɵtext(3);
+				__vite_ssr_import_10__.ɵɵelementEnd();
+				__vite_ssr_import_10__.ɵɵelementStart(4, "button", 0);
+				__vite_ssr_import_10__.ɵɵlistener("click", function DiDemo_Template_button_click_4_listener() {
+					return ctx.bump();
+				});
+				__vite_ssr_import_10__.ɵɵtext(5, "next()");
+				__vite_ssr_import_10__.ɵɵelementEnd();
+				__vite_ssr_import_10__.ɵɵelementStart(6, "app-di-host");
+				__vite_ssr_import_10__.ɵɵelement(7, "app-di-probe", 1);
+				__vite_ssr_import_10__.ɵɵelementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_10__.ɵɵadvance(3);
+				__vite_ssr_import_10__.ɵɵtextInterpolate2("RootCounter.next() = ", ctx.counter(), " (one app-wide instance); LAZY_NUMBER = ", ctx.lazy);
+			}
+		},
+		dependencies: [DiHost, DiProbe],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_10__.ɵsetClassMetadata(DiDemo, [{
+		type: __vite_ssr_import_3__.Component,
+		args: [{
+			selector: "app-di-demo",
+			imports: [DiHost, DiProbe],
+			template: `
+    <h2>DI internals lab</h2>
+    <p>RootCounter.next() = {{ counter() }} (one app-wide instance); LAZY_NUMBER = {{ lazy }}</p>
+    <button type="button" (click)="bump()">next()</button>
+    <app-di-host>
+      <app-di-probe label="projected content" />
+    </app-di-host>
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_10__.ɵsetClassDebugInfo(DiDemo, {
+		className: "DiDemo",
+		filePath: "projects/internals/src/app/06-di/di-demo.ts",
+		lineNumber: 19
+	});
+})();
+// projects/internals/src/app/06-di/di-internals.spec.ts
+
+var recordsOf = (inj) => inj.records;
+describe("R3Injector (environment injectors)", () => {
+	it("registers explicit providers eagerly as records, `providedIn` ones lazily", () => {
+		const injector = __vite_ssr_import_1__.Injector.create({
+			providers: [{
+				provide: GREETING,
+				useValue: "hello"
+			}],
+			parent: __vite_ssr_import_2__.TestBed.inject((0,__vite_ssr_import_1__.EnvironmentInjector))
+		});
+		const records = recordsOf(injector);
+		expect(records.has(GREETING)).toBe(true);
+		expect(records.has((0,__vite_ssr_import_1__.INJECTOR))).toBe(true);
+		expect(records.has(RootCounter)).toBe(false);
+		injector.get(RootCounter);
+		expect(records.get(RootCounter)).toBeNull();
+		expect(recordsOf(__vite_ssr_import_2__.TestBed.inject((0,__vite_ssr_import_1__.EnvironmentInjector))).get(RootCounter)).not.toBeNull();
+	});
+	it("providedIn:root only resolves where an injector has the `root` scope", () => {
+		const isolated = __vite_ssr_import_1__.Injector.create({ providers: [] });
+		expect(() => isolated.get(RootCounter)).toThrowError(/NG0201: No provider found for `_?RootCounter`/);
+	});
+	it("an InjectionToken with a factory carries its own ɵprov", () => {
+		const prov = (t) => t.ɵprov;
+		expect(prov(LAZY_NUMBER).providedIn).toBe("root");
+		expect(prov(RootCounter).providedIn).toBe("root");
+		expect(__vite_ssr_import_2__.TestBed.inject(LAZY_NUMBER)).toBe(42);
+	});
+	it("caches one instance per record (singleton per injector), and a child can shadow it", () => {
+		expect(__vite_ssr_import_2__.TestBed.inject(RootCounter)).toBe(__vite_ssr_import_2__.TestBed.inject(RootCounter));
+		const child = (0,__vite_ssr_import_1__.createEnvironmentInjector)([{
+			provide: RootCounter,
+			useValue: { next: () => -1 }
+		}], __vite_ssr_import_2__.TestBed.inject((0,__vite_ssr_import_1__.EnvironmentInjector)));
+		expect(child.get(RootCounter).next()).toBe(-1);
+		expect(__vite_ssr_import_2__.TestBed.inject(RootCounter).next()).toBe(1);
+		child.destroy();
+	});
+	it("NG0201 names the whole dependency path", () => {
+		let message = "";
+		try {
+			__vite_ssr_import_2__.TestBed.inject(NeedsScoped);
+		} catch (e) {
+			message = e.message;
+		};
+		expect(message).toContain("NG0201");
+		expect(message).toMatch(/No provider found for `_?ScopedService`/);
+		expect(message).toMatch(/Path: _?NeedsScoped -> _?ScopedService/);
+	});
+	it("inject() outside an injection context throws NG0203; runInInjectionContext fixes it", () => {
+		expect(() => (0,__vite_ssr_import_1__.inject)(RootCounter)).toThrowError(/NG0203/);
+		const env = __vite_ssr_import_2__.TestBed.inject((0,__vite_ssr_import_1__.EnvironmentInjector));
+		expect((0,__vite_ssr_import_1__.runInInjectionContext)(env, () => (0,__vite_ssr_import_1__.inject)(RootCounter))).toBe(__vite_ssr_import_2__.TestBed.inject(RootCounter));
+	});
+	it("flags: optional returns null, self stops at this injector, skipSelf starts at the parent", () => {
+		const parent = __vite_ssr_import_1__.Injector.create({ providers: [{
+			provide: GREETING,
+			useValue: "parent"
+		}] });
+		const child = __vite_ssr_import_1__.Injector.create({
+			providers: [{
+				provide: GREETING,
+				useValue: "child"
+			}],
+			parent
+		});
+		expect(child.get(GREETING)).toBe("child");
+		expect(child.get(GREETING, null, { skipSelf: true })).toBe("parent");
+		expect(parent.get(GREETING, null, { skipSelf: true })).toBeNull();
+		expect(__vite_ssr_import_1__.Injector.create({
+			providers: [],
+			parent
+		}).get(GREETING, null, { self: true })).toBeNull();
+		expect(__vite_ssr_import_1__.Injector.create({ providers: [ScopedService] }).get(ScopedService)).toBeInstanceOf(ScopedService);
+	});
+});
+describe("NodeInjector (element injectors)", () => {
+	function textOf(el, label) {
+		const probe = Array.from(el.querySelectorAll("app-di-probe")).find((p) => p.querySelector("strong")?.textContent === label);
+		return probe?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+	}
+	it("viewProviders are visible to the view but not to projected content", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent(DiDemo);
+		await fixture.whenStable();
+		const root = fixture.nativeElement;
+		expect(textOf(root, "view child")).toContain("SECRET (viewProviders): host viewProviders");
+		expect(textOf(root, "projected content")).toContain("SECRET (viewProviders): ∅ (not visible)");
+		expect(textOf(root, "view child")).toContain("default: host providers");
+		expect(textOf(root, "projected content")).toContain("default: host providers");
+	});
+	it("Self / SkipSelf / Host on an element that has its own provider", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent(DiDemo);
+		await fixture.whenStable();
+		const t = textOf(fixture.nativeElement, "view child + own directive provider");
+		expect(t).toContain("default: directive on the probe element");
+		expect(t).toContain("self: directive on the probe element");
+		expect(t).toContain("skipSelf: host providers");
+		expect(t).toContain("host: directive on the probe element");
+	});
+	it("on an element without its own provider, `self` finds nothing", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent(DiDemo);
+		await fixture.whenStable();
+		const t = textOf(fixture.nativeElement, "view child");
+		expect(t).toContain("self: ∅");
+		expect(t).toContain("skipSelf: host providers");
+	});
+	it("the bloom filter: a provided token gets a numeric __NG_ELEMENT_ID__ and a bit in the node injector", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent(DiDemo);
+		await fixture.whenStable();
+		const tag = (name) => fixture.debugElement.query((d) => d.nativeElement.tagName === name);
+		const hostInj = tag("APP-DI-HOST").injector;
+		const probeInj = tag("APP-DI-PROBE").injector;
+		const id = GREETING.__NG_ELEMENT_ID__;
+		expect(typeof id).toBe("number");
+		const hash = id & 255;
+		const word = hash >> 5;
+		const mask = 1 << hash;
+		const hostTView = hostInj._lView[1];
+		expect(hostTView.data[hostInj._tNode.injectorIndex + word] & mask).not.toBe(0);
+		const probeTView = probeInj._lView[1];
+		const probeIdx = probeInj._tNode.injectorIndex;
+		expect(probeInj._lView[probeIdx + word] & mask).not.toBe(0);
+		expect(typeof probeInj._lView[probeIdx + 8]).toBe("number");
+		expect(probeTView.data.length).toBeGreaterThan(probeIdx + 8);
+	});
+	it("a component can inject() what it itself provides in `providers`", () => {
+		class X {
+			g = (0,__vite_ssr_import_1__.inject)(GREETING);
+			static ɵfac = function X_Factory(__ngFactoryType__) {
+				return new (__ngFactoryType__ || X)();
+			};
+			static ɵcmp = /* @__PURE__ */ __vite_ssr_import_11__.ɵɵdefineComponent({
+				type: X,
+				selectors: [["app-x"]],
+				features: [__vite_ssr_import_11__.ɵɵProvidersFeature([{
+					provide: GREETING,
+					useValue: "x"
+				}])],
+				decls: 0,
+				vars: 0,
+				template: function X_Template(rf, ctx) {},
+				encapsulation: 2
+			});
+		}
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.ɵsetClassMetadata(X, [{
+				type: __vite_ssr_import_1__.Component,
+				args: [{
+					selector: "app-x",
+					template: "",
+					providers: [{
+						provide: GREETING,
+						useValue: "x"
+					}]
+				}]
+			}], null, null);
+		})();
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.ɵsetClassDebugInfo(X, {
+				className: "X",
+				filePath: "projects/internals/src/app/06-di/di-internals.spec.ts",
+				lineNumber: 159
+			});
+		})();
+		expect(__vite_ssr_import_2__.TestBed.createComponent(X).componentInstance.g).toBe("x");
+	});
+});
+//# debugId=5d8dca92-dc65-5979-8fd7-be714484674a
+//# sourceMappingURL=spec-app-06-di-di-internals.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2ludGVybmFscy9zcmMvYXBwLzA2LWRpL2RpLWludGVybmFscy5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5Il0sW10sWyI3IiwiOCIsIjkiXSx7fSwiL2NodW5rLUNHWkJWNkJELmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275fac","\\u0275\\u0275ProvidersFeature","inject","\\u0275\\u0275domElementStart","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate","\\u0275\\u0275textInterpolate1","\\u0275\\u0275elementStart","\\u0275\\u0275elementEnd","\\u0275\\u0275element","\\u0275\\u0275projection","Component","\\u0275\\u0275listener","\\u0275\\u0275textInterpolate2","EnvironmentInjector","\\u0275prov"],"ignoreList":[],"sources":["di-internals.spec.ts","di-demo.ts","di-host.ts","di-probe.ts","di-tokens.ts"],"sourcesContent":["import {\n  Component,\n  EnvironmentInjector,\n  INJECTOR,\n  Injector,\n  createEnvironmentInjector,\n  inject,\n  runInInjectionContext,\n} from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport { DiDemo } from './di-demo';\nimport { GREETING, LAZY_NUMBER, NeedsScoped, RootCounter, ScopedService } from './di-tokens';\n\n/** `records` is a PRIVATE field of R3Injector; we peek at it only to teach. */\nconst recordsOf = (inj: Injector) => (inj as unknown as { records: Map<unknown, unknown> }).records;\n\n/** PRIVATE shape of a NodeInjector (`_lView`, `_tNode`); read only to show the data structure. */\ntype PeekNodeInjector = { _lView: unknown[]; _tNode: { injectorIndex: number } };\n\ndescribe('R3Injector (environment injectors)', () => {\n  it('registers explicit providers eagerly as records, `providedIn` ones lazily', () => {\n    const injector = Injector.create({\n      providers: [{ provide: GREETING, useValue: 'hello' }],\n      parent: TestBed.inject(EnvironmentInjector),\n    });\n    const records = recordsOf(injector);\n    expect(records.has(GREETING)).toBe(true); // from processProvider()\n    expect(records.has(INJECTOR)).toBe(true); // the injector registers itself\n    expect(records.has(RootCounter)).toBe(false);\n\n    // `root` scope lives in the *parent* (the app injector). The child has no `root` scope, so it\n    // negative-caches `null` for the token (records.set(token, null)) and asks its parent...\n    injector.get(RootCounter);\n    expect(records.get(RootCounter)).toBeNull();\n    // ...where the real, lazily created record now lives.\n    expect(recordsOf(TestBed.inject(EnvironmentInjector)).get(RootCounter)).not.toBeNull();\n  });\n\n  it('providedIn:root only resolves where an injector has the `root` scope', () => {\n    // No parent => parent is NullInjector and this injector has no scopes at all.\n    const isolated = Injector.create({ providers: [] });\n    expect(() => isolated.get(RootCounter)).toThrowError(/NG0201: No provider found for `_?RootCounter`/);\n  });\n\n  it('an InjectionToken with a factory carries its own ɵprov', () => {\n    const prov = (t: unknown) => (t as { ɵprov: { providedIn: string } }).ɵprov;\n    expect(prov(LAZY_NUMBER).providedIn).toBe('root');\n    expect(prov(RootCounter).providedIn).toBe('root');\n    expect(TestBed.inject(LAZY_NUMBER)).toBe(42);\n  });\n\n  it('caches one instance per record (singleton per injector), and a child can shadow it', () => {\n    expect(TestBed.inject(RootCounter)).toBe(TestBed.inject(RootCounter));\n    const child = createEnvironmentInjector(\n      [{ provide: RootCounter, useValue: { next: () => -1 } }],\n      TestBed.inject(EnvironmentInjector),\n    );\n    expect(child.get(RootCounter).next()).toBe(-1);\n    expect(TestBed.inject(RootCounter).next()).toBe(1);\n    child.destroy();\n  });\n\n  it('NG0201 names the whole dependency path', () => {\n    let message = '';\n    try {\n      TestBed.inject(NeedsScoped); // NeedsScoped -> ScopedService (provided nowhere)\n    } catch (e) {\n      message = (e as Error).message;\n    }\n    expect(message).toContain('NG0201');\n    // (the test transform prefixes decorated class names with `_`, hence the regex)\n    expect(message).toMatch(/No provider found for `_?ScopedService`/);\n    expect(message).toMatch(/Path: _?NeedsScoped -> _?ScopedService/);\n  });\n\n  it('inject() outside an injection context throws NG0203; runInInjectionContext fixes it', () => {\n    expect(() => inject(RootCounter)).toThrowError(/NG0203/);\n    const env = TestBed.inject(EnvironmentInjector);\n    expect(runInInjectionContext(env, () => inject(RootCounter))).toBe(TestBed.inject(RootCounter));\n  });\n\n  it('flags: optional returns null, self stops at this injector, skipSelf starts at the parent', () => {\n    const parent = Injector.create({ providers: [{ provide: GREETING, useValue: 'parent' }] });\n    const child = Injector.create({ providers: [{ provide: GREETING, useValue: 'child' }], parent });\n    expect(child.get(GREETING)).toBe('child');\n    expect(child.get(GREETING, null, { skipSelf: true })).toBe('parent');\n    expect(parent.get(GREETING, null, { skipSelf: true })).toBeNull();\n    expect(Injector.create({ providers: [], parent }).get(GREETING, null, { self: true })).toBeNull();\n    expect(Injector.create({ providers: [ScopedService] }).get(ScopedService)).toBeInstanceOf(ScopedService);\n  });\n});\n\ndescribe('NodeInjector (element injectors)', () => {\n  function textOf(el: Element, label: string): string {\n    const probe = Array.from(el.querySelectorAll('app-di-probe')).find(\n      (p) => p.querySelector('strong')?.textContent === label,\n    );\n    return probe?.textContent?.replace(/\\s+/g, ' ').trim() ?? '';\n  }\n\n  it('viewProviders are visible to the view but not to projected content', async () => {\n    const fixture = TestBed.createComponent(DiDemo);\n    await fixture.whenStable();\n    const root = fixture.nativeElement as HTMLElement;\n    expect(textOf(root, 'view child')).toContain('SECRET (viewProviders): host viewProviders');\n    expect(textOf(root, 'projected content')).toContain('SECRET (viewProviders): ∅ (not visible)');\n    // `providers` reach both:\n    expect(textOf(root, 'view child')).toContain('default: host providers');\n    expect(textOf(root, 'projected content')).toContain('default: host providers');\n  });\n\n  it('Self / SkipSelf / Host on an element that has its own provider', async () => {\n    const fixture = TestBed.createComponent(DiDemo);\n    await fixture.whenStable();\n    const t = textOf(fixture.nativeElement, 'view child + own directive provider');\n    expect(t).toContain('default: directive on the probe element');\n    expect(t).toContain('self: directive on the probe element');\n    expect(t).toContain('skipSelf: host providers');\n    expect(t).toContain('host: directive on the probe element');\n  });\n\n  it('on an element without its own provider, `self` finds nothing', async () => {\n    const fixture = TestBed.createComponent(DiDemo);\n    await fixture.whenStable();\n    const t = textOf(fixture.nativeElement, 'view child');\n    expect(t).toContain('self: ∅');\n    expect(t).toContain('skipSelf: host providers');\n  });\n\n  it('the bloom filter: a provided token gets a numeric __NG_ELEMENT_ID__ and a bit in the node injector', async () => {\n    const fixture = TestBed.createComponent(DiDemo);\n    await fixture.whenStable();\n    const tag = (name: string) => fixture.debugElement.query((d) => d.nativeElement.tagName === name);\n\n    const hostInj = tag('APP-DI-HOST').injector as unknown as PeekNodeInjector;\n    const probeInj = tag('APP-DI-PROBE').injector as unknown as PeekNodeInjector;\n\n    const id = (GREETING as unknown as { __NG_ELEMENT_ID__: number }).__NG_ELEMENT_ID__;\n    expect(typeof id).toBe('number'); // assigned lazily by bloomAdd()\n    const hash = id & 255; // BLOOM_MASK = BLOOM_SIZE - 1 = 255\n    const word = hash >> 5; // BLOOM_BUCKET_BITS = 5 -> 8 words of 32 bits\n    const mask = 1 << hash; // JS masks the shift count to 5 bits\n\n    // The host provides GREETING: its OWN bit lives in tView.data[injectorIndex + word]...\n    const hostTView = hostInj._lView[1] as unknown as { data: number[] };\n    expect(hostTView.data[hostInj._tNode.injectorIndex + word] & mask).not.toBe(0);\n    // ...the probe (child element) has no own GREETING provider (its own bit is clear)...\n    const probeTView = probeInj._lView[1] as unknown as { data: number[] };\n    const probeIdx = probeInj._tNode.injectorIndex;\n    // ...but its CUMULATIVE bloom, stored in the LView, already contains the ancestors' bits.\n    expect((probeInj._lView[probeIdx + word] as number) & mask).not.toBe(0);\n    // slot +8 of an injector's 9-slot block is the parent location (a number) in the LView\n    expect(typeof probeInj._lView[probeIdx + 8]).toBe('number');\n    expect(probeTView.data.length).toBeGreaterThan(probeIdx + 8);\n  });\n\n  it('a component can inject() what it itself provides in `providers`', () => {\n    @Component({ selector: 'app-x', template: '', providers: [{ provide: GREETING, useValue: 'x' }] })\n    class X {\n      readonly g = inject(GREETING);\n    }\n    expect(TestBed.createComponent(X).componentInstance.g).toBe('x');\n  });\n});\n","import { Component, EnvironmentInjector, inject, signal } from '@angular/core';\nimport { DiHost } from './di-host';\nimport { DiProbe } from './di-probe';\nimport { LAZY_NUMBER, RootCounter } from './di-tokens';\n\n/** Route `di`: the DI experiment from docs/04-internals/06-di-internals.md. */\n@Component({\n  selector: 'app-di-demo',\n  imports: [DiHost, DiProbe],\n  template: `\n    <h2>DI internals lab</h2>\n    <p>RootCounter.next() = {{ counter() }} (one app-wide instance); LAZY_NUMBER = {{ lazy }}</p>\n    <button type=\"button\" (click)=\"bump()\">next()</button>\n    <app-di-host>\n      <app-di-probe label=\"projected content\" />\n    </app-di-host>\n  `,\n})\nexport class DiDemo {\n  private readonly rootCounter = inject(RootCounter);\n  protected readonly lazy = inject(LAZY_NUMBER);\n  protected readonly env = inject(EnvironmentInjector);\n  protected readonly counter = signal(0);\n  protected bump() {\n    this.counter.set(this.rootCounter.next());\n  }\n}\n","import { Component } from '@angular/core';\nimport { DiProbe, OwnGreeting } from './di-probe';\nimport { GREETING, SECRET } from './di-tokens';\n\n/**\n * `providers` -> visible to the view AND to projected content.\n * `viewProviders` -> visible only to the component's own view.\n */\n@Component({\n  selector: 'app-di-host',\n  imports: [DiProbe, OwnGreeting],\n  providers: [{ provide: GREETING, useValue: 'host providers' }],\n  viewProviders: [{ provide: SECRET, useValue: 'host viewProviders' }],\n  template: `\n    <h3>Inside the host's own view</h3>\n    <app-di-probe label=\"view child\" />\n    <app-di-probe appOwnGreeting label=\"view child + own directive provider\" />\n    <h3>Projected content (declared by the parent)</h3>\n    <ng-content />\n  `,\n})\nexport class DiHost {}\n","import { Component, Directive, inject, input } from '@angular/core';\nimport { GREETING, SECRET } from './di-tokens';\n\n/** Adds a GREETING provider on the *same element* as the probe it decorates. */\n@Directive({\n  selector: '[appOwnGreeting]',\n  providers: [{ provide: GREETING, useValue: 'directive on the probe element' }],\n})\nexport class OwnGreeting {}\n\n/**\n * Asks for GREETING / SECRET with every resolution flag and shows what it got.\n * The same class is placed in two spots (projected content vs the host's view)\n * to show that `viewProviders` are invisible to projected content.\n */\n@Component({\n  selector: 'app-di-probe',\n  template: `\n    <strong>{{ label() }}</strong>\n    <ul>\n      <li>default: {{ greeting ?? '∅' }}</li>\n      <li>self: {{ selfOnly ?? '∅' }}</li>\n      <li>skipSelf: {{ skipSelf ?? '∅' }}</li>\n      <li>host: {{ host ?? '∅' }}</li>\n      <li>SECRET (viewProviders): {{ secret ?? '∅ (not visible)' }}</li>\n    </ul>\n  `,\n})\nexport class DiProbe {\n  readonly label = input.required<string>();\n  readonly greeting = inject(GREETING, { optional: true });\n  readonly selfOnly = inject(GREETING, { optional: true, self: true });\n  readonly skipSelf = inject(GREETING, { optional: true, skipSelf: true });\n  readonly host = inject(GREETING, { optional: true, host: true });\n  readonly secret = inject(SECRET, { optional: true });\n}\n","import { Injectable, InjectionToken, inject } from '@angular/core';\n\n/** A plain token without a default: must be provided somewhere. */\nexport const GREETING = new InjectionToken<string>('GREETING');\n\n/** A token that is provided only to a component's *view* (viewProviders). */\nexport const SECRET = new InjectionToken<string>('SECRET');\n\n/**\n * Tree-shakable token: the factory lives on the token itself as `ɵprov`\n * (`providedIn: 'root'`), so no module/array has to list it.\n */\nexport const LAZY_NUMBER = new InjectionToken<number>('LAZY_NUMBER', {\n  providedIn: 'root',\n  factory: () => 42,\n});\n\n/** Tree-shakable class: `@Injectable` compiles to a static `ɵprov` + `ɵfac`. */\n@Injectable({ providedIn: 'root' })\nexport class RootCounter {\n  private n = 0;\n  next(): number {\n    return ++this.n;\n  }\n}\n\n/** Not providedIn anywhere: only works when a providers array lists it. */\n@Injectable()\nexport class ScopedService {\n  readonly id = Math.random().toString(36).slice(2, 6);\n}\n\n/** A -> B chain used to show the `Path: A -> B` part of NG0201. */\n@Injectable({ providedIn: 'root' })\nexport class NeedsScoped {\n  readonly scoped = inject(ScopedService);\n}\n"],"file":"/projects/internals/src/app/06-di/di-internals.spec.ts"}

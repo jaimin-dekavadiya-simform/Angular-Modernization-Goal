@@ -1,0 +1,90 @@
+__vite_ssr_exportName__("default", () => { try { return ProductDetail } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-STWLQVH5.js", {"importedNames":["PRODUCTS","PricePipe"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","computed","inject"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/rxjs-interop.mjs", {"importedNames":["toSignal"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["ActivatedRoute"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["map"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+// projects/modernization/src/app/02-standalone/modern/product-detail.ts
+
+
+
+
+
+function ProductDetail_Conditional_0_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_6__.\u0275\u0275domElementStart(0, "h2");
+    __vite_ssr_import_6__.\u0275\u0275text(1);
+    __vite_ssr_import_6__.\u0275\u0275domElementEnd();
+    __vite_ssr_import_6__.\u0275\u0275domElementStart(2, "p");
+    __vite_ssr_import_6__.\u0275\u0275text(3);
+    __vite_ssr_import_6__.\u0275\u0275pipe(4, "price");
+    __vite_ssr_import_6__.\u0275\u0275domElementEnd();
+  };
+  if (rf & 2) {
+    const p_r1 = ctx;
+    __vite_ssr_import_6__.\u0275\u0275advance();
+    __vite_ssr_import_6__.\u0275\u0275textInterpolate(p_r1.name);
+    __vite_ssr_import_6__.\u0275\u0275advance(2);
+    __vite_ssr_import_6__.\u0275\u0275textInterpolate(__vite_ssr_import_6__.\u0275\u0275pipeBind1(4, 2, p_r1.priceCents));
+  }
+}
+function ProductDetail_Conditional_1_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_6__.\u0275\u0275domElementStart(0, "p");
+    __vite_ssr_import_6__.\u0275\u0275text(1, "Product not found");
+    __vite_ssr_import_6__.\u0275\u0275domElementEnd();
+  }
+}
+var ProductDetail = class _ProductDetail {
+  id = (0,__vite_ssr_import_3__.toSignal)((0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_4__.ActivatedRoute)).paramMap.pipe((0,__vite_ssr_import_5__.map)((params) => Number(params.get("id")))), { initialValue: NaN });
+  product = (0,__vite_ssr_import_2__.computed)(
+    () => __vite_ssr_import_0__.PRODUCTS.find((p) => p.id === this.id()),
+    ...ngDevMode ? [{ debugName: "product" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function ProductDetail_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ProductDetail)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_6__.\u0275\u0275defineComponent({ type: _ProductDetail, selectors: [["app-product-detail"]], decls: 2, vars: 1, template: function ProductDetail_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_6__.\u0275\u0275conditionalCreate(0, ProductDetail_Conditional_0_Template, 5, 4)(1, ProductDetail_Conditional_1_Template, 2, 0, "p");
+    };
+    if (rf & 2) {
+      let tmp_0_0;
+      __vite_ssr_import_6__.\u0275\u0275conditional((tmp_0_0 = ctx.product()) ? 0 : 1, tmp_0_0);
+    }
+  }, dependencies: [__vite_ssr_import_0__.PricePipe], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.\u0275setClassMetadata(ProductDetail, [{
+    type: __vite_ssr_import_2__.Component,
+    args: [{
+      selector: "app-product-detail",
+      imports: [__vite_ssr_import_0__.PricePipe],
+      template: `
+    @if (product(); as p) {
+      <h2>{{ p.name }}</h2>
+      <p>{{ p.priceCents | price }}</p>
+    } @else {
+      <p>Product not found</p>
+    }
+  `
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.\u0275setClassDebugInfo(ProductDetail, { className: "ProductDetail", filePath: "projects/modernization/src/app/02-standalone/modern/product-detail.ts", lineNumber: 26 });
+})();
+
+//# debugId=eeddf67f-44e3-58d5-b691-25a36b5f59fa
+//# sourceMappingURL=chunk-GPP47HT2.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUdQUDQ3SFQyLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIl0sW10sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiXSx7fSwiL2NodW5rLVNUV0xRVkg1LmpzIiwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3J4anMtaW50ZXJvcC5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL3JvdXRlci9mZXNtMjAyMi9yb3V0ZXIubWpzIiwiL25vZGVfbW9kdWxlcy9yeGpzL2Rpc3QvY2pzL2luZGV4LmpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;AAAA;AACA;AACA;AACA;;;;;;;;;;;;;AAeM;AAAI;AAAY;AAChB;AAAG;;AAA0B;;;;AADzB;AAAA;AACD;AAAA;;;;;AAEH;AAAG;AAAiB;;;AAI1B,IAAqB,gBAArB,MAAqB,eAAa;EACf,KAAK,mCACpB,oCAAO,qCAAc,EAAE,SAAS,KAAK,8BAAI,CAAC,WAAW,OAAO,OAAO,IAAI,IAAI,CAAC,CAAC,CAAC,GAC9E,EAAE,cAAc,IAAG,CAAE;EAEJ,UAAU;AAAA,IAAS,MAAM,+BAAS,KAAK,CAAC,MAAM,EAAE,OAAO,KAAK,GAAE,CAAE;;;;;;;qCALhE,gBAAa;EAAA;+FAAb,gBAAa;AAAA;AAR9B,yGAAuB;;;;AAAvB;;oBAFQ,+BAAS;;;kGAUA,eAAa;UAZjC;WAAU;MACT,UAAU;MACV,SAAS,CAAC,+BAAS;MACnB,UAAU;;;;;;;;KAQX;;;;mGACoB,eAAa;AAAA","names":[],"ignoreList":[],"sources":["projects/modernization/src/app/02-standalone/modern/product-detail.ts"],"sourcesContent":["import { Component, computed, inject } from '@angular/core';\nimport { toSignal } from '@angular/core/rxjs-interop';\nimport { ActivatedRoute } from '@angular/router';\nimport { map } from 'rxjs';\nimport { PRODUCTS } from '../models';\nimport { PricePipe } from './price.pipe';\n\n/**\n * Lazy-loaded with `loadComponent`. The `default` export lets the route write\n * `loadComponent: () => import('./modern/product-detail')` with no `.then()`.\n * (With `withComponentInputBinding()` in provideRouter, `id` could be an input();\n * this app's shared app.config doesn't enable it, so we read the param map.)\n */\n@Component({\n  selector: 'app-product-detail',\n  imports: [PricePipe],\n  template: `\n    @if (product(); as p) {\n      <h2>{{ p.name }}</h2>\n      <p>{{ p.priceCents | price }}</p>\n    } @else {\n      <p>Product not found</p>\n    }\n  `,\n})\nexport default class ProductDetail {\n  private readonly id = toSignal(\n    inject(ActivatedRoute).paramMap.pipe(map((params) => Number(params.get('id')))),\n    { initialValue: NaN },\n  );\n  protected readonly product = computed(() => PRODUCTS.find((p) => p.id === this.id()));\n}\n"],"file":"/chunk-GPP47HT2.js"}

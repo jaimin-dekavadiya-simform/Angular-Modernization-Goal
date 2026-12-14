@@ -1,0 +1,94 @@
+__vite_ssr_exportName__("TransferDemo", () => { try { return TransferDemo } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["httpResource"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/rendering/src/app/21-ssr-and-hydration/transfer-demo.ts
+
+
+
+var _forTrack0 = ($index, $item) => $item.id;
+function TransferDemo_Conditional_2_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275domElementStart(0, "p");
+    __vite_ssr_import_3__.\u0275\u0275text(1, "Loading\u2026");
+    __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+  }
+}
+function TransferDemo_Conditional_3_For_2_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275domElementStart(0, "li");
+    __vite_ssr_import_3__.\u0275\u0275text(1);
+    __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+  };
+  if (rf & 2) {
+    const p_r1 = ctx.$implicit;
+    __vite_ssr_import_3__.\u0275\u0275advance();
+    __vite_ssr_import_3__.\u0275\u0275textInterpolate(p_r1.name);
+  }
+}
+function TransferDemo_Conditional_3_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275domElementStart(0, "ul", 0);
+    __vite_ssr_import_3__.\u0275\u0275repeaterCreate(1, TransferDemo_Conditional_3_For_2_Template, 2, 1, "li", null, _forTrack0);
+    __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+  };
+  if (rf & 2) {
+    const ctx_r1 = __vite_ssr_import_3__.\u0275\u0275nextContext();
+    __vite_ssr_import_3__.\u0275\u0275advance();
+    __vite_ssr_import_3__.\u0275\u0275repeater(ctx_r1.products.value());
+  }
+}
+var TransferDemo = class _TransferDemo {
+  products = (0,__vite_ssr_import_2__.httpResource)(() => "/api/products", (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, ngDevMode ? { debugName: "products" } : (
+    /* istanbul ignore next */
+    {}
+  )), { defaultValue: [] }));
+  static \u0275fac = function TransferDemo_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _TransferDemo)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_3__.\u0275\u0275defineComponent({ type: _TransferDemo, selectors: [["app-transfer-demo"]], decls: 4, vars: 1, consts: [["data-testid", "list"]], template: function TransferDemo_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_3__.\u0275\u0275domElementStart(0, "h1");
+      __vite_ssr_import_3__.\u0275\u0275text(1, "HTTP transfer cache");
+      __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_3__.\u0275\u0275conditionalCreate(2, TransferDemo_Conditional_2_Template, 2, 0, "p")(3, TransferDemo_Conditional_3_Template, 3, 0, "ul", 0);
+    };
+    if (rf & 2) {
+      __vite_ssr_import_3__.\u0275\u0275advance(2);
+      __vite_ssr_import_3__.\u0275\u0275conditional(ctx.products.isLoading() ? 2 : 3);
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassMetadata(TransferDemo, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{
+      selector: "app-transfer-demo",
+      template: `
+    <h1>HTTP transfer cache</h1>
+    @if (products.isLoading()) {
+      <p>Loading\u2026</p>
+    } @else {
+      <ul data-testid="list">
+        @for (p of products.value(); track p.id) {
+          <li>{{ p.name }}</li>
+        }
+      </ul>
+    }
+  `
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassDebugInfo(TransferDemo, { className: "TransferDemo", filePath: "projects/rendering/src/app/21-ssr-and-hydration/transfer-demo.ts", lineNumber: 25 });
+})();
+
+
+//# debugId=c81ce011-e66b-5ae5-8191-e1d027346215
+//# sourceMappingURL=chunk-F475XKQN.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUY0NzVYS1FOLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5Il0sW10sWyI3IiwiOCIsIjkiXSx7fSwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvaHR0cC5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;AACA;;;;;;;;;;;AAaM;AAAG;AAAQ;;;;;AAIP;AAAI;AAAY;;;;AAAZ;AAAA;;;;;AAFR;AACE;AAGF;;;;AAHE;AAAA,sEAAgB;;;AAOlB,IAAO,eAAP,MAAO,cAAY;EACJ,WAAW,uCAAwB,MAAM,iBAAe;;IAAA;MAAA,EACzE,cAAc,GAAE;;qCAFP,eAAY;EAAA;+FAAZ,eAAY;AAAA;AAZrB;AAAI;AAAmB;AACvB,6GAA4B;;;AAA5B;AAAA;;;;;kGAWS,cAAY;UAfxB;WAAU;MACT,UAAU;MACV,UAAU;;;;;;;;;;;;KAYX;;;;mGACY,cAAY;AAAA","names":[],"ignoreList":[],"sources":["projects/rendering/src/app/21-ssr-and-hydration/transfer-demo.ts"],"sourcesContent":["import { Component } from '@angular/core';\nimport { httpResource } from '@angular/common/http';\nimport { Product } from '../shared/catalog';\n\n/**\n * Data from the Express endpoint `/api/products` (see src/server.ts).\n * On the server HttpClient fetches it once; the response is put in TransferState,\n * and the browser's identical request is answered from that cache (no second network call).\n */\n@Component({\n  selector: 'app-transfer-demo',\n  template: `\n    <h1>HTTP transfer cache</h1>\n    @if (products.isLoading()) {\n      <p>Loading…</p>\n    } @else {\n      <ul data-testid=\"list\">\n        @for (p of products.value(); track p.id) {\n          <li>{{ p.name }}</li>\n        }\n      </ul>\n    }\n  `,\n})\nexport class TransferDemo {\n  protected readonly products = httpResource<Product[]>(() => '/api/products', {\n    defaultValue: [],\n  });\n}\n"],"file":"/chunk-F475XKQN.js"}

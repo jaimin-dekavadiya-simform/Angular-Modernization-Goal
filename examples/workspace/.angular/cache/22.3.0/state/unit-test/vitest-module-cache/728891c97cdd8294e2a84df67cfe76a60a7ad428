@@ -1,0 +1,105 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-ZP2WWVMR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink","RouterOutlet"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/state/src/app/app.spec.ts
+
+
+// projects/state/src/app/app.ts
+
+
+
+var App = class _App {
+	title = (0,__vite_ssr_import_3__.signal)("state", ...ngDevMode ? [{ debugName: "title" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function App_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _App)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_5__.ɵɵdefineComponent({
+		type: _App,
+		selectors: [["app-root"]],
+		decls: 17,
+		vars: 0,
+		consts: [
+			["routerLink", "/18-state-management/legacy"],
+			["routerLink", "/18-state-management/signals"],
+			["routerLink", "/18-state-management/signal-store"],
+			["routerLink", "/18-state-management/ngrx"]
+		],
+		template: function App_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_5__.ɵɵelementStart(0, "h1");
+				__vite_ssr_import_5__.ɵɵtext(1, "Hello, state");
+				__vite_ssr_import_5__.ɵɵelementEnd();
+				__vite_ssr_import_5__.ɵɵelementStart(2, "p");
+				__vite_ssr_import_5__.ɵɵtext(3, "Doc 18: the same ShopLab cart implemented four ways.");
+				__vite_ssr_import_5__.ɵɵelementEnd();
+				__vite_ssr_import_5__.ɵɵelementStart(4, "nav")(5, "a", 0);
+				__vite_ssr_import_5__.ɵɵtext(6, "1 · BehaviorSubject service");
+				__vite_ssr_import_5__.ɵɵelementEnd();
+				__vite_ssr_import_5__.ɵɵtext(7, " · ");
+				__vite_ssr_import_5__.ɵɵelementStart(8, "a", 1);
+				__vite_ssr_import_5__.ɵɵtext(9, "2 · Signal service + httpResource");
+				__vite_ssr_import_5__.ɵɵelementEnd();
+				__vite_ssr_import_5__.ɵɵtext(10, " · ");
+				__vite_ssr_import_5__.ɵɵelementStart(11, "a", 2);
+				__vite_ssr_import_5__.ɵɵtext(12, "3 · NgRx SignalStore");
+				__vite_ssr_import_5__.ɵɵelementEnd();
+				__vite_ssr_import_5__.ɵɵtext(13, " · ");
+				__vite_ssr_import_5__.ɵɵelementStart(14, "a", 3);
+				__vite_ssr_import_5__.ɵɵtext(15, "4 · Classic NgRx Store");
+				__vite_ssr_import_5__.ɵɵelementEnd()();
+				__vite_ssr_import_5__.ɵɵelement(16, "router-outlet");
+			}
+		},
+		dependencies: [__vite_ssr_import_4__.RouterOutlet, __vite_ssr_import_4__.RouterLink],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassMetadata(App, [{
+		type: __vite_ssr_import_3__.Component,
+		args: [{
+			imports: [__vite_ssr_import_4__.RouterOutlet, __vite_ssr_import_4__.RouterLink],
+			selector: "app-root",
+			template: "<h1>Hello, state</h1>\n<p>Doc 18: the same ShopLab cart implemented four ways.</p>\n<nav>\n  <a routerLink=\"/18-state-management/legacy\">1 · BehaviorSubject service</a> ·\n  <a routerLink=\"/18-state-management/signals\">2 · Signal service + httpResource</a> ·\n  <a routerLink=\"/18-state-management/signal-store\">3 · NgRx SignalStore</a> ·\n  <a routerLink=\"/18-state-management/ngrx\">4 · Classic NgRx Store</a>\n</nav>\n<router-outlet />\n",
+			styles: ["/* projects/state/src/app/app.css */\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassDebugInfo(App, {
+		className: "App",
+		filePath: "projects/state/src/app/app.ts",
+		lineNumber: 10
+	});
+})();
+// projects/state/src/app/app.spec.ts
+describe("App", () => {
+	beforeEach(async () => {
+		await __vite_ssr_import_1__.TestBed.configureTestingModule({
+			imports: [App],
+			providers: [(0,__vite_ssr_import_2__.provideRouter)([])]
+		}).compileComponents();
+	});
+	it("should create the app", () => {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(App);
+		const app = fixture.componentInstance;
+		expect(app).toBeTruthy();
+	});
+	it("should render title", async () => {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(App);
+		await fixture.whenStable();
+		const compiled = fixture.nativeElement;
+		expect(compiled.querySelector("h1")?.textContent).toContain("Hello, state");
+	});
+});
+//# debugId=24ed2dda-4047-5776-abea-da850bbe077f
+//# sourceMappingURL=spec-app-app.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3N0YXRlL3NyYy9hcHAvYXBwLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiXSx7fSwiL2NodW5rLVpQMldXVk1SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9yb3V0ZXIvZmVzbTIwMjIvcm91dGVyLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;ACDA;AACA;;;;;;;;;;AAQM,IAAO,MAAP,MAAO,KAAG;CACK,QAAQ,iCAAO;;;;mCADvB,MAAG;CAAA;;QAAH;EAAG;EAAA;EAAA;EAAA;GAAA;GAAA;GAAA;GAAA;EAAA;EAAA;GAAA;ICThB,sBAAAA,eAAA;IAAI,sBAAAC,OAAA;IAAY,sBAAAC,aAAA;IAChB,sBAAAF,eAAA;IAAG,sBAAAC,OAAA;IAAoD,sBAAAC,aAAA;IACvD,sBAAAF,eAAA,UAAK;IACyC,sBAAAC,OAAA;IAA2B,sBAAAC,aAAA;IAAK,sBAAAD,OAAA;IAC5E,sBAAAD,eAAA;IAA6C,sBAAAC,OAAA;IAAiC,sBAAAC,aAAA;IAAK,sBAAAD,OAAA;IACnF,sBAAAD,eAAA;IAAkD,sBAAAC,OAAA;IAAoB,sBAAAC,aAAA;IAAK,sBAAAD,OAAA;IAC3E,sBAAAD,eAAA;IAA0C,sBAAAC,OAAA;IAAsB,sBAAAC,aAAA,EAAI;IAEtE,sBAAAC,UAAA;;;iBDJY,oCAAc,gCAAU;EAAA;CAAA;;;4FAKvB,KAAG;QANf;;YACU,CAAC,oCAAc,gCAAU;GAAC,UACzB;GAAU;GAAA;EAAA;;;;6FAIT,KAAG;EAAA;EAAA;EAAA;CAAA;AAAA;;ADLhB,SAAS,aAAa;CACpB,WAAW,YAAY;EACrB,MAAM,8BAAQ,uBAAuB;GACnC,SAAS,CAAC,GAAG;GACb,WAAW,CAAC,wCAAc,CAAC,CAAC,CAAC;EAC/B,CAAC,EAAE,kBAAkB;CACvB,CAAC;CAED,GAAG,+BAA+B;EAChC,MAAM,UAAU,8BAAQ,gBAAgB,GAAG;EAC3C,MAAM,MAAM,QAAQ;EACpB,OAAO,GAAG,EAAE,WAAW;CACzB,CAAC;CAED,GAAG,uBAAuB,YAAY;EACpC,MAAM,UAAU,8BAAQ,gBAAgB,GAAG;EAC3C,MAAM,QAAQ,WAAW;EACzB,MAAM,WAAW,QAAQ;EACzB,OAAO,SAAS,cAAc,IAAI,GAAG,WAAW,EAAE,UAAU,cAAc;CAC5E,CAAC;AACH,CAAC","names":["\\u0275\\u0275elementStart","\\u0275\\u0275text","\\u0275\\u0275elementEnd","\\u0275\\u0275element"],"ignoreList":[],"sources":["app.spec.ts","app.ts","app.html"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\r\nimport { provideRouter } from '@angular/router';\r\nimport { App } from './app';\r\n\r\ndescribe('App', () => {\r\n  beforeEach(async () => {\r\n    await TestBed.configureTestingModule({\r\n      imports: [App],\r\n      providers: [provideRouter([])],\r\n    }).compileComponents();\r\n  });\r\n\r\n  it('should create the app', () => {\r\n    const fixture = TestBed.createComponent(App);\r\n    const app = fixture.componentInstance;\r\n    expect(app).toBeTruthy();\r\n  });\r\n\r\n  it('should render title', async () => {\r\n    const fixture = TestBed.createComponent(App);\r\n    await fixture.whenStable();\r\n    const compiled = fixture.nativeElement as HTMLElement;\r\n    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, state');\r\n  });\r\n});\r\n","import { Component, signal } from '@angular/core';\nimport { RouterLink, RouterOutlet } from '@angular/router';\n\n@Component({\n  imports: [RouterOutlet, RouterLink],\n  selector: 'app-root',\n  styleUrl: './app.css',\n  templateUrl: './app.html',\n})\nexport class App {\n  protected readonly title = signal('state');\n}\n","<h1>Hello, state</h1>\n<p>Doc 18: the same ShopLab cart implemented four ways.</p>\n<nav>\n  <a routerLink=\"/18-state-management/legacy\">1 · BehaviorSubject service</a> ·\n  <a routerLink=\"/18-state-management/signals\">2 · Signal service + httpResource</a> ·\n  <a routerLink=\"/18-state-management/signal-store\">3 · NgRx SignalStore</a> ·\n  <a routerLink=\"/18-state-management/ngrx\">4 · Classic NgRx Store</a>\n</nav>\n<router-outlet />\n"],"file":"/projects/state/src/app/app.spec.ts"}

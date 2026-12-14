@@ -1,0 +1,347 @@
+__vite_ssr_exportName__("LegacyPricePipe", () => { try { return LegacyPricePipe } catch {} });
+__vite_ssr_exportName__("LegacyProductCardComponent", () => { try { return LegacyProductCardComponent } catch {} });
+__vite_ssr_exportName__("LegacyShopModule", () => { try { return LegacyShopModule } catch {} });
+__vite_ssr_exportName__("GreetingService", () => { try { return GreetingService } catch {} });
+__vite_ssr_exportName__("provideGreeting", () => { try { return provideGreeting } catch {} });
+__vite_ssr_exportName__("PricePipe", () => { try { return PricePipe } catch {} });
+__vite_ssr_exportName__("ProductCard", () => { try { return ProductCard } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Pipe"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","EventEmitter","Input","Output"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Inject","Injectable","InjectionToken"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs");
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["CommonModule"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["NgModule"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","InjectionToken","inject","makeEnvironmentProviders"]});
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_12__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Pipe"]});
+const __vite_ssr_import_13__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_14__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","inject","input","output","signal"]});
+const __vite_ssr_import_15__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// projects/modernization/src/app/02-history/legacy-ngmodule/legacy-price.pipe.ts
+
+
+var LegacyPricePipe = class _LegacyPricePipe {
+  transform(cents) {
+    return `$${(cents / 100).toFixed(2)}`;
+  }
+  static \u0275fac = function LegacyPricePipe_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LegacyPricePipe)();
+  };
+  static \u0275pipe = /* @__PURE__ */ __vite_ssr_import_1__.\u0275\u0275definePipe({ name: "legacyPrice", type: _LegacyPricePipe, pure: true, standalone: false });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_1__.\u0275setClassMetadata(LegacyPricePipe, [{
+    type: __vite_ssr_import_0__.Pipe,
+    args: [{ name: "legacyPrice", standalone: false }]
+  }], null, null);
+})();
+
+// projects/modernization/src/app/02-history/legacy-ngmodule/legacy-product-card.component.ts
+
+
+
+// projects/modernization/src/app/02-history/legacy-ngmodule/greeting.service.ts
+
+
+var GREETING_CONFIG = new __vite_ssr_import_4__.InjectionToken("LEGACY_GREETING_CONFIG");
+var LegacyGreetingService = class _LegacyGreetingService {
+  constructor(config) {
+    this.config = config;
+  }
+  config;
+  greet(name) {
+    return `${this.config.prefix}, ${name}!`;
+  }
+  static \u0275fac = function LegacyGreetingService_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LegacyGreetingService)(__vite_ssr_import_5__.\u0275\u0275inject(GREETING_CONFIG));
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_5__.\u0275\u0275defineInjectable({ token: _LegacyGreetingService, factory: _LegacyGreetingService.\u0275fac });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.\u0275setClassMetadata(LegacyGreetingService, [{
+    type: __vite_ssr_import_4__.Injectable
+  }], () => [{ type: void 0, decorators: [{
+    type: __vite_ssr_import_4__.Inject,
+    args: [GREETING_CONFIG]
+  }] }], null);
+})();
+
+// projects/modernization/src/app/02-history/legacy-ngmodule/legacy-product-card.component.ts
+
+function LegacyProductCardComponent_p_6_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275elementStart(0, "p", 5);
+    __vite_ssr_import_3__.\u0275\u0275text(1, "Out of stock");
+    __vite_ssr_import_3__.\u0275\u0275elementEnd();
+  }
+}
+function LegacyProductCardComponent_p_9_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275elementStart(0, "p", 6);
+    __vite_ssr_import_3__.\u0275\u0275text(1);
+    __vite_ssr_import_3__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const ctx_r0 = __vite_ssr_import_3__.\u0275\u0275nextContext();
+    __vite_ssr_import_3__.\u0275\u0275advance();
+    __vite_ssr_import_3__.\u0275\u0275textInterpolate(ctx_r0.message);
+  }
+}
+var LegacyProductCardComponent = class _LegacyProductCardComponent {
+  constructor(greeting) {
+    this.greeting = greeting;
+  }
+  greeting;
+  product;
+  addToCart = new __vite_ssr_import_2__.EventEmitter();
+  message = "";
+  add() {
+    this.message = this.greeting.greet(this.product.name);
+    this.addToCart.emit(this.product);
+  }
+  static \u0275fac = function LegacyProductCardComponent_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LegacyProductCardComponent)(__vite_ssr_import_3__.\u0275\u0275directiveInject(LegacyGreetingService));
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_3__.\u0275\u0275defineComponent({ type: _LegacyProductCardComponent, selectors: [["legacy-product-card"]], inputs: { product: "product" }, outputs: { addToCart: "addToCart" }, standalone: false, decls: 10, vars: 7, consts: [[1, "card"], [1, "price"], ["class", "oos", 4, "ngIf"], ["type", "button", 3, "click", "disabled"], ["class", "note", 4, "ngIf"], [1, "oos"], [1, "note"]], template: function LegacyProductCardComponent_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_3__.\u0275\u0275elementStart(0, "article", 0)(1, "h3");
+      __vite_ssr_import_3__.\u0275\u0275text(2);
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(3, "p", 1);
+      __vite_ssr_import_3__.\u0275\u0275text(4);
+      __vite_ssr_import_3__.\u0275\u0275pipe(5, "legacyPrice");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+      __vite_ssr_import_3__.\u0275\u0275template(6, LegacyProductCardComponent_p_6_Template, 2, 0, "p", 2);
+      __vite_ssr_import_3__.\u0275\u0275elementStart(7, "button", 3);
+      __vite_ssr_import_3__.\u0275\u0275listener("click", function LegacyProductCardComponent_Template_button_click_7_listener() {
+        return ctx.add();
+      });
+      __vite_ssr_import_3__.\u0275\u0275text(8, "Add to cart");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+      __vite_ssr_import_3__.\u0275\u0275template(9, LegacyProductCardComponent_p_9_Template, 2, 1, "p", 4);
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_3__.\u0275\u0275advance(2);
+      __vite_ssr_import_3__.\u0275\u0275textInterpolate(ctx.product.name);
+      __vite_ssr_import_3__.\u0275\u0275advance(2);
+      __vite_ssr_import_3__.\u0275\u0275textInterpolate(__vite_ssr_import_3__.\u0275\u0275pipeBind1(5, 5, ctx.product.priceCents));
+      __vite_ssr_import_3__.\u0275\u0275advance(2);
+      __vite_ssr_import_3__.\u0275\u0275property("ngIf", !ctx.product.inStock);
+      __vite_ssr_import_3__.\u0275\u0275advance();
+      __vite_ssr_import_3__.\u0275\u0275property("disabled", !ctx.product.inStock);
+      __vite_ssr_import_3__.\u0275\u0275advance(2);
+      __vite_ssr_import_3__.\u0275\u0275property("ngIf", ctx.message);
+    }
+  }, dependencies: [__vite_ssr_import_6__.NgIf, LegacyPricePipe], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassMetadata(LegacyProductCardComponent, [{
+    type: __vite_ssr_import_2__.Component,
+    args: [{
+      selector: "legacy-product-card",
+      standalone: false,
+      template: `
+    <article class="card">
+      <h3>{{ product.name }}</h3>
+      <p class="price">{{ product.priceCents | legacyPrice }}</p>
+      <p *ngIf="!product.inStock" class="oos">Out of stock</p>
+      <button type="button" [disabled]="!product.inStock" (click)="add()">Add to cart</button>
+      <p class="note" *ngIf="message">{{ message }}</p>
+    </article>
+  `
+    }]
+  }], () => [{ type: LegacyGreetingService }], { product: [{
+    type: __vite_ssr_import_2__.Input
+  }], addToCart: [{
+    type: __vite_ssr_import_2__.Output
+  }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassDebugInfo(LegacyProductCardComponent, { className: "LegacyProductCardComponent", filePath: "projects/modernization/src/app/02-history/legacy-ngmodule/legacy-product-card.component.ts", lineNumber: 19 });
+})();
+
+// projects/modernization/src/app/02-history/legacy-ngmodule/legacy-shop.module.ts
+
+
+
+var LegacyShopModule = class _LegacyShopModule {
+  static forRoot(config) {
+    return {
+      ngModule: _LegacyShopModule,
+      providers: [{ provide: GREETING_CONFIG, useValue: config }, LegacyGreetingService]
+    };
+  }
+  static \u0275fac = function LegacyShopModule_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LegacyShopModule)();
+  };
+  static \u0275mod = /* @__PURE__ */ __vite_ssr_import_9__.\u0275\u0275defineNgModule({ type: _LegacyShopModule });
+  static \u0275inj = /* @__PURE__ */ __vite_ssr_import_9__.\u0275\u0275defineInjector({ imports: [__vite_ssr_import_7__.CommonModule] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.\u0275setClassMetadata(LegacyShopModule, [{
+    type: __vite_ssr_import_8__.NgModule,
+    args: [{
+      declarations: [LegacyProductCardComponent, LegacyPricePipe],
+      imports: [__vite_ssr_import_7__.CommonModule],
+      exports: [LegacyProductCardComponent, LegacyPricePipe]
+    }]
+  }], null, null);
+})();
+
+// projects/modernization/src/app/02-history/standalone/greeting.ts
+
+
+var GREETING_CONFIG2 = new __vite_ssr_import_10__.InjectionToken("GREETING_CONFIG");
+var GreetingService = class _GreetingService {
+  config = (0,__vite_ssr_import_10__.inject)(GREETING_CONFIG2);
+  greet(name) {
+    return `${this.config.prefix}, ${name}!`;
+  }
+  static \u0275fac = function GreetingService_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _GreetingService)();
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_11__.\u0275\u0275defineInjectable({ token: _GreetingService, factory: _GreetingService.\u0275fac });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassMetadata(GreetingService, [{
+    type: __vite_ssr_import_10__.Injectable
+  }], null, null);
+})();
+function provideGreeting(config) {
+  return (0,__vite_ssr_import_10__.makeEnvironmentProviders)([{ provide: GREETING_CONFIG2, useValue: config }, GreetingService]);
+}
+
+// projects/modernization/src/app/02-history/standalone/price.pipe.ts
+
+
+var PricePipe = class _PricePipe {
+  transform(cents) {
+    return `$${(cents / 100).toFixed(2)}`;
+  }
+  static \u0275fac = function PricePipe_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _PricePipe)();
+  };
+  static \u0275pipe = /* @__PURE__ */ __vite_ssr_import_13__.\u0275\u0275definePipe({ name: "price", type: _PricePipe, pure: true });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_13__.\u0275setClassMetadata(PricePipe, [{
+    type: __vite_ssr_import_12__.Pipe,
+    args: [{ name: "price" }]
+  }], null, null);
+})();
+
+// projects/modernization/src/app/02-history/standalone/product-card.ts
+
+
+function ProductCard_Conditional_6_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_15__.\u0275\u0275domElementStart(0, "p", 2);
+    __vite_ssr_import_15__.\u0275\u0275text(1, "Out of stock");
+    __vite_ssr_import_15__.\u0275\u0275domElementEnd();
+  }
+}
+function ProductCard_Conditional_9_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_15__.\u0275\u0275domElementStart(0, "p", 4);
+    __vite_ssr_import_15__.\u0275\u0275text(1);
+    __vite_ssr_import_15__.\u0275\u0275domElementEnd();
+  };
+  if (rf & 2) {
+    const ctx_r0 = __vite_ssr_import_15__.\u0275\u0275nextContext();
+    __vite_ssr_import_15__.\u0275\u0275advance();
+    __vite_ssr_import_15__.\u0275\u0275textInterpolate(ctx_r0.message());
+  }
+}
+var ProductCard = class _ProductCard {
+  greeting = (0,__vite_ssr_import_14__.inject)(GreetingService);
+  product = __vite_ssr_import_14__.input.required(
+    ...ngDevMode ? [{ debugName: "product" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  addToCart = (0,__vite_ssr_import_14__.output)();
+  message = (0,__vite_ssr_import_14__.signal)(
+    "",
+    ...ngDevMode ? [{ debugName: "message" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  add() {
+    this.message.set(this.greeting.greet(this.product().name));
+    this.addToCart.emit(this.product());
+  }
+  static \u0275fac = function ProductCard_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ProductCard)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_15__.\u0275\u0275defineComponent({ type: _ProductCard, selectors: [["app-product-card"]], inputs: { product: [1, "product"] }, outputs: { addToCart: "addToCart" }, decls: 10, vars: 7, consts: [[1, "card"], [1, "price"], [1, "oos"], ["type", "button", 3, "click", "disabled"], [1, "note"]], template: function ProductCard_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_15__.\u0275\u0275domElementStart(0, "article", 0)(1, "h3");
+      __vite_ssr_import_15__.\u0275\u0275text(2);
+      __vite_ssr_import_15__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_15__.\u0275\u0275domElementStart(3, "p", 1);
+      __vite_ssr_import_15__.\u0275\u0275text(4);
+      __vite_ssr_import_15__.\u0275\u0275pipe(5, "price");
+      __vite_ssr_import_15__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_15__.\u0275\u0275conditionalCreate(6, ProductCard_Conditional_6_Template, 2, 0, "p", 2);
+      __vite_ssr_import_15__.\u0275\u0275domElementStart(7, "button", 3);
+      __vite_ssr_import_15__.\u0275\u0275domListener("click", function ProductCard_Template_button_click_7_listener() {
+        return ctx.add();
+      });
+      __vite_ssr_import_15__.\u0275\u0275text(8, "Add to cart");
+      __vite_ssr_import_15__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_15__.\u0275\u0275conditionalCreate(9, ProductCard_Conditional_9_Template, 2, 1, "p", 4);
+      __vite_ssr_import_15__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_15__.\u0275\u0275advance(2);
+      __vite_ssr_import_15__.\u0275\u0275textInterpolate(ctx.product().name);
+      __vite_ssr_import_15__.\u0275\u0275advance(2);
+      __vite_ssr_import_15__.\u0275\u0275textInterpolate(__vite_ssr_import_15__.\u0275\u0275pipeBind1(5, 5, ctx.product().priceCents));
+      __vite_ssr_import_15__.\u0275\u0275advance(2);
+      __vite_ssr_import_15__.\u0275\u0275conditional(!ctx.product().inStock ? 6 : -1);
+      __vite_ssr_import_15__.\u0275\u0275advance();
+      __vite_ssr_import_15__.\u0275\u0275domProperty("disabled", !ctx.product().inStock);
+      __vite_ssr_import_15__.\u0275\u0275advance(2);
+      __vite_ssr_import_15__.\u0275\u0275conditional(ctx.message() ? 9 : -1);
+    }
+  }, dependencies: [PricePipe], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_15__.\u0275setClassMetadata(ProductCard, [{
+    type: __vite_ssr_import_14__.Component,
+    args: [{
+      selector: "app-product-card",
+      imports: [PricePipe],
+      template: `
+    <article class="card">
+      <h3>{{ product().name }}</h3>
+      <p class="price">{{ product().priceCents | price }}</p>
+      @if (!product().inStock) {
+        <p class="oos">Out of stock</p>
+      }
+      <button type="button" [disabled]="!product().inStock" (click)="add()">Add to cart</button>
+      @if (message()) {
+        <p class="note">{{ message() }}</p>
+      }
+    </article>
+  `
+    }]
+  }], null, { product: [{ type: __vite_ssr_import_15__.Input, args: [{ isSignal: true, alias: "product", required: true }] }], addToCart: [{ type: __vite_ssr_import_15__.Output, args: ["addToCart"] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_15__.\u0275setClassDebugInfo(ProductCard, { className: "ProductCard", filePath: "projects/modernization/src/app/02-history/standalone/product-card.ts", lineNumber: 24 });
+})();
+
+
+//# debugId=2a699571-2dec-53d2-98b0-e581400fca7c
+//# sourceMappingURL=chunk-6J76OQ5Y.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLTZKNzZPUTVZLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2NvbW1vbi5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":["GREETING_CONFIG","InjectionToken","Injectable","Pipe","inject","Component"],"ignoreList":[],"sources":["projects/modernization/src/app/02-history/legacy-ngmodule/legacy-price.pipe.ts","projects/modernization/src/app/02-history/legacy-ngmodule/legacy-product-card.component.ts","projects/modernization/src/app/02-history/legacy-ngmodule/greeting.service.ts","projects/modernization/src/app/02-history/legacy-ngmodule/legacy-shop.module.ts","projects/modernization/src/app/02-history/standalone/greeting.ts","projects/modernization/src/app/02-history/standalone/price.pipe.ts","projects/modernization/src/app/02-history/standalone/product-card.ts"],"sourcesContent":["import { Pipe, PipeTransform } from '@angular/core';\n\n// LEGACY STYLE: a non-standalone pipe. It only works inside an NgModule that declares it.\n@Pipe({ name: 'legacyPrice', standalone: false })\nexport class LegacyPricePipe implements PipeTransform {\n  transform(cents: number): string {\n    return `$${(cents / 100).toFixed(2)}`;\n  }\n}\n","import { Component, EventEmitter, Input, Output } from '@angular/core';\nimport { Product } from '../products';\nimport { LegacyGreetingService } from './greeting.service';\n\n// LEGACY STYLE: standalone: false, @Input/@Output decorators, constructor DI, *ngIf.\n@Component({\n  selector: 'legacy-product-card',\n  standalone: false,\n  template: `\n    <article class=\"card\">\n      <h3>{{ product.name }}</h3>\n      <p class=\"price\">{{ product.priceCents | legacyPrice }}</p>\n      <p *ngIf=\"!product.inStock\" class=\"oos\">Out of stock</p>\n      <button type=\"button\" [disabled]=\"!product.inStock\" (click)=\"add()\">Add to cart</button>\n      <p class=\"note\" *ngIf=\"message\">{{ message }}</p>\n    </article>\n  `,\n})\nexport class LegacyProductCardComponent {\n  @Input() product!: Product;\n  @Output() addToCart = new EventEmitter<Product>();\n  message = '';\n\n  constructor(private readonly greeting: LegacyGreetingService) {}\n\n  add(): void {\n    this.message = this.greeting.greet(this.product.name);\n    this.addToCart.emit(this.product);\n  }\n}\n","import { Inject, Injectable, InjectionToken } from '@angular/core';\n\n// LEGACY STYLE (Angular 2 – 14 era): constructor injection, provided by an NgModule.\nexport interface GreetingConfig {\n  prefix: string;\n}\n\nexport const GREETING_CONFIG = new InjectionToken<GreetingConfig>('LEGACY_GREETING_CONFIG');\n\n@Injectable() // no providedIn: someone must list it in a `providers` array\nexport class LegacyGreetingService {\n  constructor(@Inject(GREETING_CONFIG) private readonly config: GreetingConfig) {}\n\n  greet(name: string): string {\n    return `${this.config.prefix}, ${name}!`;\n  }\n}\n","import { CommonModule } from '@angular/common';\nimport { ModuleWithProviders, NgModule } from '@angular/core';\nimport { GREETING_CONFIG, GreetingConfig, LegacyGreetingService } from './greeting.service';\nimport { LegacyPricePipe } from './legacy-price.pipe';\nimport { LegacyProductCardComponent } from './legacy-product-card.component';\n\n/**\n * LEGACY STYLE: an NgModule is the \"compilation context\" for its declarations.\n * - declarations: components/directives/pipes that belong to this module\n * - imports:      what those declarations' templates may use (CommonModule gives *ngIf)\n * - exports:      what importers of this module may use in their templates\n * - forRoot():    the ModuleWithProviders pattern, so providers are registered once\n */\n@NgModule({\n  declarations: [LegacyProductCardComponent, LegacyPricePipe],\n  imports: [CommonModule],\n  exports: [LegacyProductCardComponent, LegacyPricePipe],\n})\nexport class LegacyShopModule {\n  static forRoot(config: GreetingConfig): ModuleWithProviders<LegacyShopModule> {\n    return {\n      ngModule: LegacyShopModule,\n      providers: [{ provide: GREETING_CONFIG, useValue: config }, LegacyGreetingService],\n    };\n  }\n}\n","import {\n  EnvironmentProviders,\n  Injectable,\n  InjectionToken,\n  inject,\n  makeEnvironmentProviders,\n} from '@angular/core';\n\n// MODERN STYLE: inject() instead of constructor parameters; a provideX() function instead of forRoot().\nexport interface GreetingConfig {\n  prefix: string;\n}\n\nexport const GREETING_CONFIG = new InjectionToken<GreetingConfig>('GREETING_CONFIG');\n\n@Injectable()\nexport class GreetingService {\n  private readonly config = inject(GREETING_CONFIG);\n\n  greet(name: string): string {\n    return `${this.config.prefix}, ${name}!`;\n  }\n}\n\nexport function provideGreeting(config: GreetingConfig): EnvironmentProviders {\n  return makeEnvironmentProviders([{ provide: GREETING_CONFIG, useValue: config }, GreetingService]);\n}\n","import { Pipe, PipeTransform } from '@angular/core';\n\n// MODERN STYLE: standalone is the default since v19, so no flag is needed.\n@Pipe({ name: 'price' })\nexport class PricePipe implements PipeTransform {\n  transform(cents: number): string {\n    return `$${(cents / 100).toFixed(2)}`;\n  }\n}\n","import { Component, inject, input, output, signal } from '@angular/core';\nimport { Product } from '../products';\nimport { GreetingService } from './greeting';\nimport { PricePipe } from './price.pipe';\n\n// MODERN STYLE: standalone, input()/output(), inject(), @if, signals for local state.\n@Component({\n  selector: 'app-product-card',\n  imports: [PricePipe],\n  template: `\n    <article class=\"card\">\n      <h3>{{ product().name }}</h3>\n      <p class=\"price\">{{ product().priceCents | price }}</p>\n      @if (!product().inStock) {\n        <p class=\"oos\">Out of stock</p>\n      }\n      <button type=\"button\" [disabled]=\"!product().inStock\" (click)=\"add()\">Add to cart</button>\n      @if (message()) {\n        <p class=\"note\">{{ message() }}</p>\n      }\n    </article>\n  `,\n})\nexport class ProductCard {\n  private readonly greeting = inject(GreetingService);\n  readonly product = input.required<Product>();\n  readonly addToCart = output<Product>();\n  protected readonly message = signal('');\n\n  add(): void {\n    this.message.set(this.greeting.greet(this.product().name));\n    this.addToCart.emit(this.product());\n  }\n}\n"],"file":"/chunk-6J76OQ5Y.js"}

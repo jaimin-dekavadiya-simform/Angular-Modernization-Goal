@@ -1,0 +1,50 @@
+__vite_ssr_exportName__("PromoBanner", () => { try { return PromoBanner } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","input"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/rendering/src/app/20-defer-and-lazy-loading/promo-banner.ts
+
+
+var PromoBanner = class _PromoBanner {
+  message = (0,__vite_ssr_import_1__.input)(
+    "Free shipping over $50",
+    ...ngDevMode ? [{ debugName: "message" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function PromoBanner_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _PromoBanner)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineComponent({ type: _PromoBanner, selectors: [["app-promo-banner"]], inputs: { message: [1, "message"] }, decls: 2, vars: 1, consts: [[1, "promo"]], template: function PromoBanner_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(0, "p", 0);
+      __vite_ssr_import_2__.\u0275\u0275text(1);
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_2__.\u0275\u0275advance();
+      __vite_ssr_import_2__.\u0275\u0275textInterpolate1("\u{1F389} ", ctx.message());
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(PromoBanner, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{
+      selector: "app-promo-banner",
+      template: `<p class="promo">\u{1F389} {{ message() }}</p>`
+    }]
+  }], null, { message: [{ type: __vite_ssr_import_2__.Input, args: [{ isSignal: true, alias: "message", required: false }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassDebugInfo(PromoBanner, { className: "PromoBanner", filePath: "projects/rendering/src/app/20-defer-and-lazy-loading/promo-banner.ts", lineNumber: 8 });
+})();
+
+//# debugId=a2d39fdc-e17a-5b76-8c4d-eb3abdb85439
+//# sourceMappingURL=chunk-IDF56Q5S.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUlERjU2UTVTLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;;;;;;;AAOM,IAAO,cAAP,MAAO,aAAW;EACb,UAAU;AAAA,IAAM;;;;;;;qCADd,cAAW;EAAA;+FAAX,cAAW;AAAA;AAFX;AAAiB;AAAkB;;;AAAlB;AAAA;;;;;kGAEjB,aAAW;UAJvB;WAAU;MACT,UAAU;MACV,UAAU;KACX;;;;mGACY,aAAW;AAAA","names":[],"ignoreList":[],"sources":["projects/rendering/src/app/20-defer-and-lazy-loading/promo-banner.ts"],"sourcesContent":["import { Component, input } from '@angular/core';\n\n/** Loaded by hand with `import()` in the \"legacy\" patterns (see legacy-dynamic.ts). */\n@Component({\n  selector: 'app-promo-banner',\n  template: `<p class=\"promo\">🎉 {{ message() }}</p>`,\n})\nexport class PromoBanner {\n  readonly message = input('Free shipping over $50');\n}\n"],"file":"/chunk-IDF56Q5S.js"}

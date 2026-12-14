@@ -1,0 +1,217 @@
+__vite_ssr_exportName__("DeferDemo", () => { try { return DeferDemo } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// projects/rendering/src/app/20-defer-and-lazy-loading/defer-demo.ts
+
+
+var DeferDemo_Defer_10_DepsFn = () => [
+  /* @ts-ignore */
+  __vite_ssr_dynamic_import__("/chunk-Y32KJADN.js").then((m) => m.ProductReviews)
+];
+var DeferDemo_Defer_15_DepsFn = () => [
+  /* @ts-ignore */
+  __vite_ssr_dynamic_import__("/chunk-H5TTBOQR.js").then((m) => m.SizeChart)
+];
+var DeferDemo_Defer_43_DepsFn = () => [
+  /* @ts-ignore */
+  __vite_ssr_dynamic_import__("/chunk-MBRBFOA6.js").then((m) => m.Recommendations)
+];
+function DeferDemo_Defer_6_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_1__.\u0275\u0275element(0, "app-product-reviews", 6);
+  };
+  if (rf & 2) {
+    const ctx_r0 = __vite_ssr_import_1__.\u0275\u0275nextContext();
+    __vite_ssr_import_1__.\u0275\u0275property("productId", ctx_r0.productId());
+  }
+}
+function DeferDemo_DeferLoading_7_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_1__.\u0275\u0275elementStart(0, "p", 7);
+    __vite_ssr_import_1__.\u0275\u0275text(1, "Downloading the reviews component\u2026");
+    __vite_ssr_import_1__.\u0275\u0275elementEnd();
+  }
+}
+function DeferDemo_DeferPlaceholder_8_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_1__.\u0275\u0275elementStart(0, "p", 8);
+    __vite_ssr_import_1__.\u0275\u0275text(1, "Reviews are loaded when you click the button.");
+    __vite_ssr_import_1__.\u0275\u0275elementEnd();
+  }
+}
+function DeferDemo_DeferError_9_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_1__.\u0275\u0275elementStart(0, "p", 9);
+    __vite_ssr_import_1__.\u0275\u0275text(1, "Could not download the reviews component. Check your connection.");
+    __vite_ssr_import_1__.\u0275\u0275elementEnd();
+  }
+}
+function DeferDemo_Defer_13_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_1__.\u0275\u0275element(0, "app-size-chart");
+  }
+}
+function DeferDemo_DeferPlaceholder_14_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_1__.\u0275\u0275elementStart(0, "p", 10);
+    __vite_ssr_import_1__.\u0275\u0275text(1, "Hover here to see the size chart.");
+    __vite_ssr_import_1__.\u0275\u0275elementEnd();
+  }
+}
+function DeferDemo_Defer_21_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_1__.\u0275\u0275element(0, "app-size-chart");
+  }
+}
+function DeferDemo_DeferPlaceholder_22_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_1__.\u0275\u0275element(0, "span");
+  }
+}
+function DeferDemo_Defer_26_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_1__.\u0275\u0275elementStart(0, "p", 11);
+    __vite_ssr_import_1__.\u0275\u0275text(1, "Loaded during idle time (or after 2 s at the latest).");
+    __vite_ssr_import_1__.\u0275\u0275elementEnd();
+  }
+}
+function DeferDemo_DeferPlaceholder_27_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_1__.\u0275\u0275elementStart(0, "p", 8);
+    __vite_ssr_import_1__.\u0275\u0275text(1, "Waiting for the browser to be idle\u2026");
+    __vite_ssr_import_1__.\u0275\u0275elementEnd();
+  }
+}
+function DeferDemo_Defer_31_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_1__.\u0275\u0275elementStart(0, "p");
+    __vite_ssr_import_1__.\u0275\u0275text(1, "Shown 1.5 s after the placeholder rendered.");
+    __vite_ssr_import_1__.\u0275\u0275elementEnd();
+  }
+}
+function DeferDemo_DeferPlaceholder_32_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_1__.\u0275\u0275elementStart(0, "p", 8);
+    __vite_ssr_import_1__.\u0275\u0275text(1, "Timer running\u2026");
+    __vite_ssr_import_1__.\u0275\u0275elementEnd();
+  }
+}
+function DeferDemo_Defer_35_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_1__.\u0275\u0275elementStart(0, "p");
+    __vite_ssr_import_1__.\u0275\u0275text(1, "`on immediate`: requested right after the parent finished rendering (still lazy-loaded).");
+    __vite_ssr_import_1__.\u0275\u0275elementEnd();
+  }
+}
+function DeferDemo_Defer_41_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_1__.\u0275\u0275element(0, "app-recommendations");
+  }
+}
+function DeferDemo_DeferPlaceholder_42_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_1__.\u0275\u0275elementStart(0, "p", 8);
+    __vite_ssr_import_1__.\u0275\u0275text(1, "Recommendations (loaded ~200px before you reach them)");
+    __vite_ssr_import_1__.\u0275\u0275elementEnd();
+  }
+}
+var DeferDemo = class _DeferDemo {
+  productId = (0,__vite_ssr_import_0__.signal)(
+    1,
+    ...ngDevMode ? [{ debugName: "productId" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  showSizes = (0,__vite_ssr_import_0__.signal)(
+    false,
+    ...ngDevMode ? [{ debugName: "showSizes" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function DeferDemo_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _DeferDemo)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_1__.\u0275\u0275defineComponent({ type: _DeferDemo, selectors: [["app-defer-demo"]], decls: 45, vars: 1, consts: [["reviewsBtn", ""], [500, 100], [300], ["type", "button"], ["type", "checkbox", 3, "change"], [1, "spacer"], [3, "productId"], ["aria-busy", "true", 1, "skeleton"], [1, "skeleton"], ["role", "alert"], ["data-testid", "size-hover", 1, "skeleton"], ["data-testid", "idle-loaded"]], template: function DeferDemo_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_1__.\u0275\u0275elementStart(0, "h2");
+      __vite_ssr_import_1__.\u0275\u0275text(1, "@defer on a product page");
+      __vite_ssr_import_1__.\u0275\u0275elementEnd();
+      __vite_ssr_import_1__.\u0275\u0275elementStart(2, "section")(3, "button", 3, 0);
+      __vite_ssr_import_1__.\u0275\u0275text(5, "Show reviews");
+      __vite_ssr_import_1__.\u0275\u0275elementEnd();
+      __vite_ssr_import_1__.\u0275\u0275domTemplate(6, DeferDemo_Defer_6_Template, 1, 1)(7, DeferDemo_DeferLoading_7_Template, 2, 0)(8, DeferDemo_DeferPlaceholder_8_Template, 2, 0)(9, DeferDemo_DeferError_9_Template, 2, 0);
+      __vite_ssr_import_1__.\u0275\u0275defer(10, 6, DeferDemo_Defer_10_DepsFn, 7, 8, 9, 1, 2, __vite_ssr_import_1__.\u0275\u0275deferEnableTimerScheduling);
+      __vite_ssr_import_1__.\u0275\u0275deferOnInteraction(3);
+      __vite_ssr_import_1__.\u0275\u0275deferPrefetchOnHover(3);
+      __vite_ssr_import_1__.\u0275\u0275elementEnd();
+      __vite_ssr_import_1__.\u0275\u0275elementStart(12, "section");
+      __vite_ssr_import_1__.\u0275\u0275domTemplate(13, DeferDemo_Defer_13_Template, 1, 0)(14, DeferDemo_DeferPlaceholder_14_Template, 2, 0);
+      __vite_ssr_import_1__.\u0275\u0275defer(15, 13, DeferDemo_Defer_15_DepsFn, null, 14);
+      __vite_ssr_import_1__.\u0275\u0275deferOnHover(0, -1);
+      __vite_ssr_import_1__.\u0275\u0275elementEnd();
+      __vite_ssr_import_1__.\u0275\u0275elementStart(17, "section")(18, "label")(19, "input", 4);
+      __vite_ssr_import_1__.\u0275\u0275listener("change", function DeferDemo_Template_input_change_19_listener() {
+        return ctx.showSizes.set(!ctx.showSizes());
+      });
+      __vite_ssr_import_1__.\u0275\u0275elementEnd();
+      __vite_ssr_import_1__.\u0275\u0275text(20, " Show size chart");
+      __vite_ssr_import_1__.\u0275\u0275elementEnd();
+      __vite_ssr_import_1__.\u0275\u0275domTemplate(21, DeferDemo_Defer_21_Template, 1, 0)(22, DeferDemo_DeferPlaceholder_22_Template, 1, 0);
+      __vite_ssr_import_1__.\u0275\u0275defer(23, 21, DeferDemo_Defer_15_DepsFn, null, 22);
+      __vite_ssr_import_1__.\u0275\u0275elementEnd();
+      __vite_ssr_import_1__.\u0275\u0275elementStart(25, "section");
+      __vite_ssr_import_1__.\u0275\u0275domTemplate(26, DeferDemo_Defer_26_Template, 2, 0)(27, DeferDemo_DeferPlaceholder_27_Template, 2, 0);
+      __vite_ssr_import_1__.\u0275\u0275defer(28, 26, null, null, 27);
+      __vite_ssr_import_1__.\u0275\u0275deferOnIdle(2e3);
+      __vite_ssr_import_1__.\u0275\u0275elementEnd();
+      __vite_ssr_import_1__.\u0275\u0275elementStart(30, "section");
+      __vite_ssr_import_1__.\u0275\u0275domTemplate(31, DeferDemo_Defer_31_Template, 2, 0)(32, DeferDemo_DeferPlaceholder_32_Template, 2, 0);
+      __vite_ssr_import_1__.\u0275\u0275defer(33, 31, null, null, 32);
+      __vite_ssr_import_1__.\u0275\u0275deferOnTimer(1500);
+      __vite_ssr_import_1__.\u0275\u0275domTemplate(35, DeferDemo_Defer_35_Template, 2, 0);
+      __vite_ssr_import_1__.\u0275\u0275defer(36, 35);
+      __vite_ssr_import_1__.\u0275\u0275deferOnImmediate();
+      __vite_ssr_import_1__.\u0275\u0275elementEnd();
+      __vite_ssr_import_1__.\u0275\u0275elementStart(38, "div", 5);
+      __vite_ssr_import_1__.\u0275\u0275text(39, "Scroll down \u2193");
+      __vite_ssr_import_1__.\u0275\u0275elementEnd();
+      __vite_ssr_import_1__.\u0275\u0275elementStart(40, "section");
+      __vite_ssr_import_1__.\u0275\u0275domTemplate(41, DeferDemo_Defer_41_Template, 1, 0)(42, DeferDemo_DeferPlaceholder_42_Template, 2, 0);
+      __vite_ssr_import_1__.\u0275\u0275defer(43, 41, DeferDemo_Defer_43_DepsFn, null, 42);
+      __vite_ssr_import_1__.\u0275\u0275deferOnViewport(0, -1, { rootMargin: "200px", scrollMargin: "100px" });
+      __vite_ssr_import_1__.\u0275\u0275deferPrefetchOnIdle();
+      __vite_ssr_import_1__.\u0275\u0275elementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_1__.\u0275\u0275advance(23);
+      __vite_ssr_import_1__.\u0275\u0275deferWhen(ctx.showSizes());
+    }
+  }, styles: ["\nsection[_ngcontent-%COMP%] {\n  border: 1px solid #d9dde3;\n  border-radius: 8px;\n  padding: 0.75rem 1rem;\n  margin-block: 1rem;\n}\n.skeleton[_ngcontent-%COMP%] {\n  background: #eef0f3;\n  border-radius: 6px;\n  min-height: 4rem;\n  display: grid;\n  place-items: center;\n}\n.spacer[_ngcontent-%COMP%] {\n  height: 120vh;\n  display: grid;\n  place-items: center;\n  color: #5b6470;\n}"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_1__.\u0275setClassMetadataAsync(DeferDemo, () => [
+    /* @ts-ignore */
+    __vite_ssr_dynamic_import__("/chunk-Y32KJADN.js").then((m) => m.ProductReviews),
+    /* @ts-ignore */
+    __vite_ssr_dynamic_import__("/chunk-H5TTBOQR.js").then((m) => m.SizeChart),
+    /* @ts-ignore */
+    __vite_ssr_dynamic_import__("/chunk-MBRBFOA6.js").then((m) => m.Recommendations)
+  ], (ProductReviews, SizeChart, Recommendations) => {
+    __vite_ssr_import_1__.\u0275setClassMetadata(DeferDemo, [{
+      type: __vite_ssr_import_0__.Component,
+      args: [{ selector: "app-defer-demo", imports: [ProductReviews, Recommendations, SizeChart], template: '<h2>&#64;defer on a product page</h2>\n\n<!-- 1. Interaction trigger on an element OUTSIDE the block, prefetch on hover of that element. -->\n<section>\n  <button #reviewsBtn type="button">Show reviews</button>\n  @defer (on interaction(reviewsBtn); prefetch on hover(reviewsBtn)) {\n    <app-product-reviews [productId]="productId()" />\n  } @placeholder (minimum 300ms) {\n    <p class="skeleton">Reviews are loaded when you click the button.</p>\n  } @loading (after 100ms; minimum 500ms) {\n    <p class="skeleton" aria-busy="true">Downloading the reviews component\u2026</p>\n  } @error {\n    <p role="alert">Could not download the reviews component. Check your connection.</p>\n  }\n</section>\n\n<!-- 2. Implicit trigger element: the placeholder itself. -->\n<section>\n  @defer (on hover) {\n    <app-size-chart />\n  } @placeholder {\n    <p class="skeleton" data-testid="size-hover">Hover here to see the size chart.</p>\n  }\n</section>\n\n<!-- 3. Condition trigger: a signal flips to true. `when` is a one-way door. -->\n<section>\n  <label><input type="checkbox" (change)="showSizes.set(!showSizes())" /> Show size chart</label>\n  @defer (when showSizes()) {\n    <app-size-chart />\n  } @placeholder {\n    <span></span>\n  }\n</section>\n\n<!-- 4. idle with a timeout (22.0): load during browser idle time, but no later than 2 s. -->\n<section>\n  @defer (on idle(2s)) {\n    <p data-testid="idle-loaded">Loaded during idle time (or after 2 s at the latest).</p>\n  } @placeholder {\n    <p class="skeleton">Waiting for the browser to be idle\u2026</p>\n  }\n</section>\n\n<!-- 5. timer and immediate. -->\n<section>\n  @defer (on timer(1500ms)) {\n    <p>Shown 1.5 s after the placeholder rendered.</p>\n  } @placeholder {\n    <p class="skeleton">Timer running\u2026</p>\n  }\n  @defer (on immediate) {\n    <p>`on immediate`: requested right after the parent finished rendering (still lazy-loaded).</p>\n  }\n</section>\n\n<div class="spacer">Scroll down \u2193</div>\n\n<!-- 6. Viewport trigger with IntersectionObserver options (22.3 adds scrollMargin), prefetch on idle. -->\n<section>\n  @defer (on viewport({ rootMargin: \'200px\', scrollMargin: \'100px\' }); prefetch on idle) {\n    <app-recommendations />\n  } @placeholder {\n    <p class="skeleton">Recommendations (loaded ~200px before you reach them)</p>\n  }\n</section>\n', styles: ["/* angular:styles/component:css;c1892aa4f4d5c376;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\rendering\\src\\app\\20-defer-and-lazy-loading\\defer-demo.ts */\nsection {\n  border: 1px solid #d9dde3;\n  border-radius: 8px;\n  padding: 0.75rem 1rem;\n  margin-block: 1rem;\n}\n.skeleton {\n  background: #eef0f3;\n  border-radius: 6px;\n  min-height: 4rem;\n  display: grid;\n  place-items: center;\n}\n.spacer {\n  height: 120vh;\n  display: grid;\n  place-items: center;\n  color: #5b6470;\n}\n"] }]
+    }], null, null);
+  });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_1__.\u0275setClassDebugInfo(DeferDemo, { className: "DeferDemo", filePath: "projects/rendering/src/app/20-defer-and-lazy-loading/defer-demo.ts", lineNumber: 21 });
+})();
+
+
+//# debugId=588b54ba-0622-5847-b8b0-1e27742a07df
+//# sourceMappingURL=chunk-DGROTL2S.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLURHUk9UTDJTLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyJdLFsiOCIsIjkiLCIxMCJdLFsiNyIsIjgiLCI5IiwiMTAiXSx7fSwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL2NodW5rLVkzMktKQUROLmpzIiwiL2NodW5rLUg1VFRCT1FSLmpzIiwiL2NodW5rLU1CUkJGT0E2LmpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;;;;;;;;;;;;;;;;;;;ACMI;;;;AAAqB;;;;;AAIrB;AAAqC;AAAkC;;;;;AAFvE;AAAoB;AAA6C;;;;;AAIjE;AAAgB;AAAgE;;;;;AAOhF;;;;;AAEA;AAA6C;AAAiC;;;;;AAQ9E;;;;;AAEA;;;;;AAOA;AAA6B;AAAqD;;;;;AAElF;AAAoB;AAAmC;;;;;AAOvD;AAAG;AAA2C;;;;;AAE9C;AAAoB;AAAc;;;;;AAGlC;AAAG;AAAwF;;;;;AAS3F;;;;;AAEA;AAAoB;AAAqD;;;AD3CvE,IAAO,YAAP,MAAO,WAAS;EACD,YAAY;AAAA,IAAO;;;;;;EACnB,YAAY;AAAA,IAAO;;;;;;;qCAF3B,YAAS;EAAA;+FAAT,YAAS;AAAA;ACpBtB;AAAI;AAA4B;AAGhC,mEAAS;AAC2B;AAAY;AAC9C,yFAQC,4CAFA,gDAFA;AAJD;AAAQ;AAA4B;AAStC;AAGA;AACE,2FAIC;AAJD;AAAQ;AAKV;AAGA,oEAAS,aACA;AAAuB;AAAA,eAAU,mBAAe,eAAW;MAAC;AAA5D;AAAiE;AAAe;AACvF,2FAIC;AAJD;AAKF;AAGA;AACE,2FAIC;AAJD;AAAQ;AAKV;AAGA;AACE,2FAIC;AAJD;AAAQ;AAKR;AAAA;AAAQ;AAGV;AAEA;AAAoB;AAAa;AAGjC;AACE,2FAIC;AAJD;AAAQ,6EAAc,SAAO,cAAgB,QAAO,CAAE;AAAe;AAKvE;;;AArCU;AAAA,iEAAW;;;;;uGDRR,WAAS;;;;;;;;iDAAT,WAAS;YAVrB;yBACW,kBAAgB,SACjB,8CAA4C;;;;;mGAQ1C,WAAS;AAAA","names":[],"ignoreList":[],"sources":["projects/rendering/src/app/20-defer-and-lazy-loading/defer-demo.ts","projects/rendering/src/app/20-defer-and-lazy-loading/defer-demo.html"],"sourcesContent":["import { Component, signal } from '@angular/core';\nimport { ProductReviews } from './product-reviews';\nimport { Recommendations } from './recommendations';\nimport { SizeChart } from './size-chart';\n\n/**\n * Doc 03/20: every `@defer` trigger on one ShopLab product page.\n * ProductReviews, Recommendations and SizeChart appear ONLY inside @defer blocks,\n * so `ng build` emits each of them as a separate lazy chunk.\n */\n@Component({\n  selector: 'app-defer-demo',\n  imports: [ProductReviews, Recommendations, SizeChart],\n  templateUrl: './defer-demo.html',\n  styles: `\n    section { border: 1px solid #d9dde3; border-radius: 8px; padding: 0.75rem 1rem; margin-block: 1rem; }\n    .skeleton { background: #eef0f3; border-radius: 6px; min-height: 4rem; display: grid; place-items: center; }\n    .spacer { height: 120vh; display: grid; place-items: center; color: #5b6470; }\n  `,\n})\nexport class DeferDemo {\n  protected readonly productId = signal(1);\n  protected readonly showSizes = signal(false);\n}\n","<h2>&#64;defer on a product page</h2>\n\n<!-- 1. Interaction trigger on an element OUTSIDE the block, prefetch on hover of that element. -->\n<section>\n  <button #reviewsBtn type=\"button\">Show reviews</button>\n  @defer (on interaction(reviewsBtn); prefetch on hover(reviewsBtn)) {\n    <app-product-reviews [productId]=\"productId()\" />\n  } @placeholder (minimum 300ms) {\n    <p class=\"skeleton\">Reviews are loaded when you click the button.</p>\n  } @loading (after 100ms; minimum 500ms) {\n    <p class=\"skeleton\" aria-busy=\"true\">Downloading the reviews component…</p>\n  } @error {\n    <p role=\"alert\">Could not download the reviews component. Check your connection.</p>\n  }\n</section>\n\n<!-- 2. Implicit trigger element: the placeholder itself. -->\n<section>\n  @defer (on hover) {\n    <app-size-chart />\n  } @placeholder {\n    <p class=\"skeleton\" data-testid=\"size-hover\">Hover here to see the size chart.</p>\n  }\n</section>\n\n<!-- 3. Condition trigger: a signal flips to true. `when` is a one-way door. -->\n<section>\n  <label><input type=\"checkbox\" (change)=\"showSizes.set(!showSizes())\" /> Show size chart</label>\n  @defer (when showSizes()) {\n    <app-size-chart />\n  } @placeholder {\n    <span></span>\n  }\n</section>\n\n<!-- 4. idle with a timeout (22.0): load during browser idle time, but no later than 2 s. -->\n<section>\n  @defer (on idle(2s)) {\n    <p data-testid=\"idle-loaded\">Loaded during idle time (or after 2 s at the latest).</p>\n  } @placeholder {\n    <p class=\"skeleton\">Waiting for the browser to be idle…</p>\n  }\n</section>\n\n<!-- 5. timer and immediate. -->\n<section>\n  @defer (on timer(1500ms)) {\n    <p>Shown 1.5 s after the placeholder rendered.</p>\n  } @placeholder {\n    <p class=\"skeleton\">Timer running…</p>\n  }\n  @defer (on immediate) {\n    <p>`on immediate`: requested right after the parent finished rendering (still lazy-loaded).</p>\n  }\n</section>\n\n<div class=\"spacer\">Scroll down ↓</div>\n\n<!-- 6. Viewport trigger with IntersectionObserver options (22.3 adds scrollMargin), prefetch on idle. -->\n<section>\n  @defer (on viewport({ rootMargin: '200px', scrollMargin: '100px' }); prefetch on idle) {\n    <app-recommendations />\n  } @placeholder {\n    <p class=\"skeleton\">Recommendations (loaded ~200px before you reach them)</p>\n  }\n</section>\n"],"file":"/chunk-DGROTL2S.js"}

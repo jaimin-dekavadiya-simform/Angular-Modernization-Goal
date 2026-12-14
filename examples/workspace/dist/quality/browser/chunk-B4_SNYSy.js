@@ -1,0 +1,1 @@
+var t=[{path:``,loadComponent:()=>import(`./chunk-tsqfeEvm.js`).then(o=>o.TestingDemo)},{path:`product/:id`,loadComponent:()=>import(`./chunk-C7Ne8l_u.js`).then(o=>o.ProductDetail)}];export{t as TESTING_ROUTES};

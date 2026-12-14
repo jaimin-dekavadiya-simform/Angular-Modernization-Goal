@@ -1,0 +1,126 @@
+__vite_ssr_exportName__("LegacyDynamic", () => { try { return LegacyDynamic } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","ViewContainerRef","signal","viewChild"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["NgComponentOutlet"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/rendering/src/app/20-defer-and-lazy-loading/legacy-dynamic.ts
+
+
+
+var _c0 = ["host"];
+var _c1 = () => ({ message: "Loaded via NgComponentOutlet" });
+function LegacyDynamic_Conditional_12_ng_container_0_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275elementContainer(0);
+  }
+}
+function LegacyDynamic_Conditional_12_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275template(0, LegacyDynamic_Conditional_12_ng_container_0_Template, 1, 0, "ng-container", 2);
+  };
+  if (rf & 2) {
+    __vite_ssr_import_3__.\u0275\u0275property("ngComponentOutlet", ctx)("ngComponentOutletInputs", __vite_ssr_import_3__.\u0275\u0275pureFunction0(2, _c1));
+  }
+}
+var LegacyDynamic = class _LegacyDynamic {
+  host = __vite_ssr_import_1__.viewChild.required("host", (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, ngDevMode ? { debugName: "host" } : (
+    /* istanbul ignore next */
+    {}
+  )), { read: __vite_ssr_import_1__.ViewContainerRef }));
+  bannerType = (0,__vite_ssr_import_1__.signal)(
+    null,
+    ...ngDevMode ? [{ debugName: "bannerType" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  /** Pattern A: you own the lifecycle (clear/destroy) and must call setInput yourself. */
+  async loadWithViewContainer() {
+    const { PromoBanner } = await __vite_ssr_dynamic_import__("/chunk-IDF56Q5S.js");
+    const vcr = this.host();
+    vcr.clear();
+    const ref = vcr.createComponent(PromoBanner);
+    ref.setInput("message", "Loaded via ViewContainerRef.createComponent");
+  }
+  /** Pattern B: declarative outlet; Angular destroys the old component when the type changes. */
+  async loadWithOutlet() {
+    const { PromoBanner } = await __vite_ssr_dynamic_import__("/chunk-IDF56Q5S.js");
+    this.bannerType.set(PromoBanner);
+  }
+  static \u0275fac = function LegacyDynamic_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LegacyDynamic)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_3__.\u0275\u0275defineComponent({ type: _LegacyDynamic, selectors: [["app-legacy-dynamic"]], viewQuery: function LegacyDynamic_Query(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_3__.\u0275\u0275viewQuerySignal(ctx.host, _c0, 5, (0,__vite_ssr_import_1__.ViewContainerRef));
+    };
+    if (rf & 2) {
+      __vite_ssr_import_3__.\u0275\u0275queryAdvance();
+    }
+  }, decls: 13, vars: 1, consts: [["host", ""], ["type", "button", 3, "click"], [4, "ngComponentOutlet", "ngComponentOutletInputs"]], template: function LegacyDynamic_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_3__.\u0275\u0275elementStart(0, "h2");
+      __vite_ssr_import_3__.\u0275\u0275text(1, "Lazy components, the pre-@defer way");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(2, "h3");
+      __vite_ssr_import_3__.\u0275\u0275text(3, "A. ViewContainerRef.createComponent + import()");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(4, "button", 1);
+      __vite_ssr_import_3__.\u0275\u0275listener("click", function LegacyDynamic_Template_button_click_4_listener() {
+        return ctx.loadWithViewContainer();
+      });
+      __vite_ssr_import_3__.\u0275\u0275text(5, "Load banner (A)");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+      __vite_ssr_import_3__.\u0275\u0275elementContainer(6, null, 0);
+      __vite_ssr_import_3__.\u0275\u0275elementStart(8, "h3");
+      __vite_ssr_import_3__.\u0275\u0275text(9, "B. NgComponentOutlet + import()");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(10, "button", 1);
+      __vite_ssr_import_3__.\u0275\u0275listener("click", function LegacyDynamic_Template_button_click_10_listener() {
+        return ctx.loadWithOutlet();
+      });
+      __vite_ssr_import_3__.\u0275\u0275text(11, "Load banner (B)");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+      __vite_ssr_import_3__.\u0275\u0275conditionalCreate(12, LegacyDynamic_Conditional_12_Template, 1, 3, "ng-container");
+    };
+    if (rf & 2) {
+      let tmp_1_0;
+      __vite_ssr_import_3__.\u0275\u0275advance(12);
+      __vite_ssr_import_3__.\u0275\u0275conditional((tmp_1_0 = ctx.bannerType()) ? 12 : -1, tmp_1_0);
+    }
+  }, dependencies: [__vite_ssr_import_2__.NgComponentOutlet], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassMetadata(LegacyDynamic, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{
+      selector: "app-legacy-dynamic",
+      imports: [__vite_ssr_import_2__.NgComponentOutlet],
+      template: `
+    <h2>Lazy components, the pre-&#64;defer way</h2>
+
+    <h3>A. ViewContainerRef.createComponent + import()</h3>
+    <button type="button" (click)="loadWithViewContainer()">Load banner (A)</button>
+    <ng-container #host />
+
+    <h3>B. NgComponentOutlet + import()</h3>
+    <button type="button" (click)="loadWithOutlet()">Load banner (B)</button>
+    @if (bannerType(); as type) {
+      <ng-container *ngComponentOutlet="type; inputs: { message: 'Loaded via NgComponentOutlet' }" />
+    }
+  `
+    }]
+  }], null, { host: [{ type: __vite_ssr_import_3__.ViewChild, args: ["host", (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, { read: __vite_ssr_import_1__.ViewContainerRef }), { isSignal: true })] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassDebugInfo(LegacyDynamic, { className: "LegacyDynamic", filePath: "projects/rendering/src/app/20-defer-and-lazy-loading/legacy-dynamic.ts", lineNumber: 26 });
+})();
+
+
+//# debugId=f0d11c2a-2aea-5b15-87b3-103a3883bd3f
+//# sourceMappingURL=chunk-RGOCDDYS.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLVJHT0NERFlTLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5Il0sWyIxMCJdLFsiNyIsIjgiLCI5IiwiMTAiXSx7fSwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvY29tbW9uLm1qcyIsIi9jaHVuay1JREY1NlE1Uy5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;AACA;;;;;;;;;;;;AAoBM;;;;;AAAA;;;AAAe,yEAAyB;;;AAIxC,IAAO,gBAAP,MAAO,eAAa;EACP,OAAO,gCAAU,SAAS,QAAM;;IAAA;MAAA,EAAI,MAAM,uCAAgB;EACxD,aAAa;AAAA,IAA6B;;;;;;;EAG7D,MAAM,wBAAsC;AAC1C,UAAM,EAAE,YAAW,IAAK,MAAM,4BAAO,qBAAgB;AACrD,UAAM,MAAM,KAAK,KAAI;AACrB,QAAI,MAAK;AACT,UAAM,MAAM,IAAI,gBAAgB,WAAW;AAC3C,QAAI,SAAS,WAAW,6CAA6C;EACvE;;EAGA,MAAM,iBAA+B;AACnC,UAAM,EAAE,YAAW,IAAK,MAAM,4BAAO,qBAAgB;AACrD,SAAK,WAAW,IAAI,WAAW;EACjC;;qCAjBW,gBAAa;EAAA;+FAAb,gBAAa;AAAA;6EACmC,uCAAgB;;;;;;;AAdzE;AAAI;AAAuC;AAE3C;AAAI;AAA8C;AAClD;AAAsB;AAAA,eAAS;MAAuB;AAAE;AAAe;AACvE;AAEA;AAAI;AAA+B;AACnC;AAAsB;AAAA,eAAS;MAAgB;AAAE;AAAe;AAChE;;;;AAAA;AAAA;;oBAVQ,uCAAiB;;;kGAehB,eAAa;UAjBzB;WAAU;MACT,UAAU;MACV,SAAS,CAAC,uCAAiB;MAC3B,UAAU;;;;;;;;;;;;;KAaX;qEAE4C,QAAM,qFAAE,EAAE,MAAM,uCAAgB,IAA1B,EAA4B;AAAA;;mGADlE,eAAa;AAAA","names":[],"ignoreList":[],"sources":["projects/rendering/src/app/20-defer-and-lazy-loading/legacy-dynamic.ts"],"sourcesContent":["import { Component, Type, ViewContainerRef, signal, viewChild } from '@angular/core';\nimport { NgComponentOutlet } from '@angular/common';\n\n/**\n * How lazy components were loaded BEFORE @defer (Angular 9 to 16 codebases).\n * Both patterns still work in v22 and you will meet them in legacy code.\n * The modern equivalent is a single `@defer (on interaction) { <app-promo-banner /> }`.\n */\n@Component({\n  selector: 'app-legacy-dynamic',\n  imports: [NgComponentOutlet],\n  template: `\n    <h2>Lazy components, the pre-&#64;defer way</h2>\n\n    <h3>A. ViewContainerRef.createComponent + import()</h3>\n    <button type=\"button\" (click)=\"loadWithViewContainer()\">Load banner (A)</button>\n    <ng-container #host />\n\n    <h3>B. NgComponentOutlet + import()</h3>\n    <button type=\"button\" (click)=\"loadWithOutlet()\">Load banner (B)</button>\n    @if (bannerType(); as type) {\n      <ng-container *ngComponentOutlet=\"type; inputs: { message: 'Loaded via NgComponentOutlet' }\" />\n    }\n  `,\n})\nexport class LegacyDynamic {\n  private readonly host = viewChild.required('host', { read: ViewContainerRef });\n  protected readonly bannerType = signal<Type<unknown> | null>(null);\n\n  /** Pattern A: you own the lifecycle (clear/destroy) and must call setInput yourself. */\n  async loadWithViewContainer(): Promise<void> {\n    const { PromoBanner } = await import('./promo-banner');\n    const vcr = this.host();\n    vcr.clear();\n    const ref = vcr.createComponent(PromoBanner);\n    ref.setInput('message', 'Loaded via ViewContainerRef.createComponent');\n  }\n\n  /** Pattern B: declarative outlet; Angular destroys the old component when the type changes. */\n  async loadWithOutlet(): Promise<void> {\n    const { PromoBanner } = await import('./promo-banner');\n    this.bannerType.set(PromoBanner);\n  }\n}\n"],"file":"/chunk-RGOCDDYS.js"}

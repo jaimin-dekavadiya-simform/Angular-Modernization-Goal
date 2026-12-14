@@ -1,0 +1,126 @@
+__vite_ssr_exportName__("ProductReviews", () => { try { return ProductReviews } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-GIMT3FZF.js", {"importedNames":["CatalogService"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","inject","input","resource"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+// projects/rendering/src/app/20-defer-and-lazy-loading/product-reviews.ts
+
+
+var _forTrack0 = ($index, $item) => $item.id;
+function ProductReviews_Conditional_2_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275domElementStart(0, "p", 0);
+    __vite_ssr_import_3__.\u0275\u0275text(1, "Loading reviews\u2026");
+    __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+  }
+}
+function ProductReviews_Conditional_3_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275domElementStart(0, "p", 1);
+    __vite_ssr_import_3__.\u0275\u0275text(1, "Could not load reviews.");
+    __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+  }
+}
+function ProductReviews_Conditional_4_For_2_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275domElementStart(0, "li")(1, "strong");
+    __vite_ssr_import_3__.\u0275\u0275text(2);
+    __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+    __vite_ssr_import_3__.\u0275\u0275text(3);
+    __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+  };
+  if (rf & 2) {
+    const r_r1 = ctx.$implicit;
+    __vite_ssr_import_3__.\u0275\u0275advance(2);
+    __vite_ssr_import_3__.\u0275\u0275textInterpolate(r_r1.author);
+    __vite_ssr_import_3__.\u0275\u0275advance();
+    __vite_ssr_import_3__.\u0275\u0275textInterpolate2(" (", r_r1.rating, "/5): ", r_r1.comment);
+  }
+}
+function ProductReviews_Conditional_4_ForEmpty_3_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275domElementStart(0, "li", 0);
+    __vite_ssr_import_3__.\u0275\u0275text(1, "No reviews yet.");
+    __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+  }
+}
+function ProductReviews_Conditional_4_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275domElementStart(0, "ul");
+    __vite_ssr_import_3__.\u0275\u0275repeaterCreate(1, ProductReviews_Conditional_4_For_2_Template, 4, 3, "li", null, _forTrack0, false, ProductReviews_Conditional_4_ForEmpty_3_Template, 2, 0, "li", 0);
+    __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+  };
+  if (rf & 2) {
+    const ctx_r1 = __vite_ssr_import_3__.\u0275\u0275nextContext();
+    __vite_ssr_import_3__.\u0275\u0275advance();
+    __vite_ssr_import_3__.\u0275\u0275repeater(ctx_r1.reviews.value());
+  }
+}
+var ProductReviews = class _ProductReviews {
+  catalog = (0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_0__.CatalogService));
+  productId = __vite_ssr_import_2__.input.required(
+    ...ngDevMode ? [{ debugName: "productId" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  reviews = (0,__vite_ssr_import_2__.resource)((0,__vite_ssr_import_1__.__spreadProps)((0,__vite_ssr_import_1__.__spreadValues)({}, ngDevMode ? { debugName: "reviews" } : (
+    /* istanbul ignore next */
+    {}
+  )), {
+    params: () => this.productId(),
+    loader: ({ params }) => this.catalog.reviewsFor(params),
+    defaultValue: []
+  }));
+  static \u0275fac = function ProductReviews_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ProductReviews)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_3__.\u0275\u0275defineComponent({ type: _ProductReviews, selectors: [["app-product-reviews"]], inputs: { productId: [1, "productId"] }, decls: 5, vars: 1, consts: [[1, "muted"], ["role", "alert"]], template: function ProductReviews_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_3__.\u0275\u0275domElementStart(0, "h3");
+      __vite_ssr_import_3__.\u0275\u0275text(1, "Reviews");
+      __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_3__.\u0275\u0275conditionalCreate(2, ProductReviews_Conditional_2_Template, 2, 0, "p", 0)(3, ProductReviews_Conditional_3_Template, 2, 0, "p", 1)(4, ProductReviews_Conditional_4_Template, 4, 1, "ul");
+    };
+    if (rf & 2) {
+      __vite_ssr_import_3__.\u0275\u0275advance(2);
+      __vite_ssr_import_3__.\u0275\u0275conditional(ctx.reviews.isLoading() ? 2 : ctx.reviews.error() ? 3 : 4);
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassMetadata(ProductReviews, [{
+    type: __vite_ssr_import_2__.Component,
+    args: [{
+      selector: "app-product-reviews",
+      template: `
+    <h3>Reviews</h3>
+    @if (reviews.isLoading()) {
+      <p class="muted">Loading reviews\u2026</p>
+    } @else if (reviews.error()) {
+      <p role="alert">Could not load reviews.</p>
+    } @else {
+      <ul>
+        @for (r of reviews.value(); track r.id) {
+          <li><strong>{{ r.author }}</strong> ({{ r.rating }}/5): {{ r.comment }}</li>
+        } @empty {
+          <li class="muted">No reviews yet.</li>
+        }
+      </ul>
+    }
+  `
+    }]
+  }], null, { productId: [{ type: __vite_ssr_import_3__.Input, args: [{ isSignal: true, alias: "productId", required: true }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassDebugInfo(ProductReviews, { className: "ProductReviews", filePath: "projects/rendering/src/app/20-defer-and-lazy-loading/product-reviews.ts", lineNumber: 28 });
+})();
+
+//# debugId=398465d0-80df-52b4-b73b-fac4782ec003
+//# sourceMappingURL=chunk-Y32KJADN.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLVkzMktKQUROLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5Il0sW10sWyI3IiwiOCIsIjkiXSx7fSwiL2NodW5rLUdJTVQzRlpGLmpzIiwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;AAAA;;;;;;;;;;;AAaM;AAAiB;AAAgB;;;;;AAEjC;AAAgB;AAAuB;;;;;AAInC,+DAAI;AAAQ;AAAc;AAAU;AAAmC;;;;AAA3D;AAAA;AAAwB;AAAA;;;;;AAEpC;AAAkB;AAAe;;;;;AAJrC;AACE;AAKF;;;;AALE;AAAA,qEAAe;;;AASjB,IAAO,iBAAP,MAAO,gBAAc;EACR,UAAU,oCAAO,qCAAc;EACvC,YAAY,4BAAM;;;;;;EAER,UAAU,mCAAQ;;IAAA;MAAA;IACnC,QAAQ,MAAM,KAAK,UAAS;IAC5B,QAAQ,CAAC,EAAE,OAAM,MAAO,KAAK,QAAQ,WAAW,MAAM;IACtD,cAAc;EAAE;;qCAPP,iBAAc;EAAA;+FAAd,iBAAc;AAAA;AAhBvB;AAAI;AAAO;AACX,kHAA2B,wDAEG;;;AAF9B;AAAA;;;;;kGAeS,gBAAc;UAnB1B;WAAU;MACT,UAAU;MACV,UAAU;;;;;;;;;;;;;;;;KAgBX;;;;mGACY,gBAAc;AAAA","names":[],"ignoreList":[],"sources":["projects/rendering/src/app/20-defer-and-lazy-loading/product-reviews.ts"],"sourcesContent":["import { Component, inject, input, resource } from '@angular/core';\nimport { CatalogService } from '../shared/catalog';\n\n/**\n * A \"heavy\" component that we only want to download when the user needs it.\n * It is standalone and is referenced ONLY inside an `@defer` block, so the compiler\n * splits it (and everything only it imports) into its own lazy chunk.\n */\n@Component({\n  selector: 'app-product-reviews',\n  template: `\n    <h3>Reviews</h3>\n    @if (reviews.isLoading()) {\n      <p class=\"muted\">Loading reviews…</p>\n    } @else if (reviews.error()) {\n      <p role=\"alert\">Could not load reviews.</p>\n    } @else {\n      <ul>\n        @for (r of reviews.value(); track r.id) {\n          <li><strong>{{ r.author }}</strong> ({{ r.rating }}/5): {{ r.comment }}</li>\n        } @empty {\n          <li class=\"muted\">No reviews yet.</li>\n        }\n      </ul>\n    }\n  `,\n})\nexport class ProductReviews {\n  private readonly catalog = inject(CatalogService);\n  readonly productId = input.required<number>();\n\n  protected readonly reviews = resource({\n    params: () => this.productId(),\n    loader: ({ params }) => this.catalog.reviewsFor(params),\n    defaultValue: [],\n  });\n}\n"],"file":"/chunk-Y32KJADN.js"}

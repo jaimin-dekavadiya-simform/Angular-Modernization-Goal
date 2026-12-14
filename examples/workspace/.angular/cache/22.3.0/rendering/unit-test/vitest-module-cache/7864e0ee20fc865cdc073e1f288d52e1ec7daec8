@@ -1,0 +1,75 @@
+__vite_ssr_exportName__("VirtualList", () => { try { return VirtualList } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/cdk/fesm2022/scrolling.mjs", {"importedNames":["CdkVirtualScrollViewport","CdkFixedSizeVirtualScroll","CdkVirtualForOf"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// projects/rendering/src/app/22-performance/virtual-list.ts
+
+
+
+function VirtualList_div_5_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_2__.\u0275\u0275elementStart(0, "div", 2);
+    __vite_ssr_import_2__.\u0275\u0275text(1);
+    __vite_ssr_import_2__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const order_r1 = ctx.$implicit;
+    __vite_ssr_import_2__.\u0275\u0275advance();
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate1(" ", order_r1.label, " ");
+  }
+}
+var VirtualList = class _VirtualList {
+  orders = Array.from({ length: 2e4 }, (_, i) => ({
+    id: i + 1,
+    label: `Order #${i + 1}`
+  }));
+  trackById(_index, order) {
+    return order.id;
+  }
+  static \u0275fac = function VirtualList_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _VirtualList)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineComponent({ type: _VirtualList, selectors: [["app-virtual-list"]], decls: 6, vars: 3, consts: [["itemSize", "40", "data-testid", "viewport", 1, "viewport"], ["class", "row", 4, "cdkVirtualFor", "cdkVirtualForOf", "cdkVirtualForTrackBy"], [1, "row"]], template: function VirtualList_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_2__.\u0275\u0275elementStart(0, "h1");
+      __vite_ssr_import_2__.\u0275\u0275text(1, "CDK virtual scroll");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(2, "p");
+      __vite_ssr_import_2__.\u0275\u0275text(3);
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(4, "cdk-virtual-scroll-viewport", 0);
+      __vite_ssr_import_2__.\u0275\u0275template(5, VirtualList_div_5_Template, 2, 1, "div", 1);
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_2__.\u0275\u0275advance(3);
+      __vite_ssr_import_2__.\u0275\u0275textInterpolate1("", ctx.orders.length, " orders in the model.");
+      __vite_ssr_import_2__.\u0275\u0275advance(2);
+      __vite_ssr_import_2__.\u0275\u0275property("cdkVirtualForOf", ctx.orders)("cdkVirtualForTrackBy", ctx.trackById);
+    }
+  }, dependencies: [__vite_ssr_import_1__.CdkVirtualScrollViewport, __vite_ssr_import_1__.CdkFixedSizeVirtualScroll, __vite_ssr_import_1__.CdkVirtualForOf], styles: ["\n.viewport[_ngcontent-%COMP%] {\n  height: 400px;\n  border: 1px solid #d9dde3;\n}\n.row[_ngcontent-%COMP%] {\n  height: 40px;\n  box-sizing: border-box;\n  padding: 0 0.75rem;\n  display: flex;\n  align-items: center;\n  border-bottom: 1px solid #eef0f3;\n}"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(VirtualList, [{
+    type: __vite_ssr_import_0__.Component,
+    args: [{ selector: "app-virtual-list", imports: [__vite_ssr_import_1__.CdkVirtualScrollViewport, __vite_ssr_import_1__.CdkFixedSizeVirtualScroll, __vite_ssr_import_1__.CdkVirtualForOf], template: `
+    <h1>CDK virtual scroll</h1>
+    <p>{{ orders.length }} orders in the model.</p>
+    <cdk-virtual-scroll-viewport class="viewport" itemSize="40" data-testid="viewport">
+      <div *cdkVirtualFor="let order of orders; trackBy: trackById" class="row">
+        {{ order.label }}
+      </div>
+    </cdk-virtual-scroll-viewport>
+  `, styles: ["/* angular:styles/component:css;b9a962075a3bdc53;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\rendering\\src\\app\\22-performance\\virtual-list.ts */\n.viewport {\n  height: 400px;\n  border: 1px solid #d9dde3;\n}\n.row {\n  height: 40px;\n  box-sizing: border-box;\n  padding: 0 0.75rem;\n  display: flex;\n  align-items: center;\n  border-bottom: 1px solid #eef0f3;\n}\n"] }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassDebugInfo(VirtualList, { className: "VirtualList", filePath: "projects/rendering/src/app/22-performance/virtual-list.ts", lineNumber: 25 });
+})();
+
+
+//# debugId=57dffd0d-5278-5778-b0ce-d201a989d205
+//# sourceMappingURL=chunk-NJ77TAIJ.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLU5KNzdUQUlKLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY2RrL2Zlc20yMDIyL3Njcm9sbGluZy5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;;;;;;;;AAiBM;AACE;AACF;;;;AADE;AAAA;;;AAKF,IAAO,cAAP,MAAO,aAAW;EACH,SAAS,MAAM,KAAK,EAAE,QAAQ,IAAM,GAAI,CAAC,GAAG,OAAO;IACpE,IAAI,IAAI;IACR,OAAO,UAAU,IAAI,CAAC;IACtB;EAEQ,UAAU,QAAgB,OAA8B;AAChE,WAAO,MAAM;EACf;;qCARW,cAAW;EAAA;+FAAX,cAAW;AAAA;AATpB;AAAI;AAAkB;AACtB;AAAG;AAAwC;AAC3C;AACE;AAGF;;;AALG;AAAA;AAE8B;AAAA,gFAAW;;oBATpC,gDAA0B,iDAA2B,qCAAe;;;kGAenE,aAAW;UAjBvB;uBACW,oBAAkB,SACnB,CAAC,gDAA0B,iDAA2B,qCAAe,GAAC,UAKrE;;;;;;;;KAQT;;;;mGAEU,aAAW;AAAA","names":[],"ignoreList":[],"sources":["projects/rendering/src/app/22-performance/virtual-list.ts"],"sourcesContent":["import { Component } from '@angular/core';\nimport { CdkVirtualScrollViewport, CdkFixedSizeVirtualScroll, CdkVirtualForOf } from '@angular/cdk/scrolling';\n\n/**\n * 20,000 rows, but only ~15 DOM nodes exist at any time: the CDK viewport renders just the\n * visible window and recycles the rows while you scroll.\n */\n@Component({\n  selector: 'app-virtual-list',\n  imports: [CdkVirtualScrollViewport, CdkFixedSizeVirtualScroll, CdkVirtualForOf],\n  styles: `\n    .viewport { height: 400px; border: 1px solid #d9dde3; }\n    .row { height: 40px; box-sizing: border-box; padding: 0 0.75rem; display: flex; align-items: center; border-bottom: 1px solid #eef0f3; }\n  `,\n  template: `\n    <h1>CDK virtual scroll</h1>\n    <p>{{ orders.length }} orders in the model.</p>\n    <cdk-virtual-scroll-viewport class=\"viewport\" itemSize=\"40\" data-testid=\"viewport\">\n      <div *cdkVirtualFor=\"let order of orders; trackBy: trackById\" class=\"row\">\n        {{ order.label }}\n      </div>\n    </cdk-virtual-scroll-viewport>\n  `,\n})\nexport class VirtualList {\n  protected readonly orders = Array.from({ length: 20_000 }, (_, i) => ({\n    id: i + 1,\n    label: `Order #${i + 1}`,\n  }));\n\n  protected trackById(_index: number, order: { id: number }): number {\n    return order.id;\n  }\n}\n"],"file":"/chunk-NJ77TAIJ.js"}

@@ -1,0 +1,41 @@
+{
+  "name": "forms",
+  "root": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace",
+  "modules": {
+    "client": {
+      "/init-compiler.js": "1576dfef29fac130aedda7df5631b3c018dbf4f8",
+      "/init-testbed.js": "cb4ff1b6e03e64cbdc06e5e397ac412d7d61b001",
+      "/chunk-RSTWSNOR.js": "282a0ed0a20447b562c2120c26797b195662c0c9",
+      "/vitest-mock-patch.js": "a9b8739c70d4042001b9469a6bbfa381ca9b56a2",
+      "/projects/forms/src/app/15-signal-forms/signal-checkout.spec.ts": "5fe434d793eba582c5dc642258fc08211b8072ca",
+      "/projects/forms/src/app/app.spec.ts": "40b70b7c62923a0abbb7cdfef856f1bd0f965be1",
+      "/chunk-MA6UDDNH.js": "a3ac212223c407f58b4d8e4900b6c75ba2102ffb",
+      "/projects/forms/src/app/14-forms-template-and-reactive/template-checkout.spec.ts": "a29d01167a729e1b229ada410c41c09dae67c87a",
+      "/projects/forms/src/app/14-forms-template-and-reactive/reactive-checkout.spec.ts": "8d7434a827aec130647b071ebab4ba40d95acb6a",
+      "/chunk-QEPJRJLG.js": "0dcd2dc9ae832d020999af1c01b563a258c78a6a",
+      "/chunk-BRNVSCA7.js": "a8a552e8c24f0f4f0ba63d66000d8d41a183a3dd",
+      "/chunk-ERQY3MCC.js": "dfb605f880134ebaae6ceb566a076997dcd2c6ec",
+      "/chunk-4LNB2WEF.js": "3cf0aac75e07633c0c841e1fb672af9947b2be9d",
+      "/chunk-6XMQGPQT.js": "23ccc1a0cc6e53cb96014fcf8ce59078e9633bd8",
+      "/chunk-HAIAKZRX.js": "b8258b6882ac7dfa42a3cf2778f73db508f7aa78"
+    }
+  },
+  "externalized": {
+    "client": {
+      "/node_modules/@angular/compiler/fesm2022/compiler.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/compiler/fesm2022/compiler.mjs",
+      "/node_modules/@angular/localize/fesm2022/init.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/localize/fesm2022/init.mjs",
+      "/node_modules/@angular/core/fesm2022/core.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/core.mjs",
+      "/node_modules/@angular/core/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/testing.mjs",
+      "/node_modules/@angular/platform-browser/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/platform-browser/fesm2022/testing.mjs",
+      "/node_modules/@angular/common/fesm2022/common.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/common.mjs",
+      "/node_modules/@angular/router/fesm2022/router.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/router/fesm2022/router.mjs",
+      "/node_modules/@angular/forms/fesm2022/forms.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/forms/fesm2022/forms.mjs",
+      "/node_modules/@angular/common/fesm2022/http.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/http.mjs",
+      "/node_modules/rxjs/dist/cjs/index.js": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/rxjs/dist/cjs/index.js",
+      "/node_modules/@angular/core/fesm2022/rxjs-interop.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/rxjs-interop.mjs",
+      "/node_modules/@angular/common/fesm2022/http-testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/http-testing.mjs",
+      "/node_modules/@angular/forms/fesm2022/signals.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/forms/fesm2022/signals.mjs",
+      "/node_modules/@angular/forms/fesm2022/signals-compat.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/forms/fesm2022/signals-compat.mjs"
+    }
+  }
+}

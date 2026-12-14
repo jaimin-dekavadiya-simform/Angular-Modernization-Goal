@@ -1,0 +1,22 @@
+__vite_ssr_exportName__("typeInto", () => { try { return typeInto } catch {} });
+__vite_ssr_exportName__("settle", () => { try { return settle } catch {} });
+// projects/forms/src/app/testing.ts
+function typeInto(root, selector, value, blur = true) {
+  const el = root.querySelector(selector);
+  if (!el) throw new Error(`No element for ${selector}`);
+  el.value = value;
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  if (blur) el.dispatchEvent(new Event("blur", { bubbles: true }));
+}
+async function settle(fixture, ms = 0) {
+  if (ms) await new Promise((r) => setTimeout(r, ms));
+  await fixture.whenStable();
+  fixture.detectChanges();
+}
+
+
+//# debugId=8fb790ba-b536-5e50-8173-44c07897f030
+//# sourceMappingURL=chunk-6XMQGPQT.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLTZYTVFHUFFULmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFtdLFtdLFtdLHt9XQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;AAGO,SAAS,SAAS,MAAmB,UAAkB,OAAe,OAAO,MAAM;AACxF,QAAM,KAAK,KAAK,cAAgC,QAAQ;AACxD,MAAI,CAAC,GAAI,OAAM,IAAI,MAAM,kBAAkB,QAAQ,EAAE;AACrD,KAAG,QAAQ;AACX,KAAG,cAAc,IAAI,MAAM,SAAS,EAAE,SAAS,KAAK,CAAC,CAAC;AACtD,MAAI,KAAM,IAAG,cAAc,IAAI,MAAM,QAAQ,EAAE,SAAS,KAAK,CAAC,CAAC;AACjE;AAGA,eAAsB,OAAO,SAAoC,KAAK,GAAG;AACvE,MAAI,GAAI,OAAM,IAAI,QAAQ,CAAC,MAAM,WAAW,GAAG,EAAE,CAAC;AAClD,QAAM,QAAQ,WAAW;AACzB,UAAQ,cAAc;AACxB","names":[],"ignoreList":[],"sources":["projects/forms/src/app/testing.ts"],"sourcesContent":["import { ComponentFixture } from '@angular/core/testing';\n\n/** Types into an <input> the way a user would (sets value, fires `input`, optionally `blur`). */\nexport function typeInto(root: HTMLElement, selector: string, value: string, blur = true) {\n  const el = root.querySelector<HTMLInputElement>(selector);\n  if (!el) throw new Error(`No element for ${selector}`);\n  el.value = value;\n  el.dispatchEvent(new Event('input', { bubbles: true }));\n  if (blur) el.dispatchEvent(new Event('blur', { bubbles: true }));\n}\n\n/** Waits for timers/promises, then lets Angular render. */\nexport async function settle(fixture: ComponentFixture<unknown>, ms = 0) {\n  if (ms) await new Promise((r) => setTimeout(r, ms));\n  await fixture.whenStable();\n  fixture.detectChanges();\n}\n"],"file":"/chunk-6XMQGPQT.js"}

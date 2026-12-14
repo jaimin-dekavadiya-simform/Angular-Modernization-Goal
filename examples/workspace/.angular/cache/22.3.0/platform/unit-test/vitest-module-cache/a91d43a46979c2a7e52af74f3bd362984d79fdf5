@@ -1,0 +1,71 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","CSP_NONCE"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// projects/platform/src/app/27-security/csp-nonce.spec.ts
+
+
+
+var Styled = class _Styled {
+	static ɵfac = function Styled_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _Styled)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_2__.ɵɵdefineComponent({
+		type: _Styled,
+		selectors: [["app-styled"]],
+		decls: 2,
+		vars: 0,
+		consts: [[1, "styled"]],
+		template: function Styled_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_2__.ɵɵdomElementStart(0, "p", 0);
+				__vite_ssr_import_2__.ɵɵtext(1, "hi");
+				__vite_ssr_import_2__.ɵɵdomElementEnd();
+			}
+		},
+		styles: ["\n.styled[_ngcontent-%COMP%] {\n  color: rebeccapurple;\n}"]
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.ɵsetClassMetadata(Styled, [{
+		type: __vite_ssr_import_0__.Component,
+		args: [{
+			selector: "app-styled",
+			template: `<p class="styled">hi</p>`,
+			styles: ["/* angular:styles/component:css;e755390670ce948b;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\platform\\src\\app\\27-security\\csp-nonce.spec.ts */\n.styled {\n  color: rebeccapurple;\n}\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.ɵsetClassDebugInfo(Styled, {
+		className: "Styled",
+		filePath: "projects/platform/src/app/27-security/csp-nonce.spec.ts",
+		lineNumber: 9
+	});
+})();
+describe("27 security: CSP nonce for Angular-inserted <style> tags", () => {
+	it("stamps nonce=\"...\" on component styles when CSP_NONCE is provided", () => {
+		__vite_ssr_import_1__.TestBed.configureTestingModule({ providers: [{
+			provide: __vite_ssr_import_0__.CSP_NONCE,
+			useValue: "r4nd0m"
+		}] });
+		__vite_ssr_import_1__.TestBed.createComponent(Styled).detectChanges();
+		const styles = Array.from(document.head.querySelectorAll("style")).filter((s) => s.textContent?.includes("rebeccapurple"));
+		expect(styles.length).toBeGreaterThan(0);
+		expect(styles.every((s) => s.getAttribute("nonce") === "r4nd0m")).toBe(true);
+	});
+	it("CSP_NONCE defaults to the ngCspNonce attribute found under <body>", () => {
+		const root = document.createElement("app-root");
+		root.setAttribute("ngCspNonce", "from-attr");
+		document.body.appendChild(root);
+		try {
+			expect(__vite_ssr_import_1__.TestBed.inject((0,__vite_ssr_import_0__.CSP_NONCE))).toBe("from-attr");
+		} finally {
+			root.remove();
+		}
+	});
+});
+//# debugId=05b95a73-2f13-58a3-bcbe-5b8007c7b7c9
+//# sourceMappingURL=spec-app-27-security-csp-nonce.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3BsYXRmb3JtL3NyYy9hcHAvMjctc2VjdXJpdHkvY3NwLW5vbmNlLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCJdLFtdLFsiNyIsIjgiXSx7fSwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA;AACA;;;;;;AAEA,IAKM,SALN,MAKM,QAAM;;mCAAN,SAAM;CAAA;;QAAN;EAAM;EAAA;EAAA;EAAA;EAAA;GAAA;IAHC,sBAAAA,kBAAA;IAAkB,sBAAAC,OAAA;IAAE,sBAAAC,gBAAA;;;;;;;4FAG3B,QAAM;QALX;;aACW;GAAY,UACZ;GAA0B;EAAA;;;;6FAGhC,QAAM;EAAA;EAAA;EAAA;CAAA;AAAA;AAEZ,SAAS,kEAAiE;CACxE,GAAG,6EAA0E;EAC3E,8BAAQ,uBAAuB,EAAE,WAAW,CAAC;GAAE,SAAS;GAAW,UAAU;EAAQ,CAAE,EAAC,CAAE;EAC1F,8BAAQ,gBAAgB,MAAM,EAAE,cAAa;EAC7C,MAAM,SAAS,MAAM,KAAK,SAAS,KAAK,iBAAiB,OAAO,CAAC,EAAE,QAAQ,MACzE,EAAE,aAAa,SAAS,eAAe,CAAC;EAE1C,OAAO,OAAO,MAAM,EAAE,gBAAgB,CAAC;EACvC,OAAO,OAAO,OAAO,MAAM,EAAE,aAAa,OAAO,MAAM,QAAQ,CAAC,EAAE,KAAK,IAAI;CAC7E,CAAC;CAED,GAAG,2EAA0E;EAC3E,MAAM,OAAO,SAAS,cAAc,UAAU;EAC9C,KAAK,aAAa,cAAc,WAAW;EAC3C,SAAS,KAAK,YAAY,IAAI;EAC9B,IAAI;GACF,OAAO,8BAAQ,UAAO,gCAAS,CAAC,EAAE,KAAK,WAAW;EACpD;GACE,KAAK,OAAM;EACb;CACF,CAAC;AACH,CAAC","names":["\\u0275\\u0275domElementStart","\\u0275\\u0275text","\\u0275\\u0275domElementEnd"],"ignoreList":[],"sources":["csp-nonce.spec.ts"],"sourcesContent":["import { Component, CSP_NONCE } from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\n\n@Component({\n  selector: 'app-styled',\n  template: `<p class=\"styled\">hi</p>`,\n  styles: `.styled { color: rebeccapurple; }`,\n})\nclass Styled {}\n\ndescribe('27 security: CSP nonce for Angular-inserted <style> tags', () => {\n  it('stamps nonce=\"...\" on component styles when CSP_NONCE is provided', () => {\n    TestBed.configureTestingModule({ providers: [{ provide: CSP_NONCE, useValue: 'r4nd0m' }] });\n    TestBed.createComponent(Styled).detectChanges();\n    const styles = Array.from(document.head.querySelectorAll('style')).filter((s) =>\n      s.textContent?.includes('rebeccapurple'),\n    );\n    expect(styles.length).toBeGreaterThan(0);\n    expect(styles.every((s) => s.getAttribute('nonce') === 'r4nd0m')).toBe(true);\n  });\n\n  it('CSP_NONCE defaults to the ngCspNonce attribute found under <body>', () => {\n    const root = document.createElement('app-root');\n    root.setAttribute('ngCspNonce', 'from-attr');\n    document.body.appendChild(root);\n    try {\n      expect(TestBed.inject(CSP_NONCE)).toBe('from-attr');\n    } finally {\n      root.remove();\n    }\n  });\n});\n"],"file":"/projects/platform/src/app/27-security/csp-nonce.spec.ts"}

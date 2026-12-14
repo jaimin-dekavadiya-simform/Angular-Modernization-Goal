@@ -1,0 +1,37 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-DGROTL2S.js", {"importedNames":["DeferDemo"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed","DeferBlockBehavior","DeferBlockState"]});
+
+
+// projects/rendering/src/app/20-defer-and-lazy-loading/defer-demo.spec.ts
+
+describe("DeferDemo (@defer blocks)", () => {
+	beforeEach(() => {
+		__vite_ssr_import_2__.TestBed.configureTestingModule({
+			imports: [__vite_ssr_import_0__.DeferDemo],
+			deferBlockBehavior: __vite_ssr_import_2__.DeferBlockBehavior.Manual
+		});
+	});
+	it("finds every @defer block, in template order", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.DeferDemo));
+		const blocks = await fixture.getDeferBlocks();
+		expect(blocks.length).toBe(7);
+	});
+	it("starts in the placeholder and can be rendered to loading, error and complete", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.DeferDemo));
+		const el = fixture.nativeElement;
+		const [reviews] = await fixture.getDeferBlocks();
+		expect(el.textContent).toContain("Reviews are loaded when you click the button.");
+		await reviews.render(__vite_ssr_import_2__.DeferBlockState.Loading);
+		expect(el.textContent).toContain("Downloading the reviews component");
+		await reviews.render(__vite_ssr_import_2__.DeferBlockState.Error);
+		expect(el.querySelector("[role=\"alert\"]")?.textContent).toContain("Could not download");
+		await reviews.render(__vite_ssr_import_2__.DeferBlockState.Complete);
+		expect(el.querySelector("app-product-reviews")).not.toBeNull();
+	});
+});
+//# debugId=4ea4e7c3-d830-588e-add6-c22dc55cec34
+//# sourceMappingURL=spec-app-20-defer-and-lazy-loading-defer-demo.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3JlbmRlcmluZy9zcmMvYXBwLzIwLWRlZmVyLWFuZC1sYXp5LWxvYWRpbmcvZGVmZXItZGVtby5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5Il0sW10sWyI3IiwiOCIsIjkiXSx7fSwiL2NodW5rLURHUk9UTDJTLmpzIiwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;;;;;AAGA,SAAS,mCAAmC;CAG1C,iBAAiB;EACf,8BAAQ,uBAAuB;GAC7B,SAAS,CAAC,+BAAS;GACnB,oBAAoB,yCAAmB;EACzC,CAAC;CACH,CAAC;CAED,GAAG,+CAA+C,YAAY;EAC5D,MAAM,UAAU,8BAAQ,mBAAgB,gCAAS;EACjD,MAAM,SAAS,MAAM,QAAQ,eAAe;EAC5C,OAAO,OAAO,MAAM,EAAE,KAAK,CAAC;CAC9B,CAAC;CAED,GAAG,gFAAgF,YAAY;EAC7F,MAAM,UAAU,8BAAQ,mBAAgB,gCAAS;EACjD,MAAM,KAAK,QAAQ;EACnB,MAAM,CAAC,WAAW,MAAM,QAAQ,eAAe;EAE/C,OAAO,GAAG,WAAW,EAAE,UAAU,+CAA+C;EAEhF,MAAM,QAAQ,OAAO,sCAAgB,OAAO;EAC5C,OAAO,GAAG,WAAW,EAAE,UAAU,mCAAmC;EAEpE,MAAM,QAAQ,OAAO,sCAAgB,KAAK;EAC1C,OAAO,GAAG,cAAc,kBAAgB,GAAG,WAAW,EAAE,UAAU,oBAAoB;EAEtF,MAAM,QAAQ,OAAO,sCAAgB,QAAQ;EAC7C,OAAO,GAAG,cAAc,qBAAqB,CAAC,EAAE,IAAI,SAAS;CAC/D,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["defer-demo.spec.ts"],"sourcesContent":["import { TestBed, DeferBlockBehavior, DeferBlockState } from '@angular/core/testing';\nimport { DeferDemo } from './defer-demo';\n\ndescribe('DeferDemo (@defer blocks)', () => {\n  // Manual: every @defer block stays in its placeholder until the test advances it.\n  // (The default, Playthrough, runs the real triggers.)\n  beforeEach(() => {\n    TestBed.configureTestingModule({\n      imports: [DeferDemo],\n      deferBlockBehavior: DeferBlockBehavior.Manual,\n    });\n  });\n\n  it('finds every @defer block, in template order', async () => {\n    const fixture = TestBed.createComponent(DeferDemo);\n    const blocks = await fixture.getDeferBlocks();\n    expect(blocks.length).toBe(7);\n  });\n\n  it('starts in the placeholder and can be rendered to loading, error and complete', async () => {\n    const fixture = TestBed.createComponent(DeferDemo);\n    const el = fixture.nativeElement as HTMLElement;\n    const [reviews] = await fixture.getDeferBlocks();\n\n    expect(el.textContent).toContain('Reviews are loaded when you click the button.');\n\n    await reviews.render(DeferBlockState.Loading);\n    expect(el.textContent).toContain('Downloading the reviews component');\n\n    await reviews.render(DeferBlockState.Error);\n    expect(el.querySelector('[role=\"alert\"]')?.textContent).toContain('Could not download');\n\n    await reviews.render(DeferBlockState.Complete);\n    expect(el.querySelector('app-product-reviews')).not.toBeNull();\n  });\n});\n"],"file":"/projects/rendering/src/app/20-defer-and-lazy-loading/defer-demo.spec.ts"}

@@ -1,0 +1,293 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectorRef","Component","PendingTasks","inject","signal"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/change-detection/src/app/19-change-detection/4-zoneless-pitfalls/timers.spec.ts
+
+// projects/change-detection/src/app/19-change-detection/4-zoneless-pitfalls/timers.ts
+
+
+var PlainFieldTimer = class _PlainFieldTimer {
+	count = 0;
+	ngOnInit() {
+		setTimeout(() => this.count += 1, 5);
+	}
+	static ɵfac = function PlainFieldTimer_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _PlainFieldTimer)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_3__.ɵɵdefineComponent({
+		type: _PlainFieldTimer,
+		selectors: [["app-plain-timer"]],
+		decls: 2,
+		vars: 1,
+		consts: [[1, "count"]],
+		template: function PlainFieldTimer_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_3__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_3__.ɵɵtext(1);
+				__vite_ssr_import_3__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_3__.ɵɵadvance();
+				__vite_ssr_import_3__.ɵɵtextInterpolate(ctx.count);
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.ɵsetClassMetadata(PlainFieldTimer, [{
+		type: __vite_ssr_import_2__.Component,
+		args: [{
+			selector: "app-plain-timer",
+			template: `<span class="count">{{ count }}</span>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.ɵsetClassDebugInfo(PlainFieldTimer, {
+		className: "PlainFieldTimer",
+		filePath: "projects/change-detection/src/app/19-change-detection/4-zoneless-pitfalls/timers.ts",
+		lineNumber: 8
+	});
+})();
+var SignalTimer = class _SignalTimer {
+	count = (0,__vite_ssr_import_2__.signal)(0, ...ngDevMode ? [{ debugName: "count" }] : 
+	/* istanbul ignore next */
+	[]);
+	ngOnInit() {
+		setTimeout(() => this.count.update((n) => n + 1), 5);
+	}
+	static ɵfac = function SignalTimer_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _SignalTimer)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_3__.ɵɵdefineComponent({
+		type: _SignalTimer,
+		selectors: [["app-signal-timer"]],
+		decls: 2,
+		vars: 1,
+		consts: [[1, "count"]],
+		template: function SignalTimer_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_3__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_3__.ɵɵtext(1);
+				__vite_ssr_import_3__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_3__.ɵɵadvance();
+				__vite_ssr_import_3__.ɵɵtextInterpolate(ctx.count());
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.ɵsetClassMetadata(SignalTimer, [{
+		type: __vite_ssr_import_2__.Component,
+		args: [{
+			selector: "app-signal-timer",
+			template: `<span class="count">{{ count() }}</span>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.ɵsetClassDebugInfo(SignalTimer, {
+		className: "SignalTimer",
+		filePath: "projects/change-detection/src/app/19-change-detection/4-zoneless-pitfalls/timers.ts",
+		lineNumber: 20
+	});
+})();
+var MarkForCheckTimer = class _MarkForCheckTimer {
+	cdr = (0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_2__.ChangeDetectorRef));
+	count = 0;
+	ngOnInit() {
+		setTimeout(() => {
+			this.count += 1;
+			this.cdr.markForCheck();
+		}, 5);
+	}
+	static ɵfac = function MarkForCheckTimer_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _MarkForCheckTimer)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_3__.ɵɵdefineComponent({
+		type: _MarkForCheckTimer,
+		selectors: [["app-markforcheck-timer"]],
+		decls: 2,
+		vars: 1,
+		consts: [[1, "count"]],
+		template: function MarkForCheckTimer_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_3__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_3__.ɵɵtext(1);
+				__vite_ssr_import_3__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_3__.ɵɵadvance();
+				__vite_ssr_import_3__.ɵɵtextInterpolate(ctx.count);
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.ɵsetClassMetadata(MarkForCheckTimer, [{
+		type: __vite_ssr_import_2__.Component,
+		args: [{
+			selector: "app-markforcheck-timer",
+			template: `<span class="count">{{ count }}</span>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.ɵsetClassDebugInfo(MarkForCheckTimer, {
+		className: "MarkForCheckTimer",
+		filePath: "projects/change-detection/src/app/19-change-detection/4-zoneless-pitfalls/timers.ts",
+		lineNumber: 32
+	});
+})();
+var TrackedLoad = class _TrackedLoad {
+	pendingTasks = (0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_2__.PendingTasks));
+	value = (0,__vite_ssr_import_2__.signal)("loading", ...ngDevMode ? [{ debugName: "value" }] : 
+	/* istanbul ignore next */
+	[]);
+	ngOnInit() {
+		void this.pendingTasks.run(async () => {
+			await new Promise((r) => setTimeout(r, 20));
+			this.value.set("done");
+		});
+	}
+	static ɵfac = function TrackedLoad_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _TrackedLoad)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_3__.ɵɵdefineComponent({
+		type: _TrackedLoad,
+		selectors: [["app-tracked-load"]],
+		decls: 2,
+		vars: 1,
+		consts: [[1, "value"]],
+		template: function TrackedLoad_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_3__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_3__.ɵɵtext(1);
+				__vite_ssr_import_3__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_3__.ɵɵadvance();
+				__vite_ssr_import_3__.ɵɵtextInterpolate(ctx.value());
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.ɵsetClassMetadata(TrackedLoad, [{
+		type: __vite_ssr_import_2__.Component,
+		args: [{
+			selector: "app-tracked-load",
+			template: `<span class="value">{{ value() }}</span>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.ɵsetClassDebugInfo(TrackedLoad, {
+		className: "TrackedLoad",
+		filePath: "projects/change-detection/src/app/19-change-detection/4-zoneless-pitfalls/timers.ts",
+		lineNumber: 51
+	});
+})();
+var UntrackedLoad = class _UntrackedLoad {
+	value = (0,__vite_ssr_import_2__.signal)("loading", ...ngDevMode ? [{ debugName: "value" }] : 
+	/* istanbul ignore next */
+	[]);
+	ngOnInit() {
+		setTimeout(() => this.value.set("done"), 20);
+	}
+	static ɵfac = function UntrackedLoad_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _UntrackedLoad)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_3__.ɵɵdefineComponent({
+		type: _UntrackedLoad,
+		selectors: [["app-untracked-load"]],
+		decls: 2,
+		vars: 1,
+		consts: [[1, "value"]],
+		template: function UntrackedLoad_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_3__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_3__.ɵɵtext(1);
+				__vite_ssr_import_3__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_3__.ɵɵadvance();
+				__vite_ssr_import_3__.ɵɵtextInterpolate(ctx.value());
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.ɵsetClassMetadata(UntrackedLoad, [{
+		type: __vite_ssr_import_2__.Component,
+		args: [{
+			selector: "app-untracked-load",
+			template: `<span class="value">{{ value() }}</span>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.ɵsetClassDebugInfo(UntrackedLoad, {
+		className: "UntrackedLoad",
+		filePath: "projects/change-detection/src/app/19-change-detection/4-zoneless-pitfalls/timers.ts",
+		lineNumber: 66
+	});
+})();
+// projects/change-detection/src/app/19-change-detection/4-zoneless-pitfalls/timers.spec.ts
+var sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+describe("19 change detection: zoneless pitfalls", () => {
+	async function mount(type) {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(type);
+		await fixture.whenStable();
+		return {
+			fixture,
+			el: fixture.nativeElement,
+			cmp: fixture.componentInstance
+		};
+	}
+	it("setTimeout mutating a plain field: the field changes, the DOM does not", async () => {
+		const { fixture, el, cmp } = await mount(PlainFieldTimer);
+		await sleep(30);
+		await fixture.whenStable();
+		expect(cmp.count).toBe(1);
+		expect(el.querySelector(".count").textContent).toBe("0");
+	});
+	it("setTimeout updating a signal: the DOM follows", async () => {
+		const { fixture, el } = await mount(SignalTimer);
+		await sleep(30);
+		await fixture.whenStable();
+		expect(el.querySelector(".count").textContent).toBe("1");
+	});
+	it("plain field + markForCheck also works (migration bridge)", async () => {
+		const { fixture, el } = await mount(MarkForCheckTimer);
+		await sleep(30);
+		await fixture.whenStable();
+		expect(el.querySelector(".count").textContent).toBe("1");
+	});
+	it("whenStable ignores an untracked setTimeout...", async () => {
+		const { fixture, el } = await mount(UntrackedLoad);
+		expect(el.querySelector(".value").textContent).toBe("loading");
+		await sleep(40);
+		await fixture.whenStable();
+		expect(el.querySelector(".value").textContent).toBe("done");
+	});
+	it("...but waits for work registered with PendingTasks", async () => {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(TrackedLoad);
+		await fixture.whenStable();
+		expect(fixture.nativeElement.querySelector(".value").textContent).toBe("done");
+	});
+});
+//# debugId=b53b6641-80ec-5266-b7cd-bb30467fc8d6
+//# sourceMappingURL=spec-app-19-change-detection-4-zoneless-pitfalls-timers.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2NoYW5nZS1kZXRlY3Rpb24vc3JjL2FwcC8xOS1jaGFuZ2UtZGV0ZWN0aW9uLzQtem9uZWxlc3MtcGl0ZmFsbHMvdGltZXJzLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiXSxbXSxbIjciLCI4IiwiOSJdLHt9LCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275\\u0275domElementStart","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate"],"ignoreList":[],"sources":["timers.spec.ts","timers.ts"],"sourcesContent":["import { Type } from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport { MarkForCheckTimer, PlainFieldTimer, SignalTimer, TrackedLoad, UntrackedLoad } from './timers';\n\nconst sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));\n\ndescribe('19 change detection: zoneless pitfalls', () => {\n  async function mount<T>(type: Type<T>) {\n    const fixture = TestBed.createComponent(type);\n    await fixture.whenStable();\n    return { fixture, el: fixture.nativeElement as HTMLElement, cmp: fixture.componentInstance };\n  }\n\n  it('setTimeout mutating a plain field: the field changes, the DOM does not', async () => {\n    const { fixture, el, cmp } = await mount(PlainFieldTimer);\n    await sleep(30);\n    await fixture.whenStable();\n    expect(cmp.count).toBe(1); // data changed\n    expect(el.querySelector('.count')!.textContent).toBe('0'); // screen did not\n  });\n\n  it('setTimeout updating a signal: the DOM follows', async () => {\n    const { fixture, el } = await mount(SignalTimer);\n    await sleep(30);\n    await fixture.whenStable();\n    expect(el.querySelector('.count')!.textContent).toBe('1');\n  });\n\n  it('plain field + markForCheck also works (migration bridge)', async () => {\n    const { fixture, el } = await mount(MarkForCheckTimer);\n    await sleep(30);\n    await fixture.whenStable();\n    expect(el.querySelector('.count')!.textContent).toBe('1');\n  });\n\n  it('whenStable ignores an untracked setTimeout...', async () => {\n    const { fixture, el } = await mount(UntrackedLoad);\n    expect(el.querySelector('.value')!.textContent).toBe('loading'); // \"stable\" while work is still pending\n    await sleep(40);\n    await fixture.whenStable();\n    expect(el.querySelector('.value')!.textContent).toBe('done');\n  });\n\n  it('...but waits for work registered with PendingTasks', async () => {\n    const fixture = TestBed.createComponent(TrackedLoad);\n    await fixture.whenStable(); // resolves only after the 20 ms task finished AND the re-render happened\n    expect((fixture.nativeElement as HTMLElement).querySelector('.value')!.textContent).toBe('done');\n  });\n});\n","import { ChangeDetectorRef, Component, OnInit, PendingTasks, inject, signal } from '@angular/core';\n\n/** BUG under zoneless: nothing tells Angular that `count` changed. (With zone.js the timer would trigger CD.) */\n@Component({\n  selector: 'app-plain-timer',\n  template: `<span class=\"count\">{{ count }}</span>`,\n})\nexport class PlainFieldTimer implements OnInit {\n  count = 0;\n  ngOnInit(): void {\n    setTimeout(() => (this.count += 1), 5);\n  }\n}\n\n/** Fix 1 (modern): state is a signal; the template read is the notification. */\n@Component({\n  selector: 'app-signal-timer',\n  template: `<span class=\"count\">{{ count() }}</span>`,\n})\nexport class SignalTimer implements OnInit {\n  readonly count = signal(0);\n  ngOnInit(): void {\n    setTimeout(() => this.count.update((n) => n + 1), 5);\n  }\n}\n\n/** Fix 2 (bridge for legacy code you cannot convert yet): keep the field, call markForCheck. */\n@Component({\n  selector: 'app-markforcheck-timer',\n  template: `<span class=\"count\">{{ count }}</span>`,\n})\nexport class MarkForCheckTimer implements OnInit {\n  private readonly cdr = inject(ChangeDetectorRef);\n  count = 0;\n  ngOnInit(): void {\n    setTimeout(() => {\n      this.count += 1;\n      this.cdr.markForCheck();\n    }, 5);\n  }\n}\n\n/**\n * Stability: `whenStable()` (tests, SSR, hydration) waits for registered pending tasks.\n * A bare setTimeout is invisible to it; `PendingTasks.run` makes the work visible.\n */\n@Component({\n  selector: 'app-tracked-load',\n  template: `<span class=\"value\">{{ value() }}</span>`,\n})\nexport class TrackedLoad implements OnInit {\n  private readonly pendingTasks = inject(PendingTasks);\n  readonly value = signal('loading');\n  ngOnInit(): void {\n    void this.pendingTasks.run(async () => {\n      await new Promise((r) => setTimeout(r, 20));\n      this.value.set('done');\n    });\n  }\n}\n\n@Component({\n  selector: 'app-untracked-load',\n  template: `<span class=\"value\">{{ value() }}</span>`,\n})\nexport class UntrackedLoad implements OnInit {\n  readonly value = signal('loading');\n  ngOnInit(): void {\n    setTimeout(() => this.value.set('done'), 20);\n  }\n}\n"],"file":"/projects/change-detection/src/app/19-change-detection/4-zoneless-pitfalls/timers.spec.ts"}

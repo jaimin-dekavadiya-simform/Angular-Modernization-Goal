@@ -1,0 +1,287 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["FetchBackend","HttpBackend","HttpXhrBackend","provideHttpClient","withXhr"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component","signal","viewChild"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/modernization/src/app/02-standalone/v22-defaults/defaults-demo.spec.ts
+
+
+
+// projects/modernization/src/app/02-standalone/v22-defaults/defaults-demo.ts
+
+
+var DefaultBadge = class _DefaultBadge {
+	label = "initial";
+	static ɵfac = function DefaultBadge_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _DefaultBadge)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_5__.ɵɵdefineComponent({
+		type: _DefaultBadge,
+		selectors: [["app-default-badge"]],
+		decls: 2,
+		vars: 1,
+		consts: [[1, "default"]],
+		template: function DefaultBadge_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_5__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_5__.ɵɵtext(1);
+				__vite_ssr_import_5__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_5__.ɵɵadvance();
+				__vite_ssr_import_5__.ɵɵtextInterpolate(ctx.label);
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassMetadata(DefaultBadge, [{
+		type: __vite_ssr_import_4__.Component,
+		args: [{
+			selector: "app-default-badge",
+			template: `<span class="default">{{ label }}</span>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassDebugInfo(DefaultBadge, {
+		className: "DefaultBadge",
+		filePath: "projects/modernization/src/app/02-standalone/v22-defaults/defaults-demo.ts",
+		lineNumber: 12
+	});
+})();
+var EagerBadge = class _EagerBadge {
+	label = "initial";
+	static ɵfac = function EagerBadge_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _EagerBadge)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_5__.ɵɵdefineComponent({
+		type: _EagerBadge,
+		selectors: [["app-eager-badge"]],
+		decls: 2,
+		vars: 1,
+		consts: [[1, "eager"]],
+		template: function EagerBadge_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_5__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_5__.ɵɵtext(1);
+				__vite_ssr_import_5__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_5__.ɵɵadvance();
+				__vite_ssr_import_5__.ɵɵtextInterpolate(ctx.label);
+			}
+		},
+		encapsulation: 2,
+		changeDetection: 1
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassMetadata(EagerBadge, [{
+		type: __vite_ssr_import_4__.Component,
+		args: [{
+			selector: "app-eager-badge",
+			changeDetection: __vite_ssr_import_4__.ChangeDetectionStrategy.Eager,
+			template: `<span class="eager">{{ label }}</span>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassDebugInfo(EagerBadge, {
+		className: "EagerBadge",
+		filePath: "projects/modernization/src/app/02-standalone/v22-defaults/defaults-demo.ts",
+		lineNumber: 25
+	});
+})();
+var SignalBadge = class _SignalBadge {
+	label = (0,__vite_ssr_import_4__.signal)("initial", ...ngDevMode ? [{ debugName: "label" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function SignalBadge_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _SignalBadge)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_5__.ɵɵdefineComponent({
+		type: _SignalBadge,
+		selectors: [["app-signal-badge"]],
+		decls: 2,
+		vars: 1,
+		consts: [[1, "signal"]],
+		template: function SignalBadge_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_5__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_5__.ɵɵtext(1);
+				__vite_ssr_import_5__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_5__.ɵɵadvance();
+				__vite_ssr_import_5__.ɵɵtextInterpolate(ctx.label());
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassMetadata(SignalBadge, [{
+		type: __vite_ssr_import_4__.Component,
+		args: [{
+			selector: "app-signal-badge",
+			template: `<span class="signal">{{ label() }}</span>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassDebugInfo(SignalBadge, {
+		className: "SignalBadge",
+		filePath: "projects/modernization/src/app/02-standalone/v22-defaults/defaults-demo.ts",
+		lineNumber: 34
+	});
+})();
+var DefaultsDemo = class _DefaultsDemo {
+	defaultBadge = __vite_ssr_import_4__.viewChild.required(DefaultBadge, ...ngDevMode ? [{ debugName: "defaultBadge" }] : 
+	/* istanbul ignore next */
+	[]);
+	eagerBadge = __vite_ssr_import_4__.viewChild.required(EagerBadge, ...ngDevMode ? [{ debugName: "eagerBadge" }] : 
+	/* istanbul ignore next */
+	[]);
+	signalBadge = __vite_ssr_import_4__.viewChild.required(SignalBadge, ...ngDevMode ? [{ debugName: "signalBadge" }] : 
+	/* istanbul ignore next */
+	[]);
+	n = 0;
+	/** Mutates each child "from outside" the child, the way legacy code often did. */
+	mutateAll() {
+		this.n++;
+		this.defaultBadge().label = `changed ${this.n}`;
+		this.eagerBadge().label = `changed ${this.n}`;
+		this.signalBadge().label.set(`changed ${this.n}`);
+	}
+	static ɵfac = function DefaultsDemo_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _DefaultsDemo)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_5__.ɵɵdefineComponent({
+		type: _DefaultsDemo,
+		selectors: [["app-defaults-demo"]],
+		viewQuery: function DefaultsDemo_Query(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_5__.ɵɵviewQuerySignal(ctx.defaultBadge, DefaultBadge, 5)(ctx.eagerBadge, EagerBadge, 5)(ctx.signalBadge, SignalBadge, 5);
+			};
+			if (rf & 2) {
+				__vite_ssr_import_5__.ɵɵqueryAdvance(3);
+			}
+		},
+		decls: 13,
+		vars: 0,
+		consts: [[
+			"type",
+			"button",
+			3,
+			"click"
+		]],
+		template: function DefaultsDemo_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_5__.ɵɵelementStart(0, "h2");
+				__vite_ssr_import_5__.ɵɵtext(1, "v22 defaults: OnPush by default, Eager by opt-in");
+				__vite_ssr_import_5__.ɵɵelementEnd();
+				__vite_ssr_import_5__.ɵɵelementStart(2, "p");
+				__vite_ssr_import_5__.ɵɵtext(3, "Default (OnPush): ");
+				__vite_ssr_import_5__.ɵɵelement(4, "app-default-badge");
+				__vite_ssr_import_5__.ɵɵelementEnd();
+				__vite_ssr_import_5__.ɵɵelementStart(5, "p");
+				__vite_ssr_import_5__.ɵɵtext(6, "Eager: ");
+				__vite_ssr_import_5__.ɵɵelement(7, "app-eager-badge");
+				__vite_ssr_import_5__.ɵɵelementEnd();
+				__vite_ssr_import_5__.ɵɵelementStart(8, "p");
+				__vite_ssr_import_5__.ɵɵtext(9, "Signal (OnPush): ");
+				__vite_ssr_import_5__.ɵɵelement(10, "app-signal-badge");
+				__vite_ssr_import_5__.ɵɵelementEnd();
+				__vite_ssr_import_5__.ɵɵelementStart(11, "button", 0);
+				__vite_ssr_import_5__.ɵɵlistener("click", function DefaultsDemo_Template_button_click_11_listener() {
+					return ctx.mutateAll();
+				});
+				__vite_ssr_import_5__.ɵɵtext(12, "Mutate all three");
+				__vite_ssr_import_5__.ɵɵelementEnd();
+			}
+		},
+		dependencies: [
+			DefaultBadge,
+			EagerBadge,
+			SignalBadge
+		],
+		encapsulation: 2,
+		changeDetection: 1
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassMetadata(DefaultsDemo, [{
+		type: __vite_ssr_import_4__.Component,
+		args: [{
+			selector: "app-defaults-demo",
+			changeDetection: __vite_ssr_import_4__.ChangeDetectionStrategy.Eager,
+			imports: [
+				DefaultBadge,
+				EagerBadge,
+				SignalBadge
+			],
+			template: `
+    <h2>v22 defaults: OnPush by default, Eager by opt-in</h2>
+    <p>Default (OnPush): <app-default-badge /></p>
+    <p>Eager: <app-eager-badge /></p>
+    <p>Signal (OnPush): <app-signal-badge /></p>
+    <button type="button" (click)="mutateAll()">Mutate all three</button>
+  `
+		}]
+	}], null, {
+		defaultBadge: [{
+			type: __vite_ssr_import_5__.ViewChild,
+			args: [__vite_ssr_import_5__.forwardRef(() => DefaultBadge), { isSignal: true }]
+		}],
+		eagerBadge: [{
+			type: __vite_ssr_import_5__.ViewChild,
+			args: [__vite_ssr_import_5__.forwardRef(() => EagerBadge), { isSignal: true }]
+		}],
+		signalBadge: [{
+			type: __vite_ssr_import_5__.ViewChild,
+			args: [__vite_ssr_import_5__.forwardRef(() => SignalBadge), { isSignal: true }]
+		}]
+	});
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassDebugInfo(DefaultsDemo, {
+		className: "DefaultsDemo",
+		filePath: "projects/modernization/src/app/02-standalone/v22-defaults/defaults-demo.ts",
+		lineNumber: 50
+	});
+})();
+// projects/modernization/src/app/02-standalone/v22-defaults/defaults-demo.spec.ts
+describe("v22 defaults", () => {
+	it("ChangeDetectionStrategy: OnPush is 0 (the default), Eager === Default === 1", () => {
+		expect(__vite_ssr_import_1__.ChangeDetectionStrategy.OnPush).toBe(0);
+		expect(__vite_ssr_import_1__.ChangeDetectionStrategy.Eager).toBe(1);
+		expect(__vite_ssr_import_1__.ChangeDetectionStrategy.Default).toBe(__vite_ssr_import_1__.ChangeDetectionStrategy.Eager);
+	});
+	it("a component with no strategy (OnPush default) ignores outside field mutation; Eager and signals update", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent(DefaultsDemo);
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		fixture.componentInstance.mutateAll();
+		fixture.changeDetectorRef.detectChanges();
+		expect(el.querySelector(".default").textContent).toBe("initial");
+		expect(el.querySelector(".eager").textContent).toBe("changed 1");
+		expect(el.querySelector(".signal").textContent).toBe("changed 1");
+	});
+	it("provideHttpClient() uses the Fetch backend by default in v22", () => {
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_3__.provideHttpClient)()] });
+		expect(__vite_ssr_import_2__.TestBed.inject((0,__vite_ssr_import_3__.HttpBackend))).toBeInstanceOf((0,__vite_ssr_import_3__.FetchBackend));
+	});
+	it("withXhr() opts back into XHR (needed for upload progress)", () => {
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_3__.provideHttpClient)((0,__vite_ssr_import_3__.withXhr)())] });
+		expect(__vite_ssr_import_2__.TestBed.inject((0,__vite_ssr_import_3__.HttpBackend))).toBeInstanceOf((0,__vite_ssr_import_3__.HttpXhrBackend));
+	});
+});
+//# debugId=7930f4ca-391f-59c8-ad9e-84a0acf79210
+//# sourceMappingURL=spec-app-02-standalone-v22-defaults-defaults-demo.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL21vZGVybml6YXRpb24vc3JjL2FwcC8wMi1zdGFuZGFsb25lL3YyMi1kZWZhdWx0cy9kZWZhdWx0cy1kZW1vLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiXSx7fSwiL2NodW5rLUNHWkJWNkJELmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvaHR0cC5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275\\u0275domElementStart","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate","\\u0275\\u0275elementStart","\\u0275\\u0275elementEnd","\\u0275\\u0275element","\\u0275\\u0275listener","ChangeDetectionStrategy"],"ignoreList":[],"sources":["defaults-demo.spec.ts","defaults-demo.ts"],"sourcesContent":["import { ChangeDetectionStrategy } from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport { FetchBackend, HttpBackend, HttpXhrBackend, provideHttpClient, withXhr } from '@angular/common/http';\nimport { DefaultsDemo } from './defaults-demo';\n\ndescribe('v22 defaults', () => {\n  it('ChangeDetectionStrategy: OnPush is 0 (the default), Eager === Default === 1', () => {\n    expect(ChangeDetectionStrategy.OnPush).toBe(0);\n    expect(ChangeDetectionStrategy.Eager).toBe(1);\n    // Default is a deprecated alias of Eager.\n    expect(ChangeDetectionStrategy.Default).toBe(ChangeDetectionStrategy.Eager);\n  });\n\n  it('a component with no strategy (OnPush default) ignores outside field mutation; Eager and signals update', async () => {\n    const fixture = TestBed.createComponent(DefaultsDemo);\n    await fixture.whenStable();\n    const el = fixture.nativeElement as HTMLElement;\n\n    fixture.componentInstance.mutateAll();\n    fixture.changeDetectorRef.detectChanges();\n\n    expect(el.querySelector('.default')!.textContent).toBe('initial'); // OnPush default: stale\n    expect(el.querySelector('.eager')!.textContent).toBe('changed 1'); // Eager: refreshed\n    expect(el.querySelector('.signal')!.textContent).toBe('changed 1'); // signal marked it dirty\n  });\n\n  it('provideHttpClient() uses the Fetch backend by default in v22', () => {\n    TestBed.configureTestingModule({ providers: [provideHttpClient()] });\n    expect(TestBed.inject(HttpBackend)).toBeInstanceOf(FetchBackend);\n  });\n\n  it('withXhr() opts back into XHR (needed for upload progress)', () => {\n    TestBed.configureTestingModule({ providers: [provideHttpClient(withXhr())] });\n    expect(TestBed.inject(HttpBackend)).toBeInstanceOf(HttpXhrBackend);\n  });\n});\n","import { ChangeDetectionStrategy, Component, signal, viewChild } from '@angular/core';\n\n/**\n * v22 DEFAULT: no `changeDetection` set => OnPush.\n * A plain field mutated from outside is NOT picked up on the next check,\n * because nothing marked this view dirty.\n */\n@Component({\n  selector: 'app-default-badge',\n  template: `<span class=\"default\">{{ label }}</span>`,\n})\nexport class DefaultBadge {\n  label = 'initial';\n}\n\n/**\n * What `ng update` to v22 writes on components that had no strategy\n * (migration `change-detection-eager`): old behaviour is preserved.\n */\n@Component({\n  selector: 'app-eager-badge',\n  changeDetection: ChangeDetectionStrategy.Eager,\n  template: `<span class=\"eager\">{{ label }}</span>`,\n})\nexport class EagerBadge {\n  label = 'initial';\n}\n\n/** Signals work with either strategy: writing a signal marks the reading view dirty. */\n@Component({\n  selector: 'app-signal-badge',\n  template: `<span class=\"signal\">{{ label() }}</span>`,\n})\nexport class SignalBadge {\n  readonly label = signal('initial');\n}\n\n@Component({\n  selector: 'app-defaults-demo',\n  changeDetection: ChangeDetectionStrategy.Eager,\n  imports: [DefaultBadge, EagerBadge, SignalBadge],\n  template: `\n    <h2>v22 defaults: OnPush by default, Eager by opt-in</h2>\n    <p>Default (OnPush): <app-default-badge /></p>\n    <p>Eager: <app-eager-badge /></p>\n    <p>Signal (OnPush): <app-signal-badge /></p>\n    <button type=\"button\" (click)=\"mutateAll()\">Mutate all three</button>\n  `,\n})\nexport class DefaultsDemo {\n  readonly defaultBadge = viewChild.required(DefaultBadge);\n  readonly eagerBadge = viewChild.required(EagerBadge);\n  readonly signalBadge = viewChild.required(SignalBadge);\n  private n = 0;\n\n  /** Mutates each child \"from outside\" the child, the way legacy code often did. */\n  mutateAll(): void {\n    this.n++;\n    this.defaultBadge().label = `changed ${this.n}`;\n    this.eagerBadge().label = `changed ${this.n}`;\n    this.signalBadge().label.set(`changed ${this.n}`);\n  }\n}\n"],"file":"/projects/modernization/src/app/02-standalone/v22-defaults/defaults-demo.spec.ts"}

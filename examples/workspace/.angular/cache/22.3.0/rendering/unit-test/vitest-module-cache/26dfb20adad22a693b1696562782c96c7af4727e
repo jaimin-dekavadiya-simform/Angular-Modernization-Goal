@@ -1,0 +1,113 @@
+__vite_ssr_exportName__("ProductPage", () => { try { return ProductPage } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-E4DIHDEF.js", {"importedNames":["shoplabImageLoader"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-GIMT3FZF.js", {"importedNames":["CatalogService"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","computed","effect","inject","input"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs", {"importedNames":["Meta","Title"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["CurrencyPipe","IMAGE_LOADER","NgOptimizedImage"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+// projects/rendering/src/app/21-ssr-and-hydration/product-page.ts
+
+
+
+
+function ProductPage_Conditional_0_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_5__.\u0275\u0275elementStart(0, "h1");
+    __vite_ssr_import_5__.\u0275\u0275text(1);
+    __vite_ssr_import_5__.\u0275\u0275elementEnd();
+    __vite_ssr_import_5__.\u0275\u0275element(2, "img", 0);
+    __vite_ssr_import_5__.\u0275\u0275elementStart(3, "p");
+    __vite_ssr_import_5__.\u0275\u0275text(4);
+    __vite_ssr_import_5__.\u0275\u0275pipe(5, "currency");
+    __vite_ssr_import_5__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const p_r1 = ctx;
+    __vite_ssr_import_5__.\u0275\u0275advance();
+    __vite_ssr_import_5__.\u0275\u0275textInterpolate(p_r1.name);
+    __vite_ssr_import_5__.\u0275\u0275advance();
+    __vite_ssr_import_5__.\u0275\u0275property("ngSrc", p_r1.slug)("alt", p_r1.name);
+    __vite_ssr_import_5__.\u0275\u0275advance(2);
+    __vite_ssr_import_5__.\u0275\u0275textInterpolate2("", __vite_ssr_import_5__.\u0275\u0275pipeBind2(5, 5, p_r1.price, "USD"), " \xB7 ", p_r1.stock > 0 ? "In stock" : "Sold out");
+  }
+}
+function ProductPage_Conditional_1_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_5__.\u0275\u0275elementStart(0, "h1");
+    __vite_ssr_import_5__.\u0275\u0275text(1, "Product not found");
+    __vite_ssr_import_5__.\u0275\u0275elementEnd();
+  }
+}
+var ProductPage = class _ProductPage {
+  catalog = (0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_1__.CatalogService));
+  title = (0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_3__.Title));
+  meta = (0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_3__.Meta));
+  id = __vite_ssr_import_2__.input.required(
+    ...ngDevMode ? [{ debugName: "id" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  product = (0,__vite_ssr_import_2__.computed)(
+    () => this.catalog.byId(Number(this.id())),
+    ...ngDevMode ? [{ debugName: "product" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  constructor() {
+    (0,__vite_ssr_import_2__.effect)(() => {
+      const p = this.product();
+      this.title.setTitle(p ? `${p.name} | ShopLab` : "Not found | ShopLab");
+      this.meta.updateTag({
+        name: "description",
+        content: p ? `Buy ${p.name} for $${p.price}.` : "Product not found."
+      });
+      this.meta.updateTag({ property: "og:title", content: p?.name ?? "ShopLab" });
+    });
+  }
+  static \u0275fac = function ProductPage_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ProductPage)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_5__.\u0275\u0275defineComponent({ type: _ProductPage, selectors: [["app-product-page"]], inputs: { id: [1, "id"] }, features: [__vite_ssr_import_5__.\u0275\u0275ProvidersFeature([{ provide: __vite_ssr_import_4__.IMAGE_LOADER, useValue: __vite_ssr_import_0__.shoplabImageLoader }])], decls: 2, vars: 1, consts: [["width", "400", "height", "300", "priority", "", 3, "ngSrc", "alt"]], template: function ProductPage_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_5__.\u0275\u0275conditionalCreate(0, ProductPage_Conditional_0_Template, 6, 8)(1, ProductPage_Conditional_1_Template, 2, 0, "h1");
+    };
+    if (rf & 2) {
+      let tmp_0_0;
+      __vite_ssr_import_5__.\u0275\u0275conditional((tmp_0_0 = ctx.product()) ? 0 : 1, tmp_0_0);
+    }
+  }, dependencies: [__vite_ssr_import_4__.NgOptimizedImage, __vite_ssr_import_4__.CurrencyPipe], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.\u0275setClassMetadata(ProductPage, [{
+    type: __vite_ssr_import_2__.Component,
+    args: [{
+      selector: "app-product-page",
+      imports: [__vite_ssr_import_4__.NgOptimizedImage, __vite_ssr_import_4__.CurrencyPipe],
+      providers: [{ provide: __vite_ssr_import_4__.IMAGE_LOADER, useValue: __vite_ssr_import_0__.shoplabImageLoader }],
+      template: `
+    @if (product(); as p) {
+      <h1>{{ p.name }}</h1>
+      <img [ngSrc]="p.slug" width="400" height="300" priority [alt]="p.name" />
+      <p>{{ p.price | currency: 'USD' }} \xB7 {{ p.stock > 0 ? 'In stock' : 'Sold out' }}</p>
+    } @else {
+      <h1>Product not found</h1>
+    }
+  `
+    }]
+  }], () => [], { id: [{ type: __vite_ssr_import_5__.Input, args: [{ isSignal: true, alias: "id", required: true }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.\u0275setClassDebugInfo(ProductPage, { className: "ProductPage", filePath: "projects/rendering/src/app/21-ssr-and-hydration/product-page.ts", lineNumber: 26 });
+})();
+
+
+//# debugId=17f589a9-0a7e-5090-9162-5e31fddec898
+//# sourceMappingURL=chunk-POWJIAN5.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLVBPV0pJQU41LmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSJdLHt9LCIvY2h1bmstRTRESUhERUYuanMiLCIvY2h1bmstR0lNVDNGWkYuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL3BsYXRmb3JtLWJyb3dzZXIvZmVzbTIwMjIvcGxhdGZvcm0tYnJvd3Nlci5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9jb21tb24ubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;AAAA;AACA;AACA;;;;;;;;;;;;AAeM;AAAI;AAAY;AAChB;AACA;AAAG;;AAA6E;;;;AAF5E;AAAA;AACC;AAAA,mEAAgB;AAClB;AAAA;;;;;AAEH;AAAI;AAAiB;;;AAIrB,IAAO,cAAP,MAAO,aAAW;EACL,UAAU,oCAAO,qCAAc;EAC/B,QAAQ,oCAAO,4BAAK;EACpB,OAAO,oCAAO,2BAAI;EAE1B,KAAK,4BAAM;;;;;;EACD,UAAU;AAAA,IAAS,MAAM,KAAK,QAAQ,KAAK,OAAO,KAAK,GAAE,CAAE,CAAC;;;;;;EAE/E;AACE,qCAAO,MAAK;AACV,YAAM,IAAI,KAAK,QAAO;AACtB,WAAK,MAAM,SAAS,IAAI,GAAG,EAAE,IAAI,eAAe,qBAAqB;AACrE,WAAK,KAAK,UAAU;QAClB,MAAM;QACN,SAAS,IAAI,OAAO,EAAE,IAAI,SAAS,EAAE,KAAK,MAAM;OACjD;AACD,WAAK,KAAK,UAAU,EAAE,UAAU,YAAY,SAAS,GAAG,QAAQ,UAAS,CAAE;IAC7E,CAAC;EACH;;qCAlBW,cAAW;EAAA;+FAAX,cAAW,4HAXX,CAAC,EAAE,SAAS,oCAAc,UAAU,yCAAkB,CAAE,CAAC;AAAA;AAElE,uGAAuB;;;;AAAvB;;oBAHQ,wCAAkB,kCAAY;;;kGAY7B,aAAW;UAdvB;WAAU;MACT,UAAU;MACV,SAAS,CAAC,wCAAkB,kCAAY;MACxC,WAAW,CAAC,EAAE,SAAS,oCAAc,UAAU,yCAAkB,CAAE;MACnE,UAAU;;;;;;;;;KASX;;;;mGACY,aAAW;AAAA","names":[],"ignoreList":[],"sources":["projects/rendering/src/app/21-ssr-and-hydration/product-page.ts"],"sourcesContent":["import { Component, computed, effect, inject, input } from '@angular/core';\nimport { Meta, Title } from '@angular/platform-browser';\nimport { CurrencyPipe, IMAGE_LOADER, NgOptimizedImage } from '@angular/common';\nimport { shoplabImageLoader } from '../shared/image-loader';\nimport { CatalogService } from '../shared/catalog';\n\n/**\n * A prerendered, SEO-relevant page: title, description and Open Graph tags are set per product.\n * They are part of the HTML the server (or the prerender step) sends, so crawlers see them.\n * `id` arrives from the route (`:id`) through `withComponentInputBinding()`.\n */\n@Component({\n  selector: 'app-product-page',\n  imports: [NgOptimizedImage, CurrencyPipe],\n  providers: [{ provide: IMAGE_LOADER, useValue: shoplabImageLoader }],\n  template: `\n    @if (product(); as p) {\n      <h1>{{ p.name }}</h1>\n      <img [ngSrc]=\"p.slug\" width=\"400\" height=\"300\" priority [alt]=\"p.name\" />\n      <p>{{ p.price | currency: 'USD' }} · {{ p.stock > 0 ? 'In stock' : 'Sold out' }}</p>\n    } @else {\n      <h1>Product not found</h1>\n    }\n  `,\n})\nexport class ProductPage {\n  private readonly catalog = inject(CatalogService);\n  private readonly title = inject(Title);\n  private readonly meta = inject(Meta);\n\n  readonly id = input.required<string>();\n  protected readonly product = computed(() => this.catalog.byId(Number(this.id())));\n\n  constructor() {\n    effect(() => {\n      const p = this.product();\n      this.title.setTitle(p ? `${p.name} | ShopLab` : 'Not found | ShopLab');\n      this.meta.updateTag({\n        name: 'description',\n        content: p ? `Buy ${p.name} for $${p.price}.` : 'Product not found.',\n      });\n      this.meta.updateTag({ property: 'og:title', content: p?.name ?? 'ShopLab' });\n    });\n  }\n}\n"],"file":"/chunk-POWJIAN5.js"}

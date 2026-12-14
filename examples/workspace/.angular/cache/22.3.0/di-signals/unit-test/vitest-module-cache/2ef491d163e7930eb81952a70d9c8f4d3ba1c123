@@ -1,0 +1,993 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","EnvironmentInjector","Injector","createEnvironmentInjector","inject","runInInjectionContext"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/testing.mjs", {"importedNames":["RouterTestingHarness"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["InjectionToken"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","Service"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Inject","Injectable","Optional","Service","inject"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["InjectionToken","Injectable","Service","inject"]});
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_12__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["APP_INITIALIZER","inject","makeEnvironmentProviders","provideAppInitializer"]});
+const __vite_ssr_import_13__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","InjectionToken","Service","forwardRef","inject","input","signal"]});
+const __vite_ssr_import_14__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_15__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/di-signals/src/app/09-dependency-injection/di.spec.ts
+
+
+
+
+// projects/di-signals/src/app/09-dependency-injection/tokens.ts
+
+var API_BASE_URL = new __vite_ssr_import_5__.InjectionToken("API_BASE_URL", {
+	providedIn: "root",
+	factory: () => "http://localhost:3000/api"
+});
+var CURRENCY = new __vite_ssr_import_5__.InjectionToken("CURRENCY");
+var CART_PLUGINS = new __vite_ssr_import_5__.InjectionToken("CART_PLUGINS");
+var SHOP_CONFIG = new __vite_ssr_import_5__.InjectionToken("SHOP_CONFIG");
+// projects/di-signals/src/app/09-dependency-injection/logger.ts
+
+
+var Logger = class {};
+var ConsoleLogger = class _ConsoleLogger extends Logger {
+	log(message) {
+		console.log(`[shoplab] ${message}`);
+	}
+	static ɵfac = function ConsoleLogger_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _ConsoleLogger)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_7__.ɵɵdefineService({
+		token: _ConsoleLogger,
+		factory: _ConsoleLogger.ɵfac,
+		autoProvided: false
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassMetadata(ConsoleLogger, [{
+		type: __vite_ssr_import_6__.Service,
+		args: [{ autoProvided: false }]
+	}], null, null);
+})();
+var MemoryLogger = class _MemoryLogger extends Logger {
+	messages = [];
+	log(message) {
+		this.messages.push(message);
+	}
+	static ɵfac = function MemoryLogger_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _MemoryLogger)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_7__.ɵɵdefineService({
+		token: _MemoryLogger,
+		factory: _MemoryLogger.ɵfac,
+		autoProvided: false
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassMetadata(MemoryLogger, [{
+		type: __vite_ssr_import_6__.Service,
+		args: [{ autoProvided: false }]
+	}], null, null);
+})();
+var LegacyMemoryLogger = class _LegacyMemoryLogger extends Logger {
+	messages = [];
+	log(message) {
+		this.messages.push(message);
+	}
+	static ɵfac = /* @__PURE__ */ (() => {
+		let ɵLegacyMemoryLogger_BaseFactory;
+		return function LegacyMemoryLogger_Factory(__ngFactoryType__) {
+			return (ɵLegacyMemoryLogger_BaseFactory || (ɵLegacyMemoryLogger_BaseFactory = __vite_ssr_import_7__.ɵɵgetInheritedFactory(_LegacyMemoryLogger)))(__ngFactoryType__ || _LegacyMemoryLogger);
+		};
+	})();
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_7__.ɵɵdefineInjectable({
+		token: _LegacyMemoryLogger,
+		factory: _LegacyMemoryLogger.ɵfac
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassMetadata(LegacyMemoryLogger, [{ type: __vite_ssr_import_6__.Injectable }], null, null);
+})();
+// projects/di-signals/src/app/09-dependency-injection/price.service.ts
+
+
+var LegacyPriceService = class _LegacyPriceService {
+	constructor(baseUrl, logger, plugins) {
+		this.baseUrl = baseUrl;
+		this.logger = logger;
+		this.plugins = plugins ?? [];
+	}
+	baseUrl;
+	logger;
+	plugins;
+	productUrl(id) {
+		return `${this.baseUrl}/products/${id}`;
+	}
+	finalPrice(priceCents) {
+		const result = this.plugins.reduce((p, plugin) => plugin.apply(p), priceCents);
+		this.logger?.log(`price ${priceCents} -> ${result}`);
+		return result;
+	}
+	static ɵfac = function LegacyPriceService_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _LegacyPriceService)(__vite_ssr_import_9__.ɵɵinject(API_BASE_URL), __vite_ssr_import_9__.ɵɵinject(Logger, 8), __vite_ssr_import_9__.ɵɵinject(CART_PLUGINS, 8));
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_9__.ɵɵdefineInjectable({
+		token: _LegacyPriceService,
+		factory: _LegacyPriceService.ɵfac,
+		providedIn: "root"
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.ɵsetClassMetadata(LegacyPriceService, [{
+		type: __vite_ssr_import_8__.Injectable,
+		args: [{ providedIn: "root" }]
+	}], () => [
+		{
+			type: void 0,
+			decorators: [{
+				type: __vite_ssr_import_8__.Inject,
+				args: [API_BASE_URL]
+			}]
+		},
+		{
+			type: Logger,
+			decorators: [{ type: __vite_ssr_import_8__.Optional }]
+		},
+		{
+			type: void 0,
+			decorators: [{ type: __vite_ssr_import_8__.Optional }, {
+				type: __vite_ssr_import_8__.Inject,
+				args: [CART_PLUGINS]
+			}]
+		}
+	], null);
+})();
+var PriceService = class _PriceService {
+	baseUrl = (0,__vite_ssr_import_8__.inject)(API_BASE_URL);
+	logger = (0,__vite_ssr_import_8__.inject)(Logger, { optional: true });
+	plugins = (0,__vite_ssr_import_8__.inject)(CART_PLUGINS, { optional: true }) ?? [];
+	productUrl(id) {
+		return `${this.baseUrl}/products/${id}`;
+	}
+	finalPrice(priceCents) {
+		const result = this.plugins.reduce((p, plugin) => plugin.apply(p), priceCents);
+		this.logger?.log(`price ${priceCents} -> ${result}`);
+		return result;
+	}
+	static ɵfac = function PriceService_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _PriceService)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_9__.ɵɵdefineService({
+		token: _PriceService,
+		factory: _PriceService.ɵfac
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.ɵsetClassMetadata(PriceService, [{ type: __vite_ssr_import_8__.Service }], null, null);
+})();
+// projects/di-signals/src/app/09-dependency-injection/analytics.ts
+
+
+var ANALYTICS_ENABLED = new __vite_ssr_import_10__.InjectionToken("ANALYTICS_ENABLED", {
+	providedIn: "root",
+	factory: () => false
+});
+var NoopAnalytics = class {
+	kind = "noop";
+	events = [];
+	track(_event) {}
+};
+var RecordingAnalytics = class extends NoopAnalytics {
+	kind = "recording";
+	track(event) {
+		this.events.push(event);
+	}
+};
+var Analytics = class _Analytics extends NoopAnalytics {
+	static ɵfac = function Analytics_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _Analytics)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_11__.ɵɵdefineService({
+		token: _Analytics,
+		factory: () => (() => (0,__vite_ssr_import_10__.inject)(ANALYTICS_ENABLED) ? new RecordingAnalytics() : new NoopAnalytics())()
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.ɵsetClassMetadata(Analytics, [{
+		type: __vite_ssr_import_10__.Service,
+		args: [{ factory: () => (0,__vite_ssr_import_10__.inject)(ANALYTICS_ENABLED) ? new RecordingAnalytics() : new NoopAnalytics() }]
+	}], null, null);
+})();
+var LegacyAnalytics = class _LegacyAnalytics extends NoopAnalytics {
+	static ɵfac = /* @__PURE__ */ (() => {
+		let ɵLegacyAnalytics_BaseFactory;
+		return function LegacyAnalytics_Factory(__ngFactoryType__) {
+			return (ɵLegacyAnalytics_BaseFactory || (ɵLegacyAnalytics_BaseFactory = __vite_ssr_import_11__.ɵɵgetInheritedFactory(_LegacyAnalytics)))(__ngFactoryType__ || _LegacyAnalytics);
+		};
+	})();
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_11__.ɵɵdefineInjectable({
+		token: _LegacyAnalytics,
+		factory: () => (() => (0,__vite_ssr_import_10__.inject)(ANALYTICS_ENABLED) ? new RecordingAnalytics() : new NoopAnalytics())(),
+		providedIn: "root"
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.ɵsetClassMetadata(LegacyAnalytics, [{
+		type: __vite_ssr_import_10__.Injectable,
+		args: [{
+			providedIn: "root",
+			useFactory: () => (0,__vite_ssr_import_10__.inject)(ANALYTICS_ENABLED) ? new RecordingAnalytics() : new NoopAnalytics()
+		}]
+	}], null, null);
+})();
+// projects/di-signals/src/app/09-dependency-injection/shop-providers.ts
+
+var startupLog = [];
+function provideShopLab(config) {
+	return (0,__vite_ssr_import_12__.makeEnvironmentProviders)([
+		{
+			provide: SHOP_CONFIG,
+			useValue: config
+		},
+		(
+		// useFactory: computed from another token, in an injection context
+		{
+			provide: API_BASE_URL,
+			useFactory: () => (0,__vite_ssr_import_12__.inject)(SHOP_CONFIG).apiBaseUrl
+		}),
+		{
+			provide: CURRENCY,
+			useValue: config.currency
+		},
+		(
+		// useClass: "when someone asks for Logger, build a ConsoleLogger"
+		{
+			provide: Logger,
+			useClass: ConsoleLogger
+		}),
+		(0,__vite_ssr_import_12__.provideAppInitializer)(() => {
+			const cfg = (0,__vite_ssr_import_12__.inject)(SHOP_CONFIG);
+			startupLog.push(`modern initializer: api=${cfg.apiBaseUrl}`);
+		})
+	]);
+}
+function provideCartPlugin(plugin) {
+	return {
+		provide: CART_PLUGINS,
+		useValue: plugin,
+		multi: true
+	};
+}
+var tenPercentOff = {
+	name: "10% off",
+	apply: (p) => Math.round(p * .9)
+};
+var minusOneDollar = {
+	name: "-$1",
+	apply: (p) => Math.max(0, p - 100)
+};
+function legacyInitializerFactory() {
+	const cfg = (0,__vite_ssr_import_12__.inject)(SHOP_CONFIG);
+	return () => {
+		startupLog.push(`legacy initializer: currency=${cfg.currency}`);
+	};
+}
+var legacyInitializerProvider = {
+	provide: __vite_ssr_import_12__.APP_INITIALIZER,
+	useFactory: legacyInitializerFactory,
+	multi: true
+};
+// projects/di-signals/src/app/09-dependency-injection/di-page.ts
+
+
+var _c0 = ["*"];
+var CARD_THEME = new __vite_ssr_import_13__.InjectionToken("CARD_THEME");
+var SelectionState = class _SelectionState {
+	selected = (0,__vite_ssr_import_13__.signal)(null, ...ngDevMode ? [{ debugName: "selected" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function SelectionState_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _SelectionState)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_14__.ɵɵdefineService({
+		token: _SelectionState,
+		factory: _SelectionState.ɵfac,
+		autoProvided: false
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.ɵsetClassMetadata(SelectionState, [{
+		type: __vite_ssr_import_13__.Service,
+		args: [{ autoProvided: false }]
+	}], null, null);
+})();
+var PriceTag = class _PriceTag {
+	label = (0,__vite_ssr_import_13__.input)("price", ...ngDevMode ? [{ debugName: "label" }] : 
+	/* istanbul ignore next */
+	[]);
+	currency = (0,__vite_ssr_import_13__.inject)(CURRENCY, { optional: true }) ?? "USD";
+	theme = (0,__vite_ssr_import_13__.inject)(CARD_THEME, { optional: true });
+	selection = (0,__vite_ssr_import_13__.inject)(SelectionState, { optional: true });
+	/** `self`: only my own node. PriceTag provides nothing, so this is always null. */
+	selfSelection = (0,__vite_ssr_import_13__.inject)(SelectionState, {
+		self: true,
+		optional: true
+	});
+	/** `host`: stop at the host element of the component whose template declared me. */
+	hostCurrency = (0,__vite_ssr_import_13__.inject)(CURRENCY, {
+		host: true,
+		optional: true
+	});
+	hostTheme = (0,__vite_ssr_import_13__.inject)(CARD_THEME, {
+		host: true,
+		optional: true
+	});
+	static ɵfac = function PriceTag_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _PriceTag)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_14__.ɵɵdefineComponent({
+		type: _PriceTag,
+		selectors: [["shop-price-tag"]],
+		inputs: { label: [1, "label"] },
+		decls: 2,
+		vars: 3,
+		consts: [[1, "tag"]],
+		template: function PriceTag_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_14__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_14__.ɵɵtext(1);
+				__vite_ssr_import_14__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_14__.ɵɵadvance();
+				__vite_ssr_import_14__.ɵɵtextInterpolate3("", ctx.label(), " · ", ctx.currency, " · theme=", ctx.theme ?? "none");
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.ɵsetClassMetadata(PriceTag, [{
+		type: __vite_ssr_import_13__.Component,
+		args: [{
+			selector: "shop-price-tag",
+			template: `<span class="tag">{{ label() }} \xB7 {{ currency }} \xB7 theme={{ theme ?? 'none' }}</span>`
+		}]
+	}], null, { label: [{
+		type: __vite_ssr_import_14__.Input,
+		args: [{
+			isSignal: true,
+			alias: "label",
+			required: false
+		}]
+	}] });
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.ɵsetClassDebugInfo(PriceTag, {
+		className: "PriceTag",
+		filePath: "projects/di-signals/src/app/09-dependency-injection/di-page.ts",
+		lineNumber: 20
+	});
+})();
+var ProductCard = class _ProductCard {
+	static ɵfac = function ProductCard_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _ProductCard)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_14__.ɵɵdefineComponent({
+		type: _ProductCard,
+		selectors: [["shop-product-card"]],
+		features: [__vite_ssr_import_14__.ɵɵProvidersFeature([], [{
+			provide: CARD_THEME,
+			useValue: "compact"
+		}])],
+		ngContentSelectors: _c0,
+		decls: 3,
+		vars: 0,
+		consts: [[1, "card"], ["label", "own"]],
+		template: function ProductCard_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_14__.ɵɵprojectionDef();
+				__vite_ssr_import_14__.ɵɵelementStart(0, "div", 0);
+				__vite_ssr_import_14__.ɵɵelement(1, "shop-price-tag", 1);
+				__vite_ssr_import_14__.ɵɵprojection(2);
+				__vite_ssr_import_14__.ɵɵelementEnd();
+			}
+		},
+		dependencies: [PriceTag],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.ɵsetClassMetadata(ProductCard, [{
+		type: __vite_ssr_import_13__.Component,
+		args: [{
+			selector: "shop-product-card",
+			imports: [PriceTag],
+			viewProviders: [{
+				provide: CARD_THEME,
+				useValue: "compact"
+			}],
+			template: `
+    <div class="card">
+      <shop-price-tag label="own" />
+      <ng-content />
+    </div>
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.ɵsetClassDebugInfo(ProductCard, {
+		className: "ProductCard",
+		filePath: "projects/di-signals/src/app/09-dependency-injection/di-page.ts",
+		lineNumber: 44
+	});
+})();
+var ProductList = class _ProductList {
+	selection = (0,__vite_ssr_import_13__.inject)(SelectionState);
+	selfSelection = (0,__vite_ssr_import_13__.inject)(SelectionState, { self: true });
+	static ɵfac = function ProductList_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _ProductList)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_14__.ɵɵdefineComponent({
+		type: _ProductList,
+		selectors: [["shop-product-list"]],
+		features: [__vite_ssr_import_14__.ɵɵProvidersFeature([SelectionState, {
+			provide: CURRENCY,
+			useValue: "EUR"
+		}])],
+		decls: 2,
+		vars: 0,
+		consts: [["label", "projected"]],
+		template: function ProductList_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_14__.ɵɵelementStart(0, "shop-product-card");
+				__vite_ssr_import_14__.ɵɵelement(1, "shop-price-tag", 0);
+				__vite_ssr_import_14__.ɵɵelementEnd();
+			}
+		},
+		dependencies: [ProductCard, PriceTag],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.ɵsetClassMetadata(ProductList, [{
+		type: __vite_ssr_import_13__.Component,
+		args: [{
+			selector: "shop-product-list",
+			imports: [ProductCard, PriceTag],
+			providers: [SelectionState, {
+				provide: CURRENCY,
+				useValue: "EUR"
+			}],
+			template: `
+    <shop-product-card>
+      <shop-price-tag label="projected" />
+    </shop-product-card>
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.ɵsetClassDebugInfo(ProductList, {
+		className: "ProductList",
+		filePath: "projects/di-signals/src/app/09-dependency-injection/di-page.ts",
+		lineNumber: 57
+	});
+})();
+var CategoryNode = class {};
+var Category = class _Category extends CategoryNode {
+	name = __vite_ssr_import_13__.input.required(...ngDevMode ? [{ debugName: "name" }] : 
+	/* istanbul ignore next */
+	[]);
+	/** skipSelf: start at the PARENT element; otherwise we'd find ourselves. */
+	parent = (0,__vite_ssr_import_13__.inject)(CategoryNode, {
+		skipSelf: true,
+		optional: true
+	});
+	path() {
+		return this.parent ? `${this.parent.path()} \u203A ${this.name()}` : this.name();
+	}
+	static ɵfac = /* @__PURE__ */ (() => {
+		let ɵCategory_BaseFactory;
+		return function Category_Factory(__ngFactoryType__) {
+			return (ɵCategory_BaseFactory || (ɵCategory_BaseFactory = __vite_ssr_import_14__.ɵɵgetInheritedFactory(_Category)))(__ngFactoryType__ || _Category);
+		};
+	})();
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_14__.ɵɵdefineComponent({
+		type: _Category,
+		selectors: [["shop-category"]],
+		inputs: { name: [1, "name"] },
+		features: [__vite_ssr_import_14__.ɵɵProvidersFeature([{
+			provide: CategoryNode,
+			useExisting: (0,__vite_ssr_import_13__.forwardRef)(() => _Category)
+		}]), __vite_ssr_import_14__.ɵɵInheritDefinitionFeature],
+		ngContentSelectors: _c0,
+		decls: 3,
+		vars: 1,
+		consts: [[1, "cat"]],
+		template: function Category_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_14__.ɵɵprojectionDef();
+				__vite_ssr_import_14__.ɵɵdomElementStart(0, "div", 0);
+				__vite_ssr_import_14__.ɵɵtext(1);
+				__vite_ssr_import_14__.ɵɵprojection(2);
+				__vite_ssr_import_14__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_14__.ɵɵadvance();
+				__vite_ssr_import_14__.ɵɵtextInterpolate(ctx.path());
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.ɵsetClassMetadata(Category, [{
+		type: __vite_ssr_import_13__.Component,
+		args: [{
+			selector: "shop-category",
+			providers: [{
+				provide: CategoryNode,
+				useExisting: (0,__vite_ssr_import_13__.forwardRef)(() => Category)
+			}],
+			template: `<div class="cat">{{ path() }}<ng-content /></div>`
+		}]
+	}], null, { name: [{
+		type: __vite_ssr_import_14__.Input,
+		args: [{
+			isSignal: true,
+			alias: "name",
+			required: true
+		}]
+	}] });
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.ɵsetClassDebugInfo(Category, {
+		className: "Category",
+		filePath: "projects/di-signals/src/app/09-dependency-injection/di-page.ts",
+		lineNumber: 74
+	});
+})();
+var ContextDemo = class _ContextDemo {
+	message = (0,__vite_ssr_import_13__.signal)("", ...ngDevMode ? [{ debugName: "message" }] : 
+	/* istanbul ignore next */
+	[]);
+	tryLateInject() {
+		try {
+			(0,__vite_ssr_import_13__.inject)(PriceService);
+			this.message.set("worked?!");
+		} catch (e) {
+			this.message.set(e.message.split("\n")[0]);
+		}
+	}
+	static ɵfac = function ContextDemo_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _ContextDemo)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_14__.ɵɵdefineComponent({
+		type: _ContextDemo,
+		selectors: [["shop-context-demo"]],
+		decls: 4,
+		vars: 1,
+		consts: [[
+			"type",
+			"button",
+			3,
+			"click"
+		]],
+		template: function ContextDemo_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_14__.ɵɵdomElementStart(0, "button", 0);
+				__vite_ssr_import_14__.ɵɵdomListener("click", function ContextDemo_Template_button_click_0_listener() {
+					return ctx.tryLateInject();
+				});
+				__vite_ssr_import_14__.ɵɵtext(1, "inject() in a click handler");
+				__vite_ssr_import_14__.ɵɵdomElementEnd();
+				__vite_ssr_import_14__.ɵɵdomElementStart(2, "p");
+				__vite_ssr_import_14__.ɵɵtext(3);
+				__vite_ssr_import_14__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_14__.ɵɵadvance(3);
+				__vite_ssr_import_14__.ɵɵtextInterpolate(ctx.message());
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.ɵsetClassMetadata(ContextDemo, [{
+		type: __vite_ssr_import_13__.Component,
+		args: [{
+			selector: "shop-context-demo",
+			template: `<button type="button" (click)="tryLateInject()">inject() in a click handler</button>
+    <p>{{ message() }}</p>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.ɵsetClassDebugInfo(ContextDemo, {
+		className: "ContextDemo",
+		filePath: "projects/di-signals/src/app/09-dependency-injection/di-page.ts",
+		lineNumber: 91
+	});
+})();
+var DiPage = class _DiPage {
+	logger = (0,__vite_ssr_import_13__.inject)(Logger);
+	loggerKind = this.logger instanceof MemoryLogger ? "MemoryLogger (route provider)" : "other";
+	priceUrl = (0,__vite_ssr_import_13__.inject)(PriceService).productUrl(7);
+	static ɵfac = function DiPage_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _DiPage)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_14__.ɵɵdefineComponent({
+		type: _DiPage,
+		selectors: [["shop-di-page"]],
+		decls: 9,
+		vars: 2,
+		consts: [
+			["name", "Shoes"],
+			["name", "Running"],
+			["name", "Trail"]
+		],
+		template: function DiPage_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_14__.ɵɵelementStart(0, "h2");
+				__vite_ssr_import_14__.ɵɵtext(1, "09 · Dependency injection");
+				__vite_ssr_import_14__.ɵɵelementEnd();
+				__vite_ssr_import_14__.ɵɵelementStart(2, "p");
+				__vite_ssr_import_14__.ɵɵtext(3);
+				__vite_ssr_import_14__.ɵɵelementEnd();
+				__vite_ssr_import_14__.ɵɵelement(4, "shop-product-list");
+				__vite_ssr_import_14__.ɵɵelementStart(5, "shop-category", 0)(6, "shop-category", 1);
+				__vite_ssr_import_14__.ɵɵelement(7, "shop-category", 2);
+				__vite_ssr_import_14__.ɵɵelementEnd()();
+				__vite_ssr_import_14__.ɵɵelement(8, "shop-context-demo");
+			};
+			if (rf & 2) {
+				__vite_ssr_import_14__.ɵɵadvance(3);
+				__vite_ssr_import_14__.ɵɵtextInterpolate2("Logger in this route: ", ctx.loggerKind, " · price of product 7: ", ctx.priceUrl);
+			}
+		},
+		dependencies: [
+			ProductList,
+			Category,
+			ContextDemo
+		],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.ɵsetClassMetadata(DiPage, [{
+		type: __vite_ssr_import_13__.Component,
+		args: [{
+			selector: "shop-di-page",
+			imports: [
+				ProductList,
+				Category,
+				ContextDemo
+			],
+			template: `
+    <h2>09 \xB7 Dependency injection</h2>
+    <p>Logger in this route: {{ loggerKind }} \xB7 price of product 7: {{ priceUrl }}</p>
+    <shop-product-list />
+    <shop-category name="Shoes"><shop-category name="Running"><shop-category name="Trail" /></shop-category></shop-category>
+    <shop-context-demo />
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.ɵsetClassDebugInfo(DiPage, {
+		className: "DiPage",
+		filePath: "projects/di-signals/src/app/09-dependency-injection/di-page.ts",
+		lineNumber: 115
+	});
+})();
+// projects/di-signals/src/app/09-dependency-injection/di.spec.ts
+
+describe("09 DI: tokens and providedIn", () => {
+	it("InjectionToken with a factory has a root default (tree-shakable)", () => {
+		expect(__vite_ssr_import_2__.TestBed.inject(API_BASE_URL)).toBe("http://localhost:3000/api");
+	});
+	it("a token with no provider and no factory throws NullInjectorError (NG0201)", () => {
+		expect(() => __vite_ssr_import_2__.TestBed.inject(CURRENCY)).toThrowError(/NG0201|No provider/);
+	});
+	it("optional injection returns null instead of throwing", () => {
+		expect(__vite_ssr_import_2__.TestBed.inject(CURRENCY, null)).toBeNull();
+		expect(__vite_ssr_import_2__.TestBed.runInInjectionContext(() => (0,__vite_ssr_import_1__.inject)(CURRENCY, { optional: true }))).toBeNull();
+	});
+});
+describe("09 DI: provider recipes", () => {
+	it("useValue overrides the token default", () => {
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [{
+			provide: API_BASE_URL,
+			useValue: "/mock"
+		}] });
+		expect(__vite_ssr_import_2__.TestBed.inject(PriceService).productUrl(1)).toBe("/mock/products/1");
+	});
+	it("useClass: asking for Logger gives a MemoryLogger", () => {
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [{
+			provide: Logger,
+			useClass: MemoryLogger
+		}] });
+		expect(__vite_ssr_import_2__.TestBed.inject(Logger)).toBeInstanceOf(MemoryLogger);
+	});
+	it("useClass twice = two instances; useExisting = an alias to the same instance", () => {
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [MemoryLogger, {
+			provide: Logger,
+			useExisting: MemoryLogger
+		}] });
+		expect(__vite_ssr_import_2__.TestBed.inject(Logger)).toBe(__vite_ssr_import_2__.TestBed.inject(MemoryLogger));
+		__vite_ssr_import_2__.TestBed.resetTestingModule();
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [MemoryLogger, {
+			provide: Logger,
+			useClass: MemoryLogger
+		}] });
+		expect(__vite_ssr_import_2__.TestBed.inject(Logger)).not.toBe(__vite_ssr_import_2__.TestBed.inject(MemoryLogger));
+	});
+	it("useFactory runs in an injection context and can inject()", () => {
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [provideShopLab({
+			apiBaseUrl: "/v2",
+			currency: "INR",
+			freeShippingThresholdCents: 5e3
+		})] });
+		expect(__vite_ssr_import_2__.TestBed.inject(API_BASE_URL)).toBe("/v2");
+		expect(__vite_ssr_import_2__.TestBed.inject(CURRENCY)).toBe("INR");
+		expect(__vite_ssr_import_2__.TestBed.inject(Logger)).toBeInstanceOf(ConsoleLogger);
+	});
+	it("multi: true collects every provider into an array, in order", () => {
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [provideCartPlugin(tenPercentOff), provideCartPlugin(minusOneDollar)] });
+		expect(__vite_ssr_import_2__.TestBed.inject(CART_PLUGINS).map((p) => p.name)).toEqual(["10% off", "-$1"]);
+		expect(__vite_ssr_import_2__.TestBed.inject(PriceService).finalPrice(2e3)).toBe(1700);
+	});
+	it("forgetting multi: true on the second provider silently REPLACES the array", () => {
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [provideCartPlugin(tenPercentOff), {
+			provide: CART_PLUGINS,
+			useValue: [minusOneDollar]
+		}] });
+		expect(__vite_ssr_import_2__.TestBed.inject(CART_PLUGINS).map((p) => p.name)).toEqual(["-$1"]);
+	});
+});
+describe("09 DI: legacy constructor injection vs inject()", () => {
+	it("both styles resolve the same dependencies and behave the same", () => {
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [
+			{
+				provide: API_BASE_URL,
+				useValue: "/api"
+			},
+			{
+				provide: Logger,
+				useClass: LegacyMemoryLogger
+			},
+			provideCartPlugin(tenPercentOff)
+		] });
+		const legacy = __vite_ssr_import_2__.TestBed.inject(LegacyPriceService);
+		const modern = __vite_ssr_import_2__.TestBed.inject(PriceService);
+		expect(legacy.productUrl(3)).toBe(modern.productUrl(3));
+		expect(legacy.finalPrice(1e3)).toBe(modern.finalPrice(1e3));
+		expect(__vite_ssr_import_2__.TestBed.inject(Logger).messages).toEqual(["price 1000 -> 900", "price 1000 -> 900"]);
+	});
+	it("@Optional() / { optional: true } both give null when Logger is not provided", () => {
+		expect(__vite_ssr_import_2__.TestBed.inject(LegacyPriceService).finalPrice(500)).toBe(500);
+		expect(__vite_ssr_import_2__.TestBed.inject(PriceService).finalPrice(500)).toBe(500);
+	});
+});
+describe("09 DI: @Service (v22)", () => {
+	it("@Service() is auto-provided in root: a singleton without any providers entry", () => {
+		const a = __vite_ssr_import_2__.TestBed.inject(PriceService);
+		expect(a).toBe(__vite_ssr_import_2__.TestBed.inject(PriceService));
+	});
+	it("@Service({ autoProvided: false }) must be provided explicitly", () => {
+		expect(() => __vite_ssr_import_2__.TestBed.inject(MemoryLogger)).toThrowError(/NG0201|No provider/);
+		__vite_ssr_import_2__.TestBed.resetTestingModule();
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [MemoryLogger] });
+		expect(__vite_ssr_import_2__.TestBed.inject(MemoryLogger)).toBeInstanceOf(MemoryLogger);
+	});
+	it("@Service({ factory }) chooses the instance; same as @Injectable({ useFactory })", () => {
+		expect(__vite_ssr_import_2__.TestBed.inject(Analytics)).toBeInstanceOf(NoopAnalytics);
+		expect(__vite_ssr_import_2__.TestBed.inject(Analytics)).not.toBeInstanceOf(RecordingAnalytics);
+		__vite_ssr_import_2__.TestBed.resetTestingModule();
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [{
+			provide: ANALYTICS_ENABLED,
+			useValue: true
+		}] });
+		expect(__vite_ssr_import_2__.TestBed.inject(Analytics).kind).toBe("recording");
+		expect(__vite_ssr_import_2__.TestBed.inject(LegacyAnalytics).kind).toBe("recording");
+	});
+	it("an @Service class can still be overridden in tests with { provide, useClass }", () => {
+		class FakePrice {
+			productUrl = () => "fake";
+		}
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [{
+			provide: PriceService,
+			useClass: FakePrice
+		}] });
+		expect(__vite_ssr_import_2__.TestBed.inject(PriceService).productUrl(1)).toBe("fake");
+	});
+});
+describe("09 DI: injection context", () => {
+	it("inject() outside an injection context throws NG0203", () => {
+		expect(() => (0,__vite_ssr_import_1__.inject)(PriceService)).toThrowError(/NG0203/);
+	});
+	it("runInInjectionContext provides a context explicitly", () => {
+		const env = __vite_ssr_import_2__.TestBed.inject((0,__vite_ssr_import_1__.EnvironmentInjector));
+		expect((0,__vite_ssr_import_1__.runInInjectionContext)(env, () => (0,__vite_ssr_import_1__.inject)(API_BASE_URL))).toBe("http://localhost:3000/api");
+	});
+	it("inject() inside a click handler (after construction) throws NG0203", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent(ContextDemo);
+		fixture.nativeElement.querySelector("button").click();
+		await fixture.whenStable();
+		expect(fixture.componentInstance.message()).toMatch(/NG0203/);
+	});
+});
+describe("09 DI: environment injectors and initializers", () => {
+	it("provideAppInitializer and legacy APP_INITIALIZER both run at startup", () => {
+		startupLog.length = 0;
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [provideShopLab({
+			apiBaseUrl: "/init",
+			currency: "GBP",
+			freeShippingThresholdCents: 0
+		}), legacyInitializerProvider] });
+		__vite_ssr_import_2__.TestBed.inject((0,__vite_ssr_import_1__.Injector));
+		expect(startupLog).toEqual(["modern initializer: api=/init", "legacy initializer: currency=GBP"]);
+	});
+	it("a child environment injector overrides its parent; lookups fall back upward", () => {
+		const root = __vite_ssr_import_2__.TestBed.inject((0,__vite_ssr_import_1__.EnvironmentInjector));
+		const child = (0,__vite_ssr_import_1__.createEnvironmentInjector)([{
+			provide: CURRENCY,
+			useValue: "JPY"
+		}], root, "child");
+		expect(child.get(CURRENCY)).toBe("JPY");
+		expect(child.get(API_BASE_URL)).toBe("http://localhost:3000/api");
+		expect(root.get(CURRENCY, null)).toBeNull();
+		child.destroy();
+	});
+	it("route providers create a route environment injector", async () => {
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_3__.provideRouter)([{
+			path: "di",
+			component: DiPage,
+			providers: [{
+				provide: Logger,
+				useClass: MemoryLogger
+			}]
+		}])] });
+		const harness = await __vite_ssr_import_4__.RouterTestingHarness.create();
+		await harness.navigateByUrl("/di");
+		expect(harness.routeNativeElement?.textContent).toContain("MemoryLogger (route provider)");
+		expect(__vite_ssr_import_2__.TestBed.inject(Logger, null)).toBeNull();
+	});
+});
+describe("09 DI: element injectors and resolution modifiers", () => {
+	it("component providers: each ProductList gets its own SelectionState", () => {
+		class Two {
+			static ɵfac = function Two_Factory(__ngFactoryType__) {
+				return new (__ngFactoryType__ || Two)();
+			};
+			static ɵcmp = /* @__PURE__ */ __vite_ssr_import_15__.ɵɵdefineComponent({
+				type: Two,
+				selectors: [["ng-component"]],
+				decls: 2,
+				vars: 0,
+				template: function Two_Template(rf, ctx) {
+					if (rf & 1) {
+						__vite_ssr_import_15__.ɵɵelement(0, "shop-product-list")(1, "shop-product-list");
+					}
+				},
+				dependencies: [ProductList],
+				encapsulation: 2
+			});
+		}
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_15__.ɵsetClassMetadata(Two, [{
+				type: __vite_ssr_import_1__.Component,
+				args: [{
+					imports: [ProductList],
+					template: `<shop-product-list /><shop-product-list />`
+				}]
+			}], null, null);
+		})();
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_15__.ɵsetClassDebugInfo(Two, {
+				className: "Two",
+				filePath: "projects/di-signals/src/app/09-dependency-injection/di.spec.ts",
+				lineNumber: 202
+			});
+		})();
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent(Two);
+		fixture.detectChanges();
+		const lists = fixture.debugElement.queryAll((d) => d.componentInstance instanceof ProductList);
+		const [a, b] = lists.map((d) => d.componentInstance);
+		expect(a.selection).not.toBe(b.selection);
+		expect(a.selfSelection).toBe(a.selection);
+	});
+	it("providers vs viewProviders, self and host, seen from two PriceTags", () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent(ProductList);
+		fixture.detectChanges();
+		const priceTags = fixture.debugElement.queryAll((d) => d.componentInstance instanceof PriceTag).map((d) => d.componentInstance);
+		const own = priceTags.find((t) => t.label() === "own");
+		const projected = priceTags.find((t) => t.label() === "projected");
+		const list = fixture.componentInstance;
+		expect(own.currency).toBe("EUR");
+		expect(projected.currency).toBe("EUR");
+		expect(own.selection).toBe(list.selection);
+		expect(projected.selection).toBe(list.selection);
+		expect(own.theme).toBe("compact");
+		expect(projected.theme).toBeNull();
+		expect(own.selfSelection).toBeNull();
+		expect(own.hostTheme).toBe("compact");
+		expect(own.hostCurrency).toBeNull();
+		expect(projected.hostCurrency).toBe("EUR");
+		expect(projected.hostTheme).toBeNull();
+	});
+	it("skipSelf + useExisting: nested categories find their parent, not themselves", () => {
+		class Tree {
+			static ɵfac = function Tree_Factory(__ngFactoryType__) {
+				return new (__ngFactoryType__ || Tree)();
+			};
+			static ɵcmp = /* @__PURE__ */ __vite_ssr_import_15__.ɵɵdefineComponent({
+				type: Tree,
+				selectors: [["ng-component"]],
+				decls: 3,
+				vars: 0,
+				consts: [
+					["name", "Shoes"],
+					["name", "Running"],
+					["name", "Trail"]
+				],
+				template: function Tree_Template(rf, ctx) {
+					if (rf & 1) {
+						__vite_ssr_import_15__.ɵɵelementStart(0, "shop-category", 0)(1, "shop-category", 1);
+						__vite_ssr_import_15__.ɵɵelement(2, "shop-category", 2);
+						__vite_ssr_import_15__.ɵɵelementEnd()();
+					}
+				},
+				dependencies: [Category],
+				encapsulation: 2
+			});
+		}
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_15__.ɵsetClassMetadata(Tree, [{
+				type: __vite_ssr_import_1__.Component,
+				args: [{
+					imports: [Category],
+					template: `<shop-category name="Shoes"><shop-category name="Running"><shop-category name="Trail" /></shop-category></shop-category>`
+				}]
+			}], null, null);
+		})();
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_15__.ɵsetClassDebugInfo(Tree, {
+				className: "Tree",
+				filePath: "projects/di-signals/src/app/09-dependency-injection/di.spec.ts",
+				lineNumber: 247
+			});
+		})();
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent(Tree);
+		fixture.detectChanges();
+		const cats = fixture.debugElement.queryAll((d) => d.componentInstance instanceof Category).map((d) => d.componentInstance);
+		expect(cats.map((c) => c.path())).toEqual([
+			"Shoes",
+			"Shoes › Running",
+			"Shoes › Running › Trail"
+		]);
+		expect(cats[0].parent).toBeNull();
+	});
+	it("environment injector is consulted only after the whole element chain", () => {
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [{
+			provide: CURRENCY,
+			useValue: "CHF"
+		}] });
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent(PriceTag);
+		expect(fixture.componentInstance.currency).toBe("CHF");
+		const list = __vite_ssr_import_2__.TestBed.createComponent(ProductList);
+		list.detectChanges();
+		expect(list.componentInstance.selection).toBeInstanceOf(SelectionState);
+	});
+});
+//# debugId=fafd0833-7b23-588c-9096-3478a02fcde9
+//# sourceMappingURL=spec-app-09-dependency-injection-di.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2RpLXNpZ25hbHMvc3JjL2FwcC8wOS1kZXBlbmRlbmN5LWluamVjdGlvbi9kaS5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSJdLHt9LCIvY2h1bmstQ0daQlY2QkQuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL3JvdXRlci9mZXNtMjAyMi9yb3V0ZXIubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9yb3V0ZXIvZmVzbTIwMjIvdGVzdGluZy5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275fac","\\u0275\\u0275inject","Injectable","Service","InjectionToken","inject","\\u0275\\u0275domElementStart","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate3","\\u0275\\u0275ProvidersFeature","\\u0275\\u0275elementStart","\\u0275\\u0275element","\\u0275\\u0275projection","\\u0275\\u0275elementEnd","\\u0275\\u0275InheritDefinitionFeature","\\u0275\\u0275textInterpolate","\\u0275\\u0275domListener","\\u0275\\u0275textInterpolate2","Component"],"ignoreList":[],"sources":["di.spec.ts","tokens.ts","logger.ts","price.service.ts","analytics.ts","shop-providers.ts","di-page.ts"],"sourcesContent":["import {\n  Component,\n  EnvironmentInjector,\n  Injector,\n  createEnvironmentInjector,\n  inject,\n  runInInjectionContext,\n} from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport { provideRouter } from '@angular/router';\nimport { RouterTestingHarness } from '@angular/router/testing';\nimport { API_BASE_URL, CART_PLUGINS, CURRENCY } from './tokens';\nimport { ConsoleLogger, LegacyMemoryLogger, Logger, MemoryLogger } from './logger';\nimport { LegacyPriceService, PriceService } from './price.service';\nimport { Analytics, ANALYTICS_ENABLED, LegacyAnalytics, NoopAnalytics, RecordingAnalytics } from './analytics';\nimport {\n  legacyInitializerProvider,\n  minusOneDollar,\n  provideCartPlugin,\n  provideShopLab,\n  startupLog,\n  tenPercentOff,\n} from './shop-providers';\nimport { Category, ContextDemo, DiPage, PriceTag, ProductList, SelectionState } from './di-page';\n\ndescribe('09 DI: tokens and providedIn', () => {\n  it('InjectionToken with a factory has a root default (tree-shakable)', () => {\n    expect(TestBed.inject(API_BASE_URL)).toBe('http://localhost:3000/api');\n  });\n\n  it('a token with no provider and no factory throws NullInjectorError (NG0201)', () => {\n    expect(() => TestBed.inject(CURRENCY)).toThrowError(/NG0201|No provider/);\n  });\n\n  it('optional injection returns null instead of throwing', () => {\n    expect(TestBed.inject(CURRENCY, null)).toBeNull();\n    expect(TestBed.runInInjectionContext(() => inject(CURRENCY, { optional: true }))).toBeNull();\n  });\n});\n\ndescribe('09 DI: provider recipes', () => {\n  it('useValue overrides the token default', () => {\n    TestBed.configureTestingModule({ providers: [{ provide: API_BASE_URL, useValue: '/mock' }] });\n    expect(TestBed.inject(PriceService).productUrl(1)).toBe('/mock/products/1');\n  });\n\n  it('useClass: asking for Logger gives a MemoryLogger', () => {\n    TestBed.configureTestingModule({ providers: [{ provide: Logger, useClass: MemoryLogger }] });\n    expect(TestBed.inject(Logger)).toBeInstanceOf(MemoryLogger);\n  });\n\n  it('useClass twice = two instances; useExisting = an alias to the same instance', () => {\n    TestBed.configureTestingModule({\n      providers: [MemoryLogger, { provide: Logger, useExisting: MemoryLogger }],\n    });\n    expect(TestBed.inject(Logger)).toBe(TestBed.inject(MemoryLogger));\n\n    TestBed.resetTestingModule();\n    TestBed.configureTestingModule({\n      providers: [MemoryLogger, { provide: Logger, useClass: MemoryLogger }],\n    });\n    expect(TestBed.inject(Logger)).not.toBe(TestBed.inject(MemoryLogger));\n  });\n\n  it('useFactory runs in an injection context and can inject()', () => {\n    TestBed.configureTestingModule({ providers: [provideShopLab({ apiBaseUrl: '/v2', currency: 'INR', freeShippingThresholdCents: 5000 })] });\n    expect(TestBed.inject(API_BASE_URL)).toBe('/v2');\n    expect(TestBed.inject(CURRENCY)).toBe('INR');\n    expect(TestBed.inject(Logger)).toBeInstanceOf(ConsoleLogger);\n  });\n\n  it('multi: true collects every provider into an array, in order', () => {\n    TestBed.configureTestingModule({\n      providers: [provideCartPlugin(tenPercentOff), provideCartPlugin(minusOneDollar)],\n    });\n    expect(TestBed.inject(CART_PLUGINS).map((p) => p.name)).toEqual(['10% off', '-$1']);\n    // 2000 -> 1800 -> 1700\n    expect(TestBed.inject(PriceService).finalPrice(2000)).toBe(1700);\n  });\n\n  it('forgetting multi: true on the second provider silently REPLACES the array', () => {\n    TestBed.configureTestingModule({\n      providers: [provideCartPlugin(tenPercentOff), { provide: CART_PLUGINS, useValue: [minusOneDollar] }],\n    });\n    expect(TestBed.inject(CART_PLUGINS).map((p) => p.name)).toEqual(['-$1']);\n  });\n});\n\ndescribe('09 DI: legacy constructor injection vs inject()', () => {\n  it('both styles resolve the same dependencies and behave the same', () => {\n    TestBed.configureTestingModule({\n      providers: [\n        { provide: API_BASE_URL, useValue: '/api' },\n        { provide: Logger, useClass: LegacyMemoryLogger },\n        provideCartPlugin(tenPercentOff),\n      ],\n    });\n    const legacy = TestBed.inject(LegacyPriceService);\n    const modern = TestBed.inject(PriceService);\n    expect(legacy.productUrl(3)).toBe(modern.productUrl(3));\n    expect(legacy.finalPrice(1000)).toBe(modern.finalPrice(1000));\n    expect((TestBed.inject(Logger) as LegacyMemoryLogger).messages).toEqual([\n      'price 1000 -> 900',\n      'price 1000 -> 900',\n    ]);\n  });\n\n  it('@Optional() / { optional: true } both give null when Logger is not provided', () => {\n    expect(TestBed.inject(LegacyPriceService).finalPrice(500)).toBe(500);\n    expect(TestBed.inject(PriceService).finalPrice(500)).toBe(500);\n  });\n});\n\ndescribe('09 DI: @Service (v22)', () => {\n  it('@Service() is auto-provided in root: a singleton without any providers entry', () => {\n    const a = TestBed.inject(PriceService);\n    expect(a).toBe(TestBed.inject(PriceService));\n  });\n\n  it('@Service({ autoProvided: false }) must be provided explicitly', () => {\n    expect(() => TestBed.inject(MemoryLogger)).toThrowError(/NG0201|No provider/);\n    TestBed.resetTestingModule();\n    TestBed.configureTestingModule({ providers: [MemoryLogger] });\n    expect(TestBed.inject(MemoryLogger)).toBeInstanceOf(MemoryLogger);\n  });\n\n  it('@Service({ factory }) chooses the instance; same as @Injectable({ useFactory })', () => {\n    expect(TestBed.inject(Analytics)).toBeInstanceOf(NoopAnalytics);\n    expect(TestBed.inject(Analytics)).not.toBeInstanceOf(RecordingAnalytics);\n    TestBed.resetTestingModule();\n    TestBed.configureTestingModule({ providers: [{ provide: ANALYTICS_ENABLED, useValue: true }] });\n    expect(TestBed.inject(Analytics).kind).toBe('recording');\n    expect(TestBed.inject(LegacyAnalytics).kind).toBe('recording');\n  });\n\n  it('an @Service class can still be overridden in tests with { provide, useClass }', () => {\n    class FakePrice {\n      productUrl = () => 'fake';\n    }\n    TestBed.configureTestingModule({ providers: [{ provide: PriceService, useClass: FakePrice }] });\n    expect(TestBed.inject(PriceService).productUrl(1)).toBe('fake');\n  });\n});\n\ndescribe('09 DI: injection context', () => {\n  it('inject() outside an injection context throws NG0203', () => {\n    expect(() => inject(PriceService)).toThrowError(/NG0203/);\n  });\n\n  it('runInInjectionContext provides a context explicitly', () => {\n    const env = TestBed.inject(EnvironmentInjector);\n    expect(runInInjectionContext(env, () => inject(API_BASE_URL))).toBe('http://localhost:3000/api');\n  });\n\n  it('inject() inside a click handler (after construction) throws NG0203', async () => {\n    const fixture = TestBed.createComponent(ContextDemo);\n    (fixture.nativeElement as HTMLElement).querySelector('button')!.click();\n    await fixture.whenStable();\n    expect(fixture.componentInstance.message()).toMatch(/NG0203/);\n  });\n});\n\ndescribe('09 DI: environment injectors and initializers', () => {\n  it('provideAppInitializer and legacy APP_INITIALIZER both run at startup', () => {\n    startupLog.length = 0;\n    TestBed.configureTestingModule({\n      providers: [\n        provideShopLab({ apiBaseUrl: '/init', currency: 'GBP', freeShippingThresholdCents: 0 }),\n        legacyInitializerProvider,\n      ],\n    });\n    TestBed.inject(Injector); // initialises the test environment\n    expect(startupLog).toEqual(['modern initializer: api=/init', 'legacy initializer: currency=GBP']);\n  });\n\n  it('a child environment injector overrides its parent; lookups fall back upward', () => {\n    const root = TestBed.inject(EnvironmentInjector);\n    const child = createEnvironmentInjector([{ provide: CURRENCY, useValue: 'JPY' }], root, 'child');\n    expect(child.get(CURRENCY)).toBe('JPY');\n    expect(child.get(API_BASE_URL)).toBe('http://localhost:3000/api'); // from root\n    expect(root.get(CURRENCY, null)).toBeNull(); // parent cannot see child providers\n    child.destroy();\n  });\n\n  it('route providers create a route environment injector', async () => {\n    TestBed.configureTestingModule({\n      providers: [\n        provideRouter([{ path: 'di', component: DiPage, providers: [{ provide: Logger, useClass: MemoryLogger }] }]),\n      ],\n    });\n    const harness = await RouterTestingHarness.create();\n    await harness.navigateByUrl('/di');\n    expect(harness.routeNativeElement?.textContent).toContain('MemoryLogger (route provider)');\n    // the root injector never saw the route-level Logger\n    expect(TestBed.inject(Logger, null)).toBeNull();\n  });\n});\n\ndescribe('09 DI: element injectors and resolution modifiers', () => {\n  it('component providers: each ProductList gets its own SelectionState', () => {\n    @Component({ imports: [ProductList], template: `<shop-product-list /><shop-product-list />` })\n    class Two {}\n    const fixture = TestBed.createComponent(Two);\n    fixture.detectChanges();\n    const lists = fixture.debugElement.queryAll((d) => d.componentInstance instanceof ProductList);\n    const [a, b] = lists.map((d) => d.componentInstance as ProductList);\n    expect(a.selection).not.toBe(b.selection);\n    expect(a.selfSelection).toBe(a.selection); // self: found on its own node\n  });\n\n  it('providers vs viewProviders, self and host, seen from two PriceTags', () => {\n    const fixture = TestBed.createComponent(ProductList);\n    fixture.detectChanges();\n    const priceTags = fixture.debugElement\n      .queryAll((d) => d.componentInstance instanceof PriceTag)\n      .map((d) => d.componentInstance as PriceTag);\n    const own = priceTags.find((t) => t.label() === 'own')!;\n    const projected = priceTags.find((t) => t.label() === 'projected')!;\n    const list = fixture.componentInstance;\n\n    // both walk up to ProductList's providers\n    expect(own.currency).toBe('EUR');\n    expect(projected.currency).toBe('EUR');\n    expect(own.selection).toBe(list.selection);\n    expect(projected.selection).toBe(list.selection);\n\n    // viewProviders: visible to ProductCard's own view, NOT to projected content\n    expect(own.theme).toBe('compact');\n    expect(projected.theme).toBeNull();\n\n    // self: PriceTag itself provides nothing\n    expect(own.selfSelection).toBeNull();\n\n    // host: `own` is declared in ProductCard's template -> stops at <shop-product-card>\n    expect(own.hostTheme).toBe('compact');\n    expect(own.hostCurrency).toBeNull();\n    // `projected` is declared in ProductList's template -> stops at <shop-product-list>\n    expect(projected.hostCurrency).toBe('EUR');\n    expect(projected.hostTheme).toBeNull();\n  });\n\n  it('skipSelf + useExisting: nested categories find their parent, not themselves', () => {\n    @Component({\n      imports: [Category],\n      template: `<shop-category name=\"Shoes\"><shop-category name=\"Running\"><shop-category name=\"Trail\" /></shop-category></shop-category>`,\n    })\n    class Tree {}\n    const fixture = TestBed.createComponent(Tree);\n    fixture.detectChanges();\n    const cats = fixture.debugElement\n      .queryAll((d) => d.componentInstance instanceof Category)\n      .map((d) => d.componentInstance as Category);\n    expect(cats.map((c) => c.path())).toEqual(['Shoes', 'Shoes › Running', 'Shoes › Running › Trail']);\n    expect(cats[0].parent).toBeNull();\n  });\n\n  it('environment injector is consulted only after the whole element chain', () => {\n    TestBed.configureTestingModule({ providers: [{ provide: CURRENCY, useValue: 'CHF' }] });\n    const fixture = TestBed.createComponent(PriceTag);\n    expect(fixture.componentInstance.currency).toBe('CHF'); // no element provider -> environment\n    const list = TestBed.createComponent(ProductList);\n    list.detectChanges();\n    expect(list.componentInstance.selection).toBeInstanceOf(SelectionState);\n  });\n});\n","import { InjectionToken } from '@angular/core';\n\n/**\n * A non-class dependency needs a token. The `factory` makes the token\n * tree-shakable and gives it a root-level default, so nobody *has* to provide it.\n */\nexport const API_BASE_URL = new InjectionToken<string>('API_BASE_URL', {\n  providedIn: 'root',\n  factory: () => 'http://localhost:3000/api',\n});\n\n/** A token with NO default: injecting it without a provider throws NullInjectorError. */\nexport const CURRENCY = new InjectionToken<string>('CURRENCY');\n\n/** A multi-provider token: every provider adds one entry to an array. */\nexport interface CartPlugin {\n  readonly name: string;\n  /** Returns the adjusted price in cents. */\n  apply(priceCents: number): number;\n}\nexport const CART_PLUGINS = new InjectionToken<readonly CartPlugin[]>('CART_PLUGINS');\n\n/** Typed config object for the ShopLab feature. */\nexport interface ShopConfig {\n  readonly apiBaseUrl: string;\n  readonly currency: string;\n  readonly freeShippingThresholdCents: number;\n}\nexport const SHOP_CONFIG = new InjectionToken<ShopConfig>('SHOP_CONFIG');\n","import { Injectable, Service } from '@angular/core';\n\n/**\n * An abstract class works as a DI token AND as a TypeScript type\n * (an interface would vanish at runtime, so it cannot be a token).\n */\nexport abstract class Logger {\n  abstract log(message: string): void;\n}\n\n/** Default implementation. `@Service({ autoProvided: false })`: injectable, but only where provided. */\n@Service({ autoProvided: false })\nexport class ConsoleLogger extends Logger {\n  log(message: string): void {\n    console.log(`[shoplab] ${message}`);\n  }\n}\n\n/** Test/demo implementation that remembers messages. */\n@Service({ autoProvided: false })\nexport class MemoryLogger extends Logger {\n  readonly messages: string[] = [];\n  log(message: string): void {\n    this.messages.push(message);\n  }\n}\n\n/** Legacy-style equivalent of the class above, for comparison in the doc. */\n@Injectable()\nexport class LegacyMemoryLogger extends Logger {\n  readonly messages: string[] = [];\n  log(message: string): void {\n    this.messages.push(message);\n  }\n}\n","import { Inject, Injectable, Optional, Service, inject } from '@angular/core';\nimport { API_BASE_URL, CART_PLUGINS, CartPlugin } from './tokens';\nimport { Logger } from './logger';\n\n// ---------------------------------------------------------------------------\n// LEGACY style (Angular 2 – 13 era, still compiles in v22):\n// constructor injection + parameter decorators.\n// ---------------------------------------------------------------------------\n@Injectable({ providedIn: 'root' })\nexport class LegacyPriceService {\n  private readonly plugins: readonly CartPlugin[];\n\n  constructor(\n    @Inject(API_BASE_URL) private readonly baseUrl: string,\n    @Optional() private readonly logger: Logger | null,\n    @Optional() @Inject(CART_PLUGINS) plugins: readonly CartPlugin[] | null,\n  ) {\n    this.plugins = plugins ?? [];\n  }\n\n  productUrl(id: number): string {\n    return `${this.baseUrl}/products/${id}`;\n  }\n\n  finalPrice(priceCents: number): number {\n    const result = this.plugins.reduce((p, plugin) => plugin.apply(p), priceCents);\n    this.logger?.log(`price ${priceCents} -> ${result}`);\n    return result;\n  }\n}\n\n// ---------------------------------------------------------------------------\n// MODERN style (v14+ inject(), v22 @Service): field initialisers + inject().\n// ---------------------------------------------------------------------------\n@Service()\nexport class PriceService {\n  private readonly baseUrl = inject(API_BASE_URL);\n  private readonly logger = inject(Logger, { optional: true });\n  private readonly plugins = inject(CART_PLUGINS, { optional: true }) ?? [];\n\n  productUrl(id: number): string {\n    return `${this.baseUrl}/products/${id}`;\n  }\n\n  finalPrice(priceCents: number): number {\n    const result = this.plugins.reduce((p, plugin) => plugin.apply(p), priceCents);\n    this.logger?.log(`price ${priceCents} -> ${result}`);\n    return result;\n  }\n}\n","import { InjectionToken, Injectable, Service, inject } from '@angular/core';\n\nexport const ANALYTICS_ENABLED = new InjectionToken<boolean>('ANALYTICS_ENABLED', {\n  providedIn: 'root',\n  factory: () => false,\n});\n\nexport class NoopAnalytics {\n  readonly kind: string = 'noop';\n  readonly events: string[] = [];\n  track(_event: string): void {\n    /* intentionally empty */\n  }\n}\n\nexport class RecordingAnalytics extends NoopAnalytics {\n  override readonly kind: string = 'recording';\n  override track(event: string): void {\n    this.events.push(event);\n  }\n}\n\n/**\n * MODERN: `@Service({ factory })`. The class `Analytics` is the token; the factory\n * (run in an injection context) decides which object is returned. Auto-provided in root.\n */\n@Service({\n  factory: () => (inject(ANALYTICS_ENABLED) ? new RecordingAnalytics() : new NoopAnalytics()),\n})\nexport class Analytics extends NoopAnalytics {}\n\n/** LEGACY equivalent: `@Injectable` with `providedIn` + `useFactory`. */\n@Injectable({\n  providedIn: 'root',\n  useFactory: () => (inject(ANALYTICS_ENABLED) ? new RecordingAnalytics() : new NoopAnalytics()),\n})\nexport class LegacyAnalytics extends NoopAnalytics {}\n","import {\n  APP_INITIALIZER,\n  EnvironmentProviders,\n  Provider,\n  inject,\n  makeEnvironmentProviders,\n  provideAppInitializer,\n} from '@angular/core';\nimport { API_BASE_URL, CART_PLUGINS, CURRENCY, CartPlugin, SHOP_CONFIG, ShopConfig } from './tokens';\nimport { ConsoleLogger, Logger } from './logger';\n\n/** Records what ran at startup (so tests can see it). */\nexport const startupLog: string[] = [];\n\n/**\n * MODERN: a `provideXxx()` function that returns `EnvironmentProviders`.\n * The return type means it can only be used in environment injectors\n * (bootstrapApplication, route `providers`, createEnvironmentInjector),\n * never in a component's `providers` array (compile error).\n */\nexport function provideShopLab(config: ShopConfig): EnvironmentProviders {\n  return makeEnvironmentProviders([\n    { provide: SHOP_CONFIG, useValue: config },\n    // useFactory: computed from another token, in an injection context\n    { provide: API_BASE_URL, useFactory: () => inject(SHOP_CONFIG).apiBaseUrl },\n    { provide: CURRENCY, useValue: config.currency },\n    // useClass: \"when someone asks for Logger, build a ConsoleLogger\"\n    { provide: Logger, useClass: ConsoleLogger },\n    // runs once while the app (environment injector) is being initialised\n    provideAppInitializer(() => {\n      const cfg = inject(SHOP_CONFIG);\n      startupLog.push(`modern initializer: api=${cfg.apiBaseUrl}`);\n    }),\n  ]);\n}\n\n/** Multi provider helper: each call contributes ONE plugin to CART_PLUGINS. */\nexport function provideCartPlugin(plugin: CartPlugin): Provider {\n  return { provide: CART_PLUGINS, useValue: plugin, multi: true };\n}\n\nexport const tenPercentOff: CartPlugin = {\n  name: '10% off',\n  apply: (p) => Math.round(p * 0.9),\n};\nexport const minusOneDollar: CartPlugin = {\n  name: '-$1',\n  apply: (p) => Math.max(0, p - 100),\n};\n\n/** LEGACY equivalent of provideAppInitializer (deprecated since v19). */\nexport function legacyInitializerFactory(): () => void {\n  // Legacy code usually got deps via `deps: [...]`; inject() also works in factories.\n  const cfg = inject(SHOP_CONFIG);\n  return () => {\n    startupLog.push(`legacy initializer: currency=${cfg.currency}`);\n  };\n}\nexport const legacyInitializerProvider: Provider = {\n  provide: APP_INITIALIZER,\n  useFactory: legacyInitializerFactory,\n  multi: true,\n};\n","import { Component, InjectionToken, Service, forwardRef, inject, input, signal } from '@angular/core';\nimport { CURRENCY } from './tokens';\nimport { Logger, MemoryLogger } from './logger';\nimport { PriceService } from './price.service';\n\n/** Visible to a component's own template only when provided via viewProviders. */\nexport const CARD_THEME = new InjectionToken<string>('CARD_THEME');\n\n/** Per-list state: provided by <shop-product-list>, so each list gets its own instance. */\n@Service({ autoProvided: false })\nexport class SelectionState {\n  readonly selected = signal<string | null>(null);\n}\n\n/** Leaf: reports what it can see from where it sits in the element-injector tree. */\n@Component({\n  selector: 'shop-price-tag',\n  template: `<span class=\"tag\">{{ label() }} · {{ currency }} · theme={{ theme ?? 'none' }}</span>`,\n})\nexport class PriceTag {\n  readonly label = input('price');\n  readonly currency = inject(CURRENCY, { optional: true }) ?? 'USD';\n  readonly theme = inject(CARD_THEME, { optional: true });\n  readonly selection = inject(SelectionState, { optional: true });\n  /** `self`: only my own node. PriceTag provides nothing, so this is always null. */\n  readonly selfSelection = inject(SelectionState, { self: true, optional: true });\n  /** `host`: stop at the host element of the component whose template declared me. */\n  readonly hostCurrency = inject(CURRENCY, { host: true, optional: true });\n  readonly hostTheme = inject(CARD_THEME, { host: true, optional: true });\n}\n\n/** Middle: viewProviders are visible to its *own view*, not to projected content. */\n@Component({\n  selector: 'shop-product-card',\n  imports: [PriceTag],\n  viewProviders: [{ provide: CARD_THEME, useValue: 'compact' }],\n  template: `\n    <div class=\"card\">\n      <shop-price-tag label=\"own\" />\n      <ng-content />\n    </div>\n  `,\n})\nexport class ProductCard {}\n\n/** Top of the feature: providers create one SelectionState + CURRENCY override per list. */\n@Component({\n  selector: 'shop-product-list',\n  imports: [ProductCard, PriceTag],\n  providers: [SelectionState, { provide: CURRENCY, useValue: 'EUR' }],\n  template: `\n    <shop-product-card>\n      <shop-price-tag label=\"projected\" />\n    </shop-product-card>\n  `,\n})\nexport class ProductList {\n  readonly selection = inject(SelectionState);\n  readonly selfSelection = inject(SelectionState, { self: true });\n}\n\n// ---------------------------------------------------------------------------\n// skipSelf + useExisting + forwardRef: a recursive category tree.\n// ---------------------------------------------------------------------------\nexport abstract class CategoryNode {\n  abstract readonly name: () => string;\n}\n\n@Component({\n  selector: 'shop-category',\n  providers: [{ provide: CategoryNode, useExisting: forwardRef(() => Category) }],\n  template: `<div class=\"cat\">{{ path() }}<ng-content /></div>`,\n})\nexport class Category extends CategoryNode {\n  readonly name = input.required<string>();\n  /** skipSelf: start at the PARENT element; otherwise we'd find ourselves. */\n  readonly parent = inject(CategoryNode, { skipSelf: true, optional: true });\n  path(): string {\n    return this.parent ? `${(this.parent as Category).path()} › ${this.name()}` : this.name();\n  }\n}\n\n// ---------------------------------------------------------------------------\n// Injection context: inject() works in field initialisers, NOT in later callbacks.\n// ---------------------------------------------------------------------------\n@Component({\n  selector: 'shop-context-demo',\n  template: `<button type=\"button\" (click)=\"tryLateInject()\">inject() in a click handler</button>\n    <p>{{ message() }}</p>`,\n})\nexport class ContextDemo {\n  readonly message = signal('');\n  tryLateInject(): void {\n    try {\n      inject(PriceService);\n      this.message.set('worked?!');\n    } catch (e) {\n      this.message.set((e as Error).message.split('\\n')[0]);\n    }\n  }\n}\n\n/** Route-level page: everything wired together. */\n@Component({\n  selector: 'shop-di-page',\n  imports: [ProductList, Category, ContextDemo],\n  template: `\n    <h2>09 · Dependency injection</h2>\n    <p>Logger in this route: {{ loggerKind }} · price of product 7: {{ priceUrl }}</p>\n    <shop-product-list />\n    <shop-category name=\"Shoes\"><shop-category name=\"Running\"><shop-category name=\"Trail\" /></shop-category></shop-category>\n    <shop-context-demo />\n  `,\n})\nexport class DiPage {\n  private readonly logger = inject(Logger);\n  readonly loggerKind = this.logger instanceof MemoryLogger ? 'MemoryLogger (route provider)' : 'other';\n  readonly priceUrl = inject(PriceService).productUrl(7);\n}\n"],"file":"/projects/di-signals/src/app/09-dependency-injection/di.spec.ts"}

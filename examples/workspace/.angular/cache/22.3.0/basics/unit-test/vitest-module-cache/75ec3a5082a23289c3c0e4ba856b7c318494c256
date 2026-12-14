@@ -1,0 +1,45 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-FBO4N3ER.js", {"importedNames":["ComponentsPage"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-GLHD4LAO.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-SHTMZ5XJ.js");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+
+
+
+// projects/basics/src/app/02-components-and-templates/components-page.spec.ts
+
+describe("ComponentsPage (02 components & templates)", () => {
+	async function render() {
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.ComponentsPage));
+		await fixture.whenStable();
+		return fixture.nativeElement;
+	}
+	it("renders one <app-product-card> per product", async () => {
+		const el = await render();
+		expect(el.querySelectorAll("app-product-card").length).toBe(4);
+	});
+	it("host metadata puts class/attributes on the host element itself", async () => {
+		const el = await render();
+		const speaker = el.querySelector("app-product-card[data-product-id=\"2\"]");
+		expect(speaker.classList.contains("card")).toBe(true);
+		expect(speaker.classList.contains("out-of-stock")).toBe(true);
+		expect(el.querySelector("[data-product-id=\"1\"]").classList.contains("out-of-stock")).toBe(false);
+	});
+	it("component styles are emulated-encapsulated (_nghost / _ngcontent attributes)", async () => {
+		const el = await render();
+		const card = el.querySelector("app-product-card");
+		const attrs = card.getAttributeNames();
+		expect(attrs.some((a) => a.startsWith("_nghost-"))).toBe(true);
+		expect(card.querySelector("h3").getAttributeNames().some((a) => a.startsWith("_ngcontent-"))).toBe(true);
+	});
+	it("renders the NgModule-declared (standalone: false) legacy component", async () => {
+		const el = await render();
+		const badge = el.querySelector("app-legacy-badge .badge");
+		expect(badge.textContent).toBe("Sale");
+		expect(badge.classList.contains("sale")).toBe(true);
+	});
+});
+//# debugId=772e1b1a-d8c6-5876-bd02-a51a12bd3554
+//# sourceMappingURL=spec-app-02-components-and-templates-components-page.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2Jhc2ljcy9zcmMvYXBwLzAyLWNvbXBvbmVudHMtYW5kLXRlbXBsYXRlcy9jb21wb25lbnRzLXBhZ2Uuc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIl0sW10sWyI3IiwiOCIsIjkiLCIxMCJdLHt9LCIvY2h1bmstRkJPNE4zRVIuanMiLCIvY2h1bmstR0xIRDRMQU8uanMiLCIvY2h1bmstU0hUTVo1WEouanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;AAAA;;;;;;AAGA,SAAS,oDAAoD;CAC3D,eAAe,SAAS;EACtB,MAAM,UAAU,8BAAQ,mBAAgB,qCAAc;EACtD,MAAM,QAAQ,WAAW;EACzB,OAAO,QAAQ;CACjB;CAEA,GAAG,8CAA8C,YAAY;EAC3D,MAAM,KAAK,MAAM,OAAO;EACxB,OAAO,GAAG,iBAAiB,kBAAkB,EAAE,MAAM,EAAE,KAAK,CAAC;CAC/D,CAAC;CAED,GAAG,kEAAkE,YAAY;EAC/E,MAAM,KAAK,MAAM,OAAO;EACxB,MAAM,UAAU,GAAG,cAAc,yCAAuC;EACxE,OAAO,QAAQ,UAAU,SAAS,MAAM,CAAC,EAAE,KAAK,IAAI;EACpD,OAAO,QAAQ,UAAU,SAAS,cAAc,CAAC,EAAE,KAAK,IAAI;EAC5D,OAAO,GAAG,cAAc,yBAAuB,EAAG,UAAU,SAAS,cAAc,CAAC,EAAE,KAAK,KAAK;CAClG,CAAC;CAED,GAAG,gFAAgF,YAAY;EAC7F,MAAM,KAAK,MAAM,OAAO;EACxB,MAAM,OAAO,GAAG,cAAc,kBAAkB;EAChD,MAAM,QAAQ,KAAK,kBAAkB;EACrC,OAAO,MAAM,MAAM,MAAM,EAAE,WAAW,UAAU,CAAC,CAAC,EAAE,KAAK,IAAI;EAC7D,OAAO,KAAK,cAAc,IAAI,EAAG,kBAAkB,EAAE,MAAM,MAAM,EAAE,WAAW,aAAa,CAAC,CAAC,EAAE,KAAK,IAAI;CAC1G,CAAC;CAED,GAAG,sEAAsE,YAAY;EACnF,MAAM,KAAK,MAAM,OAAO;EACxB,MAAM,QAAQ,GAAG,cAAc,yBAAyB;EACxD,OAAO,MAAM,WAAW,EAAE,KAAK,MAAM;EACrC,OAAO,MAAM,UAAU,SAAS,MAAM,CAAC,EAAE,KAAK,IAAI;CACpD,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["components-page.spec.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { ComponentsPage } from './components-page';\n\ndescribe('ComponentsPage (02 components & templates)', () => {\n  async function render() {\n    const fixture = TestBed.createComponent(ComponentsPage);\n    await fixture.whenStable();\n    return fixture.nativeElement as HTMLElement;\n  }\n\n  it('renders one <app-product-card> per product', async () => {\n    const el = await render();\n    expect(el.querySelectorAll('app-product-card').length).toBe(4);\n  });\n\n  it('host metadata puts class/attributes on the host element itself', async () => {\n    const el = await render();\n    const speaker = el.querySelector('app-product-card[data-product-id=\"2\"]')!;\n    expect(speaker.classList.contains('card')).toBe(true);\n    expect(speaker.classList.contains('out-of-stock')).toBe(true); // stock === 0\n    expect(el.querySelector('[data-product-id=\"1\"]')!.classList.contains('out-of-stock')).toBe(false);\n  });\n\n  it('component styles are emulated-encapsulated (_nghost / _ngcontent attributes)', async () => {\n    const el = await render();\n    const card = el.querySelector('app-product-card')!;\n    const attrs = card.getAttributeNames();\n    expect(attrs.some((a) => a.startsWith('_nghost-'))).toBe(true);\n    expect(card.querySelector('h3')!.getAttributeNames().some((a) => a.startsWith('_ngcontent-'))).toBe(true);\n  });\n\n  it('renders the NgModule-declared (standalone: false) legacy component', async () => {\n    const el = await render();\n    const badge = el.querySelector('app-legacy-badge .badge')!;\n    expect(badge.textContent).toBe('Sale');\n    expect(badge.classList.contains('sale')).toBe(true);\n  });\n});\n"],"file":"/projects/basics/src/app/02-components-and-templates/components-page.spec.ts"}

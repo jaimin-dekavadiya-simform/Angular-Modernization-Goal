@@ -1,0 +1,183 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-X7XWCC56.js", {"importedNames":["CurrentUser","DirectivesDemo","Highlight","Repeat"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/templates/src/app/05-directives/directives.spec.ts
+
+
+
+function Host_b_2_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_4__.ɵɵelementStart(0, "b");
+		__vite_ssr_import_4__.ɵɵtext(1, "!");
+		__vite_ssr_import_4__.ɵɵelementEnd();
+	}
+}
+describe("05 directives", () => {
+	async function setup() {
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.DirectivesDemo));
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		return {
+			fixture,
+			el,
+			$: (sel) => el.querySelector(sel)
+		};
+	}
+	it("modern attribute directive: host listeners + host bindings + exportAs", async () => {
+		const { fixture, $ } = await setup();
+		const p = $("#modern");
+		expect(p.getAttribute("role")).toBe("note");
+		expect(p.style.backgroundColor).toBe("");
+		p.dispatchEvent(new Event("mouseenter"));
+		await fixture.whenStable();
+		expect(p.style.backgroundColor).toBe("lightblue");
+		expect(p.classList).toContain("is-highlighted");
+		expect(p.textContent).toContain("Hovered 1 times; active: true");
+		p.dispatchEvent(new Event("mouseleave"));
+		await fixture.whenStable();
+		expect(p.style.backgroundColor).toBe("");
+	});
+	it("legacy @HostBinding/@HostListener directive behaves the same", async () => {
+		const { fixture, $ } = await setup();
+		const p = $("#legacy");
+		p.dispatchEvent(new Event("mouseenter"));
+		await fixture.whenStable();
+		expect(p.style.backgroundColor).toBe("lightgreen");
+		expect(p.classList).toContain("is-highlighted");
+	});
+	it("*appIfRole renders main / else template and reacts to the role signal", async () => {
+		const { fixture, $ } = await setup();
+		const user = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_0__.CurrentUser));
+		expect($("#delete")).toBeNull();
+		expect($("#denied")).not.toBeNull();
+		expect($("#orders")).toBeNull();
+		user.role.set("customer");
+		await fixture.whenStable();
+		expect($("#orders")).not.toBeNull();
+		expect($("#delete")).toBeNull();
+		user.role.set("admin");
+		await fixture.whenStable();
+		expect($("#delete")).not.toBeNull();
+		expect($("#denied")).toBeNull();
+	});
+	it("*appRepeat stamps the template N times with a typed context", async () => {
+		const { fixture, el, $ } = await setup();
+		const items = () => Array.from(el.querySelectorAll("#stars li")).map((li) => li.textContent.trim());
+		expect(items()).toEqual([
+			"star 1",
+			"star 2",
+			"star 3 (last)"
+		]);
+		$("#more-stars").click();
+		await fixture.whenStable();
+		expect(items().length).toBe(4);
+		expect(items()[3]).toBe("star 4 (last)");
+	});
+	it("NgTemplateOutlet renders a parent-supplied template with context", async () => {
+		const { el } = await setup();
+		const rows = Array.from(el.querySelectorAll(".row")).map((r) => r.textContent.trim());
+		expect(rows).toEqual([
+			"1. Mechanical keyboard — 89 EUR",
+			"2. USB-C hub — 35 EUR",
+			"42. Mechanical keyboard — 89 EUR"
+		]);
+	});
+	it("NgComponentOutlet renders a component chosen at runtime, with inputs", async () => {
+		const { fixture, $ } = await setup();
+		expect($(".banner").textContent).toContain("Sale: 20% off keyboards");
+		$("#swap-banner").click();
+		await fixture.whenStable();
+		expect($(".banner").textContent).toContain("Free shipping over 40 EUR");
+	});
+	it("NgClass and [class.x] produce the same DOM", async () => {
+		const { fixture, $ } = await setup();
+		$("#toggle-sale").click();
+		await fixture.whenStable();
+		for (const id of ["#ngclass", "#native"]) {
+			expect($(id).classList).toContain("in-stock");
+			expect($(id).classList).toContain("on-sale");
+			expect($(id).style.fontWeight).toBe("bold");
+		}
+	});
+	it("host directives add behaviour and expose aliased inputs/outputs", async () => {
+		const { fixture, $ } = await setup();
+		const btn = $("#shop-btn");
+		expect(btn.getAttribute("data-track-id")).toBe("add-to-cart");
+		btn.click();
+		await fixture.whenStable();
+		expect($("#tracked").textContent).toBe("add-to-cart");
+		btn.dispatchEvent(new Event("pointerdown"));
+		await fixture.whenStable();
+		expect(btn.classList).toContain("pressed");
+	});
+	it("autofocus directive runs DOM work after render only", async () => {
+		const { $ } = await setup();
+		expect($("#search").getAttribute("data-autofocused")).toBe("true");
+	});
+	it("a directive can be tested on its own with a tiny host component", async () => {
+		class Host {
+			n = (0,__vite_ssr_import_2__.signal)(2, ...ngDevMode ? [{ debugName: "n" }] : 
+			/* istanbul ignore next */
+			[]);
+			static ɵfac = function Host_Factory(__ngFactoryType__) {
+				return new (__ngFactoryType__ || Host)();
+			};
+			static ɵcmp = /* @__PURE__ */ __vite_ssr_import_4__.ɵɵdefineComponent({
+				type: Host,
+				selectors: [["ng-component"]],
+				decls: 3,
+				vars: 1,
+				consts: [["appHighlight", ""], [4, "appRepeat"]],
+				template: function Host_Template(rf, ctx) {
+					if (rf & 1) {
+						__vite_ssr_import_4__.ɵɵelementStart(0, "span", 0);
+						__vite_ssr_import_4__.ɵɵtext(1, "x");
+						__vite_ssr_import_4__.ɵɵelementEnd();
+						__vite_ssr_import_4__.ɵɵtemplate(2, Host_b_2_Template, 2, 0, "b", 1);
+					};
+					if (rf & 2) {
+						__vite_ssr_import_4__.ɵɵadvance(2);
+						__vite_ssr_import_4__.ɵɵproperty("appRepeat", ctx.n());
+					}
+				},
+				dependencies: [__vite_ssr_import_0__.Highlight, __vite_ssr_import_0__.Repeat],
+				encapsulation: 2
+			});
+		}
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassMetadata(Host, [{
+				type: __vite_ssr_import_2__.Component,
+				args: [{
+					imports: [__vite_ssr_import_0__.Highlight, __vite_ssr_import_0__.Repeat],
+					template: `<span appHighlight>x</span><b *appRepeat="n()">!</b>`
+				}]
+			}], null, null);
+		})();
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassDebugInfo(Host, {
+				className: "Host",
+				filePath: "projects/templates/src/app/05-directives/directives.spec.ts",
+				lineNumber: 121
+			});
+		})();
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent(Host);
+		await fixture.whenStable();
+		const span = fixture.nativeElement.querySelector("span");
+		span.dispatchEvent(new Event("mouseenter"));
+		await fixture.whenStable();
+		expect(span.style.backgroundColor).toBe("yellow");
+		expect(fixture.nativeElement.querySelectorAll("b").length).toBe(2);
+		fixture.componentInstance.n.set(0);
+		await fixture.whenStable();
+		expect(fixture.nativeElement.querySelectorAll("b").length).toBe(0);
+	});
+});
+//# debugId=581bdd13-f408-5c82-a5d6-815e18407076
+//# sourceMappingURL=spec-app-05-directives-directives.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3RlbXBsYXRlcy9zcmMvYXBwLzA1LWRpcmVjdGl2ZXMvZGlyZWN0aXZlcy5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiXSxbXSxbIjciLCI4IiwiOSIsIjEwIl0se30sIi9jaHVuay1YN1hXQ0M1Ni5qcyIsIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275\\u0275elementStart","\\u0275\\u0275text","\\u0275\\u0275elementEnd","\\u0275\\u0275template","\\u0275\\u0275advance","\\u0275\\u0275property"],"ignoreList":[],"sources":["directives.spec.ts"],"sourcesContent":["import { Component, signal } from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport { DirectivesDemo } from './directives-demo';\nimport { Highlight } from './highlight.directive';\nimport { Repeat } from './repeat.directive';\nimport { CurrentUser } from './current-user';\n\ndescribe('05 directives', () => {\n  async function setup() {\n    const fixture = TestBed.createComponent(DirectivesDemo);\n    await fixture.whenStable();\n    const el = fixture.nativeElement as HTMLElement;\n    return { fixture, el, $: (sel: string) => el.querySelector<HTMLElement>(sel) };\n  }\n\n  it('modern attribute directive: host listeners + host bindings + exportAs', async () => {\n    const { fixture, $ } = await setup();\n    const p = $('#modern')!;\n    expect(p.getAttribute('role')).toBe('note'); // static host attribute\n    expect(p.style.backgroundColor).toBe('');\n\n    p.dispatchEvent(new Event('mouseenter'));\n    await fixture.whenStable();\n    expect(p.style.backgroundColor).toBe('lightblue');\n    expect(p.classList).toContain('is-highlighted');\n    expect(p.textContent).toContain('Hovered 1 times; active: true'); // via #hl=\"appHighlight\"\n\n    p.dispatchEvent(new Event('mouseleave'));\n    await fixture.whenStable();\n    expect(p.style.backgroundColor).toBe('');\n  });\n\n  it('legacy @HostBinding/@HostListener directive behaves the same', async () => {\n    const { fixture, $ } = await setup();\n    const p = $('#legacy')!;\n    p.dispatchEvent(new Event('mouseenter'));\n    await fixture.whenStable();\n    expect(p.style.backgroundColor).toBe('lightgreen');\n    expect(p.classList).toContain('is-highlighted');\n  });\n\n  it('*appIfRole renders main / else template and reacts to the role signal', async () => {\n    const { fixture, $ } = await setup();\n    const user = TestBed.inject(CurrentUser);\n    expect($('#delete')).toBeNull();\n    expect($('#denied')).not.toBeNull();\n    expect($('#orders')).toBeNull();\n\n    user.role.set('customer');\n    await fixture.whenStable();\n    expect($('#orders')).not.toBeNull();\n    expect($('#delete')).toBeNull();\n\n    user.role.set('admin');\n    await fixture.whenStable();\n    expect($('#delete')).not.toBeNull();\n    expect($('#denied')).toBeNull();\n  });\n\n  it('*appRepeat stamps the template N times with a typed context', async () => {\n    const { fixture, el, $ } = await setup();\n    const items = () => Array.from(el.querySelectorAll('#stars li')).map((li) => li.textContent!.trim());\n    expect(items()).toEqual(['star 1', 'star 2', 'star 3 (last)']);\n    $('#more-stars')!.click();\n    await fixture.whenStable();\n    expect(items().length).toBe(4);\n    expect(items()[3]).toBe('star 4 (last)');\n  });\n\n  it('NgTemplateOutlet renders a parent-supplied template with context', async () => {\n    const { el } = await setup();\n    const rows = Array.from(el.querySelectorAll('.row')).map((r) => r.textContent!.trim());\n    expect(rows).toEqual([\n      '1. Mechanical keyboard — 89 EUR',\n      '2. USB-C hub — 35 EUR',\n      '42. Mechanical keyboard — 89 EUR',\n    ]);\n  });\n\n  it('NgComponentOutlet renders a component chosen at runtime, with inputs', async () => {\n    const { fixture, $ } = await setup();\n    expect($('.banner')!.textContent).toContain('Sale: 20% off keyboards');\n    $('#swap-banner')!.click();\n    await fixture.whenStable();\n    expect($('.banner')!.textContent).toContain('Free shipping over 40 EUR');\n  });\n\n  it('NgClass and [class.x] produce the same DOM', async () => {\n    const { fixture, $ } = await setup();\n    $('#toggle-sale')!.click();\n    await fixture.whenStable();\n    for (const id of ['#ngclass', '#native']) {\n      expect($(id)!.classList).toContain('in-stock');\n      expect($(id)!.classList).toContain('on-sale');\n      expect($(id)!.style.fontWeight).toBe('bold');\n    }\n  });\n\n  it('host directives add behaviour and expose aliased inputs/outputs', async () => {\n    const { fixture, $ } = await setup();\n    const btn = $('#shop-btn')!;\n    expect(btn.getAttribute('data-track-id')).toBe('add-to-cart'); // input aliased trackId -> track\n    btn.click();\n    await fixture.whenStable();\n    expect($('#tracked')!.textContent).toBe('add-to-cart'); // output re-exposed\n    btn.dispatchEvent(new Event('pointerdown'));\n    await fixture.whenStable();\n    expect(btn.classList).toContain('pressed');\n  });\n\n  it('autofocus directive runs DOM work after render only', async () => {\n    const { $ } = await setup();\n    expect($('#search')!.getAttribute('data-autofocused')).toBe('true');\n  });\n\n  it('a directive can be tested on its own with a tiny host component', async () => {\n    @Component({\n      imports: [Highlight, Repeat],\n      template: `<span appHighlight>x</span><b *appRepeat=\"n()\">!</b>`,\n    })\n    class Host {\n      n = signal(2);\n    }\n    const fixture = TestBed.createComponent(Host);\n    await fixture.whenStable();\n    const span = fixture.nativeElement.querySelector('span') as HTMLElement;\n    span.dispatchEvent(new Event('mouseenter'));\n    await fixture.whenStable();\n    expect(span.style.backgroundColor).toBe('yellow'); // empty attr -> default via transform\n    expect(fixture.nativeElement.querySelectorAll('b').length).toBe(2);\n    fixture.componentInstance.n.set(0);\n    await fixture.whenStable();\n    expect(fixture.nativeElement.querySelectorAll('b').length).toBe(0);\n  });\n});\n"],"file":"/projects/templates/src/app/05-directives/directives.spec.ts"}

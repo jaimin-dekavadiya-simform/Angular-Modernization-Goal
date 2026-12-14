@@ -1,0 +1,54 @@
+__vite_ssr_exportName__("AdminDashboard", () => { try { return AdminDashboard } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/rendering/src/app/20-defer-and-lazy-loading/admin/admin-dashboard.ts
+
+
+var AdminDashboard = class _AdminDashboard {
+  static \u0275fac = function AdminDashboard_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _AdminDashboard)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineComponent({ type: _AdminDashboard, selectors: [["app-admin-dashboard"]], decls: 10, vars: 0, template: function AdminDashboard_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(0, "h2");
+      __vite_ssr_import_2__.\u0275\u0275text(1, "Admin dashboard (lazy route)");
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(2, "p");
+      __vite_ssr_import_2__.\u0275\u0275text(3, "This component lives in its own chunk. It was downloaded by ");
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(4, "code");
+      __vite_ssr_import_2__.\u0275\u0275text(5, "loadChildren");
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_2__.\u0275\u0275text(6, " / ");
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(7, "code");
+      __vite_ssr_import_2__.\u0275\u0275text(8, "loadComponent");
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_2__.\u0275\u0275text(9, ", or earlier by the preloading strategy.");
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(AdminDashboard, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{
+      selector: "app-admin-dashboard",
+      template: `
+    <h2>Admin dashboard (lazy route)</h2>
+    <p>This component lives in its own chunk. It was downloaded by <code>loadChildren</code> /
+      <code>loadComponent</code>, or earlier by the preloading strategy.</p>
+  `
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassDebugInfo(AdminDashboard, { className: "AdminDashboard", filePath: "projects/rendering/src/app/20-defer-and-lazy-loading/admin/admin-dashboard.ts", lineNumber: 11 });
+})();
+
+//# debugId=a384a01a-8eef-5f25-acc7-ea01f0ab491c
+//# sourceMappingURL=chunk-JCHBOGJ3.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUpDSEJPR0ozLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;;;;;;;AAUM,IAAO,iBAAP,MAAO,gBAAc;;qCAAd,iBAAc;EAAA;+FAAd,iBAAc;AAAA;AALvB;AAAI;AAA4B;AAChC;AAAG;AAA4D;AAAM;AAAY;AAAQ;AACvF;AAAM;AAAa;AAAO;AAAwC;;;;;kGAG3D,gBAAc;UAR1B;WAAU;MACT,UAAU;MACV,UAAU;;;;;KAKX;;;;mGACY,gBAAc;AAAA","names":[],"ignoreList":[],"sources":["projects/rendering/src/app/20-defer-and-lazy-loading/admin/admin-dashboard.ts"],"sourcesContent":["import { Component } from '@angular/core';\n\n@Component({\n  selector: 'app-admin-dashboard',\n  template: `\n    <h2>Admin dashboard (lazy route)</h2>\n    <p>This component lives in its own chunk. It was downloaded by <code>loadChildren</code> /\n      <code>loadComponent</code>, or earlier by the preloading strategy.</p>\n  `,\n})\nexport class AdminDashboard {}\n"],"file":"/chunk-JCHBOGJ3.js"}

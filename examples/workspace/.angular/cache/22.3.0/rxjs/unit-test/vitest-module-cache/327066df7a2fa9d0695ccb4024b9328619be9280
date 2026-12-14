@@ -1,0 +1,144 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadValues"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/@id/node:fs", {"importedNames":["readFileSync"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/testing/index.js", {"importedNames":["TestScheduler"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["Observable","asyncScheduler","catchError","combineLatest","concat","concatMap","debounceTime","exhaustMap","filter","map","mergeMap","of","retry","switchMap","timer"]});
+
+// projects/rxjs/src/app/12-rxjs-advanced-and-interop/marbles-parity.spec.ts
+
+
+
+var html = (0,__vite_ssr_import_1__.readFileSync)(`${process.cwd()}/../../visuals/rxjs-marbles.html`, "utf8");
+var code = /<script id="engine">([\s\S]*?)<\/script>/.exec(html)[1];
+var Engine = new Function(`${code}; return RxEngine;`)();
+function source(events) {
+	return new __vite_ssr_import_3__.Observable((sub) => {
+		const acts = events.map((e) => __vite_ssr_import_3__.asyncScheduler.schedule(() => {
+			if (e.k === "N") sub.next(e.v);
+			else if (e.k === "C") sub.complete();
+			else sub.error("err");
+		}, e.t));
+		return () => acts.forEach((a) => a.unsubscribe());
+	});
+}
+var inner = (v) => (0,__vite_ssr_import_3__.concat)((0,__vite_ssr_import_3__.timer)(2).pipe((0,__vite_ssr_import_3__.map)(() => `${v}a`)), (0,__vite_ssr_import_3__.timer)(2).pipe((0,__vite_ssr_import_3__.map)(() => `${v}b`)));
+function pipelineFor(op, p, a, b) {
+	const pipe = (o) => a.pipe(o);
+	switch (op) {
+		case "map": return pipe((0,__vite_ssr_import_3__.map)((v) => v * 10));
+		case "filter": return pipe((0,__vite_ssr_import_3__.filter)((v) => v % 2 === 1));
+		case "debounceTime": return pipe((0,__vite_ssr_import_3__.debounceTime)(p.d));
+		case "switchMap": return pipe((0,__vite_ssr_import_3__.switchMap)(inner));
+		case "mergeMap": return pipe((0,__vite_ssr_import_3__.mergeMap)(inner));
+		case "concatMap": return pipe((0,__vite_ssr_import_3__.concatMap)(inner));
+		case "exhaustMap": return pipe((0,__vite_ssr_import_3__.exhaustMap)(inner));
+		case "combineLatest": return (0,__vite_ssr_import_3__.combineLatest)([a, b]).pipe((0,__vite_ssr_import_3__.map)(([x, y]) => `${x}${y}`));
+		case "retryCatch": return a.pipe((0,__vite_ssr_import_3__.retry)(p.n), p.catchOn ? (0,__vite_ssr_import_3__.catchError)(() => (0,__vite_ssr_import_3__.of)("X")) : (0,__vite_ssr_import_3__.map)((v) => v));
+		default: throw new Error(op);
+	}
+}
+function runReal(op, p, A, B) {
+	const got = [];
+	const ts = new __vite_ssr_import_2__.TestScheduler((x, y) => expect(x).toEqual(y));
+	ts.run(() => {
+		pipelineFor(op, p, source(Engine.norm(A)), source(Engine.norm(B))).subscribe({
+			next: (v) => got.push({
+				t: ts.now(),
+				k: "N",
+				v
+			}),
+			error: () => got.push({
+				t: ts.now(),
+				k: "E"
+			}),
+			complete: () => got.push({
+				t: ts.now(),
+				k: "C"
+			})
+		});
+	});
+	return got;
+}
+var strip = (l) => l.map((e) => e.k === "N" ? {
+	t: e.t,
+	k: e.k,
+	v: e.v
+} : {
+	t: e.t,
+	k: e.k
+});
+function rng(seed) {
+	let s = seed;
+	return () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
+}
+function randomLane(r, letters) {
+	const out = [];
+	let count = 0;
+	for (let t = 0; t < 14; t++) {
+		const x = r();
+		if (x < .3) out.push({
+			t,
+			k: "N",
+			v: letters ? String.fromCharCode(97 + count++) : ++count
+		});
+		else if (x > .96) {
+			out.push({
+				t,
+				k: r() < .5 ? "C" : "E"
+			});
+			break;
+		}
+	};
+	if (r() < .5 && !out.some((e) => e.k !== "N")) out.push({
+		t: 14 + Math.floor(r() * 3),
+		k: "C"
+	});
+	return out;
+}
+var OPS = [
+	"map",
+	"filter",
+	"debounceTime",
+	"switchMap",
+	"mergeMap",
+	"concatMap",
+	"exhaustMap",
+	"combineLatest",
+	"retryCatch"
+];
+describe("rxjs-marbles.html engine === RxJS TestScheduler", () => {
+	for (const op of OPS) {
+		it(`${op}: presets`, () => {
+			const pr = Engine.PRESETS[op];
+			const p = (0,__vite_ssr_import_0__.__spreadValues)({
+				d: 3,
+				n: 2,
+				catchOn: true
+			}, pr.p);
+			expect(strip(Engine.simulate(op, p, pr.A, pr.B).out)).toEqual(strip(runReal(op, p, pr.A, pr.B)));
+		});
+		it(`${op}: 150 random timelines`, () => {
+			const r = rng(op.length * 7919);
+			for (let i = 0; i < 150; i++) {
+				const A = randomLane(r, false);
+				const B = randomLane(r, true);
+				const p = {
+					d: 1 + Math.floor(r() * 5),
+					n: Math.floor(r() * 4),
+					catchOn: r() < .6
+				};
+				const mine = strip(Engine.simulate(op, p, A, B).out);
+				const real = strip(runReal(op, p, A, B));
+				expect(mine, `${op} ${JSON.stringify({
+					A,
+					B,
+					p
+				})}`).toEqual(real);
+			}
+		});
+	}
+});
+//# debugId=28073366-ad71-55e8-8e21-35fe6ddefee2
+//# sourceMappingURL=spec-app-12-rxjs-advanced-and-interop-marbles-parity.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3J4anMvc3JjL2FwcC8xMi1yeGpzLWFkdmFuY2VkLWFuZC1pbnRlcm9wL21hcmJsZXMtcGFyaXR5LnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCJdLFtdLFsiNyIsIjExIiwiOSIsIjEwIl0se30sIi9jaHVuay1SU1RXU05PUi5qcyIsIi9AaWQvbm9kZTpmcyIsIi9ub2RlX21vZHVsZXMvcnhqcy9kaXN0L2Nqcy90ZXN0aW5nL2luZGV4LmpzIiwiL25vZGVfbW9kdWxlcy9yeGpzL2Rpc3QvY2pzL2luZGV4LmpzIiwibm9kZTpmcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["marbles-parity.spec.ts"],"sourcesContent":["import { readFileSync } from 'node:fs';\nimport { TestScheduler } from 'rxjs/testing';\nimport {\n  Observable, asyncScheduler, catchError, combineLatest, concat, concatMap, debounceTime, exhaustMap, filter, map,\n  mergeMap, of, retry, switchMap, timer, type OperatorFunction,\n} from 'rxjs';\n\n/**\n * Parity test for visuals/rxjs-marbles.html: the page's pure simulation engine (<script id=\"engine\">) is run\n * against the REAL RxJS operators in a TestScheduler, on the presets and on hundreds of random timelines.\n * If this passes, what the visual draws is what RxJS does (virtual time, run mode).\n */\ninterface Ev { t: number; k: 'N' | 'E' | 'C'; v?: unknown }\n\nconst html = readFileSync(`${process.cwd()}/../../visuals/rxjs-marbles.html`, 'utf8');\nconst code = /<script id=\"engine\">([\\s\\S]*?)<\\/script>/.exec(html)![1];\nconst Engine = new Function(`${code}; return RxEngine;`)() as {\n  simulate(op: string, p: any, a: Ev[], b: Ev[]): { out: Ev[] };\n  PRESETS: Record<string, { A: Ev[]; B: Ev[]; p: any }>;\n  norm(l: Ev[]): Ev[];\n};\n\nfunction source(events: Ev[]): Observable<any> {\n  return new Observable((sub) => {\n    const acts = events.map((e) =>\n      asyncScheduler.schedule(() => {\n        if (e.k === 'N') sub.next(e.v);\n        else if (e.k === 'C') sub.complete();\n        else sub.error('err');\n      }, e.t),\n    );\n    return () => acts.forEach((a) => a.unsubscribe());\n  });\n}\n\nconst inner = (v: unknown) =>\n  concat(timer(2).pipe(map(() => `${v}a`)), timer(2).pipe(map(() => `${v}b`)));\n\nfunction pipelineFor(op: string, p: any, a: Observable<any>, b: Observable<any>): Observable<any> {\n  const pipe = (o: OperatorFunction<any, any>) => a.pipe(o);\n  switch (op) {\n    case 'map': return pipe(map((v) => v * 10));\n    case 'filter': return pipe(filter((v) => v % 2 === 1));\n    case 'debounceTime': return pipe(debounceTime(p.d));\n    case 'switchMap': return pipe(switchMap(inner));\n    case 'mergeMap': return pipe(mergeMap(inner));\n    case 'concatMap': return pipe(concatMap(inner));\n    case 'exhaustMap': return pipe(exhaustMap(inner));\n    case 'combineLatest': return combineLatest([a, b]).pipe(map(([x, y]) => `${x}${y}`));\n    case 'retryCatch':\n      return a.pipe(retry(p.n), p.catchOn ? catchError(() => of('X')) : map((v) => v));\n    default: throw new Error(op);\n  }\n}\n\nfunction runReal(op: string, p: any, A: Ev[], B: Ev[]): Ev[] {\n  const got: Ev[] = [];\n  const ts = new TestScheduler((x, y) => expect(x).toEqual(y));\n  ts.run(() => {\n    pipelineFor(op, p, source(Engine.norm(A)), source(Engine.norm(B))).subscribe({\n      next: (v) => got.push({ t: ts.now(), k: 'N', v }),\n      error: () => got.push({ t: ts.now(), k: 'E' }),\n      complete: () => got.push({ t: ts.now(), k: 'C' }),\n    });\n  });\n  return got;\n}\n\nconst strip = (l: Ev[]) => l.map((e) => (e.k === 'N' ? { t: e.t, k: e.k, v: e.v } : { t: e.t, k: e.k }));\n\n// tiny deterministic RNG\nfunction rng(seed: number) {\n  let s = seed;\n  return () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296);\n}\nfunction randomLane(r: () => number, letters: boolean): Ev[] {\n  const out: Ev[] = [];\n  let count = 0;\n  for (let t = 0; t < 14; t++) {\n    const x = r();\n    if (x < 0.3) out.push({ t, k: 'N', v: letters ? String.fromCharCode(97 + count++) : ++count });\n    else if (x > 0.96) { out.push({ t, k: r() < 0.5 ? 'C' : 'E' }); break; }\n  }\n  if (r() < 0.5 && !out.some((e) => e.k !== 'N')) out.push({ t: 14 + Math.floor(r() * 3), k: 'C' });\n  return out;\n}\n\nconst OPS = ['map', 'filter', 'debounceTime', 'switchMap', 'mergeMap', 'concatMap', 'exhaustMap', 'combineLatest', 'retryCatch'];\n\ndescribe('rxjs-marbles.html engine === RxJS TestScheduler', () => {\n  for (const op of OPS) {\n    it(`${op}: presets`, () => {\n      const pr = Engine.PRESETS[op];\n      const p = { d: 3, n: 2, catchOn: true, ...pr.p };\n      expect(strip(Engine.simulate(op, p, pr.A, pr.B).out)).toEqual(strip(runReal(op, p, pr.A, pr.B)));\n    });\n\n    it(`${op}: 150 random timelines`, () => {\n      const r = rng(op.length * 7919);\n      for (let i = 0; i < 150; i++) {\n        const A = randomLane(r, false);\n        const B = randomLane(r, true);\n        const p = { d: 1 + Math.floor(r() * 5), n: Math.floor(r() * 4), catchOn: r() < 0.6 };\n        const mine = strip(Engine.simulate(op, p, A, B).out);\n        const real = strip(runReal(op, p, A, B));\n        expect(mine, `${op} ${JSON.stringify({ A, B, p })}`).toEqual(real);\n      }\n    });\n  }\n});\n"],"file":"/projects/rxjs/src/app/12-rxjs-advanced-and-interop/marbles-parity.spec.ts"}

@@ -1,0 +1,350 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-DKYWTIDV.js", {"importedNames":["CartApi","DEMO_PRODUCTS","cartCount","cartTotal","linesFromDto"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-ZP2WWVMR.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["provideHttpClient"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http-testing.mjs", {"importedNames":["HttpTestingController","provideHttpClientTesting"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@ngrx/signals/fesm2022/ngrx-signals.mjs", {"importedNames":["getState","patchState"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@ngrx/signals/fesm2022/ngrx-signals-testing.mjs", {"importedNames":["unprotected"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["computed","inject"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@ngrx/operators/fesm2022/ngrx-operators.mjs", {"importedNames":["tapResponse"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@ngrx/signals/fesm2022/ngrx-signals.mjs", {"importedNames":["patchState","signalStore","withComputed","withHooks","withMethods","withState"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@ngrx/signals/fesm2022/ngrx-signals-entities.mjs", {"importedNames":["addEntity","removeAllEntities","removeEntity","setAllEntities","updateEntity","withEntities"]});
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@ngrx/signals/fesm2022/ngrx-signals-rxjs-interop.mjs", {"importedNames":["rxMethod"]});
+const __vite_ssr_import_12__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["pipe","switchMap","tap"]});
+const __vite_ssr_import_13__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["CurrencyPipe"]});
+const __vite_ssr_import_14__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","inject"]});
+const __vite_ssr_import_15__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/state/src/app/18-state-management/3-signal-store/cart-signal-store.spec.ts
+
+
+
+
+
+// projects/state/src/app/18-state-management/3-signal-store/cart.signal-store.ts
+
+
+
+
+
+
+var CartSignalStore = (0,__vite_ssr_import_9__.signalStore)({ providedIn: "root" }, (0,__vite_ssr_import_10__.withEntities)(), (0,__vite_ssr_import_9__.withState)({
+	status: "idle",
+	error: null
+}), (0,__vite_ssr_import_9__.withComputed)(({ entities, status }) => ({
+	count: (0,__vite_ssr_import_7__.computed)(() => (0,__vite_ssr_import_0__.cartCount)(entities())),
+	total: (0,__vite_ssr_import_7__.computed)(() => (0,__vite_ssr_import_0__.cartTotal)(entities())),
+	isLoading: (0,__vite_ssr_import_7__.computed)(() => status() === "loading")
+})), (0,__vite_ssr_import_9__.withMethods)((store, api = (0,__vite_ssr_import_7__.inject)((0,__vite_ssr_import_0__.CartApi))) => ({
+	add(product) {
+		const existing = store.entityMap()[product.id];
+		(0,__vite_ssr_import_9__.patchState)(store, existing ? (0,__vite_ssr_import_10__.updateEntity)({
+			id: product.id,
+			changes: (l) => ({ quantity: l.quantity + 1 })
+		}) : (0,__vite_ssr_import_10__.addEntity)({
+			id: product.id,
+			name: product.name,
+			price: product.price,
+			quantity: 1
+		}));
+	},
+	setQuantity(productId, quantity) {
+		(0,__vite_ssr_import_9__.patchState)(store, quantity <= 0 ? (0,__vite_ssr_import_10__.removeEntity)(productId) : (0,__vite_ssr_import_10__.updateEntity)({
+			id: productId,
+			changes: { quantity }
+		}));
+	},
+	remove(productId) {
+		(0,__vite_ssr_import_9__.patchState)(store, (0,__vite_ssr_import_10__.removeEntity)(productId));
+	},
+	clear() {
+		(0,__vite_ssr_import_9__.patchState)(store, (0,__vite_ssr_import_10__.removeAllEntities)());
+	},
+	/** Accepts a value, a signal or an observable; switchMap cancels stale loads. */
+	load: (0,__vite_ssr_import_11__.rxMethod)((0,__vite_ssr_import_12__.pipe)((0,__vite_ssr_import_12__.tap)(() => (0,__vite_ssr_import_9__.patchState)(store, {
+		status: "loading",
+		error: null
+	})), (0,__vite_ssr_import_12__.switchMap)(() => api.getCart().pipe((0,__vite_ssr_import_8__.tapResponse)({
+		next: (dto) => (0,__vite_ssr_import_9__.patchState)(store, (0,__vite_ssr_import_10__.setAllEntities)((0,__vite_ssr_import_0__.linesFromDto)(dto)), { status: "loaded" }),
+		error: (e) => (0,__vite_ssr_import_9__.patchState)(store, {
+			status: "error",
+			error: e.message ?? "Failed to load cart"
+		})
+	})))))
+})), (0,__vite_ssr_import_9__.withHooks)({ onInit(store) {
+	store.load();
+} }));
+// projects/state/src/app/18-state-management/3-signal-store/cart-signal-store.component.ts
+
+
+
+var _forTrack0 = ($index, $item) => $item.id;
+function CartSignalStoreComponent_Case_2_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_15__.ɵɵdomElementStart(0, "p");
+		__vite_ssr_import_15__.ɵɵtext(1, "Loading server cart…");
+		__vite_ssr_import_15__.ɵɵdomElementEnd();
+	}
+}
+function CartSignalStoreComponent_Case_3_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_15__.ɵɵdomElementStart(0, "p", 0);
+		__vite_ssr_import_15__.ɵɵtext(1);
+		__vite_ssr_import_15__.ɵɵdomElementEnd();
+	};
+	if (rf & 2) {
+		const ctx_r0 = __vite_ssr_import_15__.ɵɵnextContext();
+		__vite_ssr_import_15__.ɵɵadvance();
+		__vite_ssr_import_15__.ɵɵtextInterpolate1("Server cart unavailable (", ctx_r0.store.error(), "). Local cart still works.");
+	}
+}
+function CartSignalStoreComponent_For_5_Template(rf, ctx) {
+	if (rf & 1) {
+		const _r2 = __vite_ssr_import_15__.ɵɵgetCurrentView();
+		__vite_ssr_import_15__.ɵɵdomElementStart(0, "button", 4);
+		__vite_ssr_import_15__.ɵɵdomListener("click", function CartSignalStoreComponent_For_5_Template_button_click_0_listener() {
+			const p_r3 = __vite_ssr_import_15__.ɵɵrestoreView(_r2).$implicit;
+			const ctx_r0 = __vite_ssr_import_15__.ɵɵnextContext();
+			return __vite_ssr_import_15__.ɵɵresetView(ctx_r0.store.add(p_r3));
+		});
+		__vite_ssr_import_15__.ɵɵtext(1);
+		__vite_ssr_import_15__.ɵɵdomElementEnd();
+	};
+	if (rf & 2) {
+		const p_r3 = ctx.$implicit;
+		__vite_ssr_import_15__.ɵɵadvance();
+		__vite_ssr_import_15__.ɵɵtextInterpolate1("Add ", p_r3.name);
+	}
+}
+function CartSignalStoreComponent_For_16_Template(rf, ctx) {
+	if (rf & 1) {
+		const _r4 = __vite_ssr_import_15__.ɵɵgetCurrentView();
+		__vite_ssr_import_15__.ɵɵdomElementStart(0, "li");
+		__vite_ssr_import_15__.ɵɵtext(1);
+		__vite_ssr_import_15__.ɵɵdomElementStart(2, "button", 4);
+		__vite_ssr_import_15__.ɵɵdomListener("click", function CartSignalStoreComponent_For_16_Template_button_click_2_listener() {
+			const line_r5 = __vite_ssr_import_15__.ɵɵrestoreView(_r4).$implicit;
+			const ctx_r0 = __vite_ssr_import_15__.ɵɵnextContext();
+			return __vite_ssr_import_15__.ɵɵresetView(ctx_r0.store.setQuantity(line_r5.id, line_r5.quantity - 1));
+		});
+		__vite_ssr_import_15__.ɵɵtext(3, "−");
+		__vite_ssr_import_15__.ɵɵdomElementEnd();
+		__vite_ssr_import_15__.ɵɵdomElementStart(4, "button", 4);
+		__vite_ssr_import_15__.ɵɵdomListener("click", function CartSignalStoreComponent_For_16_Template_button_click_4_listener() {
+			const line_r5 = __vite_ssr_import_15__.ɵɵrestoreView(_r4).$implicit;
+			const ctx_r0 = __vite_ssr_import_15__.ɵɵnextContext();
+			return __vite_ssr_import_15__.ɵɵresetView(ctx_r0.store.remove(line_r5.id));
+		});
+		__vite_ssr_import_15__.ɵɵtext(5, "Remove");
+		__vite_ssr_import_15__.ɵɵdomElementEnd()();
+	};
+	if (rf & 2) {
+		const line_r5 = ctx.$implicit;
+		__vite_ssr_import_15__.ɵɵadvance();
+		__vite_ssr_import_15__.ɵɵtextInterpolate2(" ", line_r5.name, " × ", line_r5.quantity, " ");
+	}
+}
+var CartSignalStoreComponent = class _CartSignalStoreComponent {
+	store = (0,__vite_ssr_import_14__.inject)(CartSignalStore);
+	products = __vite_ssr_import_0__.DEMO_PRODUCTS;
+	static ɵfac = function CartSignalStoreComponent_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _CartSignalStoreComponent)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_15__.ɵɵdefineComponent({
+		type: _CartSignalStoreComponent,
+		selectors: [["app-cart-signal-store"]],
+		decls: 19,
+		vars: 6,
+		consts: [
+			[
+				"data-testid",
+				"error",
+				1,
+				"hint"
+			],
+			["type", "button"],
+			["data-testid", "badge"],
+			["data-testid", "total"],
+			[
+				"type",
+				"button",
+				3,
+				"click"
+			]
+		],
+		template: function CartSignalStoreComponent_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_15__.ɵɵdomElementStart(0, "h2");
+				__vite_ssr_import_15__.ɵɵtext(1, "3 · NgRx SignalStore");
+				__vite_ssr_import_15__.ɵɵdomElementEnd();
+				__vite_ssr_import_15__.ɵɵconditionalCreate(2, CartSignalStoreComponent_Case_2_Template, 2, 0, "p")(3, CartSignalStoreComponent_Case_3_Template, 2, 1, "p", 0);
+				__vite_ssr_import_15__.ɵɵrepeaterCreate(4, CartSignalStoreComponent_For_5_Template, 2, 1, "button", 1, _forTrack0);
+				__vite_ssr_import_15__.ɵɵdomElementStart(6, "p");
+				__vite_ssr_import_15__.ɵɵtext(7, " Badge: ");
+				__vite_ssr_import_15__.ɵɵdomElementStart(8, "strong", 2);
+				__vite_ssr_import_15__.ɵɵtext(9);
+				__vite_ssr_import_15__.ɵɵdomElementEnd();
+				__vite_ssr_import_15__.ɵɵtext(10, " · Total: ");
+				__vite_ssr_import_15__.ɵɵdomElementStart(11, "strong", 3);
+				__vite_ssr_import_15__.ɵɵtext(12);
+				__vite_ssr_import_15__.ɵɵpipe(13, "currency");
+				__vite_ssr_import_15__.ɵɵdomElementEnd()();
+				__vite_ssr_import_15__.ɵɵdomElementStart(14, "ul");
+				__vite_ssr_import_15__.ɵɵrepeaterCreate(15, CartSignalStoreComponent_For_16_Template, 6, 2, "li", null, _forTrack0);
+				__vite_ssr_import_15__.ɵɵdomElementEnd();
+				__vite_ssr_import_15__.ɵɵdomElementStart(17, "button", 4);
+				__vite_ssr_import_15__.ɵɵdomListener("click", function CartSignalStoreComponent_Template_button_click_17_listener() {
+					return ctx.store.load();
+				});
+				__vite_ssr_import_15__.ɵɵtext(18, "Reload from server");
+				__vite_ssr_import_15__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				let tmp_0_0;
+				__vite_ssr_import_15__.ɵɵadvance(2);
+				__vite_ssr_import_15__.ɵɵconditional((tmp_0_0 = ctx.store.status()) === "loading" ? 2 : tmp_0_0 === "error" ? 3 : -1);
+				__vite_ssr_import_15__.ɵɵadvance(2);
+				__vite_ssr_import_15__.ɵɵrepeater(ctx.products);
+				__vite_ssr_import_15__.ɵɵadvance(5);
+				__vite_ssr_import_15__.ɵɵtextInterpolate(ctx.store.count());
+				__vite_ssr_import_15__.ɵɵadvance(3);
+				__vite_ssr_import_15__.ɵɵtextInterpolate(__vite_ssr_import_15__.ɵɵpipeBind2(13, 3, ctx.store.total(), "USD"));
+				__vite_ssr_import_15__.ɵɵadvance(3);
+				__vite_ssr_import_15__.ɵɵrepeater(ctx.store.entities());
+			}
+		},
+		dependencies: [__vite_ssr_import_13__.CurrencyPipe],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_15__.ɵsetClassMetadata(CartSignalStoreComponent, [{
+		type: __vite_ssr_import_14__.Component,
+		args: [{
+			selector: "app-cart-signal-store",
+			imports: [__vite_ssr_import_13__.CurrencyPipe],
+			template: `
+    <h2>3 \xB7 NgRx SignalStore</h2>
+    @switch (store.status()) {
+      @case ('loading') { <p>Loading server cart\u2026</p> }
+      @case ('error') { <p class="hint" data-testid="error">Server cart unavailable ({{ store.error() }}). Local cart still works.</p> }
+    }
+    @for (p of products; track p.id) {
+      <button type="button" (click)="store.add(p)">Add {{ p.name }}</button>
+    }
+    <p>
+      Badge: <strong data-testid="badge">{{ store.count() }}</strong> \xB7
+      Total: <strong data-testid="total">{{ store.total() | currency: 'USD' }}</strong>
+    </p>
+    <ul>
+      @for (line of store.entities(); track line.id) {
+        <li>
+          {{ line.name }} \xD7 {{ line.quantity }}
+          <button type="button" (click)="store.setQuantity(line.id, line.quantity - 1)">\u2212</button>
+          <button type="button" (click)="store.remove(line.id)">Remove</button>
+        </li>
+      }
+    </ul>
+    <button type="button" (click)="store.load()">Reload from server</button>
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_15__.ɵsetClassDebugInfo(CartSignalStoreComponent, {
+		className: "CartSignalStoreComponent",
+		filePath: "projects/state/src/app/18-state-management/3-signal-store/cart-signal-store.component.ts",
+		lineNumber: 34
+	});
+})();
+// projects/state/src/app/18-state-management/3-signal-store/cart-signal-store.spec.ts
+var [keyboard, hub] = __vite_ssr_import_0__.DEMO_PRODUCTS;
+var URL = "http://localhost:3000/cart";
+var serverCart = {
+	items: [{
+		productId: 3,
+		quantity: 2,
+		product: __vite_ssr_import_0__.DEMO_PRODUCTS[2],
+		lineTotal: 398
+	}],
+	itemCount: 2,
+	total: 398
+};
+describe("CartSignalStore", () => {
+	let store;
+	let http;
+	beforeEach(() => {
+		__vite_ssr_import_4__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_2__.provideHttpClient)(), (0,__vite_ssr_import_3__.provideHttpClientTesting)()] });
+		store = __vite_ssr_import_4__.TestBed.inject(CartSignalStore);
+		http = __vite_ssr_import_4__.TestBed.inject((0,__vite_ssr_import_3__.HttpTestingController));
+	});
+	afterEach(() => http.verify());
+	it("loads the server cart on init (withHooks + rxMethod)", () => {
+		expect(store.status()).toBe("loading");
+		http.expectOne(URL).flush(serverCart);
+		expect(store.status()).toBe("loaded");
+		expect(store.ids()).toEqual([3]);
+		expect(store.count()).toBe(2);
+		expect(store.total()).toBe(398);
+	});
+	it("records an error status when the API fails", () => {
+		http.expectOne(URL).flush("nope", {
+			status: 401,
+			statusText: "Unauthorized"
+		});
+		expect(store.status()).toBe("error");
+		expect(store.error()).toContain("401");
+	});
+	it("entity updaters keep ids + entityMap normalised", () => {
+		http.expectOne(URL).flush({
+			items: [],
+			itemCount: 0,
+			total: 0
+		});
+		store.add(keyboard);
+		store.add(keyboard);
+		store.add(hub);
+		expect(store.entityMap()[keyboard.id].quantity).toBe(2);
+		expect(store.count()).toBe(3);
+		store.setQuantity(keyboard.id, 0);
+		expect(store.ids()).toEqual([hub.id]);
+		store.clear();
+		expect((0,__vite_ssr_import_5__.getState)(store)).toEqual({
+			entityMap: {},
+			ids: [],
+			status: "loaded",
+			error: null
+		});
+	});
+	it("state is protected; tests can still seed it with unprotected()", () => {
+		http.expectOne(URL).flush({
+			items: [],
+			itemCount: 0,
+			total: 0
+		});
+		(0,__vite_ssr_import_5__.patchState)((0,__vite_ssr_import_6__.unprotected)(store), {
+			status: "error",
+			error: "seeded"
+		});
+		expect(store.error()).toBe("seeded");
+	});
+});
+describe("CartSignalStoreComponent", () => {
+	it("renders store signals", async () => {
+		__vite_ssr_import_4__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_2__.provideHttpClient)(), (0,__vite_ssr_import_3__.provideHttpClientTesting)()] });
+		const fixture = __vite_ssr_import_4__.TestBed.createComponent(CartSignalStoreComponent);
+		__vite_ssr_import_4__.TestBed.inject((0,__vite_ssr_import_3__.HttpTestingController)).expectOne(URL).flush(serverCart);
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		el.querySelector("button").click();
+		await fixture.whenStable();
+		expect(el.querySelector("[data-testid=badge]")?.textContent).toBe("3");
+		expect(el.querySelectorAll("li").length).toBe(2);
+	});
+});
+//# debugId=46157eeb-2639-52f6-a286-f941c014b3a9
+//# sourceMappingURL=spec-app-18-state-management-3-signal-store-cart-signal-store.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3N0YXRlL3NyYy9hcHAvMTgtc3RhdGUtbWFuYWdlbWVudC8zLXNpZ25hbC1zdG9yZS9jYXJ0LXNpZ25hbC1zdG9yZS5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCIsIjE1IiwiMTYiLCIxNyIsIjE4IiwiMTkiXSxbXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiIsIjEzIiwiMTQiLCIxNSIsIjE2IiwiMTciLCIxOCIsIjE5Il0se30sIi9jaHVuay1ES1lXVElEVi5qcyIsIi9jaHVuay1aUDJXV1ZNUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2h0dHAubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvaHR0cC10ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQG5ncngvc2lnbmFscy9mZXNtMjAyMi9uZ3J4LXNpZ25hbHMubWpzIiwiL25vZGVfbW9kdWxlcy9AbmdyeC9zaWduYWxzL2Zlc20yMDIyL25ncngtc2lnbmFscy10ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQG5ncngvb3BlcmF0b3JzL2Zlc20yMDIyL25ncngtb3BlcmF0b3JzLm1qcyIsIi9ub2RlX21vZHVsZXMvQG5ncngvc2lnbmFscy9mZXNtMjAyMi9uZ3J4LXNpZ25hbHMtZW50aXRpZXMubWpzIiwiL25vZGVfbW9kdWxlcy9AbmdyeC9zaWduYWxzL2Zlc20yMDIyL25ncngtc2lnbmFscy1yeGpzLWludGVyb3AubWpzIiwiL25vZGVfbW9kdWxlcy9yeGpzL2Rpc3QvY2pzL2luZGV4LmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvY29tbW9uLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275\\u0275domElementStart","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate1","\\u0275\\u0275domListener","\\u0275\\u0275restoreView","\\u0275\\u0275nextContext","\\u0275\\u0275resetView","\\u0275\\u0275textInterpolate2","inject","\\u0275\\u0275conditionalCreate","\\u0275\\u0275repeaterCreate","\\u0275\\u0275conditional","\\u0275\\u0275repeater","\\u0275\\u0275textInterpolate","\\u0275\\u0275pipeBind2","patchState"],"ignoreList":[],"sources":["cart-signal-store.spec.ts","cart.signal-store.ts","cart-signal-store.component.ts"],"sourcesContent":["import { provideHttpClient } from '@angular/common/http';\nimport { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';\nimport { TestBed } from '@angular/core/testing';\nimport { getState, patchState } from '@ngrx/signals';\nimport { unprotected } from '@ngrx/signals/testing';\nimport { DEMO_PRODUCTS } from '../shared/cart-api';\nimport { CartDto } from '../shared/cart.models';\nimport { CartSignalStore } from './cart.signal-store';\nimport { CartSignalStoreComponent } from './cart-signal-store.component';\n\nconst [keyboard, hub] = DEMO_PRODUCTS;\nconst URL = 'http://localhost:3000/cart';\n\nconst serverCart: CartDto = {\n  items: [{ productId: 3, quantity: 2, product: DEMO_PRODUCTS[2], lineTotal: 398 }],\n  itemCount: 2,\n  total: 398,\n};\n\ndescribe('CartSignalStore', () => {\n  let store: CartSignalStore;\n  let http: HttpTestingController;\n\n  beforeEach(() => {\n    TestBed.configureTestingModule({\n      providers: [provideHttpClient(), provideHttpClientTesting()],\n    });\n    store = TestBed.inject(CartSignalStore); // withHooks.onInit → load()\n    http = TestBed.inject(HttpTestingController);\n  });\n\n  afterEach(() => http.verify());\n\n  it('loads the server cart on init (withHooks + rxMethod)', () => {\n    expect(store.status()).toBe('loading');\n    http.expectOne(URL).flush(serverCart);\n    expect(store.status()).toBe('loaded');\n    expect(store.ids()).toEqual([3]);\n    expect(store.count()).toBe(2);\n    expect(store.total()).toBe(398);\n  });\n\n  it('records an error status when the API fails', () => {\n    http.expectOne(URL).flush('nope', { status: 401, statusText: 'Unauthorized' });\n    expect(store.status()).toBe('error');\n    expect(store.error()).toContain('401');\n  });\n\n  it('entity updaters keep ids + entityMap normalised', () => {\n    http.expectOne(URL).flush({ items: [], itemCount: 0, total: 0 });\n    store.add(keyboard);\n    store.add(keyboard);\n    store.add(hub);\n    expect(store.entityMap()[keyboard.id].quantity).toBe(2);\n    expect(store.count()).toBe(3);\n    store.setQuantity(keyboard.id, 0);\n    expect(store.ids()).toEqual([hub.id]);\n    store.clear();\n    expect(getState(store)).toEqual({ entityMap: {}, ids: [], status: 'loaded', error: null });\n  });\n\n  it('state is protected; tests can still seed it with unprotected()', () => {\n    http.expectOne(URL).flush({ items: [], itemCount: 0, total: 0 });\n    patchState(unprotected(store), { status: 'error', error: 'seeded' });\n    expect(store.error()).toBe('seeded');\n  });\n});\n\ndescribe('CartSignalStoreComponent', () => {\n  it('renders store signals', async () => {\n    TestBed.configureTestingModule({\n      providers: [provideHttpClient(), provideHttpClientTesting()],\n    });\n    const fixture = TestBed.createComponent(CartSignalStoreComponent);\n    TestBed.inject(HttpTestingController).expectOne(URL).flush(serverCart);\n    await fixture.whenStable();\n    const el: HTMLElement = fixture.nativeElement;\n    (el.querySelector('button') as HTMLButtonElement).click(); // add keyboard\n    await fixture.whenStable();\n    expect(el.querySelector('[data-testid=badge]')?.textContent).toBe('3');\n    expect(el.querySelectorAll('li').length).toBe(2);\n  });\n});\n","import { computed, inject } from '@angular/core';\nimport { tapResponse } from '@ngrx/operators';\nimport { patchState, signalStore, withComputed, withHooks, withMethods, withState } from '@ngrx/signals';\nimport {\n  addEntity,\n  removeAllEntities,\n  removeEntity,\n  setAllEntities,\n  updateEntity,\n  withEntities,\n} from '@ngrx/signals/entities';\nimport { rxMethod } from '@ngrx/signals/rxjs-interop';\nimport { pipe, switchMap, tap } from 'rxjs';\nimport { CartApi } from '../shared/cart-api';\nimport { CartLine, cartCount, cartTotal, linesFromDto, Product } from '../shared/cart.models';\n\ntype CartStatus = 'idle' | 'loading' | 'loaded' | 'error';\n\n/**\n * NgRx SignalStore (@ngrx/signals 22): a signal-based store built from features.\n * - withEntities: normalised `ids` + `entityMap` state and an `entities` signal\n * - withState: extra slice (request status)\n * - withComputed: derived signals\n * - withMethods: the ONLY public writers (state is protected by default)\n * - rxMethod: RxJS-powered side effect (load from ShopLab API)\n * - withHooks: lifecycle (load on first injection)\n */\nexport const CartSignalStore = signalStore(\n  { providedIn: 'root' },\n  withEntities<CartLine>(),\n  withState({ status: 'idle' as CartStatus, error: null as string | null }),\n  withComputed(({ entities, status }) => ({\n    count: computed(() => cartCount(entities())),\n    total: computed(() => cartTotal(entities())),\n    isLoading: computed(() => status() === 'loading'),\n  })),\n  withMethods((store, api = inject(CartApi)) => ({\n    add(product: Product): void {\n      const existing = store.entityMap()[product.id];\n      patchState(\n        store,\n        existing\n          ? updateEntity({ id: product.id, changes: (l) => ({ quantity: l.quantity + 1 }) })\n          : addEntity({ id: product.id, name: product.name, price: product.price, quantity: 1 }),\n      );\n    },\n    setQuantity(productId: number, quantity: number): void {\n      patchState(\n        store,\n        quantity <= 0 ? removeEntity(productId) : updateEntity({ id: productId, changes: { quantity } }),\n      );\n    },\n    remove(productId: number): void {\n      patchState(store, removeEntity(productId));\n    },\n    clear(): void {\n      patchState(store, removeAllEntities());\n    },\n    /** Accepts a value, a signal or an observable; switchMap cancels stale loads. */\n    load: rxMethod<void>(\n      pipe(\n        tap(() => patchState(store, { status: 'loading', error: null })),\n        switchMap(() =>\n          api.getCart().pipe(\n            tapResponse({\n              next: (dto) => patchState(store, setAllEntities(linesFromDto(dto)), { status: 'loaded' }),\n              error: (e: { message?: string }) =>\n                patchState(store, { status: 'error', error: e.message ?? 'Failed to load cart' }),\n            }),\n          ),\n        ),\n      ),\n    ),\n  })),\n  withHooks({\n    onInit(store) {\n      store.load();\n    },\n  }),\n);\n\n/** The instance type, handy for typing variables/tests. */\nexport type CartSignalStore = InstanceType<typeof CartSignalStore>;\n","import { CurrencyPipe } from '@angular/common';\nimport { Component, inject } from '@angular/core';\nimport { DEMO_PRODUCTS } from '../shared/cart-api';\nimport { CartSignalStore } from './cart.signal-store';\n\n@Component({\n  selector: 'app-cart-signal-store',\n  imports: [CurrencyPipe],\n  template: `\n    <h2>3 · NgRx SignalStore</h2>\n    @switch (store.status()) {\n      @case ('loading') { <p>Loading server cart…</p> }\n      @case ('error') { <p class=\"hint\" data-testid=\"error\">Server cart unavailable ({{ store.error() }}). Local cart still works.</p> }\n    }\n    @for (p of products; track p.id) {\n      <button type=\"button\" (click)=\"store.add(p)\">Add {{ p.name }}</button>\n    }\n    <p>\n      Badge: <strong data-testid=\"badge\">{{ store.count() }}</strong> ·\n      Total: <strong data-testid=\"total\">{{ store.total() | currency: 'USD' }}</strong>\n    </p>\n    <ul>\n      @for (line of store.entities(); track line.id) {\n        <li>\n          {{ line.name }} × {{ line.quantity }}\n          <button type=\"button\" (click)=\"store.setQuantity(line.id, line.quantity - 1)\">−</button>\n          <button type=\"button\" (click)=\"store.remove(line.id)\">Remove</button>\n        </li>\n      }\n    </ul>\n    <button type=\"button\" (click)=\"store.load()\">Reload from server</button>\n  `,\n})\nexport class CartSignalStoreComponent {\n  protected readonly store = inject(CartSignalStore);\n  protected readonly products = DEMO_PRODUCTS;\n}\n"],"file":"/projects/state/src/app/18-state-management/3-signal-store/cart-signal-store.spec.ts"}

@@ -1,0 +1,139 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@testing-library/angular/fesm2022/testing-library-angular.mjs", {"importedNames":["screen"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink","RouterLinkActive","RouterOutlet"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/quality/src/app/app.spec.ts
+
+
+
+// projects/quality/src/app/app.ts
+
+
+
+var App = class _App {
+	title = (0,__vite_ssr_import_4__.signal)("quality", ...ngDevMode ? [{ debugName: "title" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function App_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _App)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_6__.ɵɵdefineComponent({
+		type: _App,
+		selectors: [["app-root"]],
+		decls: 14,
+		vars: 1,
+		consts: [
+			[
+				"href",
+				"#main",
+				1,
+				"skip-link"
+			],
+			["aria-label", "Examples"],
+			[
+				"routerLink",
+				"/testing",
+				"routerLinkActive",
+				"active"
+			],
+			[
+				"routerLink",
+				"/styling",
+				"routerLinkActive",
+				"active"
+			],
+			[
+				"routerLink",
+				"/a11y",
+				"routerLinkActive",
+				"active"
+			],
+			[
+				"id",
+				"main",
+				"tabindex",
+				"-1"
+			]
+		],
+		template: function App_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_6__.ɵɵelementStart(0, "a", 0);
+				__vite_ssr_import_6__.ɵɵtext(1, "Skip to content");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+				__vite_ssr_import_6__.ɵɵelementStart(2, "header")(3, "h1");
+				__vite_ssr_import_6__.ɵɵtext(4);
+				__vite_ssr_import_6__.ɵɵelementEnd();
+				__vite_ssr_import_6__.ɵɵelementStart(5, "nav", 1)(6, "a", 2);
+				__vite_ssr_import_6__.ɵɵtext(7, "23 Testing");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+				__vite_ssr_import_6__.ɵɵelementStart(8, "a", 3);
+				__vite_ssr_import_6__.ɵɵtext(9, "24 Styling");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+				__vite_ssr_import_6__.ɵɵelementStart(10, "a", 4);
+				__vite_ssr_import_6__.ɵɵtext(11, "25 Accessibility");
+				__vite_ssr_import_6__.ɵɵelementEnd()()();
+				__vite_ssr_import_6__.ɵɵelementStart(12, "main", 5);
+				__vite_ssr_import_6__.ɵɵelement(13, "router-outlet");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_6__.ɵɵadvance(4);
+				__vite_ssr_import_6__.ɵɵtextInterpolate1("Hello, ", ctx.title());
+			}
+		},
+		dependencies: [
+			__vite_ssr_import_5__.RouterOutlet,
+			__vite_ssr_import_5__.RouterLink,
+			__vite_ssr_import_5__.RouterLinkActive
+		],
+		styles: ["\nnav[_ngcontent-%COMP%] {\n  display: flex;\n  gap: 1rem;\n}\n.active[_ngcontent-%COMP%] {\n  font-weight: 700;\n  text-decoration: underline;\n}\n.skip-link[_ngcontent-%COMP%] {\n  position: absolute;\n  left: -999px;\n}\n.skip-link[_ngcontent-%COMP%]:focus {\n  left: 0.5rem;\n  top: 0.5rem;\n  background: #fff;\n  padding: 0.5rem;\n}"]
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassMetadata(App, [{
+		type: __vite_ssr_import_4__.Component,
+		args: [{
+			imports: [
+				__vite_ssr_import_5__.RouterOutlet,
+				__vite_ssr_import_5__.RouterLink,
+				__vite_ssr_import_5__.RouterLinkActive
+			],
+			selector: "app-root",
+			template: "<a class=\"skip-link\" href=\"#main\">Skip to content</a>\n<header>\n  <h1>Hello, {{ title() }}</h1>\n  <nav aria-label=\"Examples\">\n    <a routerLink=\"/testing\" routerLinkActive=\"active\">23 Testing</a>\n    <a routerLink=\"/styling\" routerLinkActive=\"active\">24 Styling</a>\n    <a routerLink=\"/a11y\" routerLinkActive=\"active\">25 Accessibility</a>\n  </nav>\n</header>\n<main id=\"main\" tabindex=\"-1\">\n  <router-outlet />\n</main>\n",
+			styles: ["/* projects/quality/src/app/app.css */\nnav {\n  display: flex;\n  gap: 1rem;\n}\n.active {\n  font-weight: 700;\n  text-decoration: underline;\n}\n.skip-link {\n  position: absolute;\n  left: -999px;\n}\n.skip-link:focus {\n  left: 0.5rem;\n  top: 0.5rem;\n  background: #fff;\n  padding: 0.5rem;\n}\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassDebugInfo(App, {
+		className: "App",
+		filePath: "projects/quality/src/app/app.ts",
+		lineNumber: 10
+	});
+})();
+// projects/quality/src/app/app.spec.ts
+describe("App shell", () => {
+	beforeEach(() => {
+		__vite_ssr_import_1__.TestBed.configureTestingModule({
+			imports: [App],
+			providers: [(0,__vite_ssr_import_2__.provideRouter)([])]
+		});
+	});
+	it("renders the heading and a labelled navigation with one link per example", async () => {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(App);
+		await fixture.whenStable();
+		expect(fixture.nativeElement.querySelector("h1")?.textContent).toContain("Hello, quality");
+		const nav = fixture.nativeElement.querySelector("nav[aria-label=\"Examples\"]");
+		expect(nav.querySelectorAll("a")).toHaveLength(3);
+		expect(__vite_ssr_import_3__.screen.getByRole("link", { name: "Skip to content" })).toBeTruthy();
+	});
+});
+//# debugId=a2490f92-9137-50ea-9e7d-9b63bbee8a96
+//# sourceMappingURL=spec-app-app.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3F1YWxpdHkvc3JjL2FwcC9hcHAuc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiXSxbXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiXSx7fSwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9yb3V0ZXIvZmVzbTIwMjIvcm91dGVyLm1qcyIsIi9ub2RlX21vZHVsZXMvQHRlc3RpbmctbGlicmFyeS9hbmd1bGFyL2Zlc20yMDIyL3Rlc3RpbmctbGlicmFyeS1hbmd1bGFyLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;AACA;ACFA;AACA;;;;;;;;;;;AAQM,IAAO,MAAP,MAAO,KAAG;CACK,QAAQ,iCAAO;;;;mCADvB,MAAG;CAAA;;QAAH;EAAG;EAAA;EAAA;EAAA;GAAA;IAAA;IAAA;IAAA;IAAA;GAAA;GAAA;GAAA;IAAA;IAAA;IAAA;IAAA;GAAA;GAAA;IAAA;IAAA;IAAA;IAAA;GAAA;GAAA;IAAA;IAAA;IAAA;IAAA;GAAA;GAAA;IAAA;IAAA;IAAA;IAAA;GAAA;EAAA;EAAA;GAAA;ICThB,sBAAAA,eAAA;IAAkC,sBAAAC,OAAA;IAAe,sBAAAC,aAAA;IACjD,sBAAAF,eAAA,aAAQ;IACF,sBAAAC,OAAA;IAAoB,sBAAAC,aAAA;IACxB,sBAAAF,eAAA,aAA2B;IAC0B,sBAAAC,OAAA;IAAU,sBAAAC,aAAA;IAC7D,sBAAAF,eAAA;IAAmD,sBAAAC,OAAA;IAAU,sBAAAC,aAAA;IAC7D,sBAAAF,eAAA;IAAgD,sBAAAC,OAAA;IAAgB,sBAAAC,aAAA,EAAI,EAChE;IAER,sBAAAF,eAAA;IACE,sBAAAG,UAAA;IACF,sBAAAD,aAAA;;;IATM,sBAAAE,UAAA;IAAA,sBAAAC,mBAAA;;;;GDEM;GAAc;GAAY;EAAgB;EAAA;CAAA;;;4FAKzC,KAAG;QANf;;YACU;IAAC;IAAc;IAAY;GAAgB;GAAC,UAC3C;GAAU;GAAA;EAAA;;;;6FAIT,KAAG;EAAA;EAAA;EAAA;CAAA;AAAA;;ADJhB,SAAS,mBAAmB;CAC1B,iBAAiB;EACf,8BAAQ,uBAAuB;GAAE,SAAS,CAAC,GAAG;GAAG,WAAW,CAAC,wCAAc,CAAC,CAAC,CAAC;EAAE,CAAC;CACnF,CAAC;CAED,GAAG,2EAA2E,YAAY;EACxF,MAAM,UAAU,8BAAQ,gBAAgB,GAAG;EAC3C,MAAM,QAAQ,WAAW;EAEzB,OAAO,QAAQ,cAAc,cAAc,IAAI,GAAG,WAAW,EAAE,UAAU,gBAAgB;EACzF,MAAM,MAAM,QAAQ,cAAc,cAAc,8BAA4B;EAC5E,OAAO,IAAI,iBAAiB,GAAG,CAAC,EAAE,aAAa,CAAC;EAChD,OAAO,6BAAO,UAAU,QAAQ,EAAE,MAAM,kBAAkB,CAAC,CAAC,EAAE,WAAW;CAC3E,CAAC;AACH,CAAC","names":["\\u0275\\u0275elementStart","\\u0275\\u0275text","\\u0275\\u0275elementEnd","\\u0275\\u0275element","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate1"],"ignoreList":[],"sources":["app.spec.ts","app.ts","app.html"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { provideRouter } from '@angular/router';\nimport { screen } from '@testing-library/angular';\nimport { App } from './app';\n\ndescribe('App shell', () => {\n  beforeEach(() => {\n    TestBed.configureTestingModule({ imports: [App], providers: [provideRouter([])] });\n  });\n\n  it('renders the heading and a labelled navigation with one link per example', async () => {\n    const fixture = TestBed.createComponent(App);\n    await fixture.whenStable();\n\n    expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Hello, quality');\n    const nav = fixture.nativeElement.querySelector('nav[aria-label=\"Examples\"]');\n    expect(nav.querySelectorAll('a')).toHaveLength(3);\n    expect(screen.getByRole('link', { name: 'Skip to content' })).toBeTruthy();\n  });\n});\n","import { Component, signal } from '@angular/core';\nimport { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';\n\n@Component({\n  imports: [RouterOutlet, RouterLink, RouterLinkActive],\n  selector: 'app-root',\n  styleUrl: './app.css',\n  templateUrl: './app.html',\n})\nexport class App {\n  protected readonly title = signal('quality');\n}\n","<a class=\"skip-link\" href=\"#main\">Skip to content</a>\n<header>\n  <h1>Hello, {{ title() }}</h1>\n  <nav aria-label=\"Examples\">\n    <a routerLink=\"/testing\" routerLinkActive=\"active\">23 Testing</a>\n    <a routerLink=\"/styling\" routerLinkActive=\"active\">24 Styling</a>\n    <a routerLink=\"/a11y\" routerLinkActive=\"active\">25 Accessibility</a>\n  </nav>\n</header>\n<main id=\"main\" tabindex=\"-1\">\n  <router-outlet />\n</main>\n"],"file":"/projects/quality/src/app/app.spec.ts"}

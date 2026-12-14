@@ -1,0 +1,73 @@
+__vite_ssr_exportName__("Recommendations", () => { try { return Recommendations } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-GIMT3FZF.js", {"importedNames":["CatalogService"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","inject"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["CurrencyPipe"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+// projects/rendering/src/app/20-defer-and-lazy-loading/recommendations.ts
+
+
+
+var _forTrack0 = ($index, $item) => $item.id;
+function Recommendations_For_4_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_4__.\u0275\u0275domElementStart(0, "li");
+    __vite_ssr_import_4__.\u0275\u0275text(1);
+    __vite_ssr_import_4__.\u0275\u0275pipe(2, "currency");
+    __vite_ssr_import_4__.\u0275\u0275domElementEnd();
+  };
+  if (rf & 2) {
+    const p_r1 = ctx.$implicit;
+    __vite_ssr_import_4__.\u0275\u0275advance();
+    __vite_ssr_import_4__.\u0275\u0275textInterpolate2("", p_r1.name, " (", __vite_ssr_import_4__.\u0275\u0275pipeBind2(2, 2, p_r1.price, "USD"), ")");
+  }
+}
+var Recommendations = class _Recommendations {
+  catalog = (0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_0__.CatalogService));
+  static \u0275fac = function Recommendations_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _Recommendations)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_4__.\u0275\u0275defineComponent({ type: _Recommendations, selectors: [["app-recommendations"]], decls: 5, vars: 0, template: function Recommendations_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_4__.\u0275\u0275domElementStart(0, "h3");
+      __vite_ssr_import_4__.\u0275\u0275text(1, "You may also like");
+      __vite_ssr_import_4__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_4__.\u0275\u0275domElementStart(2, "ul");
+      __vite_ssr_import_4__.\u0275\u0275repeaterCreate(3, Recommendations_For_4_Template, 3, 5, "li", null, _forTrack0);
+      __vite_ssr_import_4__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_4__.\u0275\u0275advance(3);
+      __vite_ssr_import_4__.\u0275\u0275repeater(ctx.catalog.all());
+    }
+  }, dependencies: [__vite_ssr_import_3__.CurrencyPipe], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.\u0275setClassMetadata(Recommendations, [{
+    type: __vite_ssr_import_2__.Component,
+    args: [{
+      selector: "app-recommendations",
+      imports: [__vite_ssr_import_3__.CurrencyPipe],
+      template: `
+    <h3>You may also like</h3>
+    <ul>
+      @for (p of catalog.all(); track p.id) {
+        <li>{{ p.name }} ({{ p.price | currency: 'USD' }})</li>
+      }
+    </ul>
+  `
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.\u0275setClassDebugInfo(Recommendations, { className: "Recommendations", filePath: "projects/rendering/src/app/20-defer-and-lazy-loading/recommendations.ts", lineNumber: 18 });
+})();
+
+//# debugId=fd7b9da3-37c3-5b24-ab8b-a00d95d22cbb
+//# sourceMappingURL=chunk-MBRBFOA6.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLU1CUkJGT0E2LmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiXSxbXSxbIjciLCI4IiwiOSIsIjEwIl0se30sIi9jaHVuay1HSU1UM0ZaRi5qcyIsIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2NvbW1vbi5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;AAAA;AACA;;;;;;;;;;;;AAWQ;AAAI;;AAA8C;;;;AAA9C;AAAA;;;AAKN,IAAO,kBAAP,MAAO,iBAAe;EACP,UAAU,oCAAO,qCAAc;;qCADvC,kBAAe;EAAA;+FAAf,kBAAe;AAAA;AARxB;AAAI;AAAiB;AACrB;AACE;AAGF;;;AAHE;AAAA,kEAAa;;oBAJP,kCAAY;;;kGAUX,iBAAe;UAZ3B;WAAU;MACT,UAAU;MACV,SAAS,CAAC,kCAAY;MACtB,UAAU;;;;;;;;KAQX;;;;mGACY,iBAAe;AAAA","names":[],"ignoreList":[],"sources":["projects/rendering/src/app/20-defer-and-lazy-loading/recommendations.ts"],"sourcesContent":["import { Component, inject } from '@angular/core';\nimport { CurrencyPipe } from '@angular/common';\nimport { CatalogService } from '../shared/catalog';\n\n/** Below-the-fold widget. Deferred `on viewport`, prefetched `on idle`. */\n@Component({\n  selector: 'app-recommendations',\n  imports: [CurrencyPipe],\n  template: `\n    <h3>You may also like</h3>\n    <ul>\n      @for (p of catalog.all(); track p.id) {\n        <li>{{ p.name }} ({{ p.price | currency: 'USD' }})</li>\n      }\n    </ul>\n  `,\n})\nexport class Recommendations {\n  protected readonly catalog = inject(CatalogService);\n}\n"],"file":"/chunk-MBRBFOA6.js"}

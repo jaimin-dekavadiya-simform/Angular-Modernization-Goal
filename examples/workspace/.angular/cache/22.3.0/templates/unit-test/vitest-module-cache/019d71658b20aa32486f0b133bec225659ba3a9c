@@ -1,0 +1,386 @@
+__vite_ssr_exportName__("truncate", () => { try { return truncate } catch {} });
+__vite_ssr_exportName__("TruncatePipe", () => { try { return TruncatePipe } catch {} });
+__vite_ssr_exportName__("pipeCalls", () => { try { return pipeCalls } catch {} });
+__vite_ssr_exportName__("PipesDemo", () => { try { return PipesDemo } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","computed","signal"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["AsyncPipe","CurrencyPipe","DatePipe","DecimalPipe","I18nPluralPipe","I18nSelectPipe","JsonPipe","KeyValuePipe","PercentPipe","SlicePipe","TitleCasePipe","UpperCasePipe"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/rxjs-interop.mjs", {"importedNames":["toSignal"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["BehaviorSubject"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Pipe"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Pipe"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/templates/src/app/06-pipes/pipes-demo.ts
+
+
+
+
+
+// projects/templates/src/app/06-pipes/truncate.pipe.ts
+
+
+function truncate(value, max = 20, suffix = "\u2026") {
+  if (!value)
+    return "";
+  return value.length <= max ? value : value.slice(0, Math.max(0, max - suffix.length)).trimEnd() + suffix;
+}
+var TruncatePipe = class _TruncatePipe {
+  transform(value, max = 20, suffix = "\u2026") {
+    return truncate(value, max, suffix);
+  }
+  static \u0275fac = function TruncatePipe_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _TruncatePipe)();
+  };
+  static \u0275pipe = /* @__PURE__ */ __vite_ssr_import_6__.\u0275\u0275definePipe({ name: "truncate", type: _TruncatePipe, pure: true });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.\u0275setClassMetadata(TruncatePipe, [{
+    type: __vite_ssr_import_5__.Pipe,
+    args: [{ name: "truncate" }]
+  }], null, null);
+})();
+
+// projects/templates/src/app/06-pipes/in-stock.pipe.ts
+
+
+var pipeCalls = { pure: 0, impure: 0 };
+var InStockPipe = class _InStockPipe {
+  transform(items) {
+    pipeCalls.pure++;
+    return items.filter((i) => i.stock > 0);
+  }
+  static \u0275fac = function InStockPipe_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _InStockPipe)();
+  };
+  static \u0275pipe = /* @__PURE__ */ __vite_ssr_import_8__.\u0275\u0275definePipe({ name: "inStock", type: _InStockPipe, pure: true });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.\u0275setClassMetadata(InStockPipe, [{
+    type: __vite_ssr_import_7__.Pipe,
+    args: [{ name: "inStock" }]
+  }], null, null);
+})();
+var InStockImpurePipe = class _InStockImpurePipe {
+  transform(items) {
+    pipeCalls.impure++;
+    return items.filter((i) => i.stock > 0);
+  }
+  static \u0275fac = function InStockImpurePipe_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _InStockImpurePipe)();
+  };
+  static \u0275pipe = /* @__PURE__ */ __vite_ssr_import_8__.\u0275\u0275definePipe({ name: "inStockImpure", type: _InStockImpurePipe, pure: false });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.\u0275setClassMetadata(InStockImpurePipe, [{
+    type: __vite_ssr_import_7__.Pipe,
+    args: [{ name: "inStockImpure", pure: false }]
+  }], null, null);
+})();
+
+// projects/templates/src/app/06-pipes/pipes-demo.ts
+
+var _forTrack0 = ($index, $item) => $item.key;
+function PipesDemo_For_47_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_9__.\u0275\u0275domElementStart(0, "dt");
+    __vite_ssr_import_9__.\u0275\u0275text(1);
+    __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+    __vite_ssr_import_9__.\u0275\u0275domElementStart(2, "dd");
+    __vite_ssr_import_9__.\u0275\u0275text(3);
+    __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+  };
+  if (rf & 2) {
+    const s_r1 = ctx.$implicit;
+    __vite_ssr_import_9__.\u0275\u0275advance();
+    __vite_ssr_import_9__.\u0275\u0275textInterpolate(s_r1.key);
+    __vite_ssr_import_9__.\u0275\u0275advance(2);
+    __vite_ssr_import_9__.\u0275\u0275textInterpolate(s_r1.value);
+  }
+}
+var PipesDemo = class _PipesDemo {
+  orderedAt = new Date(Date.UTC(2026, 10, 22, 14, 5));
+  price = 1234.5;
+  rating = 4.256;
+  discount = 0.15;
+  productName = "Mechanical keyboard deluxe";
+  tags = ["usb-c", "rgb", "wireless"];
+  onSale = true;
+  cartCount = (0,__vite_ssr_import_1__.signal)(
+    1,
+    ...ngDevMode ? [{ debugName: "cartCount" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  itemsMap = { "=0": "Cart is empty", "=1": "One item", other: "# items" };
+  shipping = "express";
+  shippingMap = { standard: "3\u20135 days", express: "Next day", other: "Unknown" };
+  specs = { switches: "brown", layout: "ISO", backlight: "RGB" };
+  /** Plain (non-signal) array: so we can demonstrate the mutation pitfall. */
+  stock = [
+    { name: "keyboard", stock: 3 },
+    { name: "hub", stock: 0 }
+  ];
+  /** The modern way: derived state as a signal. */
+  stockSig = (0,__vite_ssr_import_1__.signal)(
+    this.stock,
+    ...ngDevMode ? [{ debugName: "stockSig" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  inStockCount = (0,__vite_ssr_import_1__.computed)(
+    () => this.stockSig().filter((i) => i.stock > 0).length,
+    ...ngDevMode ? [{ debugName: "inStockCount" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  statusSubject = new __vite_ssr_import_4__.BehaviorSubject("pending");
+  status$ = this.statusSubject.asObservable();
+  status = (0,__vite_ssr_import_3__.toSignal)(this.status$, { initialValue: "pending" });
+  mutateStock() {
+    this.stock[1].stock = 5;
+  }
+  replaceStock() {
+    this.stock = this.stock.map((i) => (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, i), { stock: i.stock || 5 }));
+    this.stockSig.set(this.stock);
+  }
+  static \u0275fac = function PipesDemo_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _PipesDemo)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_9__.\u0275\u0275defineComponent({ type: _PipesDemo, selectors: [["app-pipes-demo"]], decls: 70, vars: 67, consts: [["id", "date"], ["id", "date-short"], ["id", "currency"], ["id", "currency-code"], ["id", "decimal"], ["id", "percent"], ["id", "titlecase"], ["id", "chain"], ["id", "slice"], ["id", "plural"], ["id", "select"], ["id", "precedence"], ["id", "specs"], ["id", "mutate", 3, "click"], ["id", "replace", 3, "click"], ["id", "pure"], ["id", "impure"], ["id", "computed"], ["id", "async"], ["id", "tosignal"]], template: function PipesDemo_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(0, "h2");
+      __vite_ssr_import_9__.\u0275\u0275text(1, "06 \xB7 Pipes");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(2, "h3");
+      __vite_ssr_import_9__.\u0275\u0275text(3, "Built-in");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(4, "ul")(5, "li", 0);
+      __vite_ssr_import_9__.\u0275\u0275text(6);
+      __vite_ssr_import_9__.\u0275\u0275pipe(7, "date");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(8, "li", 1);
+      __vite_ssr_import_9__.\u0275\u0275text(9);
+      __vite_ssr_import_9__.\u0275\u0275pipe(10, "date");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(11, "li", 2);
+      __vite_ssr_import_9__.\u0275\u0275text(12);
+      __vite_ssr_import_9__.\u0275\u0275pipe(13, "currency");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(14, "li", 3);
+      __vite_ssr_import_9__.\u0275\u0275text(15);
+      __vite_ssr_import_9__.\u0275\u0275pipe(16, "currency");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(17, "li", 4);
+      __vite_ssr_import_9__.\u0275\u0275text(18);
+      __vite_ssr_import_9__.\u0275\u0275pipe(19, "number");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(20, "li", 5);
+      __vite_ssr_import_9__.\u0275\u0275text(21);
+      __vite_ssr_import_9__.\u0275\u0275pipe(22, "percent");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(23, "li", 6);
+      __vite_ssr_import_9__.\u0275\u0275text(24);
+      __vite_ssr_import_9__.\u0275\u0275pipe(25, "titlecase");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(26, "li", 7);
+      __vite_ssr_import_9__.\u0275\u0275text(27);
+      __vite_ssr_import_9__.\u0275\u0275pipe(28, "truncate");
+      __vite_ssr_import_9__.\u0275\u0275pipe(29, "uppercase");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(30, "li", 8);
+      __vite_ssr_import_9__.\u0275\u0275text(31);
+      __vite_ssr_import_9__.\u0275\u0275pipe(32, "slice");
+      __vite_ssr_import_9__.\u0275\u0275pipe(33, "json");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(34, "li", 9);
+      __vite_ssr_import_9__.\u0275\u0275text(35);
+      __vite_ssr_import_9__.\u0275\u0275pipe(36, "i18nPlural");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(37, "li", 10);
+      __vite_ssr_import_9__.\u0275\u0275text(38);
+      __vite_ssr_import_9__.\u0275\u0275pipe(39, "i18nSelect");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(40, "li", 11);
+      __vite_ssr_import_9__.\u0275\u0275text(41);
+      __vite_ssr_import_9__.\u0275\u0275pipe(42, "uppercase");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd()();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(43, "h3");
+      __vite_ssr_import_9__.\u0275\u0275text(44, "keyvalue");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(45, "dl", 12);
+      __vite_ssr_import_9__.\u0275\u0275repeaterCreate(46, PipesDemo_For_47_Template, 4, 2, null, null, _forTrack0);
+      __vite_ssr_import_9__.\u0275\u0275pipe(48, "keyvalue");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(49, "h3");
+      __vite_ssr_import_9__.\u0275\u0275text(50, "Pure vs impure");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(51, "button", 13);
+      __vite_ssr_import_9__.\u0275\u0275domListener("click", function PipesDemo_Template_button_click_51_listener() {
+        return ctx.mutateStock();
+      });
+      __vite_ssr_import_9__.\u0275\u0275text(52, "Restock (mutate in place)");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(53, "button", 14);
+      __vite_ssr_import_9__.\u0275\u0275domListener("click", function PipesDemo_Template_button_click_53_listener() {
+        return ctx.replaceStock();
+      });
+      __vite_ssr_import_9__.\u0275\u0275text(54, "Restock (new array)");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(55, "p", 15);
+      __vite_ssr_import_9__.\u0275\u0275text(56);
+      __vite_ssr_import_9__.\u0275\u0275pipe(57, "inStock");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(58, "p", 16);
+      __vite_ssr_import_9__.\u0275\u0275text(59);
+      __vite_ssr_import_9__.\u0275\u0275pipe(60, "inStockImpure");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(61, "p", 17);
+      __vite_ssr_import_9__.\u0275\u0275text(62);
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(63, "h3");
+      __vite_ssr_import_9__.\u0275\u0275text(64, "async pipe vs toSignal");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(65, "p", 18);
+      __vite_ssr_import_9__.\u0275\u0275text(66);
+      __vite_ssr_import_9__.\u0275\u0275pipe(67, "async");
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_9__.\u0275\u0275domElementStart(68, "p", 19);
+      __vite_ssr_import_9__.\u0275\u0275text(69);
+      __vite_ssr_import_9__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_9__.\u0275\u0275advance(6);
+      __vite_ssr_import_9__.\u0275\u0275textInterpolate(__vite_ssr_import_9__.\u0275\u0275pipeBind3(7, 17, ctx.orderedAt, "yyyy-MM-dd HH:mm", "UTC"));
+      __vite_ssr_import_9__.\u0275\u0275advance(3);
+      __vite_ssr_import_9__.\u0275\u0275textInterpolate(__vite_ssr_import_9__.\u0275\u0275pipeBind3(10, 21, ctx.orderedAt, "mediumDate", "UTC"));
+      __vite_ssr_import_9__.\u0275\u0275advance(3);
+      __vite_ssr_import_9__.\u0275\u0275textInterpolate(__vite_ssr_import_9__.\u0275\u0275pipeBind2(13, 25, ctx.price, "EUR"));
+      __vite_ssr_import_9__.\u0275\u0275advance(3);
+      __vite_ssr_import_9__.\u0275\u0275textInterpolate(__vite_ssr_import_9__.\u0275\u0275pipeBind4(16, 28, ctx.price, "USD", "code", "1.0-0"));
+      __vite_ssr_import_9__.\u0275\u0275advance(3);
+      __vite_ssr_import_9__.\u0275\u0275textInterpolate(__vite_ssr_import_9__.\u0275\u0275pipeBind2(19, 33, ctx.rating, "1.1-1"));
+      __vite_ssr_import_9__.\u0275\u0275advance(3);
+      __vite_ssr_import_9__.\u0275\u0275textInterpolate(__vite_ssr_import_9__.\u0275\u0275pipeBind1(22, 36, ctx.discount));
+      __vite_ssr_import_9__.\u0275\u0275advance(3);
+      __vite_ssr_import_9__.\u0275\u0275textInterpolate(__vite_ssr_import_9__.\u0275\u0275pipeBind1(25, 38, "mechanical keyboard deluxe"));
+      __vite_ssr_import_9__.\u0275\u0275advance(3);
+      __vite_ssr_import_9__.\u0275\u0275textInterpolate(__vite_ssr_import_9__.\u0275\u0275pipeBind1(29, 43, __vite_ssr_import_9__.\u0275\u0275pipeBind2(28, 40, ctx.productName, 12)));
+      __vite_ssr_import_9__.\u0275\u0275advance(4);
+      __vite_ssr_import_9__.\u0275\u0275textInterpolate(__vite_ssr_import_9__.\u0275\u0275pipeBind1(33, 49, __vite_ssr_import_9__.\u0275\u0275pipeBind3(32, 45, ctx.tags, 0, 2)));
+      __vite_ssr_import_9__.\u0275\u0275advance(4);
+      __vite_ssr_import_9__.\u0275\u0275textInterpolate(__vite_ssr_import_9__.\u0275\u0275pipeBind2(36, 51, ctx.cartCount(), ctx.itemsMap));
+      __vite_ssr_import_9__.\u0275\u0275advance(3);
+      __vite_ssr_import_9__.\u0275\u0275textInterpolate(__vite_ssr_import_9__.\u0275\u0275pipeBind2(39, 54, ctx.shipping, ctx.shippingMap));
+      __vite_ssr_import_9__.\u0275\u0275advance(3);
+      __vite_ssr_import_9__.\u0275\u0275textInterpolate(__vite_ssr_import_9__.\u0275\u0275pipeBind1(42, 57, ctx.onSale ? "sale" : "regular"));
+      __vite_ssr_import_9__.\u0275\u0275advance(5);
+      __vite_ssr_import_9__.\u0275\u0275repeater(__vite_ssr_import_9__.\u0275\u0275pipeBind1(48, 59, ctx.specs));
+      __vite_ssr_import_9__.\u0275\u0275advance(10);
+      __vite_ssr_import_9__.\u0275\u0275textInterpolate1("pure: ", __vite_ssr_import_9__.\u0275\u0275pipeBind1(57, 61, ctx.stock).length);
+      __vite_ssr_import_9__.\u0275\u0275advance(3);
+      __vite_ssr_import_9__.\u0275\u0275textInterpolate1("impure: ", __vite_ssr_import_9__.\u0275\u0275pipeBind1(60, 63, ctx.stock).length);
+      __vite_ssr_import_9__.\u0275\u0275advance(3);
+      __vite_ssr_import_9__.\u0275\u0275textInterpolate1("computed(): ", ctx.inStockCount());
+      __vite_ssr_import_9__.\u0275\u0275advance(4);
+      __vite_ssr_import_9__.\u0275\u0275textInterpolate(__vite_ssr_import_9__.\u0275\u0275pipeBind1(67, 65, ctx.status$));
+      __vite_ssr_import_9__.\u0275\u0275advance(3);
+      __vite_ssr_import_9__.\u0275\u0275textInterpolate(ctx.status());
+    }
+  }, dependencies: [
+    __vite_ssr_import_2__.AsyncPipe,
+    __vite_ssr_import_2__.CurrencyPipe,
+    __vite_ssr_import_2__.DatePipe,
+    __vite_ssr_import_2__.DecimalPipe,
+    __vite_ssr_import_2__.I18nPluralPipe,
+    __vite_ssr_import_2__.I18nSelectPipe,
+    __vite_ssr_import_2__.JsonPipe,
+    __vite_ssr_import_2__.KeyValuePipe,
+    __vite_ssr_import_2__.PercentPipe,
+    __vite_ssr_import_2__.SlicePipe,
+    __vite_ssr_import_2__.TitleCasePipe,
+    __vite_ssr_import_2__.UpperCasePipe,
+    TruncatePipe,
+    InStockPipe,
+    InStockImpurePipe
+  ], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.\u0275setClassMetadata(PipesDemo, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{
+      selector: "app-pipes-demo",
+      imports: [
+        __vite_ssr_import_2__.AsyncPipe,
+        __vite_ssr_import_2__.CurrencyPipe,
+        __vite_ssr_import_2__.DatePipe,
+        __vite_ssr_import_2__.DecimalPipe,
+        __vite_ssr_import_2__.I18nPluralPipe,
+        __vite_ssr_import_2__.I18nSelectPipe,
+        __vite_ssr_import_2__.JsonPipe,
+        __vite_ssr_import_2__.KeyValuePipe,
+        __vite_ssr_import_2__.PercentPipe,
+        __vite_ssr_import_2__.SlicePipe,
+        __vite_ssr_import_2__.TitleCasePipe,
+        __vite_ssr_import_2__.UpperCasePipe,
+        TruncatePipe,
+        InStockPipe,
+        InStockImpurePipe
+      ],
+      template: `
+    <h2>06 \xB7 Pipes</h2>
+
+    <h3>Built-in</h3>
+    <ul>
+      <li id="date">{{ orderedAt | date: 'yyyy-MM-dd HH:mm' : 'UTC' }}</li>
+      <li id="date-short">{{ orderedAt | date: 'mediumDate' : 'UTC' }}</li>
+      <li id="currency">{{ price | currency: 'EUR' }}</li>
+      <li id="currency-code">{{ price | currency: 'USD' : 'code' : '1.0-0' }}</li>
+      <li id="decimal">{{ rating | number: '1.1-1' }}</li>
+      <li id="percent">{{ discount | percent }}</li>
+      <li id="titlecase">{{ 'mechanical keyboard deluxe' | titlecase }}</li>
+      <li id="chain">{{ productName | truncate: 12 | uppercase }}</li>
+      <li id="slice">{{ tags | slice: 0 : 2 | json }}</li>
+      <li id="plural">{{ cartCount() | i18nPlural: itemsMap }}</li>
+      <li id="select">{{ shipping | i18nSelect: shippingMap }}</li>
+      <li id="precedence">{{ (onSale ? 'sale' : 'regular') | uppercase }}</li>
+    </ul>
+
+    <h3>keyvalue</h3>
+    <dl id="specs">
+      @for (s of specs | keyvalue; track s.key) {
+        <dt>{{ s.key }}</dt>
+        <dd>{{ s.value }}</dd>
+      }
+    </dl>
+
+    <h3>Pure vs impure</h3>
+    <button id="mutate" (click)="mutateStock()">Restock (mutate in place)</button>
+    <button id="replace" (click)="replaceStock()">Restock (new array)</button>
+    <p id="pure">pure: {{ (stock | inStock).length }}</p>
+    <p id="impure">impure: {{ (stock | inStockImpure).length }}</p>
+    <p id="computed">computed(): {{ inStockCount() }}</p>
+
+    <h3>async pipe vs toSignal</h3>
+    <p id="async">{{ status$ | async }}</p>
+    <p id="tosignal">{{ status() }}</p>
+  `
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.\u0275setClassDebugInfo(PipesDemo, { className: "PipesDemo", filePath: "projects/templates/src/app/06-pipes/pipes-demo.ts", lineNumber: 79 });
+})();
+
+
+//# debugId=fbcf8af6-4e28-579b-8929-b0400df78e1b
+//# sourceMappingURL=chunk-OMBRQSO7.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLU9NQlJRU083LmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSJdLHt9LCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9jb21tb24ubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3J4anMtaW50ZXJvcC5tanMiLCIvbm9kZV9tb2R1bGVzL3J4anMvZGlzdC9janMvaW5kZXguanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":["Pipe"],"ignoreList":[],"sources":["projects/templates/src/app/06-pipes/pipes-demo.ts","projects/templates/src/app/06-pipes/truncate.pipe.ts","projects/templates/src/app/06-pipes/in-stock.pipe.ts"],"sourcesContent":["import { Component, computed, signal } from '@angular/core';\nimport {\n  AsyncPipe,\n  CurrencyPipe,\n  DatePipe,\n  DecimalPipe,\n  I18nPluralPipe,\n  I18nSelectPipe,\n  JsonPipe,\n  KeyValuePipe,\n  PercentPipe,\n  SlicePipe,\n  TitleCasePipe,\n  UpperCasePipe,\n} from '@angular/common';\nimport { toSignal } from '@angular/core/rxjs-interop';\nimport { BehaviorSubject } from 'rxjs';\nimport { TruncatePipe } from './truncate.pipe';\nimport { InStockImpurePipe, InStockPipe, StockItem } from './in-stock.pipe';\n\n@Component({\n  selector: 'app-pipes-demo',\n  imports: [\n    AsyncPipe,\n    CurrencyPipe,\n    DatePipe,\n    DecimalPipe,\n    I18nPluralPipe,\n    I18nSelectPipe,\n    JsonPipe,\n    KeyValuePipe,\n    PercentPipe,\n    SlicePipe,\n    TitleCasePipe,\n    UpperCasePipe,\n    TruncatePipe,\n    InStockPipe,\n    InStockImpurePipe,\n  ],\n  template: `\n    <h2>06 · Pipes</h2>\n\n    <h3>Built-in</h3>\n    <ul>\n      <li id=\"date\">{{ orderedAt | date: 'yyyy-MM-dd HH:mm' : 'UTC' }}</li>\n      <li id=\"date-short\">{{ orderedAt | date: 'mediumDate' : 'UTC' }}</li>\n      <li id=\"currency\">{{ price | currency: 'EUR' }}</li>\n      <li id=\"currency-code\">{{ price | currency: 'USD' : 'code' : '1.0-0' }}</li>\n      <li id=\"decimal\">{{ rating | number: '1.1-1' }}</li>\n      <li id=\"percent\">{{ discount | percent }}</li>\n      <li id=\"titlecase\">{{ 'mechanical keyboard deluxe' | titlecase }}</li>\n      <li id=\"chain\">{{ productName | truncate: 12 | uppercase }}</li>\n      <li id=\"slice\">{{ tags | slice: 0 : 2 | json }}</li>\n      <li id=\"plural\">{{ cartCount() | i18nPlural: itemsMap }}</li>\n      <li id=\"select\">{{ shipping | i18nSelect: shippingMap }}</li>\n      <li id=\"precedence\">{{ (onSale ? 'sale' : 'regular') | uppercase }}</li>\n    </ul>\n\n    <h3>keyvalue</h3>\n    <dl id=\"specs\">\n      @for (s of specs | keyvalue; track s.key) {\n        <dt>{{ s.key }}</dt>\n        <dd>{{ s.value }}</dd>\n      }\n    </dl>\n\n    <h3>Pure vs impure</h3>\n    <button id=\"mutate\" (click)=\"mutateStock()\">Restock (mutate in place)</button>\n    <button id=\"replace\" (click)=\"replaceStock()\">Restock (new array)</button>\n    <p id=\"pure\">pure: {{ (stock | inStock).length }}</p>\n    <p id=\"impure\">impure: {{ (stock | inStockImpure).length }}</p>\n    <p id=\"computed\">computed(): {{ inStockCount() }}</p>\n\n    <h3>async pipe vs toSignal</h3>\n    <p id=\"async\">{{ status$ | async }}</p>\n    <p id=\"tosignal\">{{ status() }}</p>\n  `,\n})\nexport class PipesDemo {\n  protected readonly orderedAt = new Date(Date.UTC(2026, 10, 22, 14, 5));\n  protected readonly price = 1234.5;\n  protected readonly rating = 4.256;\n  protected readonly discount = 0.15;\n  protected readonly productName = 'Mechanical keyboard deluxe';\n  protected readonly tags = ['usb-c', 'rgb', 'wireless'];\n  protected readonly onSale = true;\n  protected readonly cartCount = signal(1);\n  protected readonly itemsMap = { '=0': 'Cart is empty', '=1': 'One item', other: '# items' };\n  protected readonly shipping: string = 'express';\n  protected readonly shippingMap = { standard: '3–5 days', express: 'Next day', other: 'Unknown' };\n  protected readonly specs = { switches: 'brown', layout: 'ISO', backlight: 'RGB' };\n\n  /** Plain (non-signal) array: so we can demonstrate the mutation pitfall. */\n  protected stock: StockItem[] = [\n    { name: 'keyboard', stock: 3 },\n    { name: 'hub', stock: 0 },\n  ];\n\n  /** The modern way: derived state as a signal. */\n  protected readonly stockSig = signal<StockItem[]>(this.stock);\n  protected readonly inStockCount = computed(() => this.stockSig().filter((i) => i.stock > 0).length);\n\n  readonly statusSubject = new BehaviorSubject('pending');\n  protected readonly status$ = this.statusSubject.asObservable();\n  protected readonly status = toSignal(this.status$, { initialValue: 'pending' });\n\n  mutateStock(): void {\n    this.stock[1].stock = 5; // same array reference: pure pipe won't notice\n  }\n\n  replaceStock(): void {\n    this.stock = this.stock.map((i) => ({ ...i, stock: i.stock || 5 })); // new reference\n    this.stockSig.set(this.stock);\n  }\n}\n","import { Pipe, PipeTransform } from '@angular/core';\n\n/** Plain function: reusable from services/tests without the pipe (angular.dev advice). */\nexport function truncate(value: string | null | undefined, max = 20, suffix = '…'): string {\n  if (!value) return '';\n  return value.length <= max ? value : value.slice(0, Math.max(0, max - suffix.length)).trimEnd() + suffix;\n}\n\n/**\n * Pure custom pipe (the default). Angular only calls transform() again when\n * `value`, `max` or `suffix` change (=== comparison).\n *   {{ product.name | truncate: 12 }}\n */\n@Pipe({ name: 'truncate' })\nexport class TruncatePipe implements PipeTransform {\n  transform(value: string | null | undefined, max = 20, suffix = '…'): string {\n    return truncate(value, max, suffix);\n  }\n}\n","import { Pipe, PipeTransform } from '@angular/core';\n\nexport interface StockItem {\n  name: string;\n  stock: number;\n}\n\n/** Counts transform() calls so the spec (and the demo) can show purity at work. */\nexport const pipeCalls = { pure: 0, impure: 0 };\n\n/** PURE: re-runs only when the array *reference* changes. */\n@Pipe({ name: 'inStock' })\nexport class InStockPipe implements PipeTransform {\n  transform(items: readonly StockItem[]): StockItem[] {\n    pipeCalls.pure++;\n    return items.filter((i) => i.stock > 0);\n  }\n}\n\n/** IMPURE: re-runs on every change detection pass of its view. Expensive! */\n@Pipe({ name: 'inStockImpure', pure: false })\nexport class InStockImpurePipe implements PipeTransform {\n  transform(items: readonly StockItem[]): StockItem[] {\n    pipeCalls.impure++;\n    return items.filter((i) => i.stock > 0);\n  }\n}\n"],"file":"/chunk-OMBRQSO7.js"}

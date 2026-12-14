@@ -1,0 +1,56 @@
+{
+  "name": "quality",
+  "root": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace",
+  "modules": {
+    "client": {
+      "/init-compiler.js": "1576dfef29fac130aedda7df5631b3c018dbf4f8",
+      "/init-testbed.js": "cb4ff1b6e03e64cbdc06e5e397ac412d7d61b001",
+      "/chunk-RSTWSNOR.js": "282a0ed0a20447b562c2120c26797b195662c0c9",
+      "/vitest-mock-patch.js": "a9b8739c70d4042001b9469a6bbfa381ca9b56a2",
+      "/projects/quality/src/app/app.spec.ts": "f1abfa1256f48943d739db7fabd82c5a2168c6f6",
+      "/projects/quality/src/app/23-testing/testing-demo.atl.spec.ts": "9d2a7f359913f9656e6b0d1971ca8cda183f2004",
+      "/projects/quality/src/app/23-testing/search-box.spec.ts": "2c6bf720c68a1ba0cacfb0f81577463bab1d0d6f",
+      "/projects/quality/src/app/23-testing/price-tag.spec.ts": "b4a12283a744fa6c66be696e61836252ace8cf32",
+      "/projects/quality/src/app/23-testing/product-api.spec.ts": "10f443c03adcf80c21c18f4509f216807e69ce8c",
+      "/projects/quality/src/app/23-testing/testing-demo.harness.spec.ts": "d06b95f8cbfc316644dd6dc0bb9274fb8743b32e",
+      "/chunk-AQJDO6DL.js": "cfb25a711c108376bc80f336f1cdd3d588c6dcc6",
+      "/projects/quality/src/app/23-testing/product-detail.spec.ts": "decd6322ef2a513416024aa70d09f10abf0ee7c6",
+      "/projects/quality/src/app/23-testing/cart-store.spec.ts": "a613fffe6498a17597426686f3ad9cd4f2623bf7",
+      "/chunk-FGH4X2WI.js": "d0c4e14961b80c13b0fff681854383b82109fc6d",
+      "/chunk-4R77QJYA.js": "843c867c308346f8bcd076e7ec714d54dca5894c",
+      "/chunk-BB67RLIR.js": "e4d8cb3e535520daed812c73ca3f5724de8e439b",
+      "/chunk-SXKY2JSX.js": "b0068c851a44abe8627a5f7de5e976a9bd1c33e1",
+      "/chunk-DFTOHMOI.js": "8a47a576e0d588879ef4344f9f7bd0836dfb8349",
+      "/chunk-HVBMVA4S.js": "65ff5cd6d63240245ee32f8a32f8eafa71b75923",
+      "/chunk-CGZBV6BD.js": "e9e5022a37c51f88b8c4dd3e318be8428023c29c",
+      "/projects/quality/src/app/25-a11y/a11y-demo.spec.ts": "04e30c2cd9254868310d2657b02e0f42ae8d35b8",
+      "/projects/quality/src/app/24-styling/styling-demo.spec.ts": "aff63721cc728c01475eff794eb569bb6ea39375"
+    }
+  },
+  "externalized": {
+    "client": {
+      "/node_modules/@angular/compiler/fesm2022/compiler.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/compiler/fesm2022/compiler.mjs",
+      "/node_modules/@angular/localize/fesm2022/init.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/localize/fesm2022/init.mjs",
+      "/node_modules/@angular/core/fesm2022/core.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/core.mjs",
+      "/node_modules/@angular/core/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/testing.mjs",
+      "/node_modules/@angular/platform-browser/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/platform-browser/fesm2022/testing.mjs",
+      "/node_modules/@angular/common/fesm2022/common.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/common.mjs",
+      "/node_modules/@angular/router/fesm2022/router.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/router/fesm2022/router.mjs",
+      "/node_modules/@angular/common/fesm2022/http.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/http.mjs",
+      "/node_modules/@angular/common/fesm2022/http-testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/http-testing.mjs",
+      "/node_modules/@angular/material/fesm2022/button.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/material/fesm2022/button.mjs",
+      "/node_modules/rxjs/dist/cjs/index.js": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/rxjs/dist/cjs/index.js",
+      "/node_modules/@angular/router/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/router/fesm2022/testing.mjs",
+      "/node_modules/@testing-library/angular/fesm2022/testing-library-angular.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@testing-library/angular/fesm2022/testing-library-angular.mjs",
+      "/node_modules/@angular/cdk/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/cdk/fesm2022/testing.mjs",
+      "/node_modules/@angular/cdk/fesm2022/testing-testbed.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/cdk/fesm2022/testing-testbed.mjs",
+      "/node_modules/@angular/material/fesm2022/button-testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/material/fesm2022/button-testing.mjs",
+      "/node_modules/@testing-library/user-event/dist/esm/index.js": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@testing-library/user-event/dist/esm/index.js",
+      "/node_modules/@angular/cdk/fesm2022/a11y.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/cdk/fesm2022/a11y.mjs",
+      "/node_modules/@angular/platform-browser/fesm2022/animations.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/platform-browser/fesm2022/animations.mjs",
+      "/node_modules/@angular/animations/fesm2022/animations.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/animations/fesm2022/animations.mjs",
+      "/node_modules/@angular/aria/fesm2022/listbox.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/aria/fesm2022/listbox.mjs",
+      "/node_modules/@angular/aria/fesm2022/tabs.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/aria/fesm2022/tabs.mjs"
+    }
+  }
+}

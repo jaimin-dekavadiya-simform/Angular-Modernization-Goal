@@ -1,0 +1,54 @@
+__vite_ssr_exportName__("CatalogService", () => { try { return CatalogService } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/rendering/src/app/shared/catalog.ts
+
+
+var PRODUCTS = [
+  { id: 1, slug: "trail-runner-shoe", name: "Trail Runner Shoe", price: 89.9, stock: 12 },
+  { id: 2, slug: "canvas-backpack", name: "Canvas Backpack", price: 54.5, stock: 0 },
+  { id: 3, slug: "steel-water-bottle", name: "Steel Water Bottle", price: 19.99, stock: 40 }
+].map((p) => (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, p), {
+  images: [
+    { width: 400, url: `/images/${p.slug}-400.svg` },
+    { width: 800, url: `/images/${p.slug}-800.svg` }
+  ]
+}));
+var REVIEWS = [
+  { id: 1, productId: 1, author: "Asha", rating: 5, comment: "Great grip on wet rocks." },
+  { id: 2, productId: 1, author: "Ben", rating: 4, comment: "Runs half a size small." },
+  { id: 3, productId: 3, author: "Chen", rating: 5, comment: "Keeps water cold all day." }
+];
+var CatalogService = class _CatalogService {
+  all() {
+    return PRODUCTS;
+  }
+  byId(id) {
+    return PRODUCTS.find((p) => p.id === id);
+  }
+  /** ShopLab's `/products/:id/reviews` is slow on purpose (1.5 s); we simulate a smaller delay. */
+  async reviewsFor(productId, delayMs = 300) {
+    await new Promise((resolve) => setTimeout(resolve, delayMs));
+    return REVIEWS.filter((r) => r.productId === productId);
+  }
+  static \u0275fac = function CatalogService_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _CatalogService)();
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineInjectable({ token: _CatalogService, factory: _CatalogService.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(CatalogService, [{
+    type: __vite_ssr_import_1__.Injectable,
+    args: [{ providedIn: "root" }]
+  }], null, null);
+})();
+
+
+//# debugId=b85ee4b1-89c2-5920-8112-e0e93ef3b561
+//# sourceMappingURL=chunk-GIMT3FZF.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUdJTVQzRlpGLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;;;;;;;AA8BA,IAAM,WAAsB;EAC1B,EAAE,IAAI,GAAG,MAAM,qBAAqB,MAAM,qBAAqB,OAAO,MAAM,OAAO,GAAE;EACrF,EAAE,IAAI,GAAG,MAAM,mBAAmB,MAAM,mBAAmB,OAAO,MAAM,OAAO,EAAC;EAChF,EAAE,IAAI,GAAG,MAAM,sBAAsB,MAAM,sBAAsB,OAAO,OAAO,OAAO,GAAE;EACxF,IAAI,CAAC,MAAO,qFACT,IADS;EAEZ,QAAQ;IACN,EAAE,OAAO,KAAc,KAAK,WAAW,EAAE,IAAI,WAAU;IACvD,EAAE,OAAO,KAAc,KAAK,WAAW,EAAE,IAAI,WAAU;;EAEzD;AAEF,IAAM,UAAoB;EACxB,EAAE,IAAI,GAAG,WAAW,GAAG,QAAQ,QAAQ,QAAQ,GAAG,SAAS,2BAA0B;EACrF,EAAE,IAAI,GAAG,WAAW,GAAG,QAAQ,OAAO,QAAQ,GAAG,SAAS,0BAAyB;EACnF,EAAE,IAAI,GAAG,WAAW,GAAG,QAAQ,QAAQ,QAAQ,GAAG,SAAS,4BAA2B;;AAIlF,IAAO,iBAAP,MAAO,gBAAc;EACzB,MAAgB;AACd,WAAO;EACT;EAEA,KAAK,IAAgC;AACnC,WAAO,SAAS,KAAK,CAAC,MAAM,EAAE,OAAO,EAAE;EACzC;;EAGA,MAAM,WAAW,WAAmB,UAAU,KAAuB;AACnE,UAAM,IAAI,QAAQ,CAAC,YAAY,WAAW,SAAS,OAAO,CAAC;AAC3D,WAAO,QAAQ,OAAO,CAAC,MAAM,EAAE,cAAc,SAAS;EACxD;;qCAbW,iBAAc;EAAA;kGAAd,iBAAc,SAAd,gBAAc,uBADD,OAAM;;;kGACnB,gBAAc;UAD1B;WAAW,EAAE,YAAY,OAAM,CAAE","names":[],"ignoreList":[],"sources":["projects/rendering/src/app/shared/catalog.ts"],"sourcesContent":["import { Injectable } from '@angular/core';\n\n/** Shape of one image from ShopLab's `GET /products/:id` (`images[]`, 400 and 800 px wide, 4:3). */\nexport interface ProductImage {\n  width: 400 | 800;\n  url: string;\n}\n\nexport interface Product {\n  id: number;\n  slug: string;\n  name: string;\n  price: number;\n  stock: number;\n  images: ProductImage[];\n}\n\nexport interface Review {\n  id: number;\n  productId: number;\n  author: string;\n  rating: number;\n  comment: string;\n}\n\n/**\n * In-memory stand-in for the ShopLab API (`shoplab-api/`), so every example builds, tests and\n * server-renders without the backend running. Image URLs point at local SVGs in `public/images`\n * that mimic the API's `<slug>-<width>.svg` files.\n */\nconst PRODUCTS: Product[] = [\n  { id: 1, slug: 'trail-runner-shoe', name: 'Trail Runner Shoe', price: 89.9, stock: 12 },\n  { id: 2, slug: 'canvas-backpack', name: 'Canvas Backpack', price: 54.5, stock: 0 },\n  { id: 3, slug: 'steel-water-bottle', name: 'Steel Water Bottle', price: 19.99, stock: 40 },\n].map((p) => ({\n  ...p,\n  images: [\n    { width: 400 as const, url: `/images/${p.slug}-400.svg` },\n    { width: 800 as const, url: `/images/${p.slug}-800.svg` },\n  ],\n}));\n\nconst REVIEWS: Review[] = [\n  { id: 1, productId: 1, author: 'Asha', rating: 5, comment: 'Great grip on wet rocks.' },\n  { id: 2, productId: 1, author: 'Ben', rating: 4, comment: 'Runs half a size small.' },\n  { id: 3, productId: 3, author: 'Chen', rating: 5, comment: 'Keeps water cold all day.' },\n];\n\n@Injectable({ providedIn: 'root' })\nexport class CatalogService {\n  all(): Product[] {\n    return PRODUCTS;\n  }\n\n  byId(id: number): Product | undefined {\n    return PRODUCTS.find((p) => p.id === id);\n  }\n\n  /** ShopLab's `/products/:id/reviews` is slow on purpose (1.5 s); we simulate a smaller delay. */\n  async reviewsFor(productId: number, delayMs = 300): Promise<Review[]> {\n    await new Promise((resolve) => setTimeout(resolve, delayMs));\n    return REVIEWS.filter((r) => r.productId === productId);\n  }\n}\n"],"file":"/chunk-GIMT3FZF.js"}

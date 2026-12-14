@@ -1,0 +1,152 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/forms.mjs", {"importedNames":["FormControl","FormGroup","ReactiveFormsModule","Validators"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/signals.mjs", {"importedNames":["FormField","form","minLength","required"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/forms.mjs");
+
+// projects/modernization/src/app/05-catalog/forms-demo.spec.ts
+
+// projects/modernization/src/app/05-catalog/forms-demo.ts
+
+
+
+
+
+var TypedForm = class _TypedForm {
+	/** TYPED (v14+): FormGroup<{name: FormControl<string>}>. `nonNullable` avoids the `string | null` reset trap. */
+	fg = new __vite_ssr_import_3__.FormGroup({ name: new __vite_ssr_import_3__.FormControl("", {
+		nonNullable: true,
+		validators: [__vite_ssr_import_3__.Validators.required, __vite_ssr_import_3__.Validators.minLength(2)]
+	}) });
+	static ɵfac = function TypedForm_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _TypedForm)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_5__.ɵɵdefineComponent({
+		type: _TypedForm,
+		selectors: [["app-typed-form"]],
+		decls: 2,
+		vars: 1,
+		consts: [[3, "formGroup"], ["formControlName", "name"]],
+		template: function TypedForm_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_5__.ɵɵelementStart(0, "form", 0)(1, "input", 1);
+				__vite_ssr_import_5__.ɵɵcontrolCreate();
+				__vite_ssr_import_5__.ɵɵelementEnd()();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_5__.ɵɵproperty("formGroup", ctx.fg);
+				__vite_ssr_import_5__.ɵɵadvance();
+				__vite_ssr_import_5__.ɵɵcontrol();
+			}
+		},
+		dependencies: [
+			__vite_ssr_import_3__.ReactiveFormsModule,
+			__vite_ssr_import_6__.ɵNgNoValidate,
+			__vite_ssr_import_6__.DefaultValueAccessor,
+			__vite_ssr_import_6__.NgControlStatus,
+			__vite_ssr_import_6__.NgControlStatusGroup,
+			__vite_ssr_import_6__.FormGroupDirective,
+			__vite_ssr_import_6__.FormControlName
+		],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassMetadata(TypedForm, [{
+		type: __vite_ssr_import_2__.Component,
+		args: [{
+			selector: "app-typed-form",
+			imports: [__vite_ssr_import_3__.ReactiveFormsModule],
+			template: `<form [formGroup]="fg"><input formControlName="name" /></form>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassDebugInfo(TypedForm, {
+		className: "TypedForm",
+		filePath: "projects/modernization/src/app/05-catalog/forms-demo.ts",
+		lineNumber: 12
+	});
+})();
+var SignalFormDemo = class _SignalFormDemo {
+	model = (0,__vite_ssr_import_2__.signal)({ name: "" }, ...ngDevMode ? [{ debugName: "model" }] : 
+	/* istanbul ignore next */
+	[]);
+	f = (0,__vite_ssr_import_4__.form)(this.model, (p) => {
+		(0,__vite_ssr_import_4__.required)(p.name);
+		(0,__vite_ssr_import_4__.minLength)(p.name, 2);
+	});
+	static ɵfac = function SignalFormDemo_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _SignalFormDemo)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_5__.ɵɵdefineComponent({
+		type: _SignalFormDemo,
+		selectors: [["app-signal-form"]],
+		decls: 1,
+		vars: 1,
+		consts: [[3, "formField"]],
+		template: function SignalFormDemo_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_5__.ɵɵelementStart(0, "input", 0);
+				__vite_ssr_import_5__.ɵɵcontrolCreate();
+				__vite_ssr_import_5__.ɵɵelementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_5__.ɵɵproperty("formField", ctx.f.name);
+				__vite_ssr_import_5__.ɵɵcontrol();
+			}
+		},
+		dependencies: [__vite_ssr_import_4__.FormField],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassMetadata(SignalFormDemo, [{
+		type: __vite_ssr_import_2__.Component,
+		args: [{
+			selector: "app-signal-form",
+			imports: [__vite_ssr_import_4__.FormField],
+			template: `<input [formField]="f.name" />`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassDebugInfo(SignalFormDemo, {
+		className: "SignalFormDemo",
+		filePath: "projects/modernization/src/app/05-catalog/forms-demo.ts",
+		lineNumber: 25
+	});
+})();
+// projects/modernization/src/app/05-catalog/forms-demo.spec.ts
+describe("05-catalog: forms", () => {
+	it("typed reactive form validates with a non-nullable string value", () => {
+		const c = __vite_ssr_import_1__.TestBed.createComponent(TypedForm).componentInstance;
+		expect(c.fg.controls.name.value).toBe("");
+		expect(c.fg.valid).toBe(false);
+		c.fg.controls.name.setValue("ab");
+		expect(c.fg.valid).toBe(true);
+	});
+	it("signal form writes through to the model and validates", async () => {
+		const f = __vite_ssr_import_1__.TestBed.createComponent(SignalFormDemo);
+		await f.whenStable();
+		const input = f.nativeElement.querySelector("input");
+		expect(f.componentInstance.f().valid()).toBe(false);
+		input.value = "x";
+		input.dispatchEvent(new Event("input"));
+		await f.whenStable();
+		expect(f.componentInstance.model().name).toBe("x");
+		expect(f.componentInstance.f().valid()).toBe(false);
+		input.value = "xy";
+		input.dispatchEvent(new Event("input"));
+		await f.whenStable();
+		expect(f.componentInstance.f.name().value()).toBe("xy");
+		expect(f.componentInstance.f().valid()).toBe(true);
+	});
+});
+//# debugId=a46b5d97-a053-5bc1-a197-b7601b1f413d
+//# sourceMappingURL=spec-app-05-catalog-forms-demo.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL21vZGVybml6YXRpb24vc3JjL2FwcC8wNS1jYXRhbG9nL2Zvcm1zLWRlbW8uc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiXSxbXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiXSx7fSwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9mb3Jtcy9mZXNtMjAyMi9mb3Jtcy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2Zvcm1zL2Zlc20yMDIyL3NpZ25hbHMubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;ACCA;AACA;AACA;;;;;;;;;;;;AAQM,IAAO,YAAP,MAAO,WAAS;;CAEX,KAAK,IAAI,gCAAU,EAC1B,MAAM,IAAI,kCAAY,IAAI;EAAE,aAAa;EAAM,YAAY,CAAC,iCAAW,UAAU,iCAAW,UAAU,CAAC,CAAC;CAAC,CAAE,GAC5G;;mCAJU,YAAS;CAAA;;QAAT;EAAS;EAAA;EAAA;EAAA;EAAA;GAAA;IAFT,sBAAAA,eAAA,cAAuB;IAAO,sBAAAC,gBAAA;IAAP,sBAAAC,aAAA,EAAgC;;;IAAjD,sBAAAC,WAAA;IAAwB,sBAAAC,UAAA;IAAA,sBAAAC,UAAA;;;;GAD/B;GAAmB,sBAAAC;GAAA;GAAA;GAAA;GAAA;GAAA;EAAA;EAAA;CAAA;;;4FAGlB,WAAS;QALrB;SAAU;GACT,UAAU;GACV,SAAS,CAAC,yCAAmB;GAC7B,UAAU;GACX;;;;6FACY,WAAS;EAAA;EAAA;EAAA;CAAA;AAAA;AAahB,IAAO,iBAAP,MAAO,gBAAc;CAChB,QAAQ,iCAAO,EAAE,MAAM,GAAE;;;CACzB,IAAI,+BAAK,KAAK,QAAQ,MAAK;EAClC,mCAAS,EAAE,IAAI;EACf,oCAAU,EAAE,MAAM,CAAC;CACrB,CAAC;;mCALU,iBAAc;CAAA;;QAAd;EAAc;EAAA;EAAA;EAAA;EAAA;GAAA;IAFd,sBAAAN,eAAA;IAAO,sBAAAC,gBAAA;IAAP,sBAAAC,aAAA;;;IAAO,sBAAAC,WAAA;IAAA,sBAAAE,UAAA;;;iBADR,+BAAS;EAAA;CAAA;;;4FAGR,gBAAc;QAL1B;SAAU;GACT,UAAU;GACV,SAAS,CAAC,+BAAS;GACnB,UAAU;GACX;;;;6FACY,gBAAc;EAAA;EAAA;EAAA;CAAA;AAAA;;ADrB3B,SAAS,2BAA2B;CAClC,GAAG,wEAAwE;EACzE,MAAM,IAAI,8BAAQ,gBAAgB,SAAS,EAAE;EAC7C,OAAO,EAAE,GAAG,SAAS,KAAK,KAAK,EAAE,KAAK,EAAE;EACxC,OAAO,EAAE,GAAG,KAAK,EAAE,KAAK,KAAK;EAC7B,EAAE,GAAG,SAAS,KAAK,SAAS,IAAI;EAChC,OAAO,EAAE,GAAG,KAAK,EAAE,KAAK,IAAI;CAC9B,CAAC;CAED,GAAG,yDAAyD,YAAY;EACtE,MAAM,IAAI,8BAAQ,gBAAgB,cAAc;EAChD,MAAM,EAAE,WAAW;EACnB,MAAM,QAA0B,EAAE,cAAc,cAAc,OAAO;EACrE,OAAO,EAAE,kBAAkB,EAAE,EAAE,MAAM,CAAC,EAAE,KAAK,KAAK;EAClD,MAAM,QAAQ;EACd,MAAM,cAAc,IAAI,MAAM,OAAO,CAAC;EACtC,MAAM,EAAE,WAAW;EACnB,OAAO,EAAE,kBAAkB,MAAM,EAAE,IAAI,EAAE,KAAK,GAAG;EACjD,OAAO,EAAE,kBAAkB,EAAE,EAAE,MAAM,CAAC,EAAE,KAAK,KAAK;EAClD,MAAM,QAAQ;EACd,MAAM,cAAc,IAAI,MAAM,OAAO,CAAC;EACtC,MAAM,EAAE,WAAW;EACnB,OAAO,EAAE,kBAAkB,EAAE,KAAK,EAAE,MAAM,CAAC,EAAE,KAAK,IAAI;EACtD,OAAO,EAAE,kBAAkB,EAAE,EAAE,MAAM,CAAC,EAAE,KAAK,IAAI;CACnD,CAAC;AACH,CAAC","names":["\\u0275\\u0275elementStart","\\u0275\\u0275controlCreate","\\u0275\\u0275elementEnd","\\u0275\\u0275property","\\u0275\\u0275advance","\\u0275\\u0275control","\\u0275NgNoValidate"],"ignoreList":[],"sources":["forms-demo.spec.ts","forms-demo.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { SignalFormDemo, TypedForm } from './forms-demo';\n\ndescribe('05-catalog: forms', () => {\n  it('typed reactive form validates with a non-nullable string value', () => {\n    const c = TestBed.createComponent(TypedForm).componentInstance;\n    expect(c.fg.controls.name.value).toBe('');\n    expect(c.fg.valid).toBe(false);\n    c.fg.controls.name.setValue('ab');\n    expect(c.fg.valid).toBe(true);\n  });\n\n  it('signal form writes through to the model and validates', async () => {\n    const f = TestBed.createComponent(SignalFormDemo);\n    await f.whenStable();\n    const input: HTMLInputElement = f.nativeElement.querySelector('input');\n    expect(f.componentInstance.f().valid()).toBe(false); // required\n    input.value = 'x';\n    input.dispatchEvent(new Event('input'));\n    await f.whenStable();\n    expect(f.componentInstance.model().name).toBe('x');\n    expect(f.componentInstance.f().valid()).toBe(false); // minLength(2)\n    input.value = 'xy';\n    input.dispatchEvent(new Event('input'));\n    await f.whenStable();\n    expect(f.componentInstance.f.name().value()).toBe('xy');\n    expect(f.componentInstance.f().valid()).toBe(true);\n  });\n});\n","// Forms translation: untyped Reactive Forms (legacy) -> typed Reactive Forms -> Signal Forms (v22 stable).\nimport { Component, signal } from '@angular/core';\nimport { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';\nimport { FormField, form, minLength, required } from '@angular/forms/signals';\n\n/** Legacy forms (v13 and older) were untyped: `fg.value` and `control.value` were `any`. Typed forms arrived in v14. */\n@Component({\n  selector: 'app-typed-form',\n  imports: [ReactiveFormsModule],\n  template: `<form [formGroup]=\"fg\"><input formControlName=\"name\" /></form>`,\n})\nexport class TypedForm {\n  /** TYPED (v14+): FormGroup<{name: FormControl<string>}>. `nonNullable` avoids the `string | null` reset trap. */\n  readonly fg = new FormGroup({\n    name: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(2)] }),\n  });\n}\n\n/** SIGNAL FORMS (v22 stable): the model is a signal; the form is a tree of fields over it. */\n@Component({\n  selector: 'app-signal-form',\n  imports: [FormField],\n  template: `<input [formField]=\"f.name\" />`,\n})\nexport class SignalFormDemo {\n  readonly model = signal({ name: '' });\n  readonly f = form(this.model, (p) => {\n    required(p.name);\n    minLength(p.name, 2);\n  });\n}\n"],"file":"/projects/modernization/src/app/05-catalog/forms-demo.spec.ts"}

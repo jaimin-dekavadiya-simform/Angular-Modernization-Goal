@@ -1,0 +1,164 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component","inject"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["BehaviorSubject"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","inject"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/rxjs-interop.mjs", {"importedNames":["toSignal"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/change-detection/src/app/19-change-detection/7-legacy-vs-modern/price.spec.ts
+
+// projects/change-detection/src/app/19-change-detection/7-legacy-vs-modern/legacy-price.ts
+
+// projects/change-detection/src/app/19-change-detection/7-legacy-vs-modern/price-feed.ts
+
+
+
+var PriceFeed = class _PriceFeed {
+	subject = new __vite_ssr_import_4__.BehaviorSubject(10);
+	price$ = this.subject.asObservable();
+	push(price) {
+		this.subject.next(price);
+	}
+	static ɵfac = function PriceFeed_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _PriceFeed)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_5__.ɵɵdefineInjectable({
+		token: _PriceFeed,
+		factory: _PriceFeed.ɵfac,
+		providedIn: "root"
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassMetadata(PriceFeed, [{
+		type: __vite_ssr_import_3__.Injectable,
+		args: [{ providedIn: "root" }]
+	}], null, null);
+})();
+// projects/change-detection/src/app/19-change-detection/7-legacy-vs-modern/legacy-price.ts
+
+var LegacyPrice = class _LegacyPrice {
+	feed = (0,__vite_ssr_import_2__.inject)(PriceFeed);
+	sub;
+	price = 0;
+	ngOnInit() {
+		this.sub = this.feed.price$.subscribe((p) => this.price = p);
+	}
+	ngOnDestroy() {
+		this.sub?.unsubscribe();
+	}
+	static ɵfac = function LegacyPrice_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _LegacyPrice)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_6__.ɵɵdefineComponent({
+		type: _LegacyPrice,
+		selectors: [["app-legacy-price"]],
+		decls: 2,
+		vars: 1,
+		consts: [[1, "price"]],
+		template: function LegacyPrice_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_6__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_6__.ɵɵtext(1);
+				__vite_ssr_import_6__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_6__.ɵɵadvance();
+				__vite_ssr_import_6__.ɵɵtextInterpolate(ctx.price);
+			}
+		},
+		encapsulation: 2,
+		changeDetection: 1
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassMetadata(LegacyPrice, [{
+		type: __vite_ssr_import_2__.Component,
+		args: [{
+			selector: "app-legacy-price",
+			changeDetection: __vite_ssr_import_2__.ChangeDetectionStrategy.Eager,
+			template: `<span class="price">{{ price }}</span>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassDebugInfo(LegacyPrice, {
+		className: "LegacyPrice",
+		filePath: "projects/change-detection/src/app/19-change-detection/7-legacy-vs-modern/legacy-price.ts",
+		lineNumber: 15
+	});
+})();
+// projects/change-detection/src/app/19-change-detection/7-legacy-vs-modern/modern-price.ts
+
+
+
+var ModernPrice = class _ModernPrice {
+	price = (0,__vite_ssr_import_8__.toSignal)((0,__vite_ssr_import_7__.inject)(PriceFeed).price$, { requireSync: true });
+	static ɵfac = function ModernPrice_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _ModernPrice)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_9__.ɵɵdefineComponent({
+		type: _ModernPrice,
+		selectors: [["app-modern-price"]],
+		decls: 2,
+		vars: 1,
+		consts: [[1, "price"]],
+		template: function ModernPrice_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_9__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_9__.ɵɵtext(1);
+				__vite_ssr_import_9__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_9__.ɵɵadvance();
+				__vite_ssr_import_9__.ɵɵtextInterpolate(ctx.price());
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.ɵsetClassMetadata(ModernPrice, [{
+		type: __vite_ssr_import_7__.Component,
+		args: [{
+			selector: "app-modern-price",
+			template: `<span class="price">{{ price() }}</span>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.ɵsetClassDebugInfo(ModernPrice, {
+		className: "ModernPrice",
+		filePath: "projects/change-detection/src/app/19-change-detection/7-legacy-vs-modern/modern-price.ts",
+		lineNumber: 13
+	});
+})();
+// projects/change-detection/src/app/19-change-detection/7-legacy-vs-modern/price.spec.ts
+describe("19 change detection: legacy (Eager + field) vs modern (OnPush + signal), zoneless", () => {
+	const text = (f) => f.nativeElement.querySelector(".price").textContent;
+	it("legacy: field updates, screen is stale without zone.js", async () => {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(LegacyPrice);
+		await fixture.whenStable();
+		expect(text(fixture)).toBe("10");
+		__vite_ssr_import_1__.TestBed.inject(PriceFeed).push(42);
+		await fixture.whenStable();
+		expect(fixture.componentInstance.price).toBe(42);
+		expect(text(fixture)).toBe("10");
+	});
+	it("modern: toSignal drives the render", async () => {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(ModernPrice);
+		await fixture.whenStable();
+		expect(text(fixture)).toBe("10");
+		__vite_ssr_import_1__.TestBed.inject(PriceFeed).push(42);
+		await fixture.whenStable();
+		expect(text(fixture)).toBe("42");
+	});
+});
+//# debugId=0886728d-d430-5cd2-b5a7-56b61e6596a8
+//# sourceMappingURL=spec-app-19-change-detection-7-legacy-vs-modern-price.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2NoYW5nZS1kZXRlY3Rpb24vc3JjL2FwcC8xOS1jaGFuZ2UtZGV0ZWN0aW9uLzctbGVnYWN5LXZzLW1vZGVybi9wcmljZS5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSJdLHt9LCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL3J4anMvZGlzdC9janMvaW5kZXguanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvcnhqcy1pbnRlcm9wLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;ACAA;ACAA;AACA;;;ACDA;AACA;;;;;;;;;;;ADIM,IAAO,YAAP,MAAO,WAAS;CACH,UAAU,IAAI,sCAAgB,EAAE;CACxC,SAAS,KAAK,QAAQ,aAAY;CAC3C,KAAK,OAAoB;EACvB,KAAK,QAAQ,KAAK,KAAK;CACzB;;mCALW,YAAS;CAAA;;SAAT;EAAS,SAAT,WAASA;EAAA,YADI;CAAM;;;4FACnB,WAAS;QADrB;SAAW,EAAE,YAAY,OAAM,CAAE;;;;;ADU5B,IAAO,cAAP,MAAO,aAAwC;CAClC,OAAO,iCAAO,SAAS;CAChC;CACR,QAAQ;CAER,WAAgB;EACd,KAAK,MAAM,KAAK,KAAK,OAAO,WAAW,MAAO,KAAK,QAAQ,CAAE;CAC/D;CACA,cAAmB;EACjB,KAAK,KAAK,YAAW;CACvB;;mCAVW,cAAW;CAAA;;QAAX;EAAW;EAAA;EAAA;EAAA;EAAA;GAAA;IAFX,sBAAAC,kBAAA;IAAoB,sBAAAC,OAAA;IAAW,sBAAAC,gBAAA;;;IAAX,sBAAAC,UAAA;IAAA,sBAAAC,kBAAA;;;;;;;;4FAEpB,aAAW;QALvB;SAAU;GACT,UAAU;GACV,iBAAiB,8CAAwB;GACzC,UAAU;GACX;;;;6FACY,aAAW;EAAA;EAAA;EAAA;CAAA;AAAA;;;;;AEFlB,IAAO,cAAP,MAAO,aAAW;CACb,QAAQ,mCAASC,iCAAO,SAAS,EAAE,QAAQ,EAAE,aAAa,KAAI,CAAE;;mCAD9D,cAAW;CAAA;;QAAX;EAAW;EAAA;EAAA;EAAA;EAAA;GAAA;IAFX,sBAAAL,kBAAA;IAAoB,sBAAAC,OAAA;IAAa,sBAAAC,gBAAA;;;IAAb,sBAAAC,UAAA;IAAA,sBAAAC,kBAAA;;;;;;;4FAEpB,aAAW;QAJvBE;SAAU;GACT,UAAU;GACV,UAAU;GACX;;;;6FACY,aAAW;EAAA;EAAA;EAAA;CAAA;AAAA;;AHPxB,SAAS,2FAA2F;CAClG,MAAM,QAAQ,MAAsC,EAAE,cAAc,cAAc,QAAQ,EAAG;CAE7F,GAAG,0DAA0D,YAAY;EACvE,MAAM,UAAU,8BAAQ,gBAAgB,WAAW;EACnD,MAAM,QAAQ,WAAW;EACzB,OAAO,KAAK,OAAO,CAAC,EAAE,KAAK,IAAI;EAC/B,8BAAQ,OAAO,SAAS,EAAE,KAAK,EAAE;EACjC,MAAM,QAAQ,WAAW;EACzB,OAAO,QAAQ,kBAAkB,KAAK,EAAE,KAAK,EAAE;EAC/C,OAAO,KAAK,OAAO,CAAC,EAAE,KAAK,IAAI;CACjC,CAAC;CAED,GAAG,sCAAsC,YAAY;EACnD,MAAM,UAAU,8BAAQ,gBAAgB,WAAW;EACnD,MAAM,QAAQ,WAAW;EACzB,OAAO,KAAK,OAAO,CAAC,EAAE,KAAK,IAAI;EAC/B,8BAAQ,OAAO,SAAS,EAAE,KAAK,EAAE;EACjC,MAAM,QAAQ,WAAW;EACzB,OAAO,KAAK,OAAO,CAAC,EAAE,KAAK,IAAI;CACjC,CAAC;AACH,CAAC","names":["\\u0275fac","\\u0275\\u0275domElementStart","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate","inject","Component"],"ignoreList":[],"sources":["price.spec.ts","legacy-price.ts","price-feed.ts","modern-price.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { LegacyPrice } from './legacy-price';\nimport { ModernPrice } from './modern-price';\nimport { PriceFeed } from './price-feed';\n\ndescribe('19 change detection: legacy (Eager + field) vs modern (OnPush + signal), zoneless', () => {\n  const text = (f: { nativeElement: HTMLElement }) => f.nativeElement.querySelector('.price')!.textContent;\n\n  it('legacy: field updates, screen is stale without zone.js', async () => {\n    const fixture = TestBed.createComponent(LegacyPrice);\n    await fixture.whenStable();\n    expect(text(fixture)).toBe('10');\n    TestBed.inject(PriceFeed).push(42);\n    await fixture.whenStable();\n    expect(fixture.componentInstance.price).toBe(42);\n    expect(text(fixture)).toBe('10'); // stale\n  });\n\n  it('modern: toSignal drives the render', async () => {\n    const fixture = TestBed.createComponent(ModernPrice);\n    await fixture.whenStable();\n    expect(text(fixture)).toBe('10');\n    TestBed.inject(PriceFeed).push(42);\n    await fixture.whenStable();\n    expect(text(fixture)).toBe('42');\n  });\n});\n","import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';\nimport { Subscription } from 'rxjs';\nimport { PriceFeed } from './price-feed';\n\n/**\n * LEGACY style (Angular <= 16 idiom): Eager (the old \"Default\") + a plain field + a manual subscription.\n * With zone.js this \"just works\": zone.js sees the async callback and runs CD for the whole tree.\n * Without zone.js nothing is notified, so the screen stays stale, even though the strategy is Eager.\n */\n@Component({\n  selector: 'app-legacy-price',\n  changeDetection: ChangeDetectionStrategy.Eager,\n  template: `<span class=\"price\">{{ price }}</span>`,\n})\nexport class LegacyPrice implements OnInit, OnDestroy {\n  private readonly feed = inject(PriceFeed);\n  private sub?: Subscription;\n  price = 0;\n\n  ngOnInit(): void {\n    this.sub = this.feed.price$.subscribe((p) => (this.price = p));\n  }\n  ngOnDestroy(): void {\n    this.sub?.unsubscribe();\n  }\n}\n","import { Injectable } from '@angular/core';\nimport { BehaviorSubject } from 'rxjs';\n\n/** A tiny RxJS source standing in for a WebSocket / polling service. */\n@Injectable({ providedIn: 'root' })\nexport class PriceFeed {\n  private readonly subject = new BehaviorSubject(10);\n  readonly price$ = this.subject.asObservable();\n  push(price: number): void {\n    this.subject.next(price);\n  }\n}\n","import { Component, inject } from '@angular/core';\nimport { toSignal } from '@angular/core/rxjs-interop';\nimport { PriceFeed } from './price-feed';\n\n/**\n * MODERN style: default (OnPush) + toSignal. No subscription to manage, no zone.js needed:\n * the signal read in the template is the change notification.\n */\n@Component({\n  selector: 'app-modern-price',\n  template: `<span class=\"price\">{{ price() }}</span>`,\n})\nexport class ModernPrice {\n  readonly price = toSignal(inject(PriceFeed).price$, { requireSync: true });\n}\n"],"file":"/projects/change-detection/src/app/19-change-detection/7-legacy-vs-modern/price.spec.ts"}

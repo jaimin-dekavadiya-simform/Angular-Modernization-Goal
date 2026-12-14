@@ -1,0 +1,59 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/testing/index.js", {"importedNames":["TestScheduler"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["catchError","defer","of","retry","throwError","timer","EMPTY"]});
+// projects/rxjs/src/app/12-rxjs-advanced-and-interop/error-handling.spec.ts
+
+
+var scheduler = () => new __vite_ssr_import_0__.TestScheduler((actual, expected) => expect(actual).toEqual(expected));
+describe("error handling", () => {
+	it("an error terminates the stream (no values after #)", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			expectObservable(cold("-a-#-b|")).toBe("-a-#");
+		});
+	});
+	it("catchError replaces the failing stream with a fallback", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			expectObservable(cold("-a-#").pipe((0,__vite_ssr_import_1__.catchError)(() => (0,__vite_ssr_import_1__.of)("fallback")))).toBe("-a-(f|)", {
+				a: "a",
+				f: "fallback"
+			});
+		});
+	});
+	it("catchError can rethrow a better error", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			expectObservable(cold("-#", void 0, "http 500").pipe((0,__vite_ssr_import_1__.catchError)((e) => (0,__vite_ssr_import_1__.throwError)(() => new Error(`ShopLab: ${e}`))))).toBe("-#", void 0, new Error("ShopLab: http 500"));
+		});
+	});
+	it("catchError(() => EMPTY) swallows the error and completes", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			expectObservable(cold("-a-#").pipe((0,__vite_ssr_import_1__.catchError)(() => __vite_ssr_import_1__.EMPTY))).toBe("-a-|");
+		});
+	});
+	it("retry(n) resubscribes to a COLD source, so the source restarts from scratch", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			expectObservable(cold("-a-#").pipe((0,__vite_ssr_import_1__.retry)(2))).toBe("-a--a--a-#");
+		});
+	});
+	it("retry with count + exponential backoff delay (100, 200 ms) succeeds on the 3rd attempt", () => {
+		scheduler().run(({ expectObservable }) => {
+			let attempts = 0;
+			const flaky$ = (0,__vite_ssr_import_1__.defer)(() => ++attempts < 3 ? (0,__vite_ssr_import_1__.throwError)(() => "fail") : (0,__vite_ssr_import_1__.of)("ok")).pipe((0,__vite_ssr_import_1__.retry)({
+				count: 3,
+				delay: (_err, retryCount) => (0,__vite_ssr_import_1__.timer)(2 ** (retryCount - 1) * 100)
+			}));
+			expectObservable(flaky$).toBe("300ms (a|)", { a: "ok" });
+		});
+	});
+	it("retry gives up after `count` retries and passes the error on; catchError then handles it", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			expectObservable(cold("#").pipe((0,__vite_ssr_import_1__.retry)({
+				count: 2,
+				delay: () => (0,__vite_ssr_import_1__.timer)(10)
+			}), (0,__vite_ssr_import_1__.catchError)(() => (0,__vite_ssr_import_1__.of)("gave up")))).toBe("20ms (g|)", { g: "gave up" });
+		});
+	});
+});
+//# debugId=03850146-0873-5392-b641-528d4ed87c9c
+//# sourceMappingURL=spec-app-12-rxjs-advanced-and-interop-error-handling.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3J4anMvc3JjL2FwcC8xMi1yeGpzLWFkdmFuY2VkLWFuZC1pbnRlcm9wL2Vycm9yLWhhbmRsaW5nLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCJdLFtdLFsiNyIsIjgiXSx7fSwiL25vZGVfbW9kdWxlcy9yeGpzL2Rpc3QvY2pzL3Rlc3RpbmcvaW5kZXguanMiLCIvbm9kZV9tb2R1bGVzL3J4anMvZGlzdC9janMvaW5kZXguanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA;AACA;;;;AAEA,IAAM,kBAAkB,IAAI,qCAAe,QAAQ,aAAa,OAAO,MAAM,EAAE,QAAQ,QAAQ,CAAC;AAEhG,SAAS,wBAAwB;CAC/B,GAAG,4DAA4D;EAC7D,UAAU,EAAE,KAAK,EAAE,MAAM,uBAAuB;GAC9C,iBAAiB,KAAK,SAAS,CAAC,EAAE,KAAK,MAAM;EAC/C,CAAC;CACH,CAAC;CAED,GAAG,gEAAgE;EACjE,UAAU,EAAE,KAAK,EAAE,MAAM,uBAAuB;GAC9C,iBAAiB,KAAK,MAAM,EAAE,KAAK,2CAAiB,6BAAG,UAAU,CAAC,CAAC,CAAC,EAAE,KAAK,WAAW;IAAE,GAAG;IAAK,GAAG;GAAW,CAAC;EACjH,CAAC;CACH,CAAC;CAED,GAAG,+CAA+C;EAChD,UAAU,EAAE,KAAK,EAAE,MAAM,uBAAuB;GAC9C,iBACE,KAAK,MAAM,QAAW,UAAU,EAAE,KAAK,sCAAY,MAAM,2CAAiB,IAAI,MAAM,YAAY,GAAG,CAAC,CAAC,CAAC,CACxG,EAAE,KAAK,MAAM,QAAW,IAAI,MAAM,mBAAmB,CAAC;EACxD,CAAC;CACH,CAAC;CAED,GAAG,kEAAkE;EACnE,UAAU,EAAE,KAAK,EAAE,MAAM,uBAAuB;GAC9C,iBAAiB,KAAK,MAAM,EAAE,KAAK,2CAAiB,2BAAK,CAAC,CAAC,EAAE,KAAK,MAAM;EAC1E,CAAC;CACH,CAAC;CAED,GAAG,qFAAqF;EACtF,UAAU,EAAE,KAAK,EAAE,MAAM,uBAAuB;GAC9C,iBAAiB,KAAK,MAAM,EAAE,KAAK,gCAAM,CAAC,CAAC,CAAC,EAAE,KAAK,YAAY;EACjE,CAAC;CACH,CAAC;CAED,GAAG,gGAAgG;EACjG,UAAU,EAAE,KAAK,EAAE,uBAAuB;GACxC,IAAI,WAAW;GACf,MAAM,SAAS,sCAAa,EAAE,WAAW,IAAI,2CAAiB,MAAM,IAAI,6BAAG,IAAI,CAAE,EAAE,KACjF,gCAAM;IAAE,OAAO;IAAG,QAAQ,MAAM,eAAe,gCAAM,MAAM,aAAa,KAAK,GAAG;GAAE,CAAC,CACrF;GAEA,iBAAiB,MAAM,EAAE,KAAK,cAAc,EAAE,GAAG,KAAK,CAAC;EACzD,CAAC;CACH,CAAC;CAED,GAAG,kGAAkG;EACnG,UAAU,EAAE,KAAK,EAAE,MAAM,uBAAuB;GAC9C,iBACE,KAAK,GAAG,EAAE,KAAK,gCAAM;IAAE,OAAO;IAAG,aAAa,gCAAM,EAAE;GAAE,CAAC,GAAG,2CAAiB,6BAAG,SAAS,CAAC,CAAC,CAC7F,EAAE,KAAK,aAAa,EAAE,GAAG,UAAU,CAAC;EACtC,CAAC;CACH,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["error-handling.spec.ts"],"sourcesContent":["import { TestScheduler } from 'rxjs/testing';\nimport { catchError, defer, of, retry, throwError, timer, EMPTY } from 'rxjs';\n\nconst scheduler = () => new TestScheduler((actual, expected) => expect(actual).toEqual(expected));\n\ndescribe('error handling', () => {\n  it('an error terminates the stream (no values after #)', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      expectObservable(cold('-a-#-b|')).toBe('-a-#');\n    });\n  });\n\n  it('catchError replaces the failing stream with a fallback', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      expectObservable(cold('-a-#').pipe(catchError(() => of('fallback')))).toBe('-a-(f|)', { a: 'a', f: 'fallback' });\n    });\n  });\n\n  it('catchError can rethrow a better error', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      expectObservable(\n        cold('-#', undefined, 'http 500').pipe(catchError((e) => throwError(() => new Error(`ShopLab: ${e}`)))),\n      ).toBe('-#', undefined, new Error('ShopLab: http 500'));\n    });\n  });\n\n  it('catchError(() => EMPTY) swallows the error and completes', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      expectObservable(cold('-a-#').pipe(catchError(() => EMPTY))).toBe('-a-|');\n    });\n  });\n\n  it('retry(n) resubscribes to a COLD source, so the source restarts from scratch', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      expectObservable(cold('-a-#').pipe(retry(2))).toBe('-a--a--a-#');\n    });\n  });\n\n  it('retry with count + exponential backoff delay (100, 200 ms) succeeds on the 3rd attempt', () => {\n    scheduler().run(({ expectObservable }) => {\n      let attempts = 0;\n      const flaky$ = defer(() => (++attempts < 3 ? throwError(() => 'fail') : of('ok'))).pipe(\n        retry({ count: 3, delay: (_err, retryCount) => timer(2 ** (retryCount - 1) * 100) }),\n      );\n      // attempt 1 @0 fails -> wait 100 -> attempt 2 @100 fails -> wait 200 -> attempt 3 @300 succeeds\n      expectObservable(flaky$).toBe('300ms (a|)', { a: 'ok' });\n    });\n  });\n\n  it('retry gives up after `count` retries and passes the error on; catchError then handles it', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      expectObservable(\n        cold('#').pipe(retry({ count: 2, delay: () => timer(10) }), catchError(() => of('gave up'))),\n      ).toBe('20ms (g|)', { g: 'gave up' });\n    });\n  });\n});\n"],"file":"/projects/rxjs/src/app/12-rxjs-advanced-and-interop/error-handling.spec.ts"}

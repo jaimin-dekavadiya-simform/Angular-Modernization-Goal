@@ -1,0 +1,181 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-ERQY3MCC.js", {"importedNames":["ReactiveCheckout","createCheckoutForm","expiryNotPast"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-QEPJRJLG.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-6XMQGPQT.js", {"importedNames":["settle","typeInto"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/chunk-4LNB2WEF.js", {"importedNames":["API_URL","PostalCodeLookup","demoCheckout"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["provideHttpClient"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http-testing.mjs", {"importedNames":["HttpTestingController","provideHttpClientTesting"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/forms.mjs", {"importedNames":["FormControl","FormGroup","NonNullableFormBuilder"]});
+
+
+
+
+
+// projects/forms/src/app/14-forms-template-and-reactive/reactive-checkout.spec.ts
+
+
+
+
+function setup() {
+	__vite_ssr_import_7__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_5__.provideHttpClient)(), (0,__vite_ssr_import_6__.provideHttpClientTesting)()] });
+	__vite_ssr_import_7__.TestBed.inject((0,__vite_ssr_import_3__.PostalCodeLookup)).delayMs = 0;
+}
+describe("Reactive checkout: form model", () => {
+	beforeEach(setup);
+	const make = () => (0,__vite_ssr_import_0__.createCheckoutForm)(__vite_ssr_import_7__.TestBed.inject((0,__vite_ssr_import_8__.NonNullableFormBuilder)), __vite_ssr_import_7__.TestBed.inject((0,__vite_ssr_import_3__.PostalCodeLookup)));
+	it("infers precise types (compile-time check)", () => {
+		const form = make();
+		const name = form.controls.shippingAddress.controls.fullName.value;
+		expect(name).toBe("");
+		form.controls.payment.controls.cardNumbr;
+		form.controls.shippingAddress.controls.city.setValue("Pune");
+		form.reset();
+		expect(form.controls.shippingAddress.controls.city.value).toBe("");
+	});
+	it("starts invalid: required fields report errors", () => {
+		const form = make();
+		expect(form.invalid).toBe(true);
+		expect(form.controls.shippingAddress.controls.fullName.hasError("required")).toBe(true);
+	});
+	it("cvc starts disabled: absent from .value but present in getRawValue()", () => {
+		const form = make();
+		expect(form.controls.payment.controls.cvc.disabled).toBe(true);
+		expect("cvc" in form.value.payment).toBe(false);
+		expect("cvc" in form.getRawValue().payment).toBe(true);
+	});
+	it("cross-field validator puts an indianPin error on the GROUP, not the control", () => {
+		const form = make();
+		const addr = form.controls.shippingAddress;
+		addr.controls.country.setValue("India");
+		addr.controls.postalCode.setValue("12345");
+		expect(addr.hasError("indianPin")).toBe(true);
+		expect(addr.controls.postalCode.hasError("indianPin")).toBe(false);
+		addr.controls.postalCode.setValue("411001");
+		expect(addr.hasError("indianPin")).toBe(false);
+		addr.controls.country.setValue("Germany");
+		addr.controls.postalCode.setValue("10115");
+		expect(addr.hasError("indianPin")).toBe(false);
+	});
+	it("expiry validator rejects past dates, using an injectable clock", () => {
+		const ctrl = new __vite_ssr_import_8__.FormControl("01/20", {
+			nonNullable: true,
+			validators: [(0,__vite_ssr_import_0__.expiryNotPast)(() => new Date(2026, 5, 1))]
+		});
+		expect(ctrl.hasError("expired")).toBe(true);
+		ctrl.setValue("06/26");
+		expect(ctrl.valid).toBe(true);
+	});
+	it("async validator: PENDING first, then resolved; rejects 000xxx", async () => {
+		const form = make();
+		const postal = form.controls.shippingAddress.controls.postalCode;
+		postal.setValue("000111");
+		expect(postal.status).toBe("PENDING");
+		await new Promise((r) => setTimeout(r, 10));
+		expect(postal.hasError("notDeliverable")).toBe(true);
+		postal.setValue("411001");
+		await new Promise((r) => setTimeout(r, 10));
+		expect(postal.valid).toBe(true);
+	});
+	it("async validator is skipped while a sync validator fails", () => {
+		const form = make();
+		const postal = form.controls.shippingAddress.controls.postalCode;
+		postal.setValue("");
+		expect(postal.status).toBe("INVALID");
+	});
+	it("FormArray: push and removeAt", () => {
+		const form = make();
+		const fb = __vite_ssr_import_7__.TestBed.inject((0,__vite_ssr_import_8__.NonNullableFormBuilder));
+		form.controls.promoCodes.push(fb.control("abc"));
+		expect(form.controls.promoCodes.length).toBe(1);
+		form.controls.promoCodes.removeAt(0);
+		expect(form.controls.promoCodes.length).toBe(0);
+	});
+	it("is a FormGroup at the root", () => {
+		expect(make() instanceof __vite_ssr_import_8__.FormGroup).toBe(true);
+	});
+});
+describe("Reactive checkout: component", () => {
+	beforeEach(setup);
+	async function fill(fixture, card = "4242424242424242") {
+		fixture.componentInstance.form.patchValue((0,__vite_ssr_import_3__.demoCheckout)(card));
+		await (0,__vite_ssr_import_2__.settle)(fixture, 10);
+	}
+	it("shows an error only after the field is touched", async () => {
+		const fixture = __vite_ssr_import_7__.TestBed.createComponent((0,__vite_ssr_import_0__.ReactiveCheckout));
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		const el = fixture.nativeElement;
+		expect(el.querySelector("[data-testid=fullName-error]")).toBeNull();
+		(0,__vite_ssr_import_2__.typeInto)(el, "input[formcontrolname=fullName]", "");
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		expect(el.querySelector("[data-testid=fullName-error]")?.textContent).toContain("required");
+	});
+	it("refuses to submit an invalid form and sends nothing", async () => {
+		const fixture = __vite_ssr_import_7__.TestBed.createComponent((0,__vite_ssr_import_0__.ReactiveCheckout));
+		const http = __vite_ssr_import_7__.TestBed.inject((0,__vite_ssr_import_6__.HttpTestingController));
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		await fixture.componentInstance.placeOrder();
+		http.expectNone(`${__vite_ssr_import_3__.API_URL}/orders`);
+		expect(fixture.componentInstance.message()).toContain("fix the errors");
+	});
+	it("enables the CVC only once the card number is 16 digits", async () => {
+		const fixture = __vite_ssr_import_7__.TestBed.createComponent((0,__vite_ssr_import_0__.ReactiveCheckout));
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		const pay = fixture.componentInstance.form.controls.payment.controls;
+		expect(pay.cvc.disabled).toBe(true);
+		pay.cardNumber.setValue("4242424242424242");
+		expect(pay.cvc.enabled).toBe(true);
+		pay.cardNumber.setValue("4242");
+		expect(pay.cvc.disabled).toBe(true);
+	});
+	it("submits the typed raw value (cvc included) and resets on success", async () => {
+		const fixture = __vite_ssr_import_7__.TestBed.createComponent((0,__vite_ssr_import_0__.ReactiveCheckout));
+		const http = __vite_ssr_import_7__.TestBed.inject((0,__vite_ssr_import_6__.HttpTestingController));
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		await fill(fixture);
+		const pending = fixture.componentInstance.placeOrder();
+		const req = http.expectOne(`${__vite_ssr_import_3__.API_URL}/orders`);
+		expect(req.request.body).toEqual((0,__vite_ssr_import_3__.demoCheckout)());
+		req.flush({
+			id: 7,
+			status: "paid",
+			total: 10
+		});
+		await pending;
+		expect(fixture.componentInstance.message()).toBe("Order #7 placed");
+		expect(fixture.componentInstance.form.controls.shippingAddress.controls.fullName.value).toBe("");
+	});
+	it("maps server 402 (card ending 0002) onto the card control as a \"declined\" error", async () => {
+		const fixture = __vite_ssr_import_7__.TestBed.createComponent((0,__vite_ssr_import_0__.ReactiveCheckout));
+		const http = __vite_ssr_import_7__.TestBed.inject((0,__vite_ssr_import_6__.HttpTestingController));
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		await fill(fixture, "4000000000000002");
+		const pending = fixture.componentInstance.placeOrder();
+		http.expectOne(`${__vite_ssr_import_3__.API_URL}/orders`).flush({ message: "Card declined" }, {
+			status: 402,
+			statusText: "Payment Required"
+		});
+		await pending;
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		const card = fixture.componentInstance.form.controls.payment.controls.cardNumber;
+		expect(card.hasError("declined")).toBe(true);
+		expect(fixture.nativeElement.querySelector("[data-testid=card-error]")?.textContent).toContain("declined");
+	});
+	it("adds and removes promo code inputs (FormArray)", async () => {
+		const fixture = __vite_ssr_import_7__.TestBed.createComponent((0,__vite_ssr_import_0__.ReactiveCheckout));
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		fixture.componentInstance.addPromo();
+		fixture.componentInstance.addPromo();
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		const el = fixture.nativeElement;
+		expect(el.querySelectorAll("input[aria-label^=\"Promo code\"]").length).toBe(2);
+		fixture.componentInstance.form.controls.promoCodes.removeAt(0);
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		expect(el.querySelectorAll("input[aria-label^=\"Promo code\"]").length).toBe(1);
+	});
+});
+//# debugId=5d214f4d-f409-55e3-8f4d-b03e855b7c66
+//# sourceMappingURL=spec-app-14-forms-template-and-reactive-reactive-checkout.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2Zvcm1zL3NyYy9hcHAvMTQtZm9ybXMtdGVtcGxhdGUtYW5kLXJlYWN0aXZlL3JlYWN0aXZlLWNoZWNrb3V0LnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiLCIxMyIsIjE0IiwiMTUiXSxbXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiIsIjEzIiwiMTQiLCIxNSJdLHt9LCIvY2h1bmstRVJRWTNNQ0MuanMiLCIvY2h1bmstUUVQSlJKTEcuanMiLCIvY2h1bmstNlhNUUdQUVQuanMiLCIvY2h1bmstNExOQjJXRUYuanMiLCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9odHRwLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2h0dHAtdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2Zvcm1zL2Zlc20yMDIyL2Zvcm1zLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["reactive-checkout.spec.ts"],"sourcesContent":["import { provideHttpClient } from '@angular/common/http';\nimport { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';\nimport { TestBed } from '@angular/core/testing';\nimport { FormControl, FormGroup, NonNullableFormBuilder } from '@angular/forms';\nimport { API_URL, PostalCodeLookup } from '../shared/checkout-api';\nimport { demoCheckout } from '../shared/checkout.model';\nimport { settle, typeInto } from '../testing';\nimport { expiryNotPast } from './checkout-validators';\nimport { ReactiveCheckout, createCheckoutForm } from './reactive-checkout';\n\nfunction setup() {\n  TestBed.configureTestingModule({\n    providers: [provideHttpClient(), provideHttpClientTesting()],\n  });\n  TestBed.inject(PostalCodeLookup).delayMs = 0; // no 300 ms wait in tests\n}\n\ndescribe('Reactive checkout: form model', () => {\n  beforeEach(setup);\n  const make = () =>\n    createCheckoutForm(TestBed.inject(NonNullableFormBuilder), TestBed.inject(PostalCodeLookup));\n\n  it('infers precise types (compile-time check)', () => {\n    const form = make();\n    const name: string = form.controls.shippingAddress.controls.fullName.value;\n    expect(name).toBe('');\n    // @ts-expect-error  unknown control name is a COMPILE error in a typed form\n    form.controls.payment.controls.cardNumbr;\n    // Non-nullable: reset() goes back to '' (not null), so .value stays a string.\n    form.controls.shippingAddress.controls.city.setValue('Pune');\n    form.reset();\n    expect(form.controls.shippingAddress.controls.city.value).toBe('');\n  });\n\n  it('starts invalid: required fields report errors', () => {\n    const form = make();\n    expect(form.invalid).toBe(true);\n    expect(form.controls.shippingAddress.controls.fullName.hasError('required')).toBe(true);\n  });\n\n  it('cvc starts disabled: absent from .value but present in getRawValue()', () => {\n    const form = make();\n    expect(form.controls.payment.controls.cvc.disabled).toBe(true);\n    expect('cvc' in form.value.payment!).toBe(false);\n    expect('cvc' in form.getRawValue().payment).toBe(true);\n  });\n\n  it('cross-field validator puts an indianPin error on the GROUP, not the control', () => {\n    const form = make();\n    const addr = form.controls.shippingAddress;\n    addr.controls.country.setValue('India');\n    addr.controls.postalCode.setValue('12345');\n    expect(addr.hasError('indianPin')).toBe(true);\n    expect(addr.controls.postalCode.hasError('indianPin')).toBe(false);\n    addr.controls.postalCode.setValue('411001');\n    expect(addr.hasError('indianPin')).toBe(false);\n    addr.controls.country.setValue('Germany'); // other countries: rule does not apply\n    addr.controls.postalCode.setValue('10115');\n    expect(addr.hasError('indianPin')).toBe(false);\n  });\n\n  it('expiry validator rejects past dates, using an injectable clock', () => {\n    const ctrl = new FormControl('01/20', {\n      nonNullable: true,\n      validators: [expiryNotPast(() => new Date(2026, 5, 1))],\n    });\n    expect(ctrl.hasError('expired')).toBe(true);\n    ctrl.setValue('06/26'); // valid until the END of the expiry month\n    expect(ctrl.valid).toBe(true);\n  });\n\n  it('async validator: PENDING first, then resolved; rejects 000xxx', async () => {\n    const form = make();\n    const postal = form.controls.shippingAddress.controls.postalCode;\n    postal.setValue('000111');\n    expect(postal.status).toBe('PENDING');\n    await new Promise((r) => setTimeout(r, 10));\n    expect(postal.hasError('notDeliverable')).toBe(true);\n    postal.setValue('411001');\n    await new Promise((r) => setTimeout(r, 10));\n    expect(postal.valid).toBe(true);\n  });\n\n  it('async validator is skipped while a sync validator fails', () => {\n    const form = make();\n    const postal = form.controls.shippingAddress.controls.postalCode;\n    postal.setValue(''); // required fails -> no PENDING\n    expect(postal.status).toBe('INVALID');\n  });\n\n  it('FormArray: push and removeAt', () => {\n    const form = make();\n    const fb = TestBed.inject(NonNullableFormBuilder);\n    form.controls.promoCodes.push(fb.control('abc'));\n    expect(form.controls.promoCodes.length).toBe(1);\n    form.controls.promoCodes.removeAt(0);\n    expect(form.controls.promoCodes.length).toBe(0);\n  });\n\n  it('is a FormGroup at the root', () => {\n    expect(make() instanceof FormGroup).toBe(true);\n  });\n});\n\ndescribe('Reactive checkout: component', () => {\n  beforeEach(setup);\n\n  async function fill(\n    fixture: ReturnType<typeof TestBed.createComponent<ReactiveCheckout>>,\n    card = '4242424242424242',\n  ) {\n    fixture.componentInstance.form.patchValue(demoCheckout(card));\n    await settle(fixture, 10); // let the async postal validator finish\n  }\n\n  it('shows an error only after the field is touched', async () => {\n    const fixture = TestBed.createComponent(ReactiveCheckout);\n    await settle(fixture);\n    const el = fixture.nativeElement as HTMLElement;\n    expect(el.querySelector('[data-testid=fullName-error]')).toBeNull();\n    typeInto(el, 'input[formcontrolname=fullName]', ''); // touch via blur\n    await settle(fixture);\n    expect(el.querySelector('[data-testid=fullName-error]')?.textContent).toContain('required');\n  });\n\n  it('refuses to submit an invalid form and sends nothing', async () => {\n    const fixture = TestBed.createComponent(ReactiveCheckout);\n    const http = TestBed.inject(HttpTestingController);\n    await settle(fixture);\n    await fixture.componentInstance.placeOrder();\n    http.expectNone(`${API_URL}/orders`);\n    expect(fixture.componentInstance.message()).toContain('fix the errors');\n  });\n\n  it('enables the CVC only once the card number is 16 digits', async () => {\n    const fixture = TestBed.createComponent(ReactiveCheckout);\n    await settle(fixture);\n    const pay = fixture.componentInstance.form.controls.payment.controls;\n    expect(pay.cvc.disabled).toBe(true);\n    pay.cardNumber.setValue('4242424242424242');\n    expect(pay.cvc.enabled).toBe(true);\n    pay.cardNumber.setValue('4242');\n    expect(pay.cvc.disabled).toBe(true);\n  });\n\n  it('submits the typed raw value (cvc included) and resets on success', async () => {\n    const fixture = TestBed.createComponent(ReactiveCheckout);\n    const http = TestBed.inject(HttpTestingController);\n    await settle(fixture);\n    await fill(fixture);\n    const pending = fixture.componentInstance.placeOrder();\n    const req = http.expectOne(`${API_URL}/orders`);\n    expect(req.request.body).toEqual(demoCheckout());\n    req.flush({ id: 7, status: 'paid', total: 10 });\n    await pending;\n    expect(fixture.componentInstance.message()).toBe('Order #7 placed');\n    expect(fixture.componentInstance.form.controls.shippingAddress.controls.fullName.value).toBe('');\n  });\n\n  it('maps server 402 (card ending 0002) onto the card control as a \"declined\" error', async () => {\n    const fixture = TestBed.createComponent(ReactiveCheckout);\n    const http = TestBed.inject(HttpTestingController);\n    await settle(fixture);\n    await fill(fixture, '4000000000000002');\n    const pending = fixture.componentInstance.placeOrder();\n    http\n      .expectOne(`${API_URL}/orders`)\n      .flush({ message: 'Card declined' }, { status: 402, statusText: 'Payment Required' });\n    await pending;\n    await settle(fixture);\n    const card = fixture.componentInstance.form.controls.payment.controls.cardNumber;\n    expect(card.hasError('declined')).toBe(true);\n    expect(\n      (fixture.nativeElement as HTMLElement).querySelector('[data-testid=card-error]')?.textContent,\n    ).toContain('declined');\n  });\n\n  it('adds and removes promo code inputs (FormArray)', async () => {\n    const fixture = TestBed.createComponent(ReactiveCheckout);\n    await settle(fixture);\n    fixture.componentInstance.addPromo();\n    fixture.componentInstance.addPromo();\n    await settle(fixture);\n    const el = fixture.nativeElement as HTMLElement;\n    expect(el.querySelectorAll('input[aria-label^=\"Promo code\"]').length).toBe(2);\n    fixture.componentInstance.form.controls.promoCodes.removeAt(0);\n    await settle(fixture);\n    expect(el.querySelectorAll('input[aria-label^=\"Promo code\"]').length).toBe(1);\n  });\n});\n"],"file":"/projects/forms/src/app/14-forms-template-and-reactive/reactive-checkout.spec.ts"}

@@ -1,0 +1,969 @@
+__vite_ssr_exportName__("Highlight", () => { try { return Highlight } catch {} });
+__vite_ssr_exportName__("CurrentUser", () => { try { return CurrentUser } catch {} });
+__vite_ssr_exportName__("Repeat", () => { try { return Repeat } catch {} });
+__vite_ssr_exportName__("DirectivesDemo", () => { try { return DirectivesDemo } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","inject","signal"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["NgClass","NgComponentOutlet","NgStyle","NgTemplateOutlet"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Directive","computed","input","signal"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Directive","HostBinding","HostListener","Input"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Directive","TemplateRef","ViewContainerRef","effect","inject","input"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","signal"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Directive","TemplateRef","ViewContainerRef","effect","inject","input"]});
+const __vite_ssr_import_12__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_13__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","Directive","input","output","signal"]});
+const __vite_ssr_import_14__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_15__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Directive","ElementRef","Renderer2","afterNextRender","inject","input"]});
+const __vite_ssr_import_16__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_17__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","input"]});
+const __vite_ssr_import_18__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["NgTemplateOutlet"]});
+const __vite_ssr_import_19__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_20__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","input"]});
+const __vite_ssr_import_21__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_22__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/templates/src/app/05-directives/directives-demo.ts
+
+
+
+// projects/templates/src/app/05-directives/highlight.directive.ts
+
+
+var Highlight = class _Highlight {
+  /** `<p appHighlight="lightblue">` — the selector attribute doubles as the input. */
+  color = (0,__vite_ssr_import_3__.input)("yellow", (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, ngDevMode ? { debugName: "color" } : (
+    /* istanbul ignore next */
+    {}
+  )), {
+    alias: "appHighlight",
+    // `<p appHighlight>` gives '' -> fall back to the default colour
+    transform: (v) => v || "yellow"
+  }));
+  _active = (0,__vite_ssr_import_3__.signal)(
+    false,
+    ...ngDevMode ? [{ debugName: "_active" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  active = this._active.asReadonly();
+  _count = (0,__vite_ssr_import_3__.signal)(
+    0,
+    ...ngDevMode ? [{ debugName: "_count" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  count = (0,__vite_ssr_import_3__.computed)(
+    () => this._count(),
+    ...ngDevMode ? [{ debugName: "count" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  activate() {
+    this._active.set(true);
+    this._count.update((n) => n + 1);
+  }
+  deactivate() {
+    this._active.set(false);
+  }
+  static \u0275fac = function Highlight_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _Highlight)();
+  };
+  static \u0275dir = /* @__PURE__ */ __vite_ssr_import_4__.\u0275\u0275defineDirective({ type: _Highlight, selectors: [["", "appHighlight", ""]], hostAttrs: ["role", "note"], hostVars: 5, hostBindings: function Highlight_HostBindings(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_4__.\u0275\u0275listener("mouseenter", function Highlight_mouseenter_HostBindingHandler() {
+        return ctx.activate();
+      })("mouseleave", function Highlight_mouseleave_HostBindingHandler() {
+        return ctx.deactivate();
+      });
+    };
+    if (rf & 2) {
+      __vite_ssr_import_4__.\u0275\u0275attribute("data-highlight-count", ctx.count());
+      __vite_ssr_import_4__.\u0275\u0275styleProp("background-color", ctx.active() ? ctx.color() : null);
+      __vite_ssr_import_4__.\u0275\u0275classProp("is-highlighted", ctx.active());
+    }
+  }, inputs: { color: [1, "appHighlight", "color"] }, exportAs: ["appHighlight"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.\u0275setClassMetadata(Highlight, [{
+    type: __vite_ssr_import_3__.Directive,
+    args: [{
+      selector: "[appHighlight]",
+      exportAs: "appHighlight",
+      host: {
+        // property/class/style/attr bindings on the host element
+        "[style.backgroundColor]": "active() ? color() : null",
+        "[class.is-highlighted]": "active()",
+        "[attr.data-highlight-count]": "count()",
+        // event listeners on the host element
+        "(mouseenter)": "activate()",
+        "(mouseleave)": "deactivate()",
+        // static attribute, always present
+        role: "note"
+      }
+    }]
+  }], null, { color: [{ type: __vite_ssr_import_4__.Input, args: [{ isSignal: true, alias: "appHighlight", required: false }] }] });
+})();
+
+// projects/templates/src/app/05-directives/legacy-highlight.directive.ts
+
+
+var LegacyHighlightDirective = class _LegacyHighlightDirective {
+  // ElementRef injected in the constructor: typical of old code.
+  constructor(el) {
+    this.el = el;
+  }
+  el;
+  color = "yellow";
+  active = false;
+  get bg() {
+    return this.active ? this.color || "yellow" : null;
+  }
+  onEnter() {
+    this.active = true;
+  }
+  onLeave() {
+    this.active = false;
+  }
+  /** The anti-pattern this replaces: poking the DOM directly. Kept for comparison only. */
+  paintDirectly() {
+    this.el.nativeElement.style.backgroundColor = this.color;
+  }
+  static \u0275fac = function LegacyHighlightDirective_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LegacyHighlightDirective)(__vite_ssr_import_6__.\u0275\u0275directiveInject(__vite_ssr_import_6__.ElementRef));
+  };
+  static \u0275dir = /* @__PURE__ */ __vite_ssr_import_6__.\u0275\u0275defineDirective({ type: _LegacyHighlightDirective, selectors: [["", "appLegacyHighlight", ""]], hostVars: 4, hostBindings: function LegacyHighlightDirective_HostBindings(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_6__.\u0275\u0275listener("mouseenter", function LegacyHighlightDirective_mouseenter_HostBindingHandler() {
+        return ctx.onEnter();
+      })("mouseleave", function LegacyHighlightDirective_mouseleave_HostBindingHandler() {
+        return ctx.onLeave();
+      });
+    };
+    if (rf & 2) {
+      __vite_ssr_import_6__.\u0275\u0275styleProp("background-color", ctx.bg);
+      __vite_ssr_import_6__.\u0275\u0275classProp("is-highlighted", ctx.active);
+    }
+  }, inputs: { color: [0, "appLegacyHighlight", "color"] }, exportAs: ["appLegacyHighlight"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.\u0275setClassMetadata(LegacyHighlightDirective, [{
+    type: __vite_ssr_import_5__.Directive,
+    args: [{
+      selector: "[appLegacyHighlight]",
+      exportAs: "appLegacyHighlight"
+    }]
+  }], () => [{ type: __vite_ssr_import_6__.ElementRef }], { color: [{
+    type: __vite_ssr_import_5__.Input,
+    args: ["appLegacyHighlight"]
+  }], active: [{
+    type: __vite_ssr_import_5__.HostBinding,
+    args: ["class.is-highlighted"]
+  }], bg: [{
+    type: __vite_ssr_import_5__.HostBinding,
+    args: ["style.backgroundColor"]
+  }], onEnter: [{
+    type: __vite_ssr_import_5__.HostListener,
+    args: ["mouseenter"]
+  }], onLeave: [{
+    type: __vite_ssr_import_5__.HostListener,
+    args: ["mouseleave"]
+  }] });
+})();
+
+// projects/templates/src/app/05-directives/if-role.directive.ts
+
+
+// projects/templates/src/app/05-directives/current-user.ts
+
+
+var CurrentUser = class _CurrentUser {
+  role = (0,__vite_ssr_import_8__.signal)(
+    "guest",
+    ...ngDevMode ? [{ debugName: "role" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function CurrentUser_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _CurrentUser)();
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_9__.\u0275\u0275defineInjectable({ token: _CurrentUser, factory: _CurrentUser.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.\u0275setClassMetadata(CurrentUser, [{
+    type: __vite_ssr_import_8__.Injectable,
+    args: [{ providedIn: "root" }]
+  }], null, null);
+})();
+
+// projects/templates/src/app/05-directives/if-role.directive.ts
+
+var IfRole = class _IfRole {
+  tpl = (0,__vite_ssr_import_7__.inject)((0,__vite_ssr_import_7__.TemplateRef));
+  vcr = (0,__vite_ssr_import_7__.inject)((0,__vite_ssr_import_7__.ViewContainerRef));
+  user = (0,__vite_ssr_import_7__.inject)(CurrentUser);
+  /** One role or a list of roles allowed to see the content. */
+  appIfRole = __vite_ssr_import_7__.input.required(
+    ...ngDevMode ? [{ debugName: "appIfRole" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  /** Optional fallback template (`; else tpl`). */
+  appIfRoleElse = (0,__vite_ssr_import_7__.input)(
+    null,
+    ...ngDevMode ? [{ debugName: "appIfRoleElse" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  shown = "none";
+  constructor() {
+    (0,__vite_ssr_import_7__.effect)(() => {
+      const wanted = this.appIfRole();
+      const allowed = (Array.isArray(wanted) ? wanted : [wanted]).includes(this.user.role());
+      const elseTpl = this.appIfRoleElse();
+      const next = allowed ? "main" : elseTpl ? "else" : "none";
+      if (next === this.shown)
+        return;
+      this.vcr.clear();
+      if (next === "main")
+        this.vcr.createEmbeddedView(this.tpl);
+      if (next === "else" && elseTpl)
+        this.vcr.createEmbeddedView(elseTpl);
+      this.shown = next;
+    });
+  }
+  static \u0275fac = function IfRole_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _IfRole)();
+  };
+  static \u0275dir = /* @__PURE__ */ __vite_ssr_import_10__.\u0275\u0275defineDirective({ type: _IfRole, selectors: [["", "appIfRole", ""]], inputs: { appIfRole: [1, "appIfRole"], appIfRoleElse: [1, "appIfRoleElse"] } });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_10__.\u0275setClassMetadata(IfRole, [{
+    type: __vite_ssr_import_7__.Directive,
+    args: [{ selector: "[appIfRole]" }]
+  }], () => [], { appIfRole: [{ type: __vite_ssr_import_10__.Input, args: [{ isSignal: true, alias: "appIfRole", required: true }] }], appIfRoleElse: [{ type: __vite_ssr_import_10__.Input, args: [{ isSignal: true, alias: "appIfRoleElse", required: false }] }] });
+})();
+
+// projects/templates/src/app/05-directives/repeat.directive.ts
+
+
+var Repeat = class _Repeat {
+  tpl = (0,__vite_ssr_import_11__.inject)((0,__vite_ssr_import_11__.TemplateRef));
+  vcr = (0,__vite_ssr_import_11__.inject)((0,__vite_ssr_import_11__.ViewContainerRef));
+  appRepeat = __vite_ssr_import_11__.input.required(
+    ...ngDevMode ? [{ debugName: "appRepeat" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  /** Tells the type checker what `let` variables have inside the template. */
+  static ngTemplateContextGuard(_dir, ctx) {
+    return true;
+  }
+  constructor() {
+    (0,__vite_ssr_import_11__.effect)(() => {
+      const count = Math.max(0, Math.floor(this.appRepeat()));
+      this.vcr.clear();
+      for (let index = 0; index < count; index++) {
+        this.vcr.createEmbeddedView(this.tpl, {
+          $implicit: index,
+          index,
+          count,
+          first: index === 0,
+          last: index === count - 1
+        });
+      }
+    });
+  }
+  static \u0275fac = function Repeat_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _Repeat)();
+  };
+  static \u0275dir = /* @__PURE__ */ __vite_ssr_import_12__.\u0275\u0275defineDirective({ type: _Repeat, selectors: [["", "appRepeat", ""]], inputs: { appRepeat: [1, "appRepeat"] } });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_12__.\u0275setClassMetadata(Repeat, [{
+    type: __vite_ssr_import_11__.Directive,
+    args: [{ selector: "[appRepeat]" }]
+  }], () => [], { appRepeat: [{ type: __vite_ssr_import_12__.Input, args: [{ isSignal: true, alias: "appRepeat", required: true }] }] });
+})();
+
+// projects/templates/src/app/05-directives/host-directives.ts
+
+
+var _c0 = ["*"];
+var TrackClicks = class _TrackClicks {
+  trackId = (0,__vite_ssr_import_13__.input)(
+    "unnamed",
+    ...ngDevMode ? [{ debugName: "trackId" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  tracked = (0,__vite_ssr_import_13__.output)();
+  clicks = (0,__vite_ssr_import_13__.signal)(
+    0,
+    ...ngDevMode ? [{ debugName: "clicks" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  track() {
+    this.clicks.update((n) => n + 1);
+    this.tracked.emit(this.trackId());
+  }
+  static \u0275fac = function TrackClicks_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _TrackClicks)();
+  };
+  static \u0275dir = /* @__PURE__ */ __vite_ssr_import_14__.\u0275\u0275defineDirective({ type: _TrackClicks, selectors: [["", "appTrackClicks", ""]], hostVars: 1, hostBindings: function TrackClicks_HostBindings(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_14__.\u0275\u0275listener("click", function TrackClicks_click_HostBindingHandler() {
+        return ctx.track();
+      });
+    };
+    if (rf & 2) {
+      __vite_ssr_import_14__.\u0275\u0275attribute("data-track-id", ctx.trackId());
+    }
+  }, inputs: { trackId: [1, "trackId"] }, outputs: { tracked: "tracked" } });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.\u0275setClassMetadata(TrackClicks, [{
+    type: __vite_ssr_import_13__.Directive,
+    args: [{
+      selector: "[appTrackClicks]",
+      host: { "(click)": "track()", "[attr.data-track-id]": "trackId()" }
+    }]
+  }], null, { trackId: [{ type: __vite_ssr_import_14__.Input, args: [{ isSignal: true, alias: "trackId", required: false }] }], tracked: [{ type: __vite_ssr_import_14__.Output, args: ["tracked"] }] });
+})();
+var Pressable = class _Pressable {
+  pressed = (0,__vite_ssr_import_13__.signal)(
+    false,
+    ...ngDevMode ? [{ debugName: "pressed" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function Pressable_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _Pressable)();
+  };
+  static \u0275dir = /* @__PURE__ */ __vite_ssr_import_14__.\u0275\u0275defineDirective({ type: _Pressable, selectors: [["", "appPressable", ""]], hostVars: 2, hostBindings: function Pressable_HostBindings(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_14__.\u0275\u0275listener("pointerdown", function Pressable_pointerdown_HostBindingHandler() {
+        return ctx.pressed.set(true);
+      })("pointerup", function Pressable_pointerup_HostBindingHandler() {
+        return ctx.pressed.set(false);
+      })("pointerleave", function Pressable_pointerleave_HostBindingHandler() {
+        return ctx.pressed.set(false);
+      });
+    };
+    if (rf & 2) {
+      __vite_ssr_import_14__.\u0275\u0275classProp("pressed", ctx.pressed());
+    }
+  } });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.\u0275setClassMetadata(Pressable, [{
+    type: __vite_ssr_import_13__.Directive,
+    args: [{
+      selector: "[appPressable]",
+      host: {
+        "[class.pressed]": "pressed()",
+        "(pointerdown)": "pressed.set(true)",
+        "(pointerup)": "pressed.set(false)",
+        "(pointerleave)": "pressed.set(false)"
+      }
+    }]
+  }], null, null);
+})();
+var ShopButton = class _ShopButton {
+  static \u0275fac = function ShopButton_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ShopButton)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_14__.\u0275\u0275defineComponent({ type: _ShopButton, selectors: [["app-shop-button"]], hostAttrs: ["role", "button", "tabindex", "0", 1, "shop-button"], features: [__vite_ssr_import_14__.\u0275\u0275HostDirectivesFeature([Pressable, { directive: TrackClicks, inputs: ["trackId", "track"], outputs: ["tracked", "tracked"] }])], ngContentSelectors: _c0, decls: 1, vars: 0, template: function ShopButton_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_14__.\u0275\u0275projectionDef();
+      __vite_ssr_import_14__.\u0275\u0275projection(0);
+    }
+  }, styles: ["\n[_nghost-%COMP%] {\n  display: inline-block;\n  padding: 0.4rem 0.9rem;\n  border: 1px solid #888;\n  border-radius: 6px;\n  cursor: pointer;\n  -webkit-user-select: none;\n  user-select: none;\n}\n.pressed[_nghost-%COMP%] {\n  transform: translateY(1px);\n  background: #eee;\n}"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.\u0275setClassMetadata(ShopButton, [{
+    type: __vite_ssr_import_13__.Component,
+    args: [{ selector: "app-shop-button", hostDirectives: [
+      Pressable,
+      { directive: TrackClicks, inputs: ["trackId: track"], outputs: ["tracked"] }
+    ], host: { role: "button", tabindex: "0", class: "shop-button" }, template: `<ng-content />`, styles: ["/* angular:styles/component:css;942faf9e7fc94acf;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\templates\\src\\app\\05-directives\\host-directives.ts */\n:host {\n  display: inline-block;\n  padding: 0.4rem 0.9rem;\n  border: 1px solid #888;\n  border-radius: 6px;\n  cursor: pointer;\n  -webkit-user-select: none;\n  user-select: none;\n}\n:host(.pressed) {\n  transform: translateY(1px);\n  background: #eee;\n}\n"] }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_14__.\u0275setClassDebugInfo(ShopButton, { className: "ShopButton", filePath: "projects/templates/src/app/05-directives/host-directives.ts", lineNumber: 51 });
+})();
+
+// projects/templates/src/app/05-directives/autofocus.directive.ts
+
+
+var Autofocus = class _Autofocus {
+  el = (0,__vite_ssr_import_15__.inject)((0,__vite_ssr_import_15__.ElementRef));
+  renderer = (0,__vite_ssr_import_15__.inject)((0,__vite_ssr_import_15__.Renderer2));
+  appAutofocus = (0,__vite_ssr_import_15__.input)(true, (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, ngDevMode ? { debugName: "appAutofocus" } : (
+    /* istanbul ignore next */
+    {}
+  )), { transform: (v) => v !== false }));
+  constructor() {
+    (0,__vite_ssr_import_15__.afterNextRender)(() => {
+      if (!this.appAutofocus())
+        return;
+      this.renderer.setAttribute(this.el.nativeElement, "data-autofocused", "true");
+      this.el.nativeElement.focus();
+    });
+  }
+  static \u0275fac = function Autofocus_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _Autofocus)();
+  };
+  static \u0275dir = /* @__PURE__ */ __vite_ssr_import_16__.\u0275\u0275defineDirective({ type: _Autofocus, selectors: [["", "appAutofocus", ""]], inputs: { appAutofocus: [1, "appAutofocus"] } });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_16__.\u0275setClassMetadata(Autofocus, [{
+    type: __vite_ssr_import_15__.Directive,
+    args: [{ selector: "[appAutofocus]" }]
+  }], () => [], { appAutofocus: [{ type: __vite_ssr_import_16__.Input, args: [{ isSignal: true, alias: "appAutofocus", required: false }] }] });
+})();
+
+// projects/templates/src/app/05-directives/product-list.ts
+
+
+
+var _c02 = (a0, a1) => ({ $implicit: a0, index: a1 });
+var _forTrack0 = ($index, $item) => $item.id;
+function ProductList_For_2_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_19__.\u0275\u0275elementStart(0, "li");
+    __vite_ssr_import_19__.\u0275\u0275elementContainer(1, 1);
+    __vite_ssr_import_19__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const p_r1 = ctx.$implicit;
+    const \u0275$index_3_r2 = ctx.$index;
+    const ctx_r2 = __vite_ssr_import_19__.\u0275\u0275nextContext();
+    const defaultRow_r4 = __vite_ssr_import_19__.\u0275\u0275reference(4);
+    __vite_ssr_import_19__.\u0275\u0275advance();
+    __vite_ssr_import_19__.\u0275\u0275property("ngTemplateOutlet", ctx_r2.rowTemplate() ?? defaultRow_r4)("ngTemplateOutletContext", __vite_ssr_import_19__.\u0275\u0275pureFunction2(2, _c02, p_r1, \u0275$index_3_r2));
+  }
+}
+function ProductList_ng_template_3_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_19__.\u0275\u0275text(0);
+  };
+  if (rf & 2) {
+    const p_r5 = ctx.$implicit;
+    __vite_ssr_import_19__.\u0275\u0275textInterpolate(p_r5.name);
+  }
+}
+var ProductList = class _ProductList {
+  products = __vite_ssr_import_17__.input.required(
+    ...ngDevMode ? [{ debugName: "products" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  rowTemplate = (0,__vite_ssr_import_17__.input)(
+    ...ngDevMode ? [void 0, { debugName: "rowTemplate" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function ProductList_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ProductList)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_19__.\u0275\u0275defineComponent({ type: _ProductList, selectors: [["app-product-list"]], inputs: { products: [1, "products"], rowTemplate: [1, "rowTemplate"] }, decls: 5, vars: 0, consts: [["defaultRow", ""], [3, "ngTemplateOutlet", "ngTemplateOutletContext"]], template: function ProductList_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_19__.\u0275\u0275elementStart(0, "ul");
+      __vite_ssr_import_19__.\u0275\u0275repeaterCreate(1, ProductList_For_2_Template, 2, 5, "li", null, _forTrack0);
+      __vite_ssr_import_19__.\u0275\u0275elementEnd();
+      __vite_ssr_import_19__.\u0275\u0275template(3, ProductList_ng_template_3_Template, 1, 1, "ng-template", null, 0, __vite_ssr_import_19__.\u0275\u0275templateRefExtractor);
+    };
+    if (rf & 2) {
+      __vite_ssr_import_19__.\u0275\u0275advance();
+      __vite_ssr_import_19__.\u0275\u0275repeater(ctx.products());
+    }
+  }, dependencies: [__vite_ssr_import_18__.NgTemplateOutlet], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_19__.\u0275setClassMetadata(ProductList, [{
+    type: __vite_ssr_import_17__.Component,
+    args: [{
+      selector: "app-product-list",
+      imports: [__vite_ssr_import_18__.NgTemplateOutlet],
+      template: `
+    <ul>
+      @for (p of products(); track p.id; let i = $index) {
+        <li>
+          <ng-container
+            [ngTemplateOutlet]="rowTemplate() ?? defaultRow"
+            [ngTemplateOutletContext]="{ $implicit: p, index: i }"
+          />
+        </li>
+      }
+    </ul>
+    <ng-template #defaultRow let-p>{{ p.name }}</ng-template>
+  `
+    }]
+  }], null, { products: [{ type: __vite_ssr_import_19__.Input, args: [{ isSignal: true, alias: "products", required: true }] }], rowTemplate: [{ type: __vite_ssr_import_19__.Input, args: [{ isSignal: true, alias: "rowTemplate", required: false }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_19__.\u0275setClassDebugInfo(ProductList, { className: "ProductList", filePath: "projects/templates/src/app/05-directives/product-list.ts", lineNumber: 36 });
+})();
+
+// projects/templates/src/app/05-directives/promo-banners.ts
+
+
+var SaleBanner = class _SaleBanner {
+  percent = (0,__vite_ssr_import_20__.input)(
+    10,
+    ...ngDevMode ? [{ debugName: "percent" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  category = (0,__vite_ssr_import_20__.input)(
+    "everything",
+    ...ngDevMode ? [{ debugName: "category" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function SaleBanner_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _SaleBanner)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_21__.\u0275\u0275defineComponent({ type: _SaleBanner, selectors: [["app-sale-banner"]], inputs: { percent: [1, "percent"], category: [1, "category"] }, decls: 2, vars: 2, consts: [[1, "banner", "sale"]], template: function SaleBanner_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_21__.\u0275\u0275domElementStart(0, "p", 0);
+      __vite_ssr_import_21__.\u0275\u0275text(1);
+      __vite_ssr_import_21__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_21__.\u0275\u0275advance();
+      __vite_ssr_import_21__.\u0275\u0275textInterpolate2("Sale: ", ctx.percent(), "% off ", ctx.category());
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_21__.\u0275setClassMetadata(SaleBanner, [{
+    type: __vite_ssr_import_20__.Component,
+    args: [{
+      selector: "app-sale-banner",
+      template: `<p class="banner sale">Sale: {{ percent() }}% off {{ category() }}</p>`
+    }]
+  }], null, { percent: [{ type: __vite_ssr_import_21__.Input, args: [{ isSignal: true, alias: "percent", required: false }] }], category: [{ type: __vite_ssr_import_21__.Input, args: [{ isSignal: true, alias: "category", required: false }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_21__.\u0275setClassDebugInfo(SaleBanner, { className: "SaleBanner", filePath: "projects/templates/src/app/05-directives/promo-banners.ts", lineNumber: 7 });
+})();
+var ShippingBanner = class _ShippingBanner {
+  threshold = (0,__vite_ssr_import_20__.input)(
+    50,
+    ...ngDevMode ? [{ debugName: "threshold" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function ShippingBanner_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ShippingBanner)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_21__.\u0275\u0275defineComponent({ type: _ShippingBanner, selectors: [["app-shipping-banner"]], inputs: { threshold: [1, "threshold"] }, decls: 2, vars: 1, consts: [[1, "banner", "shipping"]], template: function ShippingBanner_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_21__.\u0275\u0275domElementStart(0, "p", 0);
+      __vite_ssr_import_21__.\u0275\u0275text(1);
+      __vite_ssr_import_21__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_21__.\u0275\u0275advance();
+      __vite_ssr_import_21__.\u0275\u0275textInterpolate1("Free shipping over ", ctx.threshold(), " EUR");
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_21__.\u0275setClassMetadata(ShippingBanner, [{
+    type: __vite_ssr_import_20__.Component,
+    args: [{
+      selector: "app-shipping-banner",
+      template: `<p class="banner shipping">Free shipping over {{ threshold() }} EUR</p>`
+    }]
+  }], null, { threshold: [{ type: __vite_ssr_import_21__.Input, args: [{ isSignal: true, alias: "threshold", required: false }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_21__.\u0275setClassDebugInfo(ShippingBanner, { className: "ShippingBanner", filePath: "projects/templates/src/app/05-directives/promo-banners.ts", lineNumber: 16 });
+})();
+
+// projects/templates/src/app/05-directives/directives-demo.ts
+
+var _c03 = () => ["customer", "admin"];
+var _c1 = (a0) => ({ $implicit: a0, index: 41 });
+var _c2 = (a0, a1) => ({ "in-stock": a0, "on-sale": a1 });
+var _c3 = (a0) => ({ "font-weight": a0 });
+function DirectivesDemo_button_23_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_22__.\u0275\u0275elementStart(0, "button", 24);
+    __vite_ssr_import_22__.\u0275\u0275text(1, "Delete product");
+    __vite_ssr_import_22__.\u0275\u0275elementEnd();
+  }
+}
+function DirectivesDemo_ng_template_24_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_22__.\u0275\u0275elementStart(0, "em", 25);
+    __vite_ssr_import_22__.\u0275\u0275text(1, "Admins only");
+    __vite_ssr_import_22__.\u0275\u0275elementEnd();
+  }
+}
+function DirectivesDemo_p_26_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_22__.\u0275\u0275elementStart(0, "p", 26);
+    __vite_ssr_import_22__.\u0275\u0275text(1, "Your orders");
+    __vite_ssr_import_22__.\u0275\u0275elementEnd();
+  }
+}
+function DirectivesDemo_li_28_Conditional_2_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_22__.\u0275\u0275text(0, " (last) ");
+  }
+}
+function DirectivesDemo_li_28_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_22__.\u0275\u0275elementStart(0, "li");
+    __vite_ssr_import_22__.\u0275\u0275text(1);
+    __vite_ssr_import_22__.\u0275\u0275conditionalCreate(2, DirectivesDemo_li_28_Conditional_2_Template, 1, 0);
+    __vite_ssr_import_22__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const i_r1 = ctx.index;
+    const last_r2 = ctx.last;
+    __vite_ssr_import_22__.\u0275\u0275advance();
+    __vite_ssr_import_22__.\u0275\u0275textInterpolate1(" star ", i_r1 + 1);
+    __vite_ssr_import_22__.\u0275\u0275advance();
+    __vite_ssr_import_22__.\u0275\u0275conditional(last_r2 ? 2 : -1);
+  }
+}
+function DirectivesDemo_ng_template_35_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_22__.\u0275\u0275elementStart(0, "span", 27);
+    __vite_ssr_import_22__.\u0275\u0275text(1);
+    __vite_ssr_import_22__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const p_r3 = ctx.$implicit;
+    const i_r4 = ctx.index;
+    __vite_ssr_import_22__.\u0275\u0275advance();
+    __vite_ssr_import_22__.\u0275\u0275textInterpolate3("", i_r4 + 1, ". ", p_r3.name, " \u2014 ", p_r3.price, " EUR");
+  }
+}
+function DirectivesDemo_ng_container_37_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_22__.\u0275\u0275elementContainer(0);
+  }
+}
+function DirectivesDemo_ng_container_41_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_22__.\u0275\u0275elementContainer(0);
+  }
+}
+var DirectivesDemo = class _DirectivesDemo {
+  user = (0,__vite_ssr_import_1__.inject)(CurrentUser);
+  stars = (0,__vite_ssr_import_1__.signal)(
+    3,
+    ...ngDevMode ? [{ debugName: "stars" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  inStock = (0,__vite_ssr_import_1__.signal)(
+    true,
+    ...ngDevMode ? [{ debugName: "inStock" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  onSale = (0,__vite_ssr_import_1__.signal)(
+    false,
+    ...ngDevMode ? [{ debugName: "onSale" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  log = (0,__vite_ssr_import_1__.signal)(
+    "",
+    ...ngDevMode ? [{ debugName: "log" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  products = [
+    { id: 1, name: "Mechanical keyboard", price: 89 },
+    { id: 2, name: "USB-C hub", price: 35 }
+  ];
+  banner = (0,__vite_ssr_import_1__.signal)(
+    SaleBanner,
+    ...ngDevMode ? [{ debugName: "banner" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  bannerInputs = (0,__vite_ssr_import_1__.signal)(
+    { percent: 20, category: "keyboards" },
+    ...ngDevMode ? [{ debugName: "bannerInputs" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  setRole(role) {
+    this.user.role.set(role);
+  }
+  toggleBanner() {
+    if (this.banner() === SaleBanner) {
+      this.banner.set(ShippingBanner);
+      this.bannerInputs.set({ threshold: 40 });
+    } else {
+      this.banner.set(SaleBanner);
+      this.bannerInputs.set({ percent: 20, category: "keyboards" });
+    }
+  }
+  static \u0275fac = function DirectivesDemo_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _DirectivesDemo)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_22__.\u0275\u0275defineComponent({ type: _DirectivesDemo, selectors: [["app-directives-demo"]], decls: 60, vars: 30, consts: [["hl", "appHighlight"], ["denied", ""], ["row", ""], ["appHighlight", "lightblue", "id", "modern"], ["appLegacyHighlight", "lightgreen", "id", "legacy"], ["appAutofocus", "", "placeholder", "I get focus after first render", "id", "search"], ["id", "role", 3, "change", "value"], ["value", "guest"], ["value", "customer"], ["value", "admin"], ["id", "delete", 4, "appIfRole", "appIfRoleElse"], ["id", "orders", 4, "appIfRole"], ["id", "stars"], [4, "appRepeat"], ["id", "more-stars", 3, "click"], [3, "products", "rowTemplate"], [4, "ngTemplateOutlet", "ngTemplateOutletContext"], [4, "ngComponentOutlet", "ngComponentOutletInputs"], ["id", "swap-banner", 3, "click"], ["id", "ngclass", 3, "ngClass", "ngStyle"], ["id", "native"], ["id", "toggle-sale", 3, "click"], ["track", "add-to-cart", "id", "shop-btn", 3, "tracked"], ["id", "tracked"], ["id", "delete"], ["id", "denied"], ["id", "orders"], [1, "row"]], template: function DirectivesDemo_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_22__.\u0275\u0275elementStart(0, "h2");
+      __vite_ssr_import_22__.\u0275\u0275text(1, "05 \xB7 Directives");
+      __vite_ssr_import_22__.\u0275\u0275elementEnd();
+      __vite_ssr_import_22__.\u0275\u0275elementStart(2, "section")(3, "h3");
+      __vite_ssr_import_22__.\u0275\u0275text(4, "Attribute directives");
+      __vite_ssr_import_22__.\u0275\u0275elementEnd();
+      __vite_ssr_import_22__.\u0275\u0275elementStart(5, "p", 3, 0);
+      __vite_ssr_import_22__.\u0275\u0275text(7);
+      __vite_ssr_import_22__.\u0275\u0275elementEnd();
+      __vite_ssr_import_22__.\u0275\u0275elementStart(8, "p", 4);
+      __vite_ssr_import_22__.\u0275\u0275text(9, "Legacy (@HostBinding / @HostListener)");
+      __vite_ssr_import_22__.\u0275\u0275elementEnd();
+      __vite_ssr_import_22__.\u0275\u0275element(10, "input", 5);
+      __vite_ssr_import_22__.\u0275\u0275elementEnd();
+      __vite_ssr_import_22__.\u0275\u0275elementStart(11, "section")(12, "h3");
+      __vite_ssr_import_22__.\u0275\u0275text(13, "Structural directives");
+      __vite_ssr_import_22__.\u0275\u0275elementEnd();
+      __vite_ssr_import_22__.\u0275\u0275elementStart(14, "label");
+      __vite_ssr_import_22__.\u0275\u0275text(15, " Role: ");
+      __vite_ssr_import_22__.\u0275\u0275elementStart(16, "select", 6);
+      __vite_ssr_import_22__.\u0275\u0275listener("change", function DirectivesDemo_Template_select_change_16_listener($event) {
+        return ctx.setRole($event.target.value);
+      });
+      __vite_ssr_import_22__.\u0275\u0275elementStart(17, "option", 7);
+      __vite_ssr_import_22__.\u0275\u0275text(18, "guest");
+      __vite_ssr_import_22__.\u0275\u0275elementEnd();
+      __vite_ssr_import_22__.\u0275\u0275elementStart(19, "option", 8);
+      __vite_ssr_import_22__.\u0275\u0275text(20, "customer");
+      __vite_ssr_import_22__.\u0275\u0275elementEnd();
+      __vite_ssr_import_22__.\u0275\u0275elementStart(21, "option", 9);
+      __vite_ssr_import_22__.\u0275\u0275text(22, "admin");
+      __vite_ssr_import_22__.\u0275\u0275elementEnd()()();
+      __vite_ssr_import_22__.\u0275\u0275template(23, DirectivesDemo_button_23_Template, 2, 0, "button", 10)(24, DirectivesDemo_ng_template_24_Template, 2, 0, "ng-template", null, 1, __vite_ssr_import_22__.\u0275\u0275templateRefExtractor)(26, DirectivesDemo_p_26_Template, 2, 0, "p", 11);
+      __vite_ssr_import_22__.\u0275\u0275elementStart(27, "ol", 12);
+      __vite_ssr_import_22__.\u0275\u0275template(28, DirectivesDemo_li_28_Template, 3, 2, "li", 13);
+      __vite_ssr_import_22__.\u0275\u0275elementEnd();
+      __vite_ssr_import_22__.\u0275\u0275elementStart(29, "button", 14);
+      __vite_ssr_import_22__.\u0275\u0275listener("click", function DirectivesDemo_Template_button_click_29_listener() {
+        return ctx.stars.set(ctx.stars() + 1);
+      });
+      __vite_ssr_import_22__.\u0275\u0275text(30, "+1 star");
+      __vite_ssr_import_22__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_22__.\u0275\u0275elementStart(31, "section")(32, "h3");
+      __vite_ssr_import_22__.\u0275\u0275text(33, "ng-template, ng-container, NgTemplateOutlet");
+      __vite_ssr_import_22__.\u0275\u0275elementEnd();
+      __vite_ssr_import_22__.\u0275\u0275element(34, "app-product-list", 15);
+      __vite_ssr_import_22__.\u0275\u0275template(35, DirectivesDemo_ng_template_35_Template, 2, 3, "ng-template", null, 2, __vite_ssr_import_22__.\u0275\u0275templateRefExtractor)(37, DirectivesDemo_ng_container_37_Template, 1, 0, "ng-container", 16);
+      __vite_ssr_import_22__.\u0275\u0275elementEnd();
+      __vite_ssr_import_22__.\u0275\u0275elementStart(38, "section")(39, "h3");
+      __vite_ssr_import_22__.\u0275\u0275text(40, "NgComponentOutlet");
+      __vite_ssr_import_22__.\u0275\u0275elementEnd();
+      __vite_ssr_import_22__.\u0275\u0275template(41, DirectivesDemo_ng_container_41_Template, 1, 0, "ng-container", 17);
+      __vite_ssr_import_22__.\u0275\u0275elementStart(42, "button", 18);
+      __vite_ssr_import_22__.\u0275\u0275listener("click", function DirectivesDemo_Template_button_click_42_listener() {
+        return ctx.toggleBanner();
+      });
+      __vite_ssr_import_22__.\u0275\u0275text(43, "Swap banner");
+      __vite_ssr_import_22__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_22__.\u0275\u0275elementStart(44, "section")(45, "h3");
+      __vite_ssr_import_22__.\u0275\u0275text(46, "NgClass / NgStyle vs native bindings");
+      __vite_ssr_import_22__.\u0275\u0275elementEnd();
+      __vite_ssr_import_22__.\u0275\u0275elementStart(47, "p", 19);
+      __vite_ssr_import_22__.\u0275\u0275text(48, " NgClass + NgStyle (legacy-ish) ");
+      __vite_ssr_import_22__.\u0275\u0275elementEnd();
+      __vite_ssr_import_22__.\u0275\u0275elementStart(49, "p", 20);
+      __vite_ssr_import_22__.\u0275\u0275text(50, " [class.x] + [style.x] (preferred) ");
+      __vite_ssr_import_22__.\u0275\u0275elementEnd();
+      __vite_ssr_import_22__.\u0275\u0275elementStart(51, "button", 21);
+      __vite_ssr_import_22__.\u0275\u0275listener("click", function DirectivesDemo_Template_button_click_51_listener() {
+        return ctx.onSale.set(!ctx.onSale());
+      });
+      __vite_ssr_import_22__.\u0275\u0275text(52, "Toggle sale");
+      __vite_ssr_import_22__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_22__.\u0275\u0275elementStart(53, "section")(54, "h3");
+      __vite_ssr_import_22__.\u0275\u0275text(55, "Host directives");
+      __vite_ssr_import_22__.\u0275\u0275elementEnd();
+      __vite_ssr_import_22__.\u0275\u0275elementStart(56, "app-shop-button", 22);
+      __vite_ssr_import_22__.\u0275\u0275listener("tracked", function DirectivesDemo_Template_app_shop_button_tracked_56_listener($event) {
+        return ctx.log.set($event);
+      });
+      __vite_ssr_import_22__.\u0275\u0275text(57, "Add to cart");
+      __vite_ssr_import_22__.\u0275\u0275elementEnd();
+      __vite_ssr_import_22__.\u0275\u0275elementStart(58, "span", 23);
+      __vite_ssr_import_22__.\u0275\u0275text(59);
+      __vite_ssr_import_22__.\u0275\u0275elementEnd()();
+    };
+    if (rf & 2) {
+      const hl_r5 = __vite_ssr_import_22__.\u0275\u0275reference(6);
+      const denied_r6 = __vite_ssr_import_22__.\u0275\u0275reference(25);
+      const row_r7 = __vite_ssr_import_22__.\u0275\u0275reference(36);
+      __vite_ssr_import_22__.\u0275\u0275advance(7);
+      __vite_ssr_import_22__.\u0275\u0275textInterpolate2(" Modern (host metadata). Hovered ", hl_r5.count(), " times; active: ", hl_r5.active(), " ");
+      __vite_ssr_import_22__.\u0275\u0275advance(9);
+      __vite_ssr_import_22__.\u0275\u0275property("value", ctx.user.role());
+      __vite_ssr_import_22__.\u0275\u0275advance(7);
+      __vite_ssr_import_22__.\u0275\u0275property("appIfRole", "admin")("appIfRoleElse", denied_r6);
+      __vite_ssr_import_22__.\u0275\u0275advance(3);
+      __vite_ssr_import_22__.\u0275\u0275property("appIfRole", __vite_ssr_import_22__.\u0275\u0275pureFunction0(22, _c03));
+      __vite_ssr_import_22__.\u0275\u0275advance(2);
+      __vite_ssr_import_22__.\u0275\u0275property("appRepeat", ctx.stars());
+      __vite_ssr_import_22__.\u0275\u0275advance(6);
+      __vite_ssr_import_22__.\u0275\u0275property("products", ctx.products)("rowTemplate", row_r7);
+      __vite_ssr_import_22__.\u0275\u0275advance(3);
+      __vite_ssr_import_22__.\u0275\u0275property("ngTemplateOutlet", row_r7)("ngTemplateOutletContext", __vite_ssr_import_22__.\u0275\u0275pureFunction1(23, _c1, ctx.products[0]));
+      __vite_ssr_import_22__.\u0275\u0275advance(4);
+      __vite_ssr_import_22__.\u0275\u0275property("ngComponentOutlet", ctx.banner())("ngComponentOutletInputs", ctx.bannerInputs());
+      __vite_ssr_import_22__.\u0275\u0275advance(6);
+      __vite_ssr_import_22__.\u0275\u0275property("ngClass", __vite_ssr_import_22__.\u0275\u0275pureFunction2(25, _c2, ctx.inStock(), ctx.onSale()))("ngStyle", __vite_ssr_import_22__.\u0275\u0275pureFunction1(28, _c3, ctx.onSale() ? "bold" : "normal"));
+      __vite_ssr_import_22__.\u0275\u0275advance(2);
+      __vite_ssr_import_22__.\u0275\u0275styleProp("font-weight", ctx.onSale() ? "bold" : "normal");
+      __vite_ssr_import_22__.\u0275\u0275classProp("in-stock", ctx.inStock())("on-sale", ctx.onSale());
+      __vite_ssr_import_22__.\u0275\u0275advance(10);
+      __vite_ssr_import_22__.\u0275\u0275textInterpolate(ctx.log());
+    }
+  }, dependencies: [
+    Highlight,
+    LegacyHighlightDirective,
+    IfRole,
+    Repeat,
+    ShopButton,
+    Autofocus,
+    ProductList,
+    __vite_ssr_import_2__.NgTemplateOutlet,
+    __vite_ssr_import_2__.NgComponentOutlet,
+    __vite_ssr_import_2__.NgClass,
+    __vite_ssr_import_2__.NgStyle
+  ], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_22__.\u0275setClassMetadata(DirectivesDemo, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{
+      selector: "app-directives-demo",
+      imports: [
+        Highlight,
+        LegacyHighlightDirective,
+        IfRole,
+        Repeat,
+        ShopButton,
+        Autofocus,
+        ProductList,
+        __vite_ssr_import_2__.NgTemplateOutlet,
+        __vite_ssr_import_2__.NgComponentOutlet,
+        __vite_ssr_import_2__.NgClass,
+        __vite_ssr_import_2__.NgStyle
+      ],
+      template: `
+    <h2>05 \xB7 Directives</h2>
+
+    <section>
+      <h3>Attribute directives</h3>
+      <p appHighlight="lightblue" #hl="appHighlight" id="modern">
+        Modern (host metadata). Hovered {{ hl.count() }} times; active: {{ hl.active() }}
+      </p>
+      <p appLegacyHighlight="lightgreen" id="legacy">Legacy (&#64;HostBinding / &#64;HostListener)</p>
+      <input appAutofocus placeholder="I get focus after first render" id="search" />
+    </section>
+
+    <section>
+      <h3>Structural directives</h3>
+      <label>
+        Role:
+        <select id="role" [value]="user.role()" (change)="setRole($any($event.target).value)">
+          <option value="guest">guest</option>
+          <option value="customer">customer</option>
+          <option value="admin">admin</option>
+        </select>
+      </label>
+      <button *appIfRole="'admin'; else denied" id="delete">Delete product</button>
+      <ng-template #denied><em id="denied">Admins only</em></ng-template>
+      <p *appIfRole="['customer', 'admin']" id="orders">Your orders</p>
+
+      <ol id="stars">
+        <li *appRepeat="stars(); let i = index; let last = last">
+          star {{ i + 1 }}@if (last) { (last) }
+        </li>
+      </ol>
+      <button (click)="stars.set(stars() + 1)" id="more-stars">+1 star</button>
+    </section>
+
+    <section>
+      <h3>ng-template, ng-container, NgTemplateOutlet</h3>
+      <app-product-list [products]="products" [rowTemplate]="row" />
+      <ng-template #row let-p let-i="index">
+        <span class="row">{{ i + 1 }}. {{ p.name }} \u2014 {{ p.price }} EUR</span>
+      </ng-template>
+
+      <!-- Microsyntax form of the same directive -->
+      <ng-container *ngTemplateOutlet="row; context: { $implicit: products[0], index: 41 }" />
+    </section>
+
+    <section>
+      <h3>NgComponentOutlet</h3>
+      <ng-container *ngComponentOutlet="banner(); inputs: bannerInputs()" />
+      <button (click)="toggleBanner()" id="swap-banner">Swap banner</button>
+    </section>
+
+    <section>
+      <h3>NgClass / NgStyle vs native bindings</h3>
+      <p id="ngclass" [ngClass]="{ 'in-stock': inStock(), 'on-sale': onSale() }" [ngStyle]="{ 'font-weight': onSale() ? 'bold' : 'normal' }">
+        NgClass + NgStyle (legacy-ish)
+      </p>
+      <p id="native" [class.in-stock]="inStock()" [class.on-sale]="onSale()" [style.font-weight]="onSale() ? 'bold' : 'normal'">
+        [class.x] + [style.x] (preferred)
+      </p>
+      <button (click)="onSale.set(!onSale())" id="toggle-sale">Toggle sale</button>
+    </section>
+
+    <section>
+      <h3>Host directives</h3>
+      <app-shop-button track="add-to-cart" (tracked)="log.set($event)" id="shop-btn">Add to cart</app-shop-button>
+      <span id="tracked">{{ log() }}</span>
+    </section>
+  `
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_22__.\u0275setClassDebugInfo(DirectivesDemo, { className: "DirectivesDemo", filePath: "projects/templates/src/app/05-directives/directives-demo.ts", lineNumber: 97 });
+})();
+
+
+//# debugId=ece28609-f46e-52c8-acb8-ec7d3ce30d53
+//# sourceMappingURL=chunk-X7XWCC56.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLVg3WFdDQzU2LmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5Il0sW10sWyI3IiwiOCIsIjkiXSx7fSwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvY29tbW9uLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;;;AAAA;AACA;ACDA;;ACAA;;ACAA;ACAA;;;ACAA;;ACAA;;ACAA;;ACAA;AACA;;ACDA;;;;;;;;;;;;ARuBM,IAAO,YAAP,MAAO,WAAS;;EAEX,QAAQ,gCAAM,UAAQ;;IAAA;MAAA;IAC7B,OAAO;;IAEP,WAAW,CAAC,MAA0B,KAAK;EAAQ;EAGpC,UAAU;AAAA,IAAO;;;;;;EACzB,SAAS,KAAK,QAAQ,WAAU;EACxB,SAAS;AAAA,IAAO;;;;;;EACxB,QAAQ;AAAA,IAAS,MAAM,KAAK,OAAM;;;;;;EAE3C,WAAgB;AACd,SAAK,QAAQ,IAAI,IAAI;AACrB,SAAK,OAAO,OAAO,CAAC,MAAM,IAAI,CAAC;EACjC;EAEA,aAAkB;AAChB,SAAK,QAAQ,IAAI,KAAK;EACxB;;qCApBW,YAAS;EAAA;+FAAT,YAAS;AAAA;AAAT;AAAA;MAAU,GAAD;AAAA,eAAT;MACb;;;0EADa,WAAO;AAAP,qFAAW,cACf,IAAI;AADA,gFAAQ;;;;;kGAAR,WAAS;UAfrB;WAAU;MACT,UAAU;MACV,UAAU;MACV,MAAM;;QAEJ,2BAA2B;QAC3B,0BAA0B;QAC1B,+BAA+B;;QAE/B,gBAAgB;QAChB,gBAAgB;;QAEhB,MAAM;;KAET;;;;;;;ACTK,IAAO,2BAAP,MAAO,0BAAwB;;EAWnC,YAA6B,IAA2B;AAA3B;EAA8B;EAA9B;EAVA,QAAQ;EAEA,SAAS;EAE9C,IACI,KAAmB;AACrB,WAAO,KAAK,SAAS,KAAK,SAAS,WAAW;EAChD;EAK4B,UAAe;AACzC,SAAK,SAAS;EAChB;EAE4B,UAAe;AACzC,SAAK,SAAS;EAChB;;EAGA,gBAAqB;AACnB,SAAK,GAAG,cAAc,MAAM,kBAAkB,KAAK;EACrD;;qCAxBW,2BAAwB;EAAA;+FAAxB,2BAAwB;AAAA;AAAxB;AAAA;MAAS,GAAe;AAAA,eAAxB;MAAS;;;AAAT;AAAA;;;;;kGAAA,0BAAwB;UAJpCA;WAAU;MACT,UAAU;MACV,UAAU;KACX;;UAEEC;WAAM,oBAAoB;;UAE1B;WAAY,sBAAsB;;UAElC;WAAY,uBAAuB;;UAQnC;WAAa,YAAY;;UAIzB;WAAa,YAAY;;;;;;;;;;AExBtB,IAAO,cAAP,MAAO,aAAW;EACb,OAAOC;AAAAA,IAAa;;;;;;;qCADlB,cAAW;EAAA;kGAAX,cAAW,SAAX,aAAW,uBADE,OAAM;;;kGACnB,aAAW;UADvB;WAAW,EAAE,YAAY,OAAM,CAAE;;;;;;ADU5B,IAAO,SAAP,MAAO,QAAM;EACA,MAAM,oCAA6B,kCAAW;EAC9C,MAAM,oCAAO,uCAAgB;EAC7B,OAAO,iCAAO,WAAW;;EAGjC,YAAYC,4BAAM;;;;;;;EAElB,gBAAgBA;AAAAA,IAAmC;;;;;;EAEpD,QAAkC;EAE1C;AAEE,qCAAO,MAAK;AACV,YAAM,SAAS,KAAK,UAAS;AAC7B,YAAM,WAAW,MAAM,QAAQ,MAAM,IAAI,SAAS,CAAC,MAAM,GAAG,SAAS,KAAK,KAAK,KAAI,CAAE;AACrF,YAAM,UAAU,KAAK,cAAa;AAClC,YAAM,OAAO,UAAU,SAAS,UAAU,SAAS;AACnD,UAAI,SAAS,KAAK;AAAO;AACzB,WAAK,IAAI,MAAK;AACd,UAAI,SAAS;AAAQ,aAAK,IAAI,mBAAmB,KAAK,GAAG;AACzD,UAAI,SAAS,UAAU;AAAS,aAAK,IAAI,mBAAmB,OAAO;AACnE,WAAK,QAAQ;IACf,CAAC;EACH;;qCAzBW,SAAM;EAAA;gGAAN,SAAM;;;mGAAN,QAAM;UADlBH;WAAU,EAAE,UAAU,cAAa,CAAE;;;;;;;AEEhC,IAAO,SAAP,MAAO,QAAM;EACA,MAAMI,qCAAmCC,mCAAW;EACpD,MAAMD,qCAAOE,wCAAgB;EAErC,YAAYH,6BAAM;;;;;;;EAG3B,OAAO,uBAAuB,MAAc,KAAmC;AAC7E,WAAO;EACT;EAEA;AACE,IAAAI,kCAAO,MAAK;AACV,YAAM,QAAQ,KAAK,IAAI,GAAG,KAAK,MAAM,KAAK,UAAS,CAAE,CAAC;AACtD,WAAK,IAAI,MAAK;AACd,eAAS,QAAQ,GAAG,QAAQ,OAAO,SAAS;AAC1C,aAAK,IAAI,mBAAmB,KAAK,KAAK;UACpC,WAAW;UACX;UACA;UACA,OAAO,UAAU;UACjB,MAAM,UAAU,QAAQ;SACzB;MACH;IACF,CAAC;EACH;;qCAzBW,SAAM;EAAA;gGAAN,SAAM;;;mGAAN,QAAM;UADlBP;WAAU,EAAE,UAAU,cAAa,CAAE;;;;;;;;ACRhC,IAAO,cAAP,MAAO,aAAW;EACb,UAAUG;AAAAA,IAAM;;;;;;EAChB,UAAU,mCAAa;EACvB,SAASD;AAAAA,IAAO;;;;;;EAEzB,QAAa;AACX,SAAK,OAAO,OAAO,CAAC,MAAM,IAAI,CAAC;AAC/B,SAAK,QAAQ,KAAK,KAAK,QAAO,CAAE;EAClC;;qCARW,cAAW;EAAA;gGAAX,cAAW;AAAA;AAAX;AAAA;MAAO;;;oEAAP,aAAS;;;;;mGAAT,aAAW;UAJvBF;WAAU;MACT,UAAU;MACV,MAAM,EAAE,WAAW,WAAW,wBAAwB,YAAW;KAClE;;;AAsBK,IAAO,YAAP,MAAO,WAAS;EACX,UAAUE;AAAAA,IAAO;;;;;;;qCADf,YAAS;EAAA;gGAAT,YAAS;AAAA;AAAT;AAAA,+BACb,IAAI;MAAC,GADiB;AAAA,eAAT,gBACb,KAAK;MAAC,GADgB;AAAA,eAAT,gBACb,KAAK;MAAC;;;AADO,2EAAS;;;;;mGAAT,WAAS;UATrBF;WAAU;MACT,UAAU;MACV,MAAM;QACJ,mBAAmB;QACnB,iBAAiB;QACjB,eAAe;QACf,kBAAkB;;KAErB;;;AAuBK,IAAO,aAAP,MAAO,YAAU;;qCAAV,aAAU;EAAA;gGAAV,aAAU,yKAtBV,WAAS,aArBT,aAAW;AAAA;;AAqCX;;;;;mGAMA,YAAU;UAbtB;uBACW,mBAAiB,gBACX;MACd;MACA,EAAE,WAAW,aAAa,QAAQ,CAAC,gBAAgB,GAAG,SAAS,CAAC,SAAS,EAAC;OAC3E,MACK,EAAE,MAAM,UAAU,UAAU,KAAK,OAAO,cAAa,GAAE,UACnD,kBAAgB;;;;oGAMf,YAAU;AAAA;;;;;ACzCjB,IAAO,YAAP,MAAO,WAAS;EACH,KAAKI,qCAAgCI,kCAAU;EAC/C,WAAWJ,qCAAO,iCAAS;EAEnC,eAAeD,iCAAM,MAAI;;IAAA;MAAA,EAAI,WAAW,CAAC,MAAoB,MAAM,MAAK;EAEjF;AACE,+CAAgB,MAAK;AACnB,UAAI,CAAC,KAAK,aAAY;AAAI;AAE1B,WAAK,SAAS,aAAa,KAAK,GAAG,eAAe,oBAAoB,MAAM;AAE5E,WAAK,GAAG,cAAc,MAAK;IAC7B,CAAC;EACH;;qCAdW,YAAS;EAAA;gGAAT,YAAS;;;mGAAT,WAAS;UADrBH;WAAU,EAAE,UAAU,iBAAgB,CAAE;;;;;;;;;;;;ACgBjC;AACE;AAIF;;;;;;;AAHI;AAAA,2GAAgD,+EAAAS,MAAA;;;;;AAMzB;;;;AAAA;;;AAG7B,IAAO,cAAP,MAAO,aAAW;EACb,WAAWN,6BAAM;;;;;;EACjB,cAAcA;AAAAA;;;;;;qCAFZ,cAAW;EAAA;gGAAX,cAAW;AAAA;AAbpB;AACE;AAQF;AACA;;;AATE;AAAA,gEAAU;;oBAHJ,uCAAgB;;;mGAef,aAAW;UAjBvBO;WAAU;MACT,UAAU;MACV,SAAS,CAAC,uCAAgB;MAC1B,UAAU;;;;;;;;;;;;;KAaX;;;;oGACY,aAAW;AAAA;;;;;AC7BlB,IAAO,aAAP,MAAO,YAAU;EACZ,UAAUP;AAAAA,IAAM;;;;;;EAChB,WAAWA;AAAAA,IAAM;;;;;;;qCAFf,aAAU;EAAA;gGAAV,aAAU;AAAA;AAFV;AAAuB;AAA2C;;;AAA3C;AAAA;;;;;mGAEvB,YAAU;UAJtBO;WAAU;MACT,UAAU;MACV,UAAU;KACX;;;;oGACY,YAAU;AAAA;AASjB,IAAO,iBAAP,MAAO,gBAAc;EAChB,YAAYP;AAAAA,IAAM;;;;;;;qCADhB,iBAAc;EAAA;gGAAd,iBAAc;AAAA;AAFd;AAA2B;AAAwC;;;AAAxC;AAAA;;;;;mGAE3B,gBAAc;UAJ1BO;WAAU;MACT,UAAU;MACV,UAAU;KACX;;;;oGACY,gBAAc;AAAA;;;;;;;;;;ATkCrB;AAAsD;AAAc;;;;;AAC/C;AAAgB;AAAW;;;;;AAChD;AAAkD;AAAW;;;;;AAI5B;;;;;AAD/B;AACE;AAAgB;AAClB;;;;;AADE;AAAA;AAAgB;AAAA;;;;;AAUlB;AAAkB;AAA6C;;;;;AAA7C;AAAA;;;;;AAIpB;;;;;AAKA;;;AAsBA,IAAO,iBAAP,MAAO,gBAAc;EACN,OAAON,iCAAO,WAAW;EACzB,QAAQF;AAAAA,IAAO;;;;;;EACf,UAAUA;AAAAA,IAAO;;;;;;EACjB,SAASA;AAAAA,IAAO;;;;;;EAChB,MAAMA;AAAAA,IAAO;;;;;;EACb,WAAsB;IACvC,EAAE,IAAI,GAAG,MAAM,uBAAuB,OAAO,GAAE;IAC/C,EAAE,IAAI,GAAG,MAAM,aAAa,OAAO,GAAE;;EAGpB,SAASA;AAAAA,IAAsB;;;;;;EAC/B,eAAeA;AAAAA,IAAgC,EAAE,SAAS,IAAI,UAAU,YAAW;;;;;;EAEtG,QAAQ,MAAiB;AACvB,SAAK,KAAK,KAAK,IAAI,IAAI;EACzB;EAEA,eAAoB;AAClB,QAAI,KAAK,OAAM,MAAO,YAAY;AAChC,WAAK,OAAO,IAAI,cAAc;AAC9B,WAAK,aAAa,IAAI,EAAE,WAAW,GAAE,CAAE;IACzC,OAAO;AACL,WAAK,OAAO,IAAI,UAAU;AAC1B,WAAK,aAAa,IAAI,EAAE,SAAS,IAAI,UAAU,YAAW,CAAE;IAC9D;EACF;;qCA1BW,iBAAc;EAAA;gGAAd,iBAAc;AAAA;AApEvB;AAAI;AAAe;AAEnB,oEAAS;AACH;AAAoB;AACxB;AACE;AACF;AACA;AAA+C;AAA6C;AAC5F;AACF;AAEA,qEAAS;AACH;AAAqB;AACzB;AACE;AACA;AAAwC;AAAA,eAAU;MAAkC;AAClF;AAAsB;AAAK;AAC3B;AAAyB;AAAQ;AACjC;AAAsB;AAAK,sDAAS,EAC7B;AAEX,6GAAsD,mIACjC;AAGrB;AACE;AAGF;AACA;AAAQ;AAAA,eAAS,cAAU,cAAU,CAAC;MAAC;AAAkB;AAAO,sDAAS;AAG3E,qEAAS;AACH;AAA2C;AAC/C;AACA,qLAAsC;AAMxC;AAEA,qEAAS;AACH;AAAiB;AACrB;AACA;AAAQ;AAAA,eAAS;MAAc;AAAmB;AAAW,sDAAS;AAGxE,qEAAS;AACH;AAAoC;AACxC;AACE;AACF;AACA;AACE;AACF;AACA;AAAQ;AAAA,eAAS,gBAAY,YAAQ;MAAC;AAAmB;AAAW,sDAAS;AAG/E,qEAAS;AACH;AAAe;AACnB;AAAqC;AAAA,eAAW;MAAe;AAAgB;AAAW;AAC1F;AAAmB;AAAW,sDAAO;;;;;;AA3DnC;AAAA;AAUkB;AAAA;AAMX;AAAA,wEAAoB;AAEzB;AAAA,oHAAAO,IAAA;AAGG;AAAA;AASW;AAAA,4EAAqB;AAMxB;AAAA,8EAAuB;AAKvB;AAAA,qFAA6B;AAM5B;AAAA,qJAA0D;AAGH;AAAA;AAAxD,8EAA4B;AASxB;AAAA;;;IA7ErB;IACA;IACA;IACA;IACA;IACA;IACA;IACAE;IACA;IACA;IACA;EAAO;;;mGAuEE,gBAAc;UApF1BD;WAAU;MACT,UAAU;MACV,SAAS;QACP;QACA;QACA;QACA;QACA;QACA;QACA;QACAC;QACA;QACA;QACA;;MAEF,UAAU;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;KAoEX;;;;oGACY,gBAAc;AAAA","names":["Directive","Input","signal","input","inject","TemplateRef","ViewContainerRef","effect","ElementRef","_c0","Component","NgTemplateOutlet"],"ignoreList":[],"sources":["projects/templates/src/app/05-directives/directives-demo.ts","projects/templates/src/app/05-directives/highlight.directive.ts","projects/templates/src/app/05-directives/legacy-highlight.directive.ts","projects/templates/src/app/05-directives/if-role.directive.ts","projects/templates/src/app/05-directives/current-user.ts","projects/templates/src/app/05-directives/repeat.directive.ts","projects/templates/src/app/05-directives/host-directives.ts","projects/templates/src/app/05-directives/autofocus.directive.ts","projects/templates/src/app/05-directives/product-list.ts","projects/templates/src/app/05-directives/promo-banners.ts"],"sourcesContent":["import { Component, Type, inject, signal } from '@angular/core';\nimport { NgClass, NgComponentOutlet, NgStyle, NgTemplateOutlet } from '@angular/common';\nimport { Highlight } from './highlight.directive';\nimport { LegacyHighlightDirective } from './legacy-highlight.directive';\nimport { IfRole } from './if-role.directive';\nimport { Repeat } from './repeat.directive';\nimport { ShopButton } from './host-directives';\nimport { Autofocus } from './autofocus.directive';\nimport { Product, ProductList } from './product-list';\nimport { SaleBanner, ShippingBanner } from './promo-banners';\nimport { CurrentUser, Role } from './current-user';\n\n@Component({\n  selector: 'app-directives-demo',\n  imports: [\n    Highlight,\n    LegacyHighlightDirective,\n    IfRole,\n    Repeat,\n    ShopButton,\n    Autofocus,\n    ProductList,\n    NgTemplateOutlet,\n    NgComponentOutlet,\n    NgClass,\n    NgStyle,\n  ],\n  template: `\n    <h2>05 · Directives</h2>\n\n    <section>\n      <h3>Attribute directives</h3>\n      <p appHighlight=\"lightblue\" #hl=\"appHighlight\" id=\"modern\">\n        Modern (host metadata). Hovered {{ hl.count() }} times; active: {{ hl.active() }}\n      </p>\n      <p appLegacyHighlight=\"lightgreen\" id=\"legacy\">Legacy (&#64;HostBinding / &#64;HostListener)</p>\n      <input appAutofocus placeholder=\"I get focus after first render\" id=\"search\" />\n    </section>\n\n    <section>\n      <h3>Structural directives</h3>\n      <label>\n        Role:\n        <select id=\"role\" [value]=\"user.role()\" (change)=\"setRole($any($event.target).value)\">\n          <option value=\"guest\">guest</option>\n          <option value=\"customer\">customer</option>\n          <option value=\"admin\">admin</option>\n        </select>\n      </label>\n      <button *appIfRole=\"'admin'; else denied\" id=\"delete\">Delete product</button>\n      <ng-template #denied><em id=\"denied\">Admins only</em></ng-template>\n      <p *appIfRole=\"['customer', 'admin']\" id=\"orders\">Your orders</p>\n\n      <ol id=\"stars\">\n        <li *appRepeat=\"stars(); let i = index; let last = last\">\n          star {{ i + 1 }}@if (last) { (last) }\n        </li>\n      </ol>\n      <button (click)=\"stars.set(stars() + 1)\" id=\"more-stars\">+1 star</button>\n    </section>\n\n    <section>\n      <h3>ng-template, ng-container, NgTemplateOutlet</h3>\n      <app-product-list [products]=\"products\" [rowTemplate]=\"row\" />\n      <ng-template #row let-p let-i=\"index\">\n        <span class=\"row\">{{ i + 1 }}. {{ p.name }} — {{ p.price }} EUR</span>\n      </ng-template>\n\n      <!-- Microsyntax form of the same directive -->\n      <ng-container *ngTemplateOutlet=\"row; context: { $implicit: products[0], index: 41 }\" />\n    </section>\n\n    <section>\n      <h3>NgComponentOutlet</h3>\n      <ng-container *ngComponentOutlet=\"banner(); inputs: bannerInputs()\" />\n      <button (click)=\"toggleBanner()\" id=\"swap-banner\">Swap banner</button>\n    </section>\n\n    <section>\n      <h3>NgClass / NgStyle vs native bindings</h3>\n      <p id=\"ngclass\" [ngClass]=\"{ 'in-stock': inStock(), 'on-sale': onSale() }\" [ngStyle]=\"{ 'font-weight': onSale() ? 'bold' : 'normal' }\">\n        NgClass + NgStyle (legacy-ish)\n      </p>\n      <p id=\"native\" [class.in-stock]=\"inStock()\" [class.on-sale]=\"onSale()\" [style.font-weight]=\"onSale() ? 'bold' : 'normal'\">\n        [class.x] + [style.x] (preferred)\n      </p>\n      <button (click)=\"onSale.set(!onSale())\" id=\"toggle-sale\">Toggle sale</button>\n    </section>\n\n    <section>\n      <h3>Host directives</h3>\n      <app-shop-button track=\"add-to-cart\" (tracked)=\"log.set($event)\" id=\"shop-btn\">Add to cart</app-shop-button>\n      <span id=\"tracked\">{{ log() }}</span>\n    </section>\n  `,\n})\nexport class DirectivesDemo {\n  protected readonly user = inject(CurrentUser);\n  protected readonly stars = signal(3);\n  protected readonly inStock = signal(true);\n  protected readonly onSale = signal(false);\n  protected readonly log = signal('');\n  protected readonly products: Product[] = [\n    { id: 1, name: 'Mechanical keyboard', price: 89 },\n    { id: 2, name: 'USB-C hub', price: 35 },\n  ];\n\n  protected readonly banner = signal<Type<unknown>>(SaleBanner);\n  protected readonly bannerInputs = signal<Record<string, unknown>>({ percent: 20, category: 'keyboards' });\n\n  setRole(role: Role): void {\n    this.user.role.set(role);\n  }\n\n  toggleBanner(): void {\n    if (this.banner() === SaleBanner) {\n      this.banner.set(ShippingBanner);\n      this.bannerInputs.set({ threshold: 40 });\n    } else {\n      this.banner.set(SaleBanner);\n      this.bannerInputs.set({ percent: 20, category: 'keyboards' });\n    }\n  }\n}\n","import { Directive, computed, input, signal } from '@angular/core';\n\n/**\n * Modern attribute directive.\n * - `host` metadata instead of @HostBinding / @HostListener\n * - signal inputs (`input()`), one of them aliased to the selector name\n * - `exportAs` so a template can grab the instance: #hl=\"appHighlight\"\n */\n@Directive({\n  selector: '[appHighlight]',\n  exportAs: 'appHighlight',\n  host: {\n    // property/class/style/attr bindings on the host element\n    '[style.backgroundColor]': 'active() ? color() : null',\n    '[class.is-highlighted]': 'active()',\n    '[attr.data-highlight-count]': 'count()',\n    // event listeners on the host element\n    '(mouseenter)': 'activate()',\n    '(mouseleave)': 'deactivate()',\n    // static attribute, always present\n    role: 'note',\n  },\n})\nexport class Highlight {\n  /** `<p appHighlight=\"lightblue\">` — the selector attribute doubles as the input. */\n  readonly color = input('yellow', {\n    alias: 'appHighlight',\n    // `<p appHighlight>` gives '' -> fall back to the default colour\n    transform: (v: string | undefined) => v || 'yellow',\n  });\n\n  private readonly _active = signal(false);\n  readonly active = this._active.asReadonly();\n  private readonly _count = signal(0);\n  readonly count = computed(() => this._count());\n\n  activate(): void {\n    this._active.set(true);\n    this._count.update((n) => n + 1);\n  }\n\n  deactivate(): void {\n    this._active.set(false);\n  }\n}\n","import { Directive, ElementRef, HostBinding, HostListener, Input } from '@angular/core';\n\n/**\n * LEGACY STYLE (what you will find in Angular 2–16 codebases).\n * Still compiles in v22, but angular.dev says to \"always prefer\" the `host`\n * property; the decorators exist only for backwards compatibility.\n *\n * Shown side by side with `Highlight` in 05-directives.md.\n */\n@Directive({\n  selector: '[appLegacyHighlight]',\n  exportAs: 'appLegacyHighlight',\n})\nexport class LegacyHighlightDirective {\n  @Input('appLegacyHighlight') color = 'yellow';\n\n  @HostBinding('class.is-highlighted') active = false;\n\n  @HostBinding('style.backgroundColor')\n  get bg(): string | null {\n    return this.active ? this.color || 'yellow' : null;\n  }\n\n  // ElementRef injected in the constructor: typical of old code.\n  constructor(private readonly el: ElementRef<HTMLElement>) {}\n\n  @HostListener('mouseenter') onEnter(): void {\n    this.active = true;\n  }\n\n  @HostListener('mouseleave') onLeave(): void {\n    this.active = false;\n  }\n\n  /** The anti-pattern this replaces: poking the DOM directly. Kept for comparison only. */\n  paintDirectly(): void {\n    this.el.nativeElement.style.backgroundColor = this.color;\n  }\n}\n","import { Directive, TemplateRef, ViewContainerRef, effect, inject, input } from '@angular/core';\nimport { CurrentUser, Role } from './current-user';\n\n/**\n * Custom structural directive.\n *\n *   <button *appIfRole=\"'admin'; else denied\">Delete product</button>\n *   <ng-template #denied>Admins only</ng-template>\n *\n * Microsyntax desugars to:\n *   <ng-template [appIfRole]=\"'admin'\" [appIfRoleElse]=\"denied\">\n *     <button>Delete product</button>\n *   </ng-template>\n */\n@Directive({ selector: '[appIfRole]' })\nexport class IfRole {\n  private readonly tpl = inject<TemplateRef<unknown>>(TemplateRef);\n  private readonly vcr = inject(ViewContainerRef);\n  private readonly user = inject(CurrentUser);\n\n  /** One role or a list of roles allowed to see the content. */\n  readonly appIfRole = input.required<Role | readonly Role[]>();\n  /** Optional fallback template (`; else tpl`). */\n  readonly appIfRoleElse = input<TemplateRef<unknown> | null>(null);\n\n  private shown: 'main' | 'else' | 'none' = 'none';\n\n  constructor() {\n    // Re-run whenever the input OR the current user's role signal changes.\n    effect(() => {\n      const wanted = this.appIfRole();\n      const allowed = (Array.isArray(wanted) ? wanted : [wanted]).includes(this.user.role());\n      const elseTpl = this.appIfRoleElse();\n      const next = allowed ? 'main' : elseTpl ? 'else' : 'none';\n      if (next === this.shown) return; // don't destroy/recreate DOM needlessly\n      this.vcr.clear();\n      if (next === 'main') this.vcr.createEmbeddedView(this.tpl);\n      if (next === 'else' && elseTpl) this.vcr.createEmbeddedView(elseTpl);\n      this.shown = next;\n    });\n  }\n}\n","import { Injectable, signal } from '@angular/core';\n\nexport type Role = 'guest' | 'customer' | 'admin';\n\n/** Tiny in-memory stand-in for ShopLab's auth state (no API needed). */\n@Injectable({ providedIn: 'root' })\nexport class CurrentUser {\n  readonly role = signal<Role>('guest');\n}\n","import { Directive, TemplateRef, ViewContainerRef, effect, inject, input } from '@angular/core';\n\n/** What each stamped-out copy of the template can read with `let`. */\nexport interface RepeatContext {\n  $implicit: number; // `let i`            (no \"= key\" → $implicit)\n  index: number; //     `let i = index`\n  count: number; //     `let n = count`\n  first: boolean; //    `let f = first`\n  last: boolean; //     `let l = last`\n}\n\n/**\n * `*appRepeat=\"3; let i = index; let last = last\"` renders its host 3 times.\n * A teaching example: real lists should use `@for`.\n */\n@Directive({ selector: '[appRepeat]' })\nexport class Repeat {\n  private readonly tpl = inject<TemplateRef<RepeatContext>>(TemplateRef);\n  private readonly vcr = inject(ViewContainerRef);\n\n  readonly appRepeat = input.required<number>();\n\n  /** Tells the type checker what `let` variables have inside the template. */\n  static ngTemplateContextGuard(_dir: Repeat, ctx: unknown): ctx is RepeatContext {\n    return true;\n  }\n\n  constructor() {\n    effect(() => {\n      const count = Math.max(0, Math.floor(this.appRepeat()));\n      this.vcr.clear();\n      for (let index = 0; index < count; index++) {\n        this.vcr.createEmbeddedView(this.tpl, {\n          $implicit: index,\n          index,\n          count,\n          first: index === 0,\n          last: index === count - 1,\n        });\n      }\n    });\n  }\n}\n","import { Component, Directive, input, output, signal } from '@angular/core';\n\n/** Reusable behaviour #1: analytics click tracking. */\n@Directive({\n  selector: '[appTrackClicks]',\n  host: { '(click)': 'track()', '[attr.data-track-id]': 'trackId()' },\n})\nexport class TrackClicks {\n  readonly trackId = input('unnamed');\n  readonly tracked = output<string>();\n  readonly clicks = signal(0);\n\n  track(): void {\n    this.clicks.update((n) => n + 1);\n    this.tracked.emit(this.trackId());\n  }\n}\n\n/** Reusable behaviour #2: a \"pressed\" visual state toggled by keyboard or mouse. */\n@Directive({\n  selector: '[appPressable]',\n  host: {\n    '[class.pressed]': 'pressed()',\n    '(pointerdown)': 'pressed.set(true)',\n    '(pointerup)': 'pressed.set(false)',\n    '(pointerleave)': 'pressed.set(false)',\n  },\n})\nexport class Pressable {\n  readonly pressed = signal(false);\n}\n\n/**\n * Composition: the component *is* trackable and pressable without\n * inheritance and without the consumer adding extra attributes.\n * Only the inputs/outputs listed here are exposed (and can be renamed).\n */\n@Component({\n  selector: 'app-shop-button',\n  hostDirectives: [\n    Pressable,\n    { directive: TrackClicks, inputs: ['trackId: track'], outputs: ['tracked'] },\n  ],\n  host: { role: 'button', tabindex: '0', class: 'shop-button' },\n  template: `<ng-content />`,\n  styles: `\n    :host { display: inline-block; padding: 0.4rem 0.9rem; border: 1px solid #888; border-radius: 6px; cursor: pointer; user-select: none; }\n    :host(.pressed) { transform: translateY(1px); background: #eee; }\n  `,\n})\nexport class ShopButton {}\n","import { Directive, ElementRef, Renderer2, afterNextRender, inject, input } from '@angular/core';\n\n/**\n * When you truly need the DOM (focus, measuring, 3rd-party widgets):\n * - touch it inside afterNextRender / afterRenderEffect, which only run in the\n *   browser (never during SSR) and only after Angular has rendered;\n * - prefer host bindings or Renderer2 over raw `nativeElement.x = ...` writes.\n */\n@Directive({ selector: '[appAutofocus]' })\nexport class Autofocus {\n  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);\n  private readonly renderer = inject(Renderer2);\n\n  readonly appAutofocus = input(true, { transform: (v: boolean | '') => v !== false });\n\n  constructor() {\n    afterNextRender(() => {\n      if (!this.appAutofocus()) return;\n      // Renderer2 = an abstraction that also works on non-DOM platforms.\n      this.renderer.setAttribute(this.el.nativeElement, 'data-autofocused', 'true');\n      // .focus() has no Renderer2 equivalent; safe here because we are in the browser.\n      this.el.nativeElement.focus();\n    });\n  }\n}\n","import { Component, TemplateRef, input } from '@angular/core';\nimport { NgTemplateOutlet } from '@angular/common';\n\nexport interface Product {\n  id: number;\n  name: string;\n  price: number;\n}\n\nexport interface ProductRowContext {\n  $implicit: Product;\n  index: number;\n}\n\n/**\n * A list that lets the *parent* decide how each row looks, by passing an\n * <ng-template>. NgTemplateOutlet stamps that template with a context object.\n */\n@Component({\n  selector: 'app-product-list',\n  imports: [NgTemplateOutlet],\n  template: `\n    <ul>\n      @for (p of products(); track p.id; let i = $index) {\n        <li>\n          <ng-container\n            [ngTemplateOutlet]=\"rowTemplate() ?? defaultRow\"\n            [ngTemplateOutletContext]=\"{ $implicit: p, index: i }\"\n          />\n        </li>\n      }\n    </ul>\n    <ng-template #defaultRow let-p>{{ p.name }}</ng-template>\n  `,\n})\nexport class ProductList {\n  readonly products = input.required<Product[]>();\n  readonly rowTemplate = input<TemplateRef<ProductRowContext>>();\n}\n","import { Component, input } from '@angular/core';\n\n@Component({\n  selector: 'app-sale-banner',\n  template: `<p class=\"banner sale\">Sale: {{ percent() }}% off {{ category() }}</p>`,\n})\nexport class SaleBanner {\n  readonly percent = input(10);\n  readonly category = input('everything');\n}\n\n@Component({\n  selector: 'app-shipping-banner',\n  template: `<p class=\"banner shipping\">Free shipping over {{ threshold() }} EUR</p>`,\n})\nexport class ShippingBanner {\n  readonly threshold = input(50);\n}\n"],"file":"/chunk-X7XWCC56.js"}

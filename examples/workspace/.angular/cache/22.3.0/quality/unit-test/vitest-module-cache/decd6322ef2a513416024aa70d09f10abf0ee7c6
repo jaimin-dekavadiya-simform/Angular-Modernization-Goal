@@ -1,0 +1,47 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-DFTOHMOI.js", {"importedNames":["ProductDetail"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-BB67RLIR.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter","withComponentInputBinding"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/testing.mjs", {"importedNames":["RouterTestingHarness"]});
+
+
+
+// projects/quality/src/app/23-testing/product-detail.spec.ts
+
+
+
+// projects/quality/src/app/23-testing/testing.routes.ts
+var TESTING_ROUTES = [{
+	path: "",
+	loadComponent: () => __vite_ssr_dynamic_import__("/chunk-3XZ6ZU6A.js").then((m) => m.TestingDemo)
+}, {
+	path: "product/:id",
+	loadComponent: () => __vite_ssr_dynamic_import__("/chunk-HVBMVA4S.js").then((m) => m.ProductDetail)
+}];
+// projects/quality/src/app/23-testing/product-detail.spec.ts
+describe("ProductDetail (RouterTestingHarness)", () => {
+	beforeEach(() => {
+		__vite_ssr_import_3__.TestBed.configureTestingModule({ 
+		// The real routes and the real router: no RouterTestingModule (deprecated).
+providers: [(0,__vite_ssr_import_4__.provideRouter)([{
+			path: "testing",
+			children: TESTING_ROUTES
+		}], (0,__vite_ssr_import_4__.withComponentInputBinding)())] });
+	});
+	it("binds :id to the id input and renders the product", async () => {
+		const harness = await __vite_ssr_import_5__.RouterTestingHarness.create();
+		const detail = await harness.navigateByUrl("/testing/product/2", (0,__vite_ssr_import_0__.ProductDetail));
+		expect(detail).toBeInstanceOf((0,__vite_ssr_import_0__.ProductDetail));
+		expect(harness.routeNativeElement?.querySelector("h3")?.textContent).toBe("Travel Mug");
+	});
+	it("renders the not-found branch for an unknown id", async () => {
+		const harness = await __vite_ssr_import_5__.RouterTestingHarness.create("/testing/product/999");
+		expect(harness.routeNativeElement?.textContent).toContain("Product not found");
+	});
+});
+//# debugId=e7d0a2d6-89a6-56c2-b7ce-f709a3adf0d4
+//# sourceMappingURL=spec-app-23-testing-product-detail.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3F1YWxpdHkvc3JjL2FwcC8yMy10ZXN0aW5nL3Byb2R1Y3QtZGV0YWlsLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiXSxbIjEzIiwiMTQiXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiIsIjEzIiwiMTQiXSx7fSwiL2NodW5rLURGVE9ITU9JLmpzIiwiL2NodW5rLUJCNjdSTElSLmpzIiwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9yb3V0ZXIvZmVzbTIwMjIvcm91dGVyLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcm91dGVyL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL2NodW5rLTNYWjZaVTZBLmpzIiwiL2NodW5rLUhWQk1WQTRTLmpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;AAAA;AACA;AACA;;;;;;;;;ACAO,IAAM,iBAAyB,CACpC;CAAE,MAAM;CAAI,qBAAqB,4BAAO,sBAAgB,IAAE,GAAM,MAAM,YAAE;AAAa,GACrF;CACE,MAAM;CACN,qBAAqB,4BAAO,sBAAkB,IAAE,GAAM,MAAM,cAAE;AAChE,CACF;;ADFA,SAAS,8CAA8C;CACrD,iBAAiB;EACf,8BAAQ,uBAAuB;;AAE7B,WAAW,CACT,wCAAc,CAAC;GAAE,MAAM;GAAW,UAAU;EAAe,CAAC,GAAG,qDAA2B,CAC5F,EACF,CAAC;CACH,CAAC;CAED,GAAG,qDAAqD,YAAY;EAClE,MAAM,UAAU,MAAM,2CAAqB,OAAO;EAClD,MAAM,SAAS,MAAM,QAAQ,cAAc,yBAAsB,oCAAa;EAE9E,OAAO,MAAM,EAAE,kBAAe,oCAAa;EAC3C,OAAO,QAAQ,oBAAoB,cAAc,IAAI,GAAG,WAAW,EAAE,KAAK,YAAY;CACxF,CAAC;CAED,GAAG,kDAAkD,YAAY;EAC/D,MAAM,UAAU,MAAM,2CAAqB,OAAO,sBAAsB;EACxE,OAAO,QAAQ,oBAAoB,WAAW,EAAE,UAAU,mBAAmB;CAC/E,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["product-detail.spec.ts","testing.routes.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { provideRouter, withComponentInputBinding } from '@angular/router';\nimport { RouterTestingHarness } from '@angular/router/testing';\nimport { ProductDetail } from './product-detail';\nimport { TESTING_ROUTES } from './testing.routes';\n\ndescribe('ProductDetail (RouterTestingHarness)', () => {\n  beforeEach(() => {\n    TestBed.configureTestingModule({\n      // The real routes and the real router: no RouterTestingModule (deprecated).\n      providers: [\n        provideRouter([{ path: 'testing', children: TESTING_ROUTES }], withComponentInputBinding()),\n      ],\n    });\n  });\n\n  it('binds :id to the id input and renders the product', async () => {\n    const harness = await RouterTestingHarness.create();\n    const detail = await harness.navigateByUrl('/testing/product/2', ProductDetail);\n\n    expect(detail).toBeInstanceOf(ProductDetail);\n    expect(harness.routeNativeElement?.querySelector('h3')?.textContent).toBe('Travel Mug');\n  });\n\n  it('renders the not-found branch for an unknown id', async () => {\n    const harness = await RouterTestingHarness.create('/testing/product/999');\n    expect(harness.routeNativeElement?.textContent).toContain('Product not found');\n  });\n});\n","import { Routes } from '@angular/router';\n\nexport const TESTING_ROUTES: Routes = [\n  { path: '', loadComponent: () => import('./testing-demo').then((m) => m.TestingDemo) },\n  {\n    path: 'product/:id',\n    loadComponent: () => import('./product-detail').then((m) => m.ProductDetail),\n  },\n];\n"],"file":"/projects/quality/src/app/23-testing/product-detail.spec.ts"}

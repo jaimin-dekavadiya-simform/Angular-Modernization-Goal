@@ -1,0 +1,39 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-AQJDO6DL.js", {"importedNames":["TestingDemo"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-SXKY2JSX.js", {"importedNames":["CART_STORAGE"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-FGH4X2WI.js");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/chunk-BB67RLIR.js");
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/chunk-4R77QJYA.js");
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@testing-library/angular/fesm2022/testing-library-angular.mjs", {"importedNames":["render","screen","waitFor"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@testing-library/user-event/dist/esm/index.js", {"importedNames":["default"]});
+
+
+
+
+
+
+// projects/quality/src/app/23-testing/testing-demo.atl.spec.ts
+
+
+
+describe("TestingDemo (Angular Testing Library)", () => {
+	it("filters by search term and adds to cart, the way a user would", async () => {
+		const user = __vite_ssr_import_8__.default.setup();
+		await (0,__vite_ssr_import_7__.render)((0,__vite_ssr_import_0__.TestingDemo), { providers: [(0,__vite_ssr_import_6__.provideRouter)([]), {
+			provide: __vite_ssr_import_1__.CART_STORAGE,
+			useValue: { setItem: vi.fn() }
+		}] });
+		const search = __vite_ssr_import_7__.screen.getByRole("searchbox", { name: "Search products" });
+		await user.type(search, "mug");
+		await (0,__vite_ssr_import_7__.waitFor)(() => expect(__vite_ssr_import_7__.screen.queryByRole("link", { name: "Desk Lamp" })).toBeNull());
+		expect(__vite_ssr_import_7__.screen.getByRole("link", { name: "Travel Mug" })).toBeTruthy();
+		await user.click(__vite_ssr_import_7__.screen.getByRole("button", { name: "Add Travel Mug to cart" }));
+		expect((await __vite_ssr_import_7__.screen.findByText(/Cart: 1 item\(s\), \$24\.00/)).tagName).toBe("P");
+	});
+});
+//# debugId=70c47fcf-ecd8-57db-8ef9-632b57f87347
+//# sourceMappingURL=spec-app-23-testing-testing-demo.atl.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3F1YWxpdHkvc3JjL2FwcC8yMy10ZXN0aW5nL3Rlc3RpbmctZGVtby5hdGwuc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiIsIjEzIiwiMTQiLCIxNSJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCIsIjE1Il0se30sIi9jaHVuay1BUUpETzZETC5qcyIsIi9jaHVuay1TWEtZMkpTWC5qcyIsIi9jaHVuay1GR0g0WDJXSS5qcyIsIi9jaHVuay1CQjY3UkxJUi5qcyIsIi9jaHVuay00Ujc3UUpZQS5qcyIsIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcm91dGVyL2Zlc20yMDIyL3JvdXRlci5tanMiLCIvbm9kZV9tb2R1bGVzL0B0ZXN0aW5nLWxpYnJhcnkvYW5ndWxhci9mZXNtMjAyMi90ZXN0aW5nLWxpYnJhcnktYW5ndWxhci5tanMiLCIvbm9kZV9tb2R1bGVzL0B0ZXN0aW5nLWxpYnJhcnkvdXNlci1ldmVudC9kaXN0L2VzbS9pbmRleC5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;;;;AAAA;AACA;AACA;;;;;;;;;;;AAIA,SAAS,+CAA+C;CACtD,GAAG,iEAAiE,YAAY;EAC9E,MAAM,OAAO,8BAAU,MAAM;EAC7B,MAAM,oCAAO,oCAAa,EACxB,WAAW,CAAC,wCAAc,CAAC,CAAC,GAAG;GAAE,SAAS;GAAc,UAAU,EAAE,SAAS,GAAG,GAAG,EAAE;EAAE,CAAC,EAC1F,CAAC;EAGD,MAAM,SAAS,6BAAO,UAAU,aAAa,EAAE,MAAM,kBAAkB,CAAC;EACxE,MAAM,KAAK,KAAK,QAAQ,KAAK;EAI7B,MAAM,wCAAc,OAAO,6BAAO,YAAY,QAAQ,EAAE,MAAM,YAAY,CAAC,CAAC,EAAE,SAAS,CAAC;EACxF,OAAO,6BAAO,UAAU,QAAQ,EAAE,MAAM,aAAa,CAAC,CAAC,EAAE,WAAW;EAEpE,MAAM,KAAK,MAAM,6BAAO,UAAU,UAAU,EAAE,MAAM,yBAAyB,CAAC,CAAC;EAE/E,QAAQ,MAAM,6BAAO,WAAW,6BAA6B,GAAG,OAAO,EAAE,KAAK,GAAG;CACnF,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["testing-demo.atl.spec.ts"],"sourcesContent":["import { provideRouter } from '@angular/router';\r\nimport { render, screen, waitFor } from '@testing-library/angular';\r\nimport userEvent from '@testing-library/user-event';\r\nimport { CART_STORAGE } from './cart-store';\r\nimport { TestingDemo } from './testing-demo';\r\n\r\ndescribe('TestingDemo (Angular Testing Library)', () => {\r\n  it('filters by search term and adds to cart, the way a user would', async () => {\r\n    const user = userEvent.setup();\r\n    await render(TestingDemo, {\r\n      providers: [provideRouter([]), { provide: CART_STORAGE, useValue: { setItem: vi.fn() } }],\r\n    });\r\n\r\n    // Query by role + accessible name: the same thing a screen reader sees.\r\n    const search = screen.getByRole('searchbox', { name: 'Search products' });\r\n    await user.type(search, 'mug');\r\n\r\n    // Both mugs were visible before filtering, so wait for the *absence* of the lamp:\r\n    // waitFor retries until the 300 ms debounce has fired and the list re-rendered.\r\n    await waitFor(() => expect(screen.queryByRole('link', { name: 'Desk Lamp' })).toBeNull());\r\n    expect(screen.getByRole('link', { name: 'Travel Mug' })).toBeTruthy();\r\n\r\n    await user.click(screen.getByRole('button', { name: 'Add Travel Mug to cart' }));\r\n\r\n    expect((await screen.findByText(/Cart: 1 item\\(s\\), \\$24\\.00/)).tagName).toBe('P');\r\n  });\r\n});\r\n"],"file":"/projects/quality/src/app/23-testing/testing-demo.atl.spec.ts"}

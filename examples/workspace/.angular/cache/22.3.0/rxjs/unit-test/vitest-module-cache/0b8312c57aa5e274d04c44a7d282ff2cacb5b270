@@ -1,0 +1,67 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["AsyncSubject","BehaviorSubject","ReplaySubject","Subject"]});
+// projects/rxjs/src/app/11-rxjs-fundamentals/subjects.spec.ts
+
+describe("Subjects", () => {
+	it("Subject: hot, no memory; late subscribers miss earlier values", () => {
+		const s = new __vite_ssr_import_0__.Subject();
+		const a = [], b = [];
+		s.subscribe((v) => a.push(v));
+		s.next(1);
+		s.subscribe((v) => b.push(v));
+		s.next(2);
+		expect(a).toEqual([1, 2]);
+		expect(b).toEqual([2]);
+	});
+	it("BehaviorSubject: always has a current value, replayed to new subscribers", () => {
+		const s = new __vite_ssr_import_0__.BehaviorSubject(0);
+		s.next(1);
+		const seen = [];
+		s.subscribe((v) => seen.push(v));
+		s.next(2);
+		expect(seen).toEqual([1, 2]);
+		expect(s.value).toBe(2);
+	});
+	it("ReplaySubject(n): replays the last n values", () => {
+		const s = new __vite_ssr_import_0__.ReplaySubject(2);
+		[
+			1,
+			2,
+			3
+		].forEach((v) => s.next(v));
+		const seen = [];
+		s.subscribe((v) => seen.push(v));
+		expect(seen).toEqual([2, 3]);
+	});
+	it("AsyncSubject: only the LAST value, and only after complete()", () => {
+		const s = new __vite_ssr_import_0__.AsyncSubject();
+		const seen = [];
+		s.subscribe((v) => seen.push(v));
+		s.next(1);
+		s.next(2);
+		expect(seen).toEqual([]);
+		s.complete();
+		expect(seen).toEqual([2]);
+	});
+	it("a Subject is both an Observer and an Observable", () => {
+		const s = new __vite_ssr_import_0__.Subject();
+		const out = [];
+		s.subscribe((v) => out.push(v));
+		const asObserver = s;
+		asObserver.next("x");
+		asObserver.complete();
+		expect(out).toEqual(["x"]);
+	});
+	it("after complete, a Subject is closed: later next() is ignored", () => {
+		const s = new __vite_ssr_import_0__.Subject();
+		const seen = [];
+		s.subscribe((v) => seen.push(v));
+		s.complete();
+		s.next(99);
+		expect(seen).toEqual([]);
+	});
+});
+//# debugId=b3c3db7a-e201-5616-8901-4dccf1e9de2d
+//# sourceMappingURL=spec-app-11-rxjs-fundamentals-subjects.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3J4anMvc3JjL2FwcC8xMS1yeGpzLWZ1bmRhbWVudGFscy9zdWJqZWN0cy5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyJdLFtdLFsiNyJdLHt9LCIvbm9kZV9tb2R1bGVzL3J4anMvZGlzdC9janMvaW5kZXguanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA;;;AAEA,SAAS,kBAAkB;CACzB,GAAG,uEAAuE;EACxE,MAAM,IAAI,IAAI,8BAAgB;EAC9B,MAAM,IAAc,CAAC,GAAG,IAAc,CAAC;EACvC,EAAE,WAAW,MAAM,EAAE,KAAK,CAAC,CAAC;EAC5B,EAAE,KAAK,CAAC;EACR,EAAE,WAAW,MAAM,EAAE,KAAK,CAAC,CAAC;EAC5B,EAAE,KAAK,CAAC;EACR,OAAO,CAAC,EAAE,QAAQ,CAAC,GAAG,CAAC,CAAC;EACxB,OAAO,CAAC,EAAE,QAAQ,CAAC,CAAC,CAAC;CACvB,CAAC;CAED,GAAG,kFAAkF;EACnF,MAAM,IAAI,IAAI,sCAAgB,CAAC;EAC/B,EAAE,KAAK,CAAC;EACR,MAAM,OAAiB,CAAC;EACxB,EAAE,WAAW,MAAM,KAAK,KAAK,CAAC,CAAC;EAC/B,EAAE,KAAK,CAAC;EACR,OAAO,IAAI,EAAE,QAAQ,CAAC,GAAG,CAAC,CAAC;EAC3B,OAAO,EAAE,KAAK,EAAE,KAAK,CAAC;CACxB,CAAC;CAED,GAAG,qDAAqD;EACtD,MAAM,IAAI,IAAI,oCAAsB,CAAC;EACrC;GAAC;GAAG;GAAG;EAAC,EAAE,SAAS,MAAM,EAAE,KAAK,CAAC,CAAC;EAClC,MAAM,OAAiB,CAAC;EACxB,EAAE,WAAW,MAAM,KAAK,KAAK,CAAC,CAAC;EAC/B,OAAO,IAAI,EAAE,QAAQ,CAAC,GAAG,CAAC,CAAC;CAC7B,CAAC;CAED,GAAG,sEAAsE;EACvE,MAAM,IAAI,IAAI,mCAAqB;EACnC,MAAM,OAAiB,CAAC;EACxB,EAAE,WAAW,MAAM,KAAK,KAAK,CAAC,CAAC;EAC/B,EAAE,KAAK,CAAC;EACR,EAAE,KAAK,CAAC;EACR,OAAO,IAAI,EAAE,QAAQ,CAAC,CAAC;EACvB,EAAE,SAAS;EACX,OAAO,IAAI,EAAE,QAAQ,CAAC,CAAC,CAAC;CAC1B,CAAC;CAED,GAAG,yDAAyD;EAC1D,MAAM,IAAI,IAAI,8BAAgB;EAC9B,MAAM,MAAgB,CAAC;EACvB,EAAE,WAAW,MAAM,IAAI,KAAK,CAAC,CAAC;EAC9B,MAAM,aAA0D;EAChE,WAAW,KAAK,GAAG;EACnB,WAAW,SAAS;EACpB,OAAO,GAAG,EAAE,QAAQ,CAAC,GAAG,CAAC;CAC3B,CAAC;CAED,GAAG,sEAAsE;EACvE,MAAM,IAAI,IAAI,8BAAgB;EAC9B,MAAM,OAAiB,CAAC;EACxB,EAAE,WAAW,MAAM,KAAK,KAAK,CAAC,CAAC;EAC/B,EAAE,SAAS;EACX,EAAE,KAAK,EAAE;EACT,OAAO,IAAI,EAAE,QAAQ,CAAC,CAAC;CACzB,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["subjects.spec.ts"],"sourcesContent":["import { AsyncSubject, BehaviorSubject, ReplaySubject, Subject } from 'rxjs';\n\ndescribe('Subjects', () => {\n  it('Subject: hot, no memory; late subscribers miss earlier values', () => {\n    const s = new Subject<number>();\n    const a: number[] = [], b: number[] = [];\n    s.subscribe((v) => a.push(v));\n    s.next(1);\n    s.subscribe((v) => b.push(v));\n    s.next(2);\n    expect(a).toEqual([1, 2]);\n    expect(b).toEqual([2]);\n  });\n\n  it('BehaviorSubject: always has a current value, replayed to new subscribers', () => {\n    const s = new BehaviorSubject(0);\n    s.next(1);\n    const seen: number[] = [];\n    s.subscribe((v) => seen.push(v));\n    s.next(2);\n    expect(seen).toEqual([1, 2]);\n    expect(s.value).toBe(2); // synchronous read: why it was the \"state holder\" of legacy apps\n  });\n\n  it('ReplaySubject(n): replays the last n values', () => {\n    const s = new ReplaySubject<number>(2);\n    [1, 2, 3].forEach((v) => s.next(v));\n    const seen: number[] = [];\n    s.subscribe((v) => seen.push(v));\n    expect(seen).toEqual([2, 3]);\n  });\n\n  it('AsyncSubject: only the LAST value, and only after complete()', () => {\n    const s = new AsyncSubject<number>();\n    const seen: number[] = [];\n    s.subscribe((v) => seen.push(v));\n    s.next(1);\n    s.next(2);\n    expect(seen).toEqual([]);\n    s.complete();\n    expect(seen).toEqual([2]);\n  });\n\n  it('a Subject is both an Observer and an Observable', () => {\n    const s = new Subject<string>();\n    const out: string[] = [];\n    s.subscribe((v) => out.push(v));\n    const asObserver: { next(v: string): void; complete(): void } = s;\n    asObserver.next('x');\n    asObserver.complete();\n    expect(out).toEqual(['x']);\n  });\n\n  it('after complete, a Subject is closed: later next() is ignored', () => {\n    const s = new Subject<number>();\n    const seen: number[] = [];\n    s.subscribe((v) => seen.push(v));\n    s.complete();\n    s.next(99);\n    expect(seen).toEqual([]);\n  });\n});\n"],"file":"/projects/rxjs/src/app/11-rxjs-fundamentals/subjects.spec.ts"}

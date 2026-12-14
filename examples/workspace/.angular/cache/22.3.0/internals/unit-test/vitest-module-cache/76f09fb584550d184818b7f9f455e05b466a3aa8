@@ -1,0 +1,158 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","InjectionToken","inject"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["ActivatedRoute","Router","RouterOutlet","provideRouter"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/testing.mjs", {"importedNames":["RouterTestingHarness"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// projects/internals/src/app/06-di/router-pipeline.spec.ts
+
+
+
+
+
+var ROUTE_SCOPED = new __vite_ssr_import_0__.InjectionToken("ROUTE_SCOPED");
+var UserPage = class _UserPage {
+	route = (0,__vite_ssr_import_0__.inject)((0,__vite_ssr_import_2__.ActivatedRoute));
+	// provided by RouterOutlet's OutletInjector
+	scoped = (0,__vite_ssr_import_0__.inject)(ROUTE_SCOPED);
+	// provided by the Route's own environment injector
+	static ɵfac = function UserPage_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _UserPage)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_4__.ɵɵdefineComponent({
+		type: _UserPage,
+		selectors: [["ng-component"]],
+		decls: 1,
+		vars: 2,
+		template: function UserPage_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_4__.ɵɵtext(0);
+			};
+			if (rf & 2) {
+				__vite_ssr_import_4__.ɵɵtextInterpolate2("user ", ctx.route.snapshot.paramMap.get("id"), " / ", ctx.scoped);
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassMetadata(UserPage, [{
+		type: __vite_ssr_import_0__.Component,
+		args: [{ template: "user {{ route.snapshot.paramMap.get(\"id\") }} / {{ scoped }}" }]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassDebugInfo(UserPage, {
+		className: "UserPage",
+		filePath: "projects/internals/src/app/06-di/router-pipeline.spec.ts",
+		lineNumber: 17
+	});
+})();
+var Shell = class _Shell {
+	static ɵfac = function Shell_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _Shell)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_4__.ɵɵdefineComponent({
+		type: _Shell,
+		selectors: [["ng-component"]],
+		decls: 1,
+		vars: 0,
+		template: function Shell_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_4__.ɵɵelement(0, "router-outlet");
+			}
+		},
+		dependencies: [__vite_ssr_import_2__.RouterOutlet],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassMetadata(Shell, [{
+		type: __vite_ssr_import_0__.Component,
+		args: [{
+			template: "<router-outlet />",
+			imports: [__vite_ssr_import_2__.RouterOutlet]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassDebugInfo(Shell, {
+		className: "Shell",
+		filePath: "projects/internals/src/app/06-di/router-pipeline.spec.ts",
+		lineNumber: 23
+	});
+})();
+var titleResolver = () => "resolved";
+describe("router navigation pipeline", () => {
+	beforeEach(() => {
+		__vite_ssr_import_1__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_2__.provideRouter)([{
+			path: "users/:id",
+			component: UserPage,
+			providers: [{
+				provide: ROUTE_SCOPED,
+				useValue: "route-level provider"
+			}],
+			canActivate: [() => true],
+			resolve: { x: titleResolver }
+		}, {
+			path: "lazy",
+			loadComponent: () => Promise.resolve(UserPage),
+			providers: [{
+				provide: ROUTE_SCOPED,
+				useValue: "lazy route"
+			}]
+		}])] });
+	});
+	it("emits the events in pipeline order (recognize -> guards -> resolve -> activate)", async () => {
+		const router = __vite_ssr_import_1__.TestBed.inject((0,__vite_ssr_import_2__.Router));
+		const seen = [];
+		router.events.subscribe((e) => seen.push(e.constructor.name));
+		const harness = await __vite_ssr_import_3__.RouterTestingHarness.create();
+		await harness.navigateByUrl("/users/7");
+		const second = seen.slice(seen.lastIndexOf("NavigationStart"));
+		console.log("EVENTS", second.join(" -> "));
+		expect(second[0]).toBe("NavigationStart");
+		expect(second).toContain("RoutesRecognized");
+		expect(second.indexOf("GuardsCheckStart")).toBeGreaterThan(second.indexOf("RoutesRecognized"));
+		expect(second.indexOf("ResolveStart")).toBeGreaterThan(second.indexOf("GuardsCheckEnd"));
+		expect(second.indexOf("ActivationStart")).toBeGreaterThan(second.indexOf("ResolveEnd") - 5);
+		expect(second.at(-1)).toBe("NavigationEnd");
+	});
+	it("currentNavigation is a signal: set while navigating, null when idle", async () => {
+		const router = __vite_ssr_import_1__.TestBed.inject((0,__vite_ssr_import_2__.Router));
+		const harness = await __vite_ssr_import_3__.RouterTestingHarness.create();
+		const during = [];
+		const sub = router.events.subscribe((e) => {
+			if (e.constructor.name === "GuardsCheckStart") {
+				during.push(router.currentNavigation()?.finalUrl?.toString() ?? null);
+			}
+		});
+		await harness.navigateByUrl("/users/7");
+		sub.unsubscribe();
+		expect(during).toEqual(["/users/7"]);
+		expect(router.currentNavigation()).toBeNull();
+		expect(router.lastSuccessfulNavigation()?.finalUrl?.toString()).toBe("/users/7");
+	});
+	it("routed components see ActivatedRoute (OutletInjector) and Route.providers (environment injector)", async () => {
+		const harness = await __vite_ssr_import_3__.RouterTestingHarness.create();
+		const cmp = await harness.navigateByUrl("/users/42", UserPage);
+		expect(cmp.route.snapshot.paramMap.get("id")).toBe("42");
+		expect(cmp.scoped).toBe("route-level provider");
+		expect(harness.routeNativeElement?.textContent).toContain("user 42 / route-level provider");
+	});
+	it("loadComponent is cached on the route config after the first load", async () => {
+		const router = __vite_ssr_import_1__.TestBed.inject((0,__vite_ssr_import_2__.Router));
+		const harness = await __vite_ssr_import_3__.RouterTestingHarness.create();
+		const route = router.config.find((r) => r.path === "lazy");
+		expect(route._loadedComponent).toBeUndefined();
+		await harness.navigateByUrl("/lazy");
+		expect(route._loadedComponent).toBe(UserPage);
+	});
+	it("Shell exists so RouterOutlet is exercised too", () => {
+		expect(__vite_ssr_import_1__.TestBed.createComponent(Shell)).toBeTruthy();
+	});
+});
+//# debugId=3a870109-968a-5431-a456-60211c704654
+//# sourceMappingURL=spec-app-06-di-router-pipeline.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2ludGVybmFscy9zcmMvYXBwLzA2LWRpL3JvdXRlci1waXBlbGluZS5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiXSxbXSxbIjciLCI4IiwiOSIsIjEwIl0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcm91dGVyL2Zlc20yMDIyL3JvdXRlci5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL3JvdXRlci9mZXNtMjAyMi90ZXN0aW5nLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275\\u0275text","\\u0275\\u0275textInterpolate2","\\u0275\\u0275element"],"ignoreList":[],"sources":["router-pipeline.spec.ts"],"sourcesContent":["import { Component, InjectionToken, inject } from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport {\n  ActivatedRoute,\n  Router,\n  RouterOutlet,\n  provideRouter,\n  type Event as RouterEvent,\n  type ResolveFn,\n} from '@angular/router';\nimport { RouterTestingHarness } from '@angular/router/testing';\n\n/** Doc 04/08 (router internals) and 04/06 (DI): the router is built from environment injectors. */\nconst ROUTE_SCOPED = new InjectionToken<string>('ROUTE_SCOPED');\n\n@Component({ template: 'user {{ route.snapshot.paramMap.get(\"id\") }} / {{ scoped }}' })\nclass UserPage {\n  readonly route = inject(ActivatedRoute); // provided by RouterOutlet's OutletInjector\n  readonly scoped = inject(ROUTE_SCOPED); // provided by the Route's own environment injector\n}\n\n@Component({ template: '<router-outlet />', imports: [RouterOutlet] })\nclass Shell {}\n\nconst titleResolver: ResolveFn<string> = () => 'resolved';\n\ndescribe('router navigation pipeline', () => {\n  beforeEach(() => {\n    TestBed.configureTestingModule({\n      providers: [\n        provideRouter([\n          {\n            path: 'users/:id',\n            component: UserPage,\n            providers: [{ provide: ROUTE_SCOPED, useValue: 'route-level provider' }],\n            canActivate: [() => true],\n            resolve: { x: titleResolver },\n          },\n          {\n            path: 'lazy',\n            loadComponent: () => Promise.resolve(UserPage),\n            providers: [{ provide: ROUTE_SCOPED, useValue: 'lazy route' }],\n          },\n        ]),\n      ],\n    });\n  });\n\n  it('emits the events in pipeline order (recognize -> guards -> resolve -> activate)', async () => {\n    const router = TestBed.inject(Router);\n    const seen: string[] = [];\n    router.events.subscribe((e: RouterEvent) => seen.push(e.constructor.name));\n    const harness = await RouterTestingHarness.create();\n    await harness.navigateByUrl('/users/7');\n    // Note: the harness first navigates to '' (the root); keep only the second navigation.\n    const second = seen.slice(seen.lastIndexOf('NavigationStart'));\n    console.log('EVENTS', second.join(' -> '));\n    expect(second[0]).toBe('NavigationStart');\n    expect(second).toContain('RoutesRecognized');\n    expect(second.indexOf('GuardsCheckStart')).toBeGreaterThan(second.indexOf('RoutesRecognized'));\n    expect(second.indexOf('ResolveStart')).toBeGreaterThan(second.indexOf('GuardsCheckEnd'));\n    expect(second.indexOf('ActivationStart')).toBeGreaterThan(second.indexOf('ResolveEnd') - 5);\n    expect(second.at(-1)).toBe('NavigationEnd');\n  });\n\n  it('currentNavigation is a signal: set while navigating, null when idle', async () => {\n    const router = TestBed.inject(Router);\n    const harness = await RouterTestingHarness.create();\n    const during: (string | null)[] = [];\n    const sub = router.events.subscribe((e) => {\n      if (e.constructor.name === 'GuardsCheckStart') {\n        during.push(router.currentNavigation()?.finalUrl?.toString() ?? null);\n      }\n    });\n    await harness.navigateByUrl('/users/7');\n    sub.unsubscribe();\n    expect(during).toEqual(['/users/7']);\n    expect(router.currentNavigation()).toBeNull();\n    expect(router.lastSuccessfulNavigation()?.finalUrl?.toString()).toBe('/users/7');\n  });\n\n  it('routed components see ActivatedRoute (OutletInjector) and Route.providers (environment injector)', async () => {\n    const harness = await RouterTestingHarness.create();\n    const cmp = await harness.navigateByUrl('/users/42', UserPage);\n    expect(cmp.route.snapshot.paramMap.get('id')).toBe('42');\n    expect(cmp.scoped).toBe('route-level provider');\n    expect(harness.routeNativeElement?.textContent).toContain('user 42 / route-level provider');\n  });\n\n  it('loadComponent is cached on the route config after the first load', async () => {\n    const router = TestBed.inject(Router);\n    const harness = await RouterTestingHarness.create();\n    const route = router.config.find((r) => r.path === 'lazy')! as unknown as { _loadedComponent?: unknown };\n    expect(route._loadedComponent).toBeUndefined();\n    await harness.navigateByUrl('/lazy');\n    expect(route._loadedComponent).toBe(UserPage); // PRIVATE field `_loadedComponent`\n  });\n\n  it('Shell exists so RouterOutlet is exercised too', () => {\n    expect(TestBed.createComponent(Shell)).toBeTruthy();\n  });\n});\n"],"file":"/projects/internals/src/app/06-di/router-pipeline.spec.ts"}

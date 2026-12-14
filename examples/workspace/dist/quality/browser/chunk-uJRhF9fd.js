@@ -1,0 +1,1 @@
+var t=[{path:``,loadComponent:()=>import(`./chunk-BaXioqrV.js`).then(o=>o.StylingDemo)}];export{t as STYLING_ROUTES};

@@ -1,0 +1,117 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/change-detection/src/app/19-change-detection/6-expression-changed/bad-after-checked.spec.ts
+
+// projects/change-detection/src/app/19-change-detection/6-expression-changed/bad-after-checked.ts
+
+
+var BadAfterChecked = class _BadAfterChecked {
+	label = "before";
+	ngAfterViewInit() {
+		this.label = "after";
+	}
+	static ɵfac = function BadAfterChecked_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _BadAfterChecked)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_3__.ɵɵdefineComponent({
+		type: _BadAfterChecked,
+		selectors: [["app-bad-after-checked"]],
+		decls: 2,
+		vars: 1,
+		consts: [[1, "v"]],
+		template: function BadAfterChecked_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_3__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_3__.ɵɵtext(1);
+				__vite_ssr_import_3__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_3__.ɵɵadvance();
+				__vite_ssr_import_3__.ɵɵtextInterpolate(ctx.label);
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.ɵsetClassMetadata(BadAfterChecked, [{
+		type: __vite_ssr_import_2__.Component,
+		args: [{
+			selector: "app-bad-after-checked",
+			template: `<span class="v">{{ label }}</span>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.ɵsetClassDebugInfo(BadAfterChecked, {
+		className: "BadAfterChecked",
+		filePath: "projects/change-detection/src/app/19-change-detection/6-expression-changed/bad-after-checked.ts",
+		lineNumber: 8
+	});
+})();
+var GoodAfterChecked = class _GoodAfterChecked {
+	label = (0,__vite_ssr_import_2__.signal)("before", ...ngDevMode ? [{ debugName: "label" }] : 
+	/* istanbul ignore next */
+	[]);
+	ngAfterViewInit() {
+		this.label.set("after");
+	}
+	static ɵfac = function GoodAfterChecked_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _GoodAfterChecked)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_3__.ɵɵdefineComponent({
+		type: _GoodAfterChecked,
+		selectors: [["app-good-after-checked"]],
+		decls: 2,
+		vars: 1,
+		consts: [[1, "v"]],
+		template: function GoodAfterChecked_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_3__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_3__.ɵɵtext(1);
+				__vite_ssr_import_3__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_3__.ɵɵadvance();
+				__vite_ssr_import_3__.ɵɵtextInterpolate(ctx.label());
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.ɵsetClassMetadata(GoodAfterChecked, [{
+		type: __vite_ssr_import_2__.Component,
+		args: [{
+			selector: "app-good-after-checked",
+			template: `<span class="v">{{ label() }}</span>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.ɵsetClassDebugInfo(GoodAfterChecked, {
+		className: "GoodAfterChecked",
+		filePath: "projects/change-detection/src/app/19-change-detection/6-expression-changed/bad-after-checked.ts",
+		lineNumber: 20
+	});
+})();
+// projects/change-detection/src/app/19-change-detection/6-expression-changed/bad-after-checked.spec.ts
+describe("19 change detection: ExpressionChangedAfterItHasBeenChecked (NG0100)", () => {
+	it("plain field changed in ngAfterViewInit throws NG0100 in dev mode", () => {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(BadAfterChecked);
+		expect(() => fixture.detectChanges()).toThrowError(/NG0100/);
+	});
+	it("the same change through a signal is fine and ends up rendered", async () => {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(GoodAfterChecked);
+		await fixture.whenStable();
+		expect(fixture.nativeElement.querySelector(".v").textContent).toBe("after");
+	});
+});
+//# debugId=c6749703-062d-5f85-a9c5-0388792604c6
+//# sourceMappingURL=spec-app-19-change-detection-6-expression-changed-bad-after-checked.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2NoYW5nZS1kZXRlY3Rpb24vc3JjL2FwcC8xOS1jaGFuZ2UtZGV0ZWN0aW9uLzYtZXhwcmVzc2lvbi1jaGFuZ2VkL2JhZC1hZnRlci1jaGVja2VkLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiXSxbXSxbIjciLCI4IiwiOSJdLHt9LCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;ACAA;;;;;;;;AAOM,IAAO,kBAAP,MAAO,iBAAwC;CACnD,QAAQ;CACR,kBAAuB;EACrB,KAAK,QAAQ;CACf;;mCAJW,kBAAe;CAAA;;QAAf;EAAe;EAAA;EAAA;EAAA;EAAA;GAAA;IAFf,sBAAAA,kBAAA;IAAgB,sBAAAC,OAAA;IAAW,sBAAAC,gBAAA;;;IAAX,sBAAAC,UAAA;IAAA,sBAAAC,kBAAA;;;;;;;4FAEhB,iBAAe;QAJ3B;SAAU;GACT,UAAU;GACV,UAAU;GACX;;;;6FACY,iBAAe;EAAA;EAAA;EAAA;CAAA;AAAA;AAYtB,IAAO,mBAAP,MAAO,kBAAyC;CAC3C,QAAQ,iCAAO;;;CACxB,kBAAuB;EACrB,KAAK,MAAM,IAAI,OAAO;CACxB;;mCAJW,mBAAgB;CAAA;;QAAhB;EAAgB;EAAA;EAAA;EAAA;EAAA;GAAA;IAFhB,sBAAAJ,kBAAA;IAAgB,sBAAAC,OAAA;IAAa,sBAAAC,gBAAA;;;IAAb,sBAAAC,UAAA;IAAA,sBAAAC,kBAAA;;;;;;;4FAEhB,kBAAgB;QAJ5B;SAAU;GACT,UAAU;GACV,UAAU;GACX;;;;6FACY,kBAAgB;EAAA;EAAA;EAAA;CAAA;AAAA;;ADhB7B,SAAS,8EAA8E;CACrF,GAAG,0EAA0E;EAC3E,MAAM,UAAU,8BAAQ,gBAAgB,eAAe;EACvD,aAAa,QAAQ,cAAc,CAAC,EAAE,aAAa,QAAQ;CAC7D,CAAC;CAED,GAAG,iEAAiE,YAAY;EAC9E,MAAM,UAAU,8BAAQ,gBAAgB,gBAAgB;EACxD,MAAM,QAAQ,WAAW;EACzB,OAAQ,QAAQ,cAA8B,cAAc,IAAI,EAAG,WAAW,EAAE,KAAK,OAAO;CAC9F,CAAC;AACH,CAAC","names":["\\u0275\\u0275domElementStart","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate"],"ignoreList":[],"sources":["bad-after-checked.spec.ts","bad-after-checked.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { BadAfterChecked, GoodAfterChecked } from './bad-after-checked';\n\ndescribe('19 change detection: ExpressionChangedAfterItHasBeenChecked (NG0100)', () => {\n  it('plain field changed in ngAfterViewInit throws NG0100 in dev mode', () => {\n    const fixture = TestBed.createComponent(BadAfterChecked);\n    expect(() => fixture.detectChanges()).toThrowError(/NG0100/);\n  });\n\n  it('the same change through a signal is fine and ends up rendered', async () => {\n    const fixture = TestBed.createComponent(GoodAfterChecked);\n    await fixture.whenStable();\n    expect((fixture.nativeElement as HTMLElement).querySelector('.v')!.textContent).toBe('after');\n  });\n});\n","import { AfterViewInit, Component, signal } from '@angular/core';\n\n/** NG0100: a binding's value changes AFTER Angular has checked it, in the same pass. */\n@Component({\n  selector: 'app-bad-after-checked',\n  template: `<span class=\"v\">{{ label }}</span>`,\n})\nexport class BadAfterChecked implements AfterViewInit {\n  label = 'before';\n  ngAfterViewInit(): void {\n    this.label = 'after'; // view was already checked with 'before'\n  }\n}\n\n/** Fix: state in a signal. The write notifies Angular, which simply runs another pass. */\n@Component({\n  selector: 'app-good-after-checked',\n  template: `<span class=\"v\">{{ label() }}</span>`,\n})\nexport class GoodAfterChecked implements AfterViewInit {\n  readonly label = signal('before');\n  ngAfterViewInit(): void {\n    this.label.set('after');\n  }\n}\n"],"file":"/projects/change-detection/src/app/19-change-detection/6-expression-changed/bad-after-checked.spec.ts"}

@@ -1,0 +1,495 @@
+__vite_ssr_exportName__("TrackDemo", () => { try { return TrackDemo } catch {} });
+__vite_ssr_exportName__("ControlFlowPage", () => { try { return ControlFlowPage } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-GLHD4LAO.js", {"importedNames":["PRODUCTS"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-SHTMZ5XJ.js", {"importedNames":["__spreadValues"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","computed","signal"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["NgForOf","NgIf","NgSwitch","NgSwitchCase","NgSwitchDefault"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","input"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+// projects/basics/src/app/04-control-flow/track-demo.ts
+
+
+var _forTrack0 = ($index, $item) => $item.id;
+function TrackDemo_For_7_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275domElementStart(0, "li");
+    __vite_ssr_import_3__.\u0275\u0275text(1);
+    __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+  };
+  if (rf & 2) {
+    const r_r1 = ctx.$implicit;
+    __vite_ssr_import_3__.\u0275\u0275attribute("data-id", r_r1.id);
+    __vite_ssr_import_3__.\u0275\u0275advance();
+    __vite_ssr_import_3__.\u0275\u0275textInterpolate(r_r1.label);
+  }
+}
+function TrackDemo_For_10_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275domElementStart(0, "li");
+    __vite_ssr_import_3__.\u0275\u0275text(1);
+    __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+  };
+  if (rf & 2) {
+    const r_r2 = ctx.$implicit;
+    __vite_ssr_import_3__.\u0275\u0275attribute("data-id", r_r2.id);
+    __vite_ssr_import_3__.\u0275\u0275advance();
+    __vite_ssr_import_3__.\u0275\u0275textInterpolate(r_r2.label);
+  }
+}
+function TrackDemo_For_13_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275domElementStart(0, "li");
+    __vite_ssr_import_3__.\u0275\u0275text(1);
+    __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+  };
+  if (rf & 2) {
+    const r_r3 = ctx.$implicit;
+    __vite_ssr_import_3__.\u0275\u0275attribute("data-id", r_r3.id);
+    __vite_ssr_import_3__.\u0275\u0275advance();
+    __vite_ssr_import_3__.\u0275\u0275textInterpolate(r_r3.label);
+  }
+}
+var initial = () => [
+  { id: 1, label: "A" },
+  { id: 2, label: "B" },
+  { id: 3, label: "C" }
+];
+var TrackDemo = class _TrackDemo {
+  rows = (0,__vite_ssr_import_2__.signal)(
+    initial(),
+    ...ngDevMode ? [{ debugName: "rows" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  /** Same objects, new order. */
+  reverse() {
+    this.rows.update((rs) => [...rs].reverse());
+  }
+  /** Same data, brand-new objects (like re-fetching from the API). */
+  refresh() {
+    this.rows.update((rs) => rs.map((r) => (0,__vite_ssr_import_1__.__spreadValues)({}, r)));
+  }
+  static \u0275fac = function TrackDemo_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _TrackDemo)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_3__.\u0275\u0275defineComponent({ type: _TrackDemo, selectors: [["app-track-demo"]], decls: 14, vars: 0, consts: [["type", "button", "data-testid", "reverse", 3, "click"], ["type", "button", "data-testid", "refresh", 3, "click"], [1, "cols"], ["data-testid", "by-id"], ["data-testid", "by-index"], ["data-testid", "by-identity"]], template: function TrackDemo_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_3__.\u0275\u0275domElementStart(0, "button", 0);
+      __vite_ssr_import_3__.\u0275\u0275domListener("click", function TrackDemo_Template_button_click_0_listener() {
+        return ctx.reverse();
+      });
+      __vite_ssr_import_3__.\u0275\u0275text(1, "reverse");
+      __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_3__.\u0275\u0275domElementStart(2, "button", 1);
+      __vite_ssr_import_3__.\u0275\u0275domListener("click", function TrackDemo_Template_button_click_2_listener() {
+        return ctx.refresh();
+      });
+      __vite_ssr_import_3__.\u0275\u0275text(3, "replace with fresh copies");
+      __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_3__.\u0275\u0275domElementStart(4, "div", 2)(5, "ul", 3);
+      __vite_ssr_import_3__.\u0275\u0275repeaterCreate(6, TrackDemo_For_7_Template, 2, 2, "li", null, _forTrack0);
+      __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_3__.\u0275\u0275domElementStart(8, "ul", 4);
+      __vite_ssr_import_3__.\u0275\u0275repeaterCreate(9, TrackDemo_For_10_Template, 2, 2, "li", null, __vite_ssr_import_3__.\u0275\u0275repeaterTrackByIndex);
+      __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_3__.\u0275\u0275domElementStart(11, "ul", 5);
+      __vite_ssr_import_3__.\u0275\u0275repeaterCreate(12, TrackDemo_For_13_Template, 2, 2, "li", null, __vite_ssr_import_3__.\u0275\u0275repeaterTrackByIdentity);
+      __vite_ssr_import_3__.\u0275\u0275domElementEnd()();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_3__.\u0275\u0275advance(6);
+      __vite_ssr_import_3__.\u0275\u0275repeater(ctx.rows());
+      __vite_ssr_import_3__.\u0275\u0275advance(3);
+      __vite_ssr_import_3__.\u0275\u0275repeater(ctx.rows());
+      __vite_ssr_import_3__.\u0275\u0275advance(3);
+      __vite_ssr_import_3__.\u0275\u0275repeater(ctx.rows());
+    }
+  }, styles: ["\n.cols[_ngcontent-%COMP%] {\n  display: flex;\n  gap: 2rem;\n}"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassMetadata(TrackDemo, [{
+    type: __vite_ssr_import_2__.Component,
+    args: [{ selector: "app-track-demo", template: `
+    <button type="button" data-testid="reverse" (click)="reverse()">reverse</button>
+    <button type="button" data-testid="refresh" (click)="refresh()">replace with fresh copies</button>
+    <div class="cols">
+      <ul data-testid="by-id">
+        @for (r of rows(); track r.id) { <li [attr.data-id]="r.id">{{ r.label }}</li> }
+      </ul>
+      <ul data-testid="by-index">
+        @for (r of rows(); track $index) { <li [attr.data-id]="r.id">{{ r.label }}</li> }
+      </ul>
+      <ul data-testid="by-identity">
+        @for (r of rows(); track r) { <li [attr.data-id]="r.id">{{ r.label }}</li> }
+      </ul>
+    </div>
+  `, styles: ["/* angular:styles/component:css;62cffaf592966bf3;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\basics\\src\\app\\04-control-flow\\track-demo.ts */\n.cols {\n  display: flex;\n  gap: 2rem;\n}\n"] }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassDebugInfo(TrackDemo, { className: "TrackDemo", filePath: "projects/basics/src/app/04-control-flow/track-demo.ts", lineNumber: 37 });
+})();
+
+// projects/basics/src/app/04-control-flow/control-flow-page.ts
+
+
+// projects/basics/src/app/04-control-flow/legacy/legacy-control-flow.ts
+
+
+
+function LegacyControlFlow_p_0_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_7__.\u0275\u0275elementStart(0, "p", 4);
+    __vite_ssr_import_7__.\u0275\u0275text(1);
+    __vite_ssr_import_7__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const ctx_r0 = __vite_ssr_import_7__.\u0275\u0275nextContext();
+    __vite_ssr_import_7__.\u0275\u0275advance();
+    __vite_ssr_import_7__.\u0275\u0275textInterpolate1(" ", ctx_r0.products().length, " product(s) ");
+  }
+}
+function LegacyControlFlow_ng_template_1_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_7__.\u0275\u0275elementStart(0, "p", 4);
+    __vite_ssr_import_7__.\u0275\u0275text(1, "nothing here");
+    __vite_ssr_import_7__.\u0275\u0275elementEnd();
+  }
+}
+function LegacyControlFlow_li_4_em_3_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_7__.\u0275\u0275elementStart(0, "em");
+    __vite_ssr_import_7__.\u0275\u0275text(1, "(sold out)");
+    __vite_ssr_import_7__.\u0275\u0275elementEnd();
+  }
+}
+function LegacyControlFlow_li_4_em_4_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_7__.\u0275\u0275elementStart(0, "em");
+    __vite_ssr_import_7__.\u0275\u0275text(1);
+    __vite_ssr_import_7__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const p_r2 = __vite_ssr_import_7__.\u0275\u0275nextContext().$implicit;
+    __vite_ssr_import_7__.\u0275\u0275advance();
+    __vite_ssr_import_7__.\u0275\u0275textInterpolate1("(only ", p_r2.stock, " left)");
+  }
+}
+function LegacyControlFlow_li_4_em_5_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_7__.\u0275\u0275elementStart(0, "em");
+    __vite_ssr_import_7__.\u0275\u0275text(1, "(available)");
+    __vite_ssr_import_7__.\u0275\u0275elementEnd();
+  }
+}
+function LegacyControlFlow_li_4_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_7__.\u0275\u0275elementStart(0, "li");
+    __vite_ssr_import_7__.\u0275\u0275text(1);
+    __vite_ssr_import_7__.\u0275\u0275elementContainerStart(2, 5);
+    __vite_ssr_import_7__.\u0275\u0275template(3, LegacyControlFlow_li_4_em_3_Template, 2, 0, "em", 6)(4, LegacyControlFlow_li_4_em_4_Template, 2, 1, "em", 6)(5, LegacyControlFlow_li_4_em_5_Template, 2, 0, "em", 7);
+    __vite_ssr_import_7__.\u0275\u0275elementContainerEnd();
+    __vite_ssr_import_7__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const p_r2 = ctx.$implicit;
+    const i_r3 = ctx.index;
+    const first_r4 = ctx.first;
+    __vite_ssr_import_7__.\u0275\u0275classProp("first", first_r4);
+    __vite_ssr_import_7__.\u0275\u0275attribute("data-id", p_r2.id);
+    __vite_ssr_import_7__.\u0275\u0275advance();
+    __vite_ssr_import_7__.\u0275\u0275textInterpolate2(" ", i_r3 + 1, ". ", p_r2.name, " ");
+    __vite_ssr_import_7__.\u0275\u0275advance();
+    __vite_ssr_import_7__.\u0275\u0275property("ngSwitch", p_r2.stock === 0 ? "out" : p_r2.stock < 5 ? "low" : "ok");
+    __vite_ssr_import_7__.\u0275\u0275advance();
+    __vite_ssr_import_7__.\u0275\u0275property("ngSwitchCase", "out");
+    __vite_ssr_import_7__.\u0275\u0275advance();
+    __vite_ssr_import_7__.\u0275\u0275property("ngSwitchCase", "low");
+  }
+}
+var LegacyControlFlow = class _LegacyControlFlow {
+  products = (0,__vite_ssr_import_6__.input)(
+    [],
+    ...ngDevMode ? [{ debugName: "products" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  byId(_index, p) {
+    return p.id;
+  }
+  static \u0275fac = function LegacyControlFlow_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LegacyControlFlow)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_7__.\u0275\u0275defineComponent({ type: _LegacyControlFlow, selectors: [["app-legacy-control-flow"]], inputs: { products: [1, "products"] }, decls: 5, vars: 4, consts: [["none", ""], ["data-testid", "legacy-count", 4, "ngIf", "ngIfElse"], ["data-testid", "legacy-list"], [3, "first", 4, "ngFor", "ngForOf", "ngForTrackBy"], ["data-testid", "legacy-count"], [3, "ngSwitch"], [4, "ngSwitchCase"], [4, "ngSwitchDefault"]], template: function LegacyControlFlow_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_7__.\u0275\u0275template(0, LegacyControlFlow_p_0_Template, 2, 1, "p", 1)(1, LegacyControlFlow_ng_template_1_Template, 2, 0, "ng-template", null, 0, __vite_ssr_import_7__.\u0275\u0275templateRefExtractor);
+      __vite_ssr_import_7__.\u0275\u0275elementStart(3, "ul", 2);
+      __vite_ssr_import_7__.\u0275\u0275template(4, LegacyControlFlow_li_4_Template, 6, 8, "li", 3);
+      __vite_ssr_import_7__.\u0275\u0275elementEnd();
+    };
+    if (rf & 2) {
+      const none_r5 = __vite_ssr_import_7__.\u0275\u0275reference(2);
+      __vite_ssr_import_7__.\u0275\u0275property("ngIf", ctx.products().length > 0)("ngIfElse", none_r5);
+      __vite_ssr_import_7__.\u0275\u0275advance(4);
+      __vite_ssr_import_7__.\u0275\u0275property("ngForOf", ctx.products())("ngForTrackBy", ctx.byId);
+    }
+  }, dependencies: [__vite_ssr_import_5__.NgIf, __vite_ssr_import_5__.NgForOf, __vite_ssr_import_5__.NgSwitch, __vite_ssr_import_5__.NgSwitchCase, __vite_ssr_import_5__.NgSwitchDefault], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.\u0275setClassMetadata(LegacyControlFlow, [{
+    type: __vite_ssr_import_6__.Component,
+    args: [{
+      selector: "app-legacy-control-flow",
+      imports: [__vite_ssr_import_5__.NgIf, __vite_ssr_import_5__.NgForOf, __vite_ssr_import_5__.NgSwitch, __vite_ssr_import_5__.NgSwitchCase, __vite_ssr_import_5__.NgSwitchDefault],
+      template: `
+    <p *ngIf="products().length > 0; else none" data-testid="legacy-count">
+      {{ products().length }} product(s)
+    </p>
+    <ng-template #none><p data-testid="legacy-count">nothing here</p></ng-template>
+
+    <ul data-testid="legacy-list">
+      <li *ngFor="let p of products(); trackBy: byId; let i = index; let first = first" [attr.data-id]="p.id" [class.first]="first">
+        {{ i + 1 }}. {{ p.name }}
+        <ng-container [ngSwitch]="p.stock === 0 ? 'out' : p.stock < 5 ? 'low' : 'ok'">
+          <em *ngSwitchCase="'out'">(sold out)</em>
+          <em *ngSwitchCase="'low'">(only {{ p.stock }} left)</em>
+          <em *ngSwitchDefault>(available)</em>
+        </ng-container>
+      </li>
+    </ul>
+  `
+    }]
+  }], null, { products: [{ type: __vite_ssr_import_7__.Input, args: [{ isSignal: true, alias: "products", required: false }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.\u0275setClassDebugInfo(LegacyControlFlow, { className: "LegacyControlFlow", filePath: "projects/basics/src/app/04-control-flow/legacy/legacy-control-flow.ts", lineNumber: 31 });
+})();
+
+// projects/basics/src/app/04-control-flow/control-flow-page.ts
+
+var _forTrack02 = ($index, $item) => $item.id;
+function ControlFlowPage_Conditional_15_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_8__.\u0275\u0275elementStart(0, "p", 6);
+    __vite_ssr_import_8__.\u0275\u0275text(1);
+    __vite_ssr_import_8__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    __vite_ssr_import_8__.\u0275\u0275advance();
+    __vite_ssr_import_8__.\u0275\u0275textInterpolate1("", ctx, " product(s)");
+  }
+}
+function ControlFlowPage_Conditional_16_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_8__.\u0275\u0275elementStart(0, "p", 6);
+    __vite_ssr_import_8__.\u0275\u0275text(1, "nothing here");
+    __vite_ssr_import_8__.\u0275\u0275elementEnd();
+  }
+}
+function ControlFlowPage_For_19_Case_2_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_8__.\u0275\u0275elementStart(0, "em");
+    __vite_ssr_import_8__.\u0275\u0275text(1, "(sold out)");
+    __vite_ssr_import_8__.\u0275\u0275elementEnd();
+  }
+}
+function ControlFlowPage_For_19_Case_3_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_8__.\u0275\u0275elementStart(0, "em");
+    __vite_ssr_import_8__.\u0275\u0275text(1);
+    __vite_ssr_import_8__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const p_r1 = __vite_ssr_import_8__.\u0275\u0275nextContext().$implicit;
+    __vite_ssr_import_8__.\u0275\u0275advance();
+    __vite_ssr_import_8__.\u0275\u0275textInterpolate1("(only ", p_r1.stock, " left)");
+  }
+}
+function ControlFlowPage_For_19_Case_4_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_8__.\u0275\u0275elementStart(0, "em");
+    __vite_ssr_import_8__.\u0275\u0275text(1, "(available)");
+    __vite_ssr_import_8__.\u0275\u0275elementEnd();
+  }
+}
+function ControlFlowPage_For_19_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_8__.\u0275\u0275elementStart(0, "li");
+    __vite_ssr_import_8__.\u0275\u0275text(1);
+    __vite_ssr_import_8__.\u0275\u0275conditionalCreate(2, ControlFlowPage_For_19_Case_2_Template, 2, 0, "em")(3, ControlFlowPage_For_19_Case_3_Template, 2, 1, "em")(4, ControlFlowPage_For_19_Case_4_Template, 2, 0, "em");
+    __vite_ssr_import_8__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    let tmp_18_0;
+    const p_r1 = ctx.$implicit;
+    const \u0275$index_34_r2 = ctx.$index;
+    const \u0275$count_34_r3 = ctx.$count;
+    __vite_ssr_import_8__.\u0275\u0275classProp("first", \u0275$index_34_r2 === 0)("last", \u0275$index_34_r2 === \u0275$count_34_r3 - 1);
+    __vite_ssr_import_8__.\u0275\u0275attribute("data-id", p_r1.id);
+    __vite_ssr_import_8__.\u0275\u0275advance();
+    __vite_ssr_import_8__.\u0275\u0275textInterpolate2(" ", \u0275$index_34_r2 + 1, ". ", p_r1.name, " ");
+    const status_r4 = __vite_ssr_import_8__.\u0275\u0275nextContext().statusOf(p_r1);
+    __vite_ssr_import_8__.\u0275\u0275advance();
+    __vite_ssr_import_8__.\u0275\u0275conditional((tmp_18_0 = status_r4) === "out" ? 2 : tmp_18_0 === "low" ? 3 : tmp_18_0 === "ok" ? 4 : -1);
+  }
+}
+function ControlFlowPage_ForEmpty_20_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_8__.\u0275\u0275elementStart(0, "li", 9);
+    __vite_ssr_import_8__.\u0275\u0275text(1, "No products in this category.");
+    __vite_ssr_import_8__.\u0275\u0275elementEnd();
+  }
+}
+var ControlFlowPage = class _ControlFlowPage {
+  category = (0,__vite_ssr_import_4__.signal)(
+    "all",
+    ...ngDevMode ? [{ debugName: "category" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  visible = (0,__vite_ssr_import_4__.computed)(
+    () => {
+      const c = this.category();
+      return c === "all" ? __vite_ssr_import_0__.PRODUCTS : __vite_ssr_import_0__.PRODUCTS.filter((p) => p.category === c);
+    },
+    ...ngDevMode ? [{ debugName: "visible" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  asCategory(event) {
+    return event.target.value;
+  }
+  statusOf(p) {
+    return p.stock === 0 ? "out" : p.stock < 5 ? "low" : "ok";
+  }
+  static \u0275fac = function ControlFlowPage_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ControlFlowPage)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_8__.\u0275\u0275defineComponent({ type: _ControlFlowPage, selectors: [["app-control-flow-page"]], decls: 30, vars: 3, consts: [["data-testid", "category", 3, "change"], ["value", "all"], ["value", "audio"], ["value", "books"], ["value", "home"], ["value", "garden"], ["data-testid", "count"], ["data-testid", "list"], [3, "first", "last"], ["data-testid", "empty"], [3, "products"]], template: function ControlFlowPage_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_8__.\u0275\u0275elementStart(0, "h2");
+      __vite_ssr_import_8__.\u0275\u0275text(1, "04 \xB7 Control flow");
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(2, "label");
+      __vite_ssr_import_8__.\u0275\u0275text(3, " Category ");
+      __vite_ssr_import_8__.\u0275\u0275elementStart(4, "select", 0);
+      __vite_ssr_import_8__.\u0275\u0275listener("change", function ControlFlowPage_Template_select_change_4_listener($event) {
+        return ctx.category.set(ctx.asCategory($event));
+      });
+      __vite_ssr_import_8__.\u0275\u0275elementStart(5, "option", 1);
+      __vite_ssr_import_8__.\u0275\u0275text(6, "all");
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(7, "option", 2);
+      __vite_ssr_import_8__.\u0275\u0275text(8, "audio");
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(9, "option", 3);
+      __vite_ssr_import_8__.\u0275\u0275text(10, "books");
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(11, "option", 4);
+      __vite_ssr_import_8__.\u0275\u0275text(12, "home");
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(13, "option", 5);
+      __vite_ssr_import_8__.\u0275\u0275text(14, "garden (no products)");
+      __vite_ssr_import_8__.\u0275\u0275elementEnd()()();
+      __vite_ssr_import_8__.\u0275\u0275conditionalCreate(15, ControlFlowPage_Conditional_15_Template, 2, 1, "p", 6)(16, ControlFlowPage_Conditional_16_Template, 2, 0, "p", 6);
+      __vite_ssr_import_8__.\u0275\u0275elementStart(17, "ul", 7);
+      __vite_ssr_import_8__.\u0275\u0275repeaterCreate(18, ControlFlowPage_For_19_Template, 5, 8, "li", 8, _forTrack02, false, ControlFlowPage_ForEmpty_20_Template, 2, 0, "li", 9);
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(21, "h3");
+      __vite_ssr_import_8__.\u0275\u0275text(22, "Legacy equivalents");
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275element(23, "app-legacy-control-flow", 10);
+      __vite_ssr_import_8__.\u0275\u0275elementStart(24, "h3");
+      __vite_ssr_import_8__.\u0275\u0275text(25, "How ");
+      __vite_ssr_import_8__.\u0275\u0275elementStart(26, "code");
+      __vite_ssr_import_8__.\u0275\u0275text(27, "track");
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275text(28, " affects DOM reuse");
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275element(29, "app-track-demo");
+    };
+    if (rf & 2) {
+      let tmp_0_0;
+      __vite_ssr_import_8__.\u0275\u0275advance(15);
+      __vite_ssr_import_8__.\u0275\u0275conditional((tmp_0_0 = ctx.visible().length) ? 15 : 16, tmp_0_0);
+      __vite_ssr_import_8__.\u0275\u0275advance(3);
+      __vite_ssr_import_8__.\u0275\u0275repeater(ctx.visible());
+      __vite_ssr_import_8__.\u0275\u0275advance(5);
+      __vite_ssr_import_8__.\u0275\u0275property("products", ctx.visible());
+    }
+  }, dependencies: [LegacyControlFlow, TrackDemo], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.\u0275setClassMetadata(ControlFlowPage, [{
+    type: __vite_ssr_import_4__.Component,
+    args: [{
+      selector: "app-control-flow-page",
+      imports: [LegacyControlFlow, TrackDemo],
+      template: `
+    <h2>04 \xB7 Control flow</h2>
+
+    <label>
+      Category
+      <select data-testid="category" (change)="category.set(asCategory($event))">
+        <option value="all">all</option>
+        <option value="audio">audio</option>
+        <option value="books">books</option>
+        <option value="home">home</option>
+        <option value="garden">garden (no products)</option>
+      </select>
+    </label>
+
+    <!-- @if / @else if / @else with an alias -->
+    @if (visible().length; as count) {
+      <p data-testid="count">{{ count }} product(s)</p>
+    } @else {
+      <p data-testid="count">nothing here</p>
+    }
+
+    <ul data-testid="list">
+      <!-- @for: track is required; contextual variables; @empty -->
+      @for (p of visible(); track p.id; let i = $index, first = $first, last = $last) {
+        <li [attr.data-id]="p.id" [class.first]="first" [class.last]="last">
+          {{ i + 1 }}. {{ p.name }}
+          @let status = statusOf(p);
+          @switch (status) {
+            @case ('out') { <em>(sold out)</em> }
+            @case ('low') { <em>(only {{ p.stock }} left)</em> }
+            @case ('ok') { <em>(available)</em> }
+            @default never;
+          }
+        </li>
+      } @empty {
+        <li data-testid="empty">No products in this category.</li>
+      }
+    </ul>
+
+    <h3>Legacy equivalents</h3>
+    <app-legacy-control-flow [products]="visible()" />
+
+    <h3>How <code>track</code> affects DOM reuse</h3>
+    <app-track-demo />
+  `
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.\u0275setClassDebugInfo(ControlFlowPage, { className: "ControlFlowPage", filePath: "projects/basics/src/app/04-control-flow/control-flow-page.ts", lineNumber: 58 });
+})();
+
+
+//# debugId=24db5c8f-5bc7-57d7-89ed-01f3ccb5e060
+//# sourceMappingURL=chunk-6NI2HJP6.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLTZOSTJISlA2LmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiXSxbXSxbIjciLCI4IiwiOSIsIjEwIl0se30sIi9jaHVuay1HTEhENExBTy5qcyIsIi9jaHVuay1TSFRNWjVYSi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2NvbW1vbi5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":["Component","signal","_forTrack0"],"ignoreList":[],"sources":["projects/basics/src/app/04-control-flow/track-demo.ts","projects/basics/src/app/04-control-flow/control-flow-page.ts","projects/basics/src/app/04-control-flow/legacy/legacy-control-flow.ts"],"sourcesContent":["import { Component, signal } from '@angular/core';\n\ninterface Row {\n  id: number;\n  label: string;\n}\n\nconst initial = (): Row[] => [\n  { id: 1, label: 'A' },\n  { id: 2, label: 'B' },\n  { id: 3, label: 'C' },\n];\n\n/**\n * The same list rendered three times with three `track` expressions, so a test\n * (and the learner) can see which <li> DOM nodes survive a data change.\n */\n@Component({\n  selector: 'app-track-demo',\n  template: `\n    <button type=\"button\" data-testid=\"reverse\" (click)=\"reverse()\">reverse</button>\n    <button type=\"button\" data-testid=\"refresh\" (click)=\"refresh()\">replace with fresh copies</button>\n    <div class=\"cols\">\n      <ul data-testid=\"by-id\">\n        @for (r of rows(); track r.id) { <li [attr.data-id]=\"r.id\">{{ r.label }}</li> }\n      </ul>\n      <ul data-testid=\"by-index\">\n        @for (r of rows(); track $index) { <li [attr.data-id]=\"r.id\">{{ r.label }}</li> }\n      </ul>\n      <ul data-testid=\"by-identity\">\n        @for (r of rows(); track r) { <li [attr.data-id]=\"r.id\">{{ r.label }}</li> }\n      </ul>\n    </div>\n  `,\n  styles: `.cols { display: flex; gap: 2rem; }`,\n})\nexport class TrackDemo {\n  protected readonly rows = signal<Row[]>(initial());\n\n  /** Same objects, new order. */\n  protected reverse(): void {\n    this.rows.update((rs) => [...rs].reverse());\n  }\n\n  /** Same data, brand-new objects (like re-fetching from the API). */\n  protected refresh(): void {\n    this.rows.update((rs) => rs.map((r) => ({ ...r })));\n  }\n}\n","import { Component, computed, signal } from '@angular/core';\nimport { PRODUCTS, Product } from '../shared/product';\nimport { LegacyControlFlow } from './legacy/legacy-control-flow';\nimport { TrackDemo } from './track-demo';\n\ntype Category = Product['category'] | 'all';\ntype Status = 'out' | 'low' | 'ok';\n\n@Component({\n  selector: 'app-control-flow-page',\n  imports: [LegacyControlFlow, TrackDemo],\n  template: `\n    <h2>04 · Control flow</h2>\n\n    <label>\n      Category\n      <select data-testid=\"category\" (change)=\"category.set(asCategory($event))\">\n        <option value=\"all\">all</option>\n        <option value=\"audio\">audio</option>\n        <option value=\"books\">books</option>\n        <option value=\"home\">home</option>\n        <option value=\"garden\">garden (no products)</option>\n      </select>\n    </label>\n\n    <!-- @if / @else if / @else with an alias -->\n    @if (visible().length; as count) {\n      <p data-testid=\"count\">{{ count }} product(s)</p>\n    } @else {\n      <p data-testid=\"count\">nothing here</p>\n    }\n\n    <ul data-testid=\"list\">\n      <!-- @for: track is required; contextual variables; @empty -->\n      @for (p of visible(); track p.id; let i = $index, first = $first, last = $last) {\n        <li [attr.data-id]=\"p.id\" [class.first]=\"first\" [class.last]=\"last\">\n          {{ i + 1 }}. {{ p.name }}\n          @let status = statusOf(p);\n          @switch (status) {\n            @case ('out') { <em>(sold out)</em> }\n            @case ('low') { <em>(only {{ p.stock }} left)</em> }\n            @case ('ok') { <em>(available)</em> }\n            @default never;\n          }\n        </li>\n      } @empty {\n        <li data-testid=\"empty\">No products in this category.</li>\n      }\n    </ul>\n\n    <h3>Legacy equivalents</h3>\n    <app-legacy-control-flow [products]=\"visible()\" />\n\n    <h3>How <code>track</code> affects DOM reuse</h3>\n    <app-track-demo />\n  `,\n})\nexport class ControlFlowPage {\n  protected readonly category = signal<Category>('all');\n  protected readonly visible = computed(() => {\n    const c = this.category();\n    return c === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === c);\n  });\n\n  protected asCategory(event: Event): Category {\n    return (event.target as HTMLSelectElement).value as Category;\n  }\n\n  protected statusOf(p: Product): Status {\n    return p.stock === 0 ? 'out' : p.stock < 5 ? 'low' : 'ok';\n  }\n}\n","import { NgForOf, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';\nimport { Component, input } from '@angular/core';\nimport { Product } from '../../shared/product';\n\n/**\n * LEGACY structural directives. NgIf / NgForOf / NgSwitch are @deprecated since\n * Angular 20 (still work in 22.3). The `control-flow-migration` schematic\n * rewrites this template to @if / @for / @switch.\n */\n@Component({\n  selector: 'app-legacy-control-flow',\n  imports: [NgIf, NgForOf, NgSwitch, NgSwitchCase, NgSwitchDefault],\n  template: `\n    <p *ngIf=\"products().length > 0; else none\" data-testid=\"legacy-count\">\n      {{ products().length }} product(s)\n    </p>\n    <ng-template #none><p data-testid=\"legacy-count\">nothing here</p></ng-template>\n\n    <ul data-testid=\"legacy-list\">\n      <li *ngFor=\"let p of products(); trackBy: byId; let i = index; let first = first\" [attr.data-id]=\"p.id\" [class.first]=\"first\">\n        {{ i + 1 }}. {{ p.name }}\n        <ng-container [ngSwitch]=\"p.stock === 0 ? 'out' : p.stock < 5 ? 'low' : 'ok'\">\n          <em *ngSwitchCase=\"'out'\">(sold out)</em>\n          <em *ngSwitchCase=\"'low'\">(only {{ p.stock }} left)</em>\n          <em *ngSwitchDefault>(available)</em>\n        </ng-container>\n      </li>\n    </ul>\n  `,\n})\nexport class LegacyControlFlow {\n  readonly products = input<readonly Product[]>([]);\n\n  byId(_index: number, p: Product): number {\n    return p.id;\n  }\n}\n"],"file":"/chunk-6NI2HJP6.js"}

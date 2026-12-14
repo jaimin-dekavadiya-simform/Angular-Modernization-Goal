@@ -1,0 +1,19 @@
+__vite_ssr_exportName__("PRODUCTS", () => { try { return PRODUCTS } catch {} });
+// projects/routing-http/src/app/shared/fake-data.ts
+var CATEGORIES = [
+  { id: 1, name: "Shoes", slug: "shoes" },
+  { id: 2, name: "Bags", slug: "bags" }
+];
+var PRODUCTS = [
+  { id: 1, name: "Trail Runner", price: 89, stock: 12, rating: 4.5, category: CATEGORIES[0] },
+  { id: 2, name: "City Sneaker", price: 65, stock: 0, rating: 4.1, category: CATEGORIES[0] },
+  { id: 3, name: "Canvas Tote", price: 25, stock: 40, rating: 3.9, category: CATEGORIES[1] },
+  { id: 4, name: "Laptop Backpack", price: 120, stock: 7, rating: 4.8, category: CATEGORIES[1] }
+];
+
+
+//# debugId=2708b498-d0ac-522a-9b97-7922ad7a7e5a
+//# sourceMappingURL=chunk-JSC5LSA3.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUpTQzVMU0EzLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFtdLFtdLFtdLHt9XQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAEO,IAAM,aAAyB;AAAA,EACpC,EAAE,IAAI,GAAG,MAAM,SAAS,MAAM,QAAQ;AAAA,EACtC,EAAE,IAAI,GAAG,MAAM,QAAQ,MAAM,OAAO;AACtC;AAEO,IAAM,WAAsB;AAAA,EACjC,EAAE,IAAI,GAAG,MAAM,gBAAgB,OAAO,IAAI,OAAO,IAAI,QAAQ,KAAK,UAAU,WAAW,CAAC,EAAE;AAAA,EAC1F,EAAE,IAAI,GAAG,MAAM,gBAAgB,OAAO,IAAI,OAAO,GAAG,QAAQ,KAAK,UAAU,WAAW,CAAC,EAAE;AAAA,EACzF,EAAE,IAAI,GAAG,MAAM,eAAe,OAAO,IAAI,OAAO,IAAI,QAAQ,KAAK,UAAU,WAAW,CAAC,EAAE;AAAA,EACzF,EAAE,IAAI,GAAG,MAAM,mBAAmB,OAAO,KAAK,OAAO,GAAG,QAAQ,KAAK,UAAU,WAAW,CAAC,EAAE;AAC/F","names":[],"ignoreList":[],"sources":["projects/routing-http/src/app/shared/fake-data.ts"],"sourcesContent":["import { Category, Product } from './shoplab.models';\n\nexport const CATEGORIES: Category[] = [\n  { id: 1, name: 'Shoes', slug: 'shoes' },\n  { id: 2, name: 'Bags', slug: 'bags' },\n];\n\nexport const PRODUCTS: Product[] = [\n  { id: 1, name: 'Trail Runner', price: 89, stock: 12, rating: 4.5, category: CATEGORIES[0] },\n  { id: 2, name: 'City Sneaker', price: 65, stock: 0, rating: 4.1, category: CATEGORIES[0] },\n  { id: 3, name: 'Canvas Tote', price: 25, stock: 40, rating: 3.9, category: CATEGORIES[1] },\n  { id: 4, name: 'Laptop Backpack', price: 120, stock: 7, rating: 4.8, category: CATEGORIES[1] },\n];\n"],"file":"/chunk-JSC5LSA3.js"}

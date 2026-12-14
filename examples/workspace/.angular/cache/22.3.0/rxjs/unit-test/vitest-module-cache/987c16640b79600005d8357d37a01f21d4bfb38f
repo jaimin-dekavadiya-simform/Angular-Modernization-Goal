@@ -1,0 +1,120 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["Observable"]});
+
+// projects/rxjs/src/app/11-rxjs-fundamentals/toy-observable.spec.ts
+
+// projects/rxjs/src/app/11-rxjs-fundamentals/toy-observable.ts
+var ToyObservable = class {
+	// The "recipe": nothing runs until someone subscribes (laziness).
+	constructor(producer) {
+		this.producer = producer;
+	}
+	producer;
+	subscribe(partial) {
+		let closed = false;
+		let teardown;
+		const close = () => {
+			closed = true;
+			teardown?.();
+		};
+		const safe = {
+			next: (v) => {
+				if (!closed) partial.next?.(v);
+			},
+			error: (e) => {
+				if (!closed) {
+					closed = true;
+					partial.error?.(e);
+					teardown?.();
+				}
+			},
+			complete: () => {
+				if (!closed) {
+					closed = true;
+					partial.complete?.();
+					teardown?.();
+				}
+			}
+		};
+		teardown = this.producer(safe);
+		if (closed) teardown?.();
+		return { unsubscribe: close };
+	}
+	// An operator is just "a function from Observable to Observable".
+	pipe(op) {
+		return op(this);
+	}
+};
+var toyMap = (fn) => (src) => new ToyObservable((o) => {
+	const s = src.subscribe({
+		next: (v) => o.next(fn(v)),
+		error: (e) => o.error(e),
+		complete: () => o.complete()
+	});
+	return () => s.unsubscribe();
+});
+// projects/rxjs/src/app/11-rxjs-fundamentals/toy-observable.spec.ts
+describe("ToyObservable (the 20-line version)", () => {
+	it("is lazy: the producer runs per subscribe, not at construction", () => {
+		let runs = 0;
+		const o = new ToyObservable((obs) => {
+			runs++;
+			obs.next(1);
+			obs.complete();
+		});
+		expect(runs).toBe(0);
+		o.subscribe({});
+		o.subscribe({});
+		expect(runs).toBe(2);
+	});
+	it("honours the contract: nothing after complete", () => {
+		const seen = [];
+		new ToyObservable((o) => {
+			o.next(1);
+			o.complete();
+			o.next(2);
+			o.error("x");
+		}).subscribe({
+			next: (v) => seen.push(v),
+			complete: () => seen.push("C"),
+			error: () => seen.push("E")
+		});
+		expect(seen).toEqual([1, "C"]);
+	});
+	it("runs teardown on unsubscribe and on complete", () => {
+		const log = [];
+		const o = new ToyObservable(() => () => log.push("teardown"));
+		o.subscribe({}).unsubscribe();
+		new ToyObservable((obs) => {
+			obs.complete();
+			return () => log.push("teardown2");
+		}).subscribe({});
+		expect(log).toEqual(["teardown", "teardown2"]);
+	});
+	it("operators compose by wrapping", () => {
+		const out = [];
+		new ToyObservable((o) => {
+			o.next(1);
+			o.next(2);
+			o.complete();
+		}).pipe(toyMap((x) => x * 10)).subscribe({ next: (v) => out.push(v) });
+		expect(out).toEqual([10, 20]);
+	});
+	it("the real Observable behaves the same way", () => {
+		const seen = [];
+		new __vite_ssr_import_1__.Observable((s) => {
+			s.next(1);
+			s.complete();
+			s.next(2);
+		}).subscribe({
+			next: (v) => seen.push(v),
+			complete: () => seen.push("C")
+		});
+		expect(seen).toEqual([1, "C"]);
+	});
+});
+//# debugId=deea45fd-dead-5d58-97dd-039bec4640fc
+//# sourceMappingURL=spec-app-11-rxjs-fundamentals-toy-observable.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3J4anMvc3JjL2FwcC8xMS1yeGpzLWZ1bmRhbWVudGFscy90b3ktb2JzZXJ2YWJsZS5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9jaHVuay1DR1pCVjZCRC5qcyIsIi9ub2RlX21vZHVsZXMvcnhqcy9kaXN0L2Nqcy9pbmRleC5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["toy-observable.spec.ts","toy-observable.ts"],"sourcesContent":["import { Observable } from 'rxjs';\nimport { ToyObservable, toyMap } from './toy-observable';\n\ndescribe('ToyObservable (the 20-line version)', () => {\n  it('is lazy: the producer runs per subscribe, not at construction', () => {\n    let runs = 0;\n    const o = new ToyObservable<number>((obs) => { runs++; obs.next(1); obs.complete(); });\n    expect(runs).toBe(0);\n    o.subscribe({});\n    o.subscribe({});\n    expect(runs).toBe(2); // cold: one execution per subscriber\n  });\n\n  it('honours the contract: nothing after complete', () => {\n    const seen: unknown[] = [];\n    new ToyObservable<number>((o) => { o.next(1); o.complete(); o.next(2); o.error('x'); })\n      .subscribe({ next: (v) => seen.push(v), complete: () => seen.push('C'), error: () => seen.push('E') });\n    expect(seen).toEqual([1, 'C']);\n  });\n\n  it('runs teardown on unsubscribe and on complete', () => {\n    const log: string[] = [];\n    const o = new ToyObservable<number>(() => () => log.push('teardown'));\n    o.subscribe({}).unsubscribe();\n    new ToyObservable<number>((obs) => { obs.complete(); return () => log.push('teardown2'); }).subscribe({});\n    expect(log).toEqual(['teardown', 'teardown2']);\n  });\n\n  it('operators compose by wrapping', () => {\n    const out: number[] = [];\n    new ToyObservable<number>((o) => { o.next(1); o.next(2); o.complete(); })\n      .pipe(toyMap((x) => x * 10))\n      .subscribe({ next: (v) => out.push(v) });\n    expect(out).toEqual([10, 20]);\n  });\n\n  it('the real Observable behaves the same way', () => {\n    const seen: unknown[] = [];\n    new Observable<number>((s) => { s.next(1); s.complete(); s.next(2); })\n      .subscribe({ next: (v) => seen.push(v), complete: () => seen.push('C') });\n    expect(seen).toEqual([1, 'C']);\n  });\n});\n","// A ~20-line toy Observable: the whole idea of RxJS in miniature.\nexport interface ToyObserver<T> {\n  next(value: T): void;\n  error(err: unknown): void;\n  complete(): void;\n}\nexport type ToyTeardown = (() => void) | void;\n\nexport class ToyObservable<T> {\n  // The \"recipe\": nothing runs until someone subscribes (laziness).\n  constructor(private readonly producer: (o: ToyObserver<T>) => ToyTeardown) {}\n\n  subscribe(partial: Partial<ToyObserver<T>>): { unsubscribe(): void } {\n    let closed = false; // the contract: after error/complete/unsubscribe, nothing more is delivered\n    let teardown: ToyTeardown;\n    const close = () => { closed = true; teardown?.(); };\n    const safe: ToyObserver<T> = {\n      next: (v) => { if (!closed) partial.next?.(v); },\n      error: (e) => { if (!closed) { closed = true; partial.error?.(e); teardown?.(); } },\n      complete: () => { if (!closed) { closed = true; partial.complete?.(); teardown?.(); } },\n    };\n    teardown = this.producer(safe);\n    if (closed) teardown?.(); // producer finished synchronously\n    return { unsubscribe: close };\n  }\n\n  // An operator is just \"a function from Observable to Observable\".\n  pipe<R>(op: (src: ToyObservable<T>) => ToyObservable<R>): ToyObservable<R> {\n    return op(this);\n  }\n}\n\nexport const toyMap =\n  <T, R>(fn: (v: T) => R) =>\n  (src: ToyObservable<T>) =>\n    new ToyObservable<R>((o) => {\n      const s = src.subscribe({ next: (v) => o.next(fn(v)), error: (e) => o.error(e), complete: () => o.complete() });\n      return () => s.unsubscribe();\n    });\n\nexport const toyInterval = (ms: number) =>\n  new ToyObservable<number>((o) => {\n    let i = 0;\n    const id = setInterval(() => o.next(i++), ms);\n    return () => clearInterval(id);\n  });\n"],"file":"/projects/rxjs/src/app/11-rxjs-fundamentals/toy-observable.spec.ts"}

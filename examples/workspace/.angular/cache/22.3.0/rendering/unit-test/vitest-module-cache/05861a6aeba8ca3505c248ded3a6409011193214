@@ -1,0 +1,70 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-POWJIAN5.js", {"importedNames":["ProductPage"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-GGRB6SDU.js", {"importedNames":["BrowserOnly","RenderInfo"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-F475XKQN.js", {"importedNames":["TransferDemo"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/chunk-E4DIHDEF.js");
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/chunk-GIMT3FZF.js");
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs", {"importedNames":["Meta","Title"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["PLATFORM_ID","TransferState","makeStateKey"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["provideHttpClient"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http-testing.mjs", {"importedNames":["HttpTestingController","provideHttpClientTesting"]});
+
+
+
+
+
+
+// projects/rendering/src/app/21-ssr-and-hydration/ssr.spec.ts
+
+
+
+
+
+describe("SSR examples", () => {
+	it("ProductPage sets title and meta tags", async () => {
+		const fixture = __vite_ssr_import_6__.TestBed.createComponent((0,__vite_ssr_import_0__.ProductPage));
+		fixture.componentRef.setInput("id", "3");
+		await fixture.whenStable();
+		expect(__vite_ssr_import_6__.TestBed.inject((0,__vite_ssr_import_7__.Title)).getTitle()).toBe("Steel Water Bottle | ShopLab");
+		expect(__vite_ssr_import_6__.TestBed.inject((0,__vite_ssr_import_7__.Meta)).getTag("name=\"description\"")?.content).toContain("Steel Water Bottle");
+	});
+	it("BrowserOnly reads window inside afterNextRender (browser platform)", async () => {
+		const fixture = __vite_ssr_import_6__.TestBed.createComponent((0,__vite_ssr_import_1__.BrowserOnly));
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		expect(el.querySelector("[data-testid=\"platform\"]")?.textContent).toContain("browser");
+		expect(el.querySelector("[data-testid=\"width\"]")?.textContent).toMatch(/\d+/);
+	});
+	it("on the server platform the browser-only code does not run", async () => {
+		__vite_ssr_import_6__.TestBed.configureTestingModule({ providers: [{
+			provide: __vite_ssr_import_8__.PLATFORM_ID,
+			useValue: "server"
+		}] });
+		const fixture = __vite_ssr_import_6__.TestBed.createComponent((0,__vite_ssr_import_1__.BrowserOnly));
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		expect(el.querySelector("[data-testid=\"platform\"]")?.textContent).toContain("server");
+		expect(el.querySelector("[data-testid=\"saved\"]")?.textContent).toContain("(none)");
+	});
+	it("RenderInfo reads the value the server stored in TransferState", () => {
+		__vite_ssr_import_6__.TestBed.inject((0,__vite_ssr_import_8__.TransferState)).set((0,__vite_ssr_import_8__.makeStateKey)("rendered-at"), 1234);
+		expect(__vite_ssr_import_6__.TestBed.inject((0,__vite_ssr_import_1__.RenderInfo)).renderedAt()).toBe(1234);
+	});
+	it("TransferDemo lists products from /api/products", async () => {
+		__vite_ssr_import_6__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_9__.provideHttpClient)(), (0,__vite_ssr_import_10__.provideHttpClientTesting)()] });
+		const fixture = __vite_ssr_import_6__.TestBed.createComponent((0,__vite_ssr_import_2__.TransferDemo));
+		fixture.detectChanges();
+		__vite_ssr_import_6__.TestBed.inject((0,__vite_ssr_import_10__.HttpTestingController)).expectOne("/api/products").flush([{
+			id: 1,
+			name: "Shoe"
+		}]);
+		await fixture.whenStable();
+		expect(fixture.nativeElement.textContent).toContain("Shoe");
+	});
+});
+//# debugId=3a236e54-9578-57ac-8460-bc490df32ea1
+//# sourceMappingURL=spec-app-21-ssr-and-hydration-ssr.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3JlbmRlcmluZy9zcmMvYXBwLzIxLXNzci1hbmQtaHlkcmF0aW9uL3Nzci5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCIsIjE1IiwiMTYiLCIxNyJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCIsIjE1IiwiMTYiLCIxNyJdLHt9LCIvY2h1bmstUE9XSklBTjUuanMiLCIvY2h1bmstR0dSQjZTRFUuanMiLCIvY2h1bmstRjQ3NVhLUU4uanMiLCIvY2h1bmstRTRESUhERUYuanMiLCIvY2h1bmstR0lNVDNGWkYuanMiLCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL3BsYXRmb3JtLWJyb3dzZXIvZmVzbTIwMjIvcGxhdGZvcm0tYnJvd3Nlci5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9odHRwLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2h0dHAtdGVzdGluZy5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;;;;AAAA;AACA;AACA;AACA;AACA;;;;;;;;;;;;;AAMA,SAAS,sBAAsB;CAC7B,GAAG,wCAAwC,YAAY;EACrD,MAAM,UAAU,8BAAQ,mBAAgB,kCAAW;EACnD,QAAQ,aAAa,SAAS,MAAM,GAAG;EACvC,MAAM,QAAQ,WAAW;EACzB,OAAO,8BAAQ,UAAO,4BAAK,EAAE,SAAS,CAAC,EAAE,KAAK,8BAA8B;EAC5E,OAAO,8BAAQ,UAAO,2BAAI,EAAE,OAAO,sBAAoB,GAAG,OAAO,EAAE,UACjE,oBACF;CACF,CAAC;CAED,GAAG,sEAAsE,YAAY;EACnF,MAAM,UAAU,8BAAQ,mBAAgB,kCAAW;EACnD,MAAM,QAAQ,WAAW;EACzB,MAAM,KAAK,QAAQ;EACnB,OAAO,GAAG,cAAc,4BAA0B,GAAG,WAAW,EAAE,UAAU,SAAS;EACrF,OAAO,GAAG,cAAc,yBAAuB,GAAG,WAAW,EAAE,QAAQ,KAAK;CAC9E,CAAC;CAED,GAAG,6DAA6D,YAAY;EAC1E,8BAAQ,uBAAuB,EAAE,WAAW,CAAC;GAAE,SAAS;GAAa,UAAU;EAAS,CAAC,EAAE,CAAC;EAC5F,MAAM,UAAU,8BAAQ,mBAAgB,kCAAW;EACnD,MAAM,QAAQ,WAAW;EACzB,MAAM,KAAK,QAAQ;EACnB,OAAO,GAAG,cAAc,4BAA0B,GAAG,WAAW,EAAE,UAAU,QAAQ;EACpF,OAAO,GAAG,cAAc,yBAAuB,GAAG,WAAW,EAAE,UAAU,QAAQ;CACnF,CAAC;CAED,GAAG,uEAAuE;EACxE,8BAAQ,UAAO,oCAAa,EAAE,IAAI,uCAAqB,aAAa,GAAG,IAAI;EAC3E,OAAO,8BAAQ,UAAO,iCAAU,EAAE,WAAW,CAAC,EAAE,KAAK,IAAI;CAC3D,CAAC;CAED,GAAG,kDAAkD,YAAY;EAC/D,8BAAQ,uBAAuB,EAC7B,WAAW,CAAC,6CAAkB,EAAG,qDAA0B,EAC7D,CAAC;EACD,MAAM,UAAU,8BAAQ,mBAAgB,mCAAY;EACpD,QAAQ,cAAc;EACtB,8BAAQ,UAAO,6CAAqB,EACjC,UAAU,eAAe,EACzB,MAAM,CAAC;GAAE,IAAI;GAAG,MAAM;EAAO,CAAC,CAAC;EAClC,MAAM,QAAQ,WAAW;EACzB,OAAQ,QAAQ,cAA8B,WAAW,EAAE,UAAU,MAAM;CAC7E,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["ssr.spec.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { Meta, Title } from '@angular/platform-browser';\nimport { PLATFORM_ID, TransferState, makeStateKey } from '@angular/core';\nimport { provideHttpClient } from '@angular/common/http';\nimport { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';\nimport { ProductPage } from './product-page';\nimport { BrowserOnly } from './browser-only';\nimport { RenderInfo } from './render-info';\nimport { TransferDemo } from './transfer-demo';\n\ndescribe('SSR examples', () => {\n  it('ProductPage sets title and meta tags', async () => {\n    const fixture = TestBed.createComponent(ProductPage);\n    fixture.componentRef.setInput('id', '3');\n    await fixture.whenStable();\n    expect(TestBed.inject(Title).getTitle()).toBe('Steel Water Bottle | ShopLab');\n    expect(TestBed.inject(Meta).getTag('name=\"description\"')?.content).toContain(\n      'Steel Water Bottle',\n    );\n  });\n\n  it('BrowserOnly reads window inside afterNextRender (browser platform)', async () => {\n    const fixture = TestBed.createComponent(BrowserOnly);\n    await fixture.whenStable();\n    const el = fixture.nativeElement as HTMLElement;\n    expect(el.querySelector('[data-testid=\"platform\"]')?.textContent).toContain('browser');\n    expect(el.querySelector('[data-testid=\"width\"]')?.textContent).toMatch(/\\d+/);\n  });\n\n  it('on the server platform the browser-only code does not run', async () => {\n    TestBed.configureTestingModule({ providers: [{ provide: PLATFORM_ID, useValue: 'server' }] });\n    const fixture = TestBed.createComponent(BrowserOnly);\n    await fixture.whenStable();\n    const el = fixture.nativeElement as HTMLElement;\n    expect(el.querySelector('[data-testid=\"platform\"]')?.textContent).toContain('server');\n    expect(el.querySelector('[data-testid=\"saved\"]')?.textContent).toContain('(none)');\n  });\n\n  it('RenderInfo reads the value the server stored in TransferState', () => {\n    TestBed.inject(TransferState).set(makeStateKey<number>('rendered-at'), 1234);\n    expect(TestBed.inject(RenderInfo).renderedAt()).toBe(1234);\n  });\n\n  it('TransferDemo lists products from /api/products', async () => {\n    TestBed.configureTestingModule({\n      providers: [provideHttpClient(), provideHttpClientTesting()],\n    });\n    const fixture = TestBed.createComponent(TransferDemo);\n    fixture.detectChanges();\n    TestBed.inject(HttpTestingController)\n      .expectOne('/api/products')\n      .flush([{ id: 1, name: 'Shoe' }]);\n    await fixture.whenStable();\n    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Shoe');\n  });\n});\n"],"file":"/projects/rendering/src/app/21-ssr-and-hydration/ssr.spec.ts"}

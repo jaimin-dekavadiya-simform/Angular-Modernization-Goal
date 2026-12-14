@@ -1,0 +1,114 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-6NI2HJP6.js", {"importedNames":["ControlFlowPage","TrackDemo"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-GLHD4LAO.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-SHTMZ5XJ.js");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+
+
+
+// projects/basics/src/app/04-control-flow/control-flow-page.spec.ts
+
+describe("ControlFlowPage (04 control flow)", () => {
+	async function render() {
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.ControlFlowPage));
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		return {
+			fixture,
+			el
+		};
+	}
+	async function choose(fixture, el, value) {
+		const select = el.querySelector("[data-testid=category]");
+		select.value = value;
+		select.dispatchEvent(new Event("change"));
+		await fixture.whenStable();
+	}
+	it("@if with alias, @for with contextual vars, @switch", async () => {
+		const { el } = await render();
+		expect(el.querySelector("[data-testid=count]").textContent).toContain("4 product(s)");
+		const items = el.querySelectorAll("[data-testid=list] > li");
+		expect(items.length).toBe(4);
+		expect(items[0].textContent).toContain("1. Noise-cancelling Headphones");
+		expect(items[0].classList.contains("first")).toBe(true);
+		expect(items[3].classList.contains("last")).toBe(true);
+		expect(items[0].textContent).toContain("(available)");
+		expect(items[1].textContent).toContain("(sold out)");
+		expect(items[2].textContent).toContain("(only 3 left)");
+	});
+	it("@else and @empty when the filter matches nothing", async () => {
+		const { fixture, el } = await render();
+		await choose(fixture, el, "garden");
+		expect(el.querySelector("[data-testid=count]").textContent).toContain("nothing here");
+		expect(el.querySelector("[data-testid=empty]")).not.toBeNull();
+	});
+	it("legacy *ngIf/*ngFor/[ngSwitch] renders the same text as the new syntax", async () => {
+		const { fixture, el } = await render();
+		const norm = (n) => n.textContent.replace(/\s+/g, " ").trim();
+		expect(norm(el.querySelector("[data-testid=legacy-list]"))).toBe(norm(el.querySelector("[data-testid=list]")));
+		await choose(fixture, el, "audio");
+		expect(norm(el.querySelector("[data-testid=legacy-list]"))).toBe(norm(el.querySelector("[data-testid=list]")));
+		await choose(fixture, el, "garden");
+		expect(el.querySelector("[data-testid=legacy-count]").textContent).toContain("nothing here");
+	});
+});
+describe("@for track and DOM reuse", () => {
+	async function setup() {
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.TrackDemo));
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		const nodes = (list) => Array.from(el.querySelectorAll(`[data-testid=${list}] > li`));
+		const click = async (id) => {
+			el.querySelector(`[data-testid=${id}]`).click();
+			await fixture.whenStable();
+		};
+		return {
+			nodes,
+			click
+		};
+	}
+	it("reorder (same objects): track id/identity MOVE nodes; track $index REWRITES them", async () => {
+		const { nodes, click } = await setup();
+		const before = {
+			id: nodes("by-id"),
+			idx: nodes("by-index"),
+			ref: nodes("by-identity")
+		};
+		await click("reverse");
+		const after = {
+			id: nodes("by-id"),
+			idx: nodes("by-index"),
+			ref: nodes("by-identity")
+		};
+		expect(after.id.map((n) => n.textContent)).toEqual([
+			"C",
+			"B",
+			"A"
+		]);
+		expect(after.id[2]).toBe(before.id[0]);
+		expect(after.ref[2]).toBe(before.ref[0]);
+		expect(after.idx[0]).toBe(before.idx[0]);
+		expect(after.idx[0].textContent).toBe("C");
+	});
+	it("refresh (new objects, same ids): track id/$index REUSE nodes; track identity RECREATES them", async () => {
+		const { nodes, click } = await setup();
+		const before = {
+			id: nodes("by-id"),
+			idx: nodes("by-index"),
+			ref: nodes("by-identity")
+		};
+		await click("refresh");
+		const after = {
+			id: nodes("by-id"),
+			idx: nodes("by-index"),
+			ref: nodes("by-identity")
+		};
+		expect(after.id.every((n, i) => n === before.id[i])).toBe(true);
+		expect(after.idx.every((n, i) => n === before.idx[i])).toBe(true);
+		expect(after.ref.some((n, i) => n === before.ref[i])).toBe(false);
+	});
+});
+//# debugId=fc12ce51-b2ef-5874-8a4a-cbdb1c5f077f
+//# sourceMappingURL=spec-app-04-control-flow-control-flow-page.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2Jhc2ljcy9zcmMvYXBwLzA0LWNvbnRyb2wtZmxvdy9jb250cm9sLWZsb3ctcGFnZS5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiXSxbXSxbIjciLCI4IiwiOSIsIjEwIl0se30sIi9jaHVuay02TkkySEpQNi5qcyIsIi9jaHVuay1HTEhENExBTy5qcyIsIi9jaHVuay1TSFRNWjVYSi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["control-flow-page.spec.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { ControlFlowPage } from './control-flow-page';\nimport { TrackDemo } from './track-demo';\n\ndescribe('ControlFlowPage (04 control flow)', () => {\n  async function render() {\n    const fixture = TestBed.createComponent(ControlFlowPage);\n    await fixture.whenStable();\n    const el = fixture.nativeElement as HTMLElement;\n    return { fixture, el };\n  }\n\n  async function choose(fixture: { whenStable(): Promise<unknown> }, el: HTMLElement, value: string) {\n    const select = el.querySelector<HTMLSelectElement>('[data-testid=category]')!;\n    select.value = value;\n    select.dispatchEvent(new Event('change'));\n    await fixture.whenStable();\n  }\n\n  it('@if with alias, @for with contextual vars, @switch', async () => {\n    const { el } = await render();\n    expect(el.querySelector('[data-testid=count]')!.textContent).toContain('4 product(s)');\n    const items = el.querySelectorAll('[data-testid=list] > li');\n    expect(items.length).toBe(4);\n    expect(items[0].textContent).toContain('1. Noise-cancelling Headphones');\n    expect(items[0].classList.contains('first')).toBe(true);\n    expect(items[3].classList.contains('last')).toBe(true);\n    expect(items[0].textContent).toContain('(available)');\n    expect(items[1].textContent).toContain('(sold out)');\n    expect(items[2].textContent).toContain('(only 3 left)');\n  });\n\n  it('@else and @empty when the filter matches nothing', async () => {\n    const { fixture, el } = await render();\n    await choose(fixture, el, 'garden');\n    expect(el.querySelector('[data-testid=count]')!.textContent).toContain('nothing here');\n    expect(el.querySelector('[data-testid=empty]')).not.toBeNull();\n  });\n\n  it('legacy *ngIf/*ngFor/[ngSwitch] renders the same text as the new syntax', async () => {\n    const { fixture, el } = await render();\n    const norm = (n: Element | null) => n!.textContent!.replace(/\\s+/g, ' ').trim();\n    expect(norm(el.querySelector('[data-testid=legacy-list]'))).toBe(norm(el.querySelector('[data-testid=list]')));\n    await choose(fixture, el, 'audio');\n    expect(norm(el.querySelector('[data-testid=legacy-list]'))).toBe(norm(el.querySelector('[data-testid=list]')));\n    await choose(fixture, el, 'garden');\n    expect(el.querySelector('[data-testid=legacy-count]')!.textContent).toContain('nothing here');\n  });\n});\n\ndescribe('@for track and DOM reuse', () => {\n  async function setup() {\n    const fixture = TestBed.createComponent(TrackDemo);\n    await fixture.whenStable();\n    const el = fixture.nativeElement as HTMLElement;\n    const nodes = (list: string) =>\n      Array.from(el.querySelectorAll<HTMLLIElement>(`[data-testid=${list}] > li`));\n    const click = async (id: string) => {\n      el.querySelector<HTMLButtonElement>(`[data-testid=${id}]`)!.click();\n      await fixture.whenStable();\n    };\n    return { nodes, click };\n  }\n\n  it('reorder (same objects): track id/identity MOVE nodes; track $index REWRITES them', async () => {\n    const { nodes, click } = await setup();\n    const before = { id: nodes('by-id'), idx: nodes('by-index'), ref: nodes('by-identity') };\n    await click('reverse');\n    const after = { id: nodes('by-id'), idx: nodes('by-index'), ref: nodes('by-identity') };\n\n    // by id: the <li> that showed \"A\" is still the <li> showing \"A\" (now last)\n    expect(after.id.map((n) => n.textContent)).toEqual(['C', 'B', 'A']);\n    expect(after.id[2]).toBe(before.id[0]);\n    expect(after.ref[2]).toBe(before.ref[0]);\n\n    // by index: node at position 0 is still the same node, but its text was rewritten\n    expect(after.idx[0]).toBe(before.idx[0]);\n    expect(after.idx[0].textContent).toBe('C');\n  });\n\n  it('refresh (new objects, same ids): track id/$index REUSE nodes; track identity RECREATES them', async () => {\n    const { nodes, click } = await setup();\n    const before = { id: nodes('by-id'), idx: nodes('by-index'), ref: nodes('by-identity') };\n    await click('refresh');\n    const after = { id: nodes('by-id'), idx: nodes('by-index'), ref: nodes('by-identity') };\n\n    expect(after.id.every((n, i) => n === before.id[i])).toBe(true);\n    expect(after.idx.every((n, i) => n === before.idx[i])).toBe(true);\n    expect(after.ref.some((n, i) => n === before.ref[i])).toBe(false); // every node was destroyed + created\n  });\n});\n"],"file":"/projects/basics/src/app/04-control-flow/control-flow-page.spec.ts"}

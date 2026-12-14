@@ -1,0 +1,91 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink","RouterOutlet"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/platform/src/app/app.spec.ts
+
+
+// projects/platform/src/app/app.ts
+
+
+
+var App = class _App {
+	static ɵfac = function App_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _App)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_5__.ɵɵdefineComponent({
+		type: _App,
+		selectors: [["app-root"]],
+		decls: 17,
+		vars: 0,
+		consts: [
+			["aria-label", "Examples"],
+			["routerLink", "/26-i18n"],
+			["routerLink", "/27-security"],
+			["routerLink", "/28-pwa"],
+			["routerLink", "/29-error-handling"]
+		],
+		template: function App_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_5__.ɵɵelementStart(0, "h1");
+				__vite_ssr_import_5__.ɵɵtext(1, "Platform concerns");
+				__vite_ssr_import_5__.ɵɵelementEnd();
+				__vite_ssr_import_5__.ɵɵelementStart(2, "nav", 0)(3, "ul")(4, "li")(5, "a", 1);
+				__vite_ssr_import_5__.ɵɵtext(6, "26 · i18n (@angular/localize, ICU, locale data, RTL)");
+				__vite_ssr_import_5__.ɵɵelementEnd()();
+				__vite_ssr_import_5__.ɵɵelementStart(7, "li")(8, "a", 2);
+				__vite_ssr_import_5__.ɵɵtext(9, "27 · Security (sanitization, URLs)");
+				__vite_ssr_import_5__.ɵɵelementEnd()();
+				__vite_ssr_import_5__.ɵɵelementStart(10, "li")(11, "a", 3);
+				__vite_ssr_import_5__.ɵɵtext(12, "28 · PWA & service workers (update service)");
+				__vite_ssr_import_5__.ɵɵelementEnd()();
+				__vite_ssr_import_5__.ɵɵelementStart(13, "li")(14, "a", 4);
+				__vite_ssr_import_5__.ɵɵtext(15, "29 · Error handling (ErrorHandler, boundaries, resource)");
+				__vite_ssr_import_5__.ɵɵelementEnd()()()();
+				__vite_ssr_import_5__.ɵɵelement(16, "router-outlet");
+			}
+		},
+		dependencies: [__vite_ssr_import_4__.RouterOutlet, __vite_ssr_import_4__.RouterLink],
+		styles: ["\n[_nghost-%COMP%] {\n  display: block;\n  font-family: system-ui, sans-serif;\n  padding: 1rem;\n}\nnav[_ngcontent-%COMP%]   ul[_ngcontent-%COMP%] {\n  padding-inline-start: 1.25rem;\n}"]
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassMetadata(App, [{
+		type: __vite_ssr_import_3__.Component,
+		args: [{
+			imports: [__vite_ssr_import_4__.RouterOutlet, __vite_ssr_import_4__.RouterLink],
+			selector: "app-root",
+			template: "<h1>Platform concerns</h1>\n<nav aria-label=\"Examples\">\n  <ul>\n    <li><a routerLink=\"/26-i18n\">26 · i18n (@angular/localize, ICU, locale data, RTL)</a></li>\n    <li><a routerLink=\"/27-security\">27 · Security (sanitization, URLs)</a></li>\n    <li><a routerLink=\"/28-pwa\">28 · PWA &amp; service workers (update service)</a></li>\n    <li><a routerLink=\"/29-error-handling\">29 · Error handling (ErrorHandler, boundaries, resource)</a></li>\n  </ul>\n</nav>\n<router-outlet />\n",
+			styles: ["/* projects/platform/src/app/app.css */\n:host {\n  display: block;\n  font-family: system-ui, sans-serif;\n  padding: 1rem;\n}\nnav ul {\n  padding-inline-start: 1.25rem;\n}\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassDebugInfo(App, {
+		className: "App",
+		filePath: "projects/platform/src/app/app.ts",
+		lineNumber: 10
+	});
+})();
+// projects/platform/src/app/app.spec.ts
+describe("App", () => {
+	it("renders the home page links", async () => {
+		await __vite_ssr_import_1__.TestBed.configureTestingModule({
+			imports: [App],
+			providers: [(0,__vite_ssr_import_2__.provideRouter)([])]
+		}).compileComponents();
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(App);
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		expect(el.querySelectorAll("nav a").length).toBe(4);
+		expect(el.querySelector("h1")?.textContent).toContain("Platform");
+	});
+});
+//# debugId=e5c9b000-1bdd-5c2a-8ad6-c8f4e144cddf
+//# sourceMappingURL=spec-app-app.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3BsYXRmb3JtL3NyYy9hcHAvYXBwLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiXSx7fSwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9yb3V0ZXIvZmVzbTIwMjIvcm91dGVyLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;ACDA;AACA;;;;;;;;;;AAQM,IAAO,MAAP,MAAO,KAAG;;mCAAH,MAAG;CAAA;;QAAH;EAAG;EAAA;EAAA;EAAA;GAAA;GAAA;GAAA;GAAA;GAAA;EAAA;EAAA;GAAA;ICThB,sBAAAA,eAAA;IAAI,sBAAAC,OAAA;IAAiB,sBAAAC,aAAA;IACrB,sBAAAF,eAAA,aAA2B,SACrB,SACE;IAAyB,sBAAAC,OAAA;IAAoD,sBAAAC,aAAA,EAAI;IACrF,sBAAAF,eAAA,SAAI;IAA6B,sBAAAC,OAAA;IAAkC,sBAAAC,aAAA,EAAI;IACvE,sBAAAF,eAAA,UAAI;IAAwB,sBAAAC,OAAA;IAA+C,sBAAAC,aAAA,EAAI;IAC/E,sBAAAF,eAAA,UAAI;IAAmC,sBAAAC,OAAA;IAAwD,sBAAAC,aAAA,EAAI,EAAK,EACrG;IAEP,sBAAAC,UAAA;;;iBDLY,oCAAc,gCAAU;EAAA;CAAA;;;4FAKvB,KAAG;QANf;;YACU,CAAC,oCAAc,gCAAU;GAAC,UACzB;GAAU;GAAA;EAAA;;;;6FAIT,KAAG;EAAA;EAAA;EAAA;CAAA;AAAA;;ADLhB,SAAS,aAAa;CACpB,GAAG,+BAA+B,YAAY;EAC5C,MAAM,8BAAQ,uBAAuB;GAAE,SAAS,CAAC,GAAG;GAAG,WAAW,CAAC,wCAAc,CAAC,CAAC,CAAC;EAAE,CAAC,EAAE,kBAAkB;EAC3G,MAAM,UAAU,8BAAQ,gBAAgB,GAAG;EAC3C,MAAM,QAAQ,WAAW;EACzB,MAAM,KAAK,QAAQ;EACnB,OAAO,GAAG,iBAAiB,OAAO,EAAE,MAAM,EAAE,KAAK,CAAC;EAClD,OAAO,GAAG,cAAc,IAAI,GAAG,WAAW,EAAE,UAAU,UAAU;CAClE,CAAC;AACH,CAAC","names":["\\u0275\\u0275elementStart","\\u0275\\u0275text","\\u0275\\u0275elementEnd","\\u0275\\u0275element"],"ignoreList":[],"sources":["app.spec.ts","app.ts","app.html"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { provideRouter } from '@angular/router';\nimport { App } from './app';\n\ndescribe('App', () => {\n  it('renders the home page links', async () => {\n    await TestBed.configureTestingModule({ imports: [App], providers: [provideRouter([])] }).compileComponents();\n    const fixture = TestBed.createComponent(App);\n    await fixture.whenStable();\n    const el = fixture.nativeElement as HTMLElement;\n    expect(el.querySelectorAll('nav a').length).toBe(4);\n    expect(el.querySelector('h1')?.textContent).toContain('Platform');\n  });\n});\n","import { Component } from '@angular/core';\nimport { RouterLink, RouterOutlet } from '@angular/router';\n\n@Component({\n  imports: [RouterOutlet, RouterLink],\n  selector: 'app-root',\n  templateUrl: './app.html',\n  styleUrl: './app.css',\n})\nexport class App {}\n","<h1>Platform concerns</h1>\n<nav aria-label=\"Examples\">\n  <ul>\n    <li><a routerLink=\"/26-i18n\">26 · i18n (@angular/localize, ICU, locale data, RTL)</a></li>\n    <li><a routerLink=\"/27-security\">27 · Security (sanitization, URLs)</a></li>\n    <li><a routerLink=\"/28-pwa\">28 · PWA &amp; service workers (update service)</a></li>\n    <li><a routerLink=\"/29-error-handling\">29 · Error handling (ErrorHandler, boundaries, resource)</a></li>\n  </ul>\n</nav>\n<router-outlet />\n"],"file":"/projects/platform/src/app/app.spec.ts"}

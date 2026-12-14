@@ -1,0 +1,40 @@
+{
+  "name": "state",
+  "root": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace",
+  "modules": {
+    "client": {
+      "/init-compiler.js": "1576dfef29fac130aedda7df5631b3c018dbf4f8",
+      "/init-testbed.js": "6c26c1c3b5b6cac6cf363a9c9fd6a233a943f876",
+      "/chunk-ZP2WWVMR.js": "76071586657c4be3c43876d3d4720a3e83e825b0",
+      "/vitest-mock-patch.js": "a9b8739c70d4042001b9469a6bbfa381ca9b56a2",
+      "/projects/state/src/app/18-state-management/1-legacy/cart-legacy.spec.ts": "8d4a6c90ecdcaccffc85e555e45ef22e51e0e4b9",
+      "/projects/state/src/app/18-state-management/3-signal-store/cart-signal-store.spec.ts": "bd6b78e1b1a464bba293a815b9e1a4d7b35c7544",
+      "/projects/state/src/app/app.spec.ts": "728891c97cdd8294e2a84df67cfe76a60a7ad428",
+      "/projects/state/src/app/18-state-management/4-ngrx-store/cart-ngrx.spec.ts": "53c59d9170783e1fd7d6b53f131a4af665a60eb5",
+      "/chunk-DKYWTIDV.js": "c3d200b08cfd532c65ecd1b7c1c1e591679c5603",
+      "/projects/state/src/app/18-state-management/2-signals/cart-signals.spec.ts": "fdf4a82080ce11400820e51db1736d9f16ff2f9b"
+    }
+  },
+  "externalized": {
+    "client": {
+      "/node_modules/@angular/compiler/fesm2022/compiler.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/compiler/fesm2022/compiler.mjs",
+      "/node_modules/@angular/localize/fesm2022/init.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/localize/fesm2022/init.mjs",
+      "/node_modules/@angular/core/fesm2022/core.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/core.mjs",
+      "/node_modules/@angular/core/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/testing.mjs",
+      "/node_modules/@angular/platform-browser/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/platform-browser/fesm2022/testing.mjs",
+      "/node_modules/@angular/common/fesm2022/common.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/common.mjs",
+      "/node_modules/@angular/router/fesm2022/router.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/router/fesm2022/router.mjs",
+      "/node_modules/@angular/common/fesm2022/http.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/http.mjs",
+      "/node_modules/@angular/common/fesm2022/http-testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/http-testing.mjs",
+      "/node_modules/rxjs/dist/cjs/index.js": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/rxjs/dist/cjs/index.js",
+      "/node_modules/@ngrx/store/fesm2022/ngrx-store.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@ngrx/store/fesm2022/ngrx-store.mjs",
+      "/node_modules/@ngrx/signals/fesm2022/ngrx-signals.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@ngrx/signals/fesm2022/ngrx-signals.mjs",
+      "/node_modules/@ngrx/signals/fesm2022/ngrx-signals-testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@ngrx/signals/fesm2022/ngrx-signals-testing.mjs",
+      "/node_modules/@ngrx/effects/fesm2022/ngrx-effects.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@ngrx/effects/fesm2022/ngrx-effects.mjs",
+      "/node_modules/@ngrx/operators/fesm2022/ngrx-operators.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@ngrx/operators/fesm2022/ngrx-operators.mjs",
+      "/node_modules/@ngrx/signals/fesm2022/ngrx-signals-entities.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@ngrx/signals/fesm2022/ngrx-signals-entities.mjs",
+      "/node_modules/@ngrx/signals/fesm2022/ngrx-signals-rxjs-interop.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@ngrx/signals/fesm2022/ngrx-signals-rxjs-interop.mjs",
+      "/node_modules/@angular/core/fesm2022/rxjs-interop.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/rxjs-interop.mjs"
+    }
+  }
+}

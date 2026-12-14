@@ -1,0 +1,1 @@
+{"version":3,"file":"src_admin_ts.76c0110c.js","mappings":";;;;;;;;;;;;;AAAA;AACA;AACA;AACA,CAEE","sources":["webpack:///./src/admin.ts"],"sourcesContent":["function openAdmin() {\n  return \"ADMIN_MARKER: admin panel loaded on demand\";\n}\nexport {\n  openAdmin\n};\n"],"names":[],"sourceRoot":""}

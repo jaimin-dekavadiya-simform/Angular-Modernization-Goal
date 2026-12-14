@@ -1,0 +1,328 @@
+__vite_ssr_exportName__("BindingPage", () => { try { return BindingPage } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-GLHD4LAO.js", {"importedNames":["PRODUCTS"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/forms.mjs", {"importedNames":["FormsModule"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","model"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["NgClass","NgStyle"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/forms.mjs");
+
+
+// projects/basics/src/app/03-data-binding/binding-page.ts
+
+
+
+// projects/basics/src/app/03-data-binding/quantity-stepper.ts
+
+
+var QuantityStepper = class _QuantityStepper {
+  value = (0,__vite_ssr_import_3__.model)(
+    1,
+    ...ngDevMode ? [{ debugName: "value" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function QuantityStepper_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _QuantityStepper)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_4__.\u0275\u0275defineComponent({ type: _QuantityStepper, selectors: [["app-quantity-stepper"]], inputs: { value: [1, "value"] }, outputs: { value: "valueChange" }, decls: 6, vars: 2, consts: [["type", "button", "aria-label", "decrease", 3, "click", "disabled"], ["type", "button", "aria-label", "increase", 3, "click"]], template: function QuantityStepper_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_4__.\u0275\u0275domElementStart(0, "button", 0);
+      __vite_ssr_import_4__.\u0275\u0275domListener("click", function QuantityStepper_Template_button_click_0_listener() {
+        return ctx.value.set(ctx.value() - 1);
+      });
+      __vite_ssr_import_4__.\u0275\u0275text(1, "-");
+      __vite_ssr_import_4__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_4__.\u0275\u0275domElementStart(2, "output");
+      __vite_ssr_import_4__.\u0275\u0275text(3);
+      __vite_ssr_import_4__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_4__.\u0275\u0275domElementStart(4, "button", 1);
+      __vite_ssr_import_4__.\u0275\u0275domListener("click", function QuantityStepper_Template_button_click_4_listener() {
+        return ctx.value.update((v) => v + 1);
+      });
+      __vite_ssr_import_4__.\u0275\u0275text(5, "+");
+      __vite_ssr_import_4__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_4__.\u0275\u0275domProperty("disabled", ctx.value() <= 1);
+      __vite_ssr_import_4__.\u0275\u0275advance(3);
+      __vite_ssr_import_4__.\u0275\u0275textInterpolate(ctx.value());
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.\u0275setClassMetadata(QuantityStepper, [{
+    type: __vite_ssr_import_3__.Component,
+    args: [{
+      selector: "app-quantity-stepper",
+      template: `
+    <button type="button" aria-label="decrease" (click)="value.set(value() - 1)" [disabled]="value() <= 1">-</button>
+    <output>{{ value() }}</output>
+    <button type="button" aria-label="increase" (click)="value.update(v => v + 1)">+</button>
+  `
+    }]
+  }], null, { value: [{ type: __vite_ssr_import_4__.Input, args: [{ isSignal: true, alias: "value", required: false }] }, { type: __vite_ssr_import_4__.Output, args: ["valueChange"] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.\u0275setClassDebugInfo(QuantityStepper, { className: "QuantityStepper", filePath: "projects/basics/src/app/03-data-binding/quantity-stepper.ts", lineNumber: 12 });
+})();
+
+// projects/basics/src/app/03-data-binding/legacy/legacy-class-style.ts
+
+
+
+var _c0 = (a0, a1) => ({ low: a0, sale: a1 });
+var _c1 = (a0) => ({ "font-size.px": a0, color: "teal" });
+var LegacyClassStyle = class _LegacyClassStyle {
+  lowStock = true;
+  onSale = false;
+  size = 18;
+  static \u0275fac = function LegacyClassStyle_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LegacyClassStyle)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_7__.\u0275\u0275defineComponent({ type: _LegacyClassStyle, selectors: [["app-legacy-class-style"]], decls: 4, vars: 16, consts: [["data-testid", "legacy", 3, "ngClass", "ngStyle"], ["data-testid", "modern"]], template: function LegacyClassStyle_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_7__.\u0275\u0275elementStart(0, "p", 0);
+      __vite_ssr_import_7__.\u0275\u0275text(1, " legacy ");
+      __vite_ssr_import_7__.\u0275\u0275elementEnd();
+      __vite_ssr_import_7__.\u0275\u0275elementStart(2, "p", 1);
+      __vite_ssr_import_7__.\u0275\u0275text(3, " modern ");
+      __vite_ssr_import_7__.\u0275\u0275elementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_7__.\u0275\u0275property("ngClass", __vite_ssr_import_7__.\u0275\u0275pureFunction2(8, _c0, ctx.lowStock, ctx.onSale))("ngStyle", __vite_ssr_import_7__.\u0275\u0275pureFunction1(11, _c1, ctx.size));
+      __vite_ssr_import_7__.\u0275\u0275advance(2);
+      __vite_ssr_import_7__.\u0275\u0275classMap(__vite_ssr_import_7__.\u0275\u0275pureFunction2(13, _c0, ctx.lowStock, ctx.onSale));
+      __vite_ssr_import_7__.\u0275\u0275styleProp("font-size", ctx.size, "px")("color", "teal");
+    }
+  }, dependencies: [__vite_ssr_import_5__.NgClass, __vite_ssr_import_5__.NgStyle], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.\u0275setClassMetadata(LegacyClassStyle, [{
+    type: __vite_ssr_import_6__.Component,
+    args: [{
+      selector: "app-legacy-class-style",
+      imports: [__vite_ssr_import_5__.NgClass, __vite_ssr_import_5__.NgStyle],
+      template: `
+    <p data-testid="legacy" [ngClass]="{ low: lowStock, sale: onSale }" [ngStyle]="{ 'font-size.px': size, color: 'teal' }">
+      legacy
+    </p>
+    <p data-testid="modern" [class]="{ low: lowStock, sale: onSale }" [style.font-size.px]="size" [style.color]="'teal'">
+      modern
+    </p>
+  `
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.\u0275setClassDebugInfo(LegacyClassStyle, { className: "LegacyClassStyle", filePath: "projects/basics/src/app/03-data-binding/legacy/legacy-class-style.ts", lineNumber: 21 });
+})();
+
+// projects/basics/src/app/03-data-binding/binding-page.ts
+
+
+var _c02 = (a0) => ({ rating: true, great: a0 });
+var BindingPage = class _BindingPage {
+  product = __vite_ssr_import_0__.PRODUCTS[0];
+  imageUrl = "assets/none.png";
+  typed = (0,__vite_ssr_import_1__.signal)(
+    "",
+    ...ngDevMode ? [{ debugName: "typed" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  submitted = (0,__vite_ssr_import_1__.signal)(
+    "",
+    ...ngDevMode ? [{ debugName: "submitted" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  selected = (0,__vite_ssr_import_1__.signal)(
+    null,
+    ...ngDevMode ? [{ debugName: "selected" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  qty = (0,__vite_ssr_import_1__.signal)(
+    2,
+    ...ngDevMode ? [{ debugName: "qty" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  bought = (0,__vite_ssr_import_1__.signal)(
+    0,
+    ...ngDevMode ? [{ debugName: "bought" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  name = "";
+  buy() {
+    this.bought.update((n) => n + 1);
+  }
+  onInput(event) {
+    this.typed.set(event.target.value);
+  }
+  submit(value) {
+    this.submitted.set(value);
+  }
+  static \u0275fac = function BindingPage_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _BindingPage)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_8__.\u0275\u0275defineComponent({ type: _BindingPage, selectors: [["app-binding-page"]], decls: 24, vars: 27, consts: [["box", ""], ["data-testid", "interp"], ["data-testid", "img", 3, "src", "alt"], ["type", "button", "data-testid", "buy", 3, "click", "disabled"], ["data-testid", "classes"], ["data-testid", "search", "placeholder", "type, press Enter", 3, "input", "keydown.enter"], ["data-testid", "typed"], ["data-testid", "name", 3, "ngModelChange", "ngModel"], ["data-testid", "hello"], [3, "valueChange", "value"], ["data-testid", "total"], ["data-testid", "selected"], ["type", "button", "data-testid", "select", 3, "click"]], template: function BindingPage_Template(rf, ctx) {
+    if (rf & 1) {
+      const _r1 = __vite_ssr_import_8__.\u0275\u0275getCurrentView();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(0, "h2");
+      __vite_ssr_import_8__.\u0275\u0275text(1, "03 \xB7 Data binding");
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(2, "p", 1);
+      __vite_ssr_import_8__.\u0275\u0275text(3);
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275element(4, "img", 2);
+      __vite_ssr_import_8__.\u0275\u0275elementStart(5, "button", 3);
+      __vite_ssr_import_8__.\u0275\u0275listener("click", function BindingPage_Template_button_click_5_listener() {
+        return ctx.buy();
+      });
+      __vite_ssr_import_8__.\u0275\u0275text(6);
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(7, "p", 4);
+      __vite_ssr_import_8__.\u0275\u0275text(8);
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(9, "input", 5, 0);
+      __vite_ssr_import_8__.\u0275\u0275listener("input", function BindingPage_Template_input_input_9_listener($event) {
+        return ctx.onInput($event);
+      })("keydown.enter", function BindingPage_Template_input_keydown_enter_9_listener() {
+        __vite_ssr_import_8__.\u0275\u0275restoreView(_r1);
+        const box_r2 = __vite_ssr_import_8__.\u0275\u0275reference(10);
+        return __vite_ssr_import_8__.\u0275\u0275resetView(ctx.submit(box_r2.value));
+      });
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(11, "p", 6);
+      __vite_ssr_import_8__.\u0275\u0275text(12);
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(13, "input", 7);
+      __vite_ssr_import_8__.\u0275\u0275controlCreate();
+      __vite_ssr_import_8__.\u0275\u0275twoWayListener("ngModelChange", function BindingPage_Template_input_ngModelChange_13_listener($event) {
+        __vite_ssr_import_8__.\u0275\u0275restoreView(_r1);
+        __vite_ssr_import_8__.\u0275\u0275twoWayBindingSet(ctx.name, $event) || (ctx.name = $event);
+        return __vite_ssr_import_8__.\u0275\u0275resetView($event);
+      });
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(14, "p", 8);
+      __vite_ssr_import_8__.\u0275\u0275text(15);
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(16, "app-quantity-stepper", 9);
+      __vite_ssr_import_8__.\u0275\u0275twoWayListener("valueChange", function BindingPage_Template_app_quantity_stepper_valueChange_16_listener($event) {
+        __vite_ssr_import_8__.\u0275\u0275restoreView(_r1);
+        __vite_ssr_import_8__.\u0275\u0275twoWayBindingSet(ctx.qty, $event) || (ctx.qty = $event);
+        return __vite_ssr_import_8__.\u0275\u0275resetView($event);
+      });
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(17, "p", 10);
+      __vite_ssr_import_8__.\u0275\u0275text(18);
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(19, "p", 11);
+      __vite_ssr_import_8__.\u0275\u0275text(20);
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(21, "button", 12);
+      __vite_ssr_import_8__.\u0275\u0275listener("click", function BindingPage_Template_button_click_21_listener() {
+        return ctx.selected.set(ctx.product);
+      });
+      __vite_ssr_import_8__.\u0275\u0275text(22, "select");
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275element(23, "app-legacy-class-style");
+    };
+    if (rf & 2) {
+      __vite_ssr_import_8__.\u0275\u0275advance(3);
+      __vite_ssr_import_8__.\u0275\u0275textInterpolate3("", ctx.product.name, " costs ", ctx.product.price, " (", ctx.product.price * 2, " for two)");
+      __vite_ssr_import_8__.\u0275\u0275advance();
+      __vite_ssr_import_8__.\u0275\u0275property("src", ctx.imageUrl)("alt", ctx.product.name);
+      __vite_ssr_import_8__.\u0275\u0275advance();
+      __vite_ssr_import_8__.\u0275\u0275styleProp("width", 120, "px");
+      __vite_ssr_import_8__.\u0275\u0275classProp("low", ctx.product.stock < 5);
+      __vite_ssr_import_8__.\u0275\u0275property("disabled", ctx.product.stock === 0);
+      __vite_ssr_import_8__.\u0275\u0275attribute("aria-label", "Buy " + ctx.product.name)("data-stock", ctx.product.stock);
+      __vite_ssr_import_8__.\u0275\u0275advance();
+      __vite_ssr_import_8__.\u0275\u0275textInterpolate1(" Buy (", ctx.bought(), ") ");
+      __vite_ssr_import_8__.\u0275\u0275advance();
+      __vite_ssr_import_8__.\u0275\u0275classMap(__vite_ssr_import_8__.\u0275\u0275pureFunction1(25, _c02, ctx.product.rating >= 4.5));
+      __vite_ssr_import_8__.\u0275\u0275styleProp("font-weight", ctx.product.rating >= 4.5 ? "bold" : "normal");
+      __vite_ssr_import_8__.\u0275\u0275advance();
+      __vite_ssr_import_8__.\u0275\u0275textInterpolate1("Rating ", ctx.product.rating);
+      __vite_ssr_import_8__.\u0275\u0275advance(4);
+      __vite_ssr_import_8__.\u0275\u0275textInterpolate2("typed: ", ctx.typed(), " \xB7 submitted: ", ctx.submitted());
+      __vite_ssr_import_8__.\u0275\u0275advance();
+      __vite_ssr_import_8__.\u0275\u0275twoWayProperty("ngModel", ctx.name);
+      __vite_ssr_import_8__.\u0275\u0275control();
+      __vite_ssr_import_8__.\u0275\u0275advance(2);
+      __vite_ssr_import_8__.\u0275\u0275textInterpolate1("Hello ", ctx.name || "stranger");
+      __vite_ssr_import_8__.\u0275\u0275advance();
+      __vite_ssr_import_8__.\u0275\u0275twoWayProperty("value", ctx.qty);
+      const total_r3 = ctx.qty() * ctx.product.price;
+      __vite_ssr_import_8__.\u0275\u0275advance(2);
+      __vite_ssr_import_8__.\u0275\u0275textInterpolate1("Total: ", total_r3);
+      __vite_ssr_import_8__.\u0275\u0275advance(2);
+      __vite_ssr_import_8__.\u0275\u0275textInterpolate1("Selected: ", ctx.selected()?.name ?? "nothing");
+    }
+  }, dependencies: [__vite_ssr_import_2__.FormsModule, __vite_ssr_import_9__.DefaultValueAccessor, __vite_ssr_import_9__.NgControlStatus, __vite_ssr_import_9__.NgModel, QuantityStepper, LegacyClassStyle], styles: ["\n.low[_ngcontent-%COMP%] {\n  color: crimson;\n}\n.great[_ngcontent-%COMP%] {\n  color: green;\n}\n.sale[_ngcontent-%COMP%] {\n  background: #fc0;\n}"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.\u0275setClassMetadata(BindingPage, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{ selector: "app-binding-page", imports: [__vite_ssr_import_2__.FormsModule, QuantityStepper, LegacyClassStyle], template: `
+    <h2>03 \xB7 Data binding</h2>
+
+    <!-- interpolation -->
+    <p data-testid="interp">{{ product.name }} costs {{ product.price }} ({{ product.price * 2 }} for two)</p>
+
+    <!-- property binding vs attribute binding -->
+    <img [src]="imageUrl" [alt]="product.name" data-testid="img" />
+    <button type="button" [disabled]="product.stock === 0" data-testid="buy"
+            [attr.aria-label]="'Buy ' + product.name" [attr.data-stock]="product.stock"
+            [class.low]="product.stock < 5" [style.width.px]="120" (click)="buy()">
+      Buy ({{ bought() }})
+    </button>
+
+    <!-- class and style bindings -->
+    <p data-testid="classes" [class]="{ rating: true, great: product.rating >= 4.5 }"
+       [style.font-weight]="product.rating >= 4.5 ? 'bold' : 'normal'">Rating {{ product.rating }}</p>
+
+    <!-- event binding, $event, key filters, template reference variable -->
+    <input #box data-testid="search" placeholder="type, press Enter"
+           (input)="onInput($event)" (keydown.enter)="submit(box.value)" />
+    <p data-testid="typed">typed: {{ typed() }} \xB7 submitted: {{ submitted() }}</p>
+
+    <!-- two-way: ngModel on a plain input, model() on a component -->
+    <input data-testid="name" [(ngModel)]="name" />
+    <p data-testid="hello">Hello {{ name || 'stranger' }}</p>
+    <app-quantity-stepper [(value)]="qty" />
+    @let total = qty() * product.price;
+    <p data-testid="total">Total: {{ total }}</p>
+
+    <!-- safe navigation -->
+    <p data-testid="selected">Selected: {{ selected()?.name ?? 'nothing' }}</p>
+    <button type="button" data-testid="select" (click)="selected.set(product)">select</button>
+
+    <!-- legacy ngClass / ngStyle next to [class] / [style] -->
+    <app-legacy-class-style />
+  `, styles: ["/* angular:styles/component:css;dc40d920fd24799b;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\basics\\src\\app\\03-data-binding\\binding-page.ts */\n.low {\n  color: crimson;\n}\n.great {\n  color: green;\n}\n.sale {\n  background: #fc0;\n}\n"] }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.\u0275setClassDebugInfo(BindingPage, { className: "BindingPage", filePath: "projects/basics/src/app/03-data-binding/binding-page.ts", lineNumber: 49 });
+})();
+
+
+//# debugId=5c868220-3163-5f3d-bd13-4bc111df30b2
+//# sourceMappingURL=chunk-R74UEGML.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLVI3NFVFR01MLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiXSxbXSxbIjciLCI4IiwiOSIsIjEwIl0se30sIi9jaHVuay1HTEhENExBTy5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvZm9ybXMvZmVzbTIwMjIvZm9ybXMubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvY29tbW9uLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;AACA;ACDA;;ACAA;AACA;;;;;;;;;;;;;ADUM,IAAO,kBAAP,MAAO,iBAAe;EACjB,QAAQ;AAAA,IAAM;;;;;;;qCADZ,kBAAe;EAAA;+FAAf,kBAAe;AAAA;AALxB;AAA4C;AAAA,eAAS,cAAU,cAAU,CAAC;MAAC;AAA4B;AAAC;AACxG;AAAQ;AAAa;AACrB;AAA4C;AAAA,eAAS,4BAAsB,CAAC;MAAC;AAAE;AAAC;;;AAFH;AACrE;AAAA;;;;;kGAIC,iBAAe;UAR3B;WAAU;MACT,UAAU;MACV,UAAU;;;;;KAKX;;;;mGACY,iBAAe;AAAA;;;;;;;;ACStB,IAAO,mBAAP,MAAO,kBAAgB;EAC3B,WAAW;EACX,SAAS;EACT,OAAO;;qCAHI,mBAAgB;EAAA;+FAAhB,mBAAgB;AAAA;AARzB;AACE;AACF;AACA;AACE;AACF;;;AALwB,+IAA2C;AAG3C;AAAA;AAA0C,+EAA2B;;oBALrF,+BAAS,6BAAO;;;kGAUf,kBAAgB;UAZ5BA;WAAU;MACT,UAAU;MACV,SAAS,CAAC,+BAAS,6BAAO;MAC1B,UAAU;;;;;;;;KAQX;;;;mGACY,kBAAgB;AAAA;;;;;;AF4BvB,IAAO,cAAP,MAAO,aAAW;EACH,UAAmB,+BAAS,CAAC;EAC7B,WAAW;EACX,QAAQ;AAAA,IAAO;;;;;;EACf,YAAY;AAAA,IAAO;;;;;;EACnB,WAAW;AAAA,IAAuB;;;;;;EAClC,MAAM;AAAA,IAAO;;;;;;EACb,SAAS;AAAA,IAAO;;;;;;EACzB,OAAO;EAEP,MAAW;AACnB,SAAK,OAAO,OAAO,CAAC,MAAM,IAAI,CAAC;EACjC;EAEU,QAAQ,OAAmB;AAEnC,SAAK,MAAM,IAAK,MAAM,OAA4B,KAAK;EACzD;EAEU,OAAO,OAAoB;AACnC,SAAK,UAAU,IAAI,KAAK;EAC1B;;qCArBW,cAAW;EAAA;+FAAX,cAAW;AAAA;;AAtCpB;AAAI;AAAiB;AAGrB;AAAwB;AAA8E;AAGtG;AACA;AAE+D;AAAA,eAAS;MAAK;AAC3E;AACF;AAGA;AACmE;AAA2B;AAG9F;AACO;AAAA,eAAS;MAAe,GAAC;AAAA;AAAA;AAAA,2DAAkB,wBAAiB;MAAA;AADnE;AAEA;AAAuB;AAAmD;AAG1E;AAA0B;AAAA;AAAA;AAAA;AAAA;MAAA;AAA1B;AACA;AAAuB;AAA8B;AACrD;AAAsB;AAAA;AAAA;AAAA;MAAA;AAAtB;AAEA;AAAuB;AAAkB;AAGzC;AAA0B;AAA6C;AACvE;AAA2C;AAAA,eAAS;MAAqB;AAAE;AAAM;AAGjF;;;AA/BwB;AAAA;AAGnB;AAAA,sEAAgB;AAGmB;AAAA;AAAhC;AAFc;;AAGpB;AAAA;AAIuB;AAAA,qGAAAC,MAAA;AACtB;AAAgE;AAAA;AAK5C;AAAA;AAGG;AAAA;AAAA;AACH;AAAA;AACD;AAAA;uBACT,YAAK;AACK;AAAA;AAGG;AAAA;;oBAhClB,mCAAW,kHAAE,iBAAiB,gBAAgB;;;kGAwC7C,aAAW;UA1CvBD;uBACW,oBAAkB,SACnB,CAAC,mCAAa,iBAAiB,gBAAgB,GAAC,UAC/C;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;KAoCT;;;;mGAGU,aAAW;AAAA","names":["Component","_c0"],"ignoreList":[],"sources":["projects/basics/src/app/03-data-binding/binding-page.ts","projects/basics/src/app/03-data-binding/quantity-stepper.ts","projects/basics/src/app/03-data-binding/legacy/legacy-class-style.ts"],"sourcesContent":["import { Component, signal } from '@angular/core';\nimport { FormsModule } from '@angular/forms';\nimport { PRODUCTS, Product } from '../shared/product';\nimport { QuantityStepper } from './quantity-stepper';\nimport { LegacyClassStyle } from './legacy/legacy-class-style';\n\n@Component({\n  selector: 'app-binding-page',\n  imports: [FormsModule, QuantityStepper, LegacyClassStyle],\n  template: `\n    <h2>03 · Data binding</h2>\n\n    <!-- interpolation -->\n    <p data-testid=\"interp\">{{ product.name }} costs {{ product.price }} ({{ product.price * 2 }} for two)</p>\n\n    <!-- property binding vs attribute binding -->\n    <img [src]=\"imageUrl\" [alt]=\"product.name\" data-testid=\"img\" />\n    <button type=\"button\" [disabled]=\"product.stock === 0\" data-testid=\"buy\"\n            [attr.aria-label]=\"'Buy ' + product.name\" [attr.data-stock]=\"product.stock\"\n            [class.low]=\"product.stock < 5\" [style.width.px]=\"120\" (click)=\"buy()\">\n      Buy ({{ bought() }})\n    </button>\n\n    <!-- class and style bindings -->\n    <p data-testid=\"classes\" [class]=\"{ rating: true, great: product.rating >= 4.5 }\"\n       [style.font-weight]=\"product.rating >= 4.5 ? 'bold' : 'normal'\">Rating {{ product.rating }}</p>\n\n    <!-- event binding, $event, key filters, template reference variable -->\n    <input #box data-testid=\"search\" placeholder=\"type, press Enter\"\n           (input)=\"onInput($event)\" (keydown.enter)=\"submit(box.value)\" />\n    <p data-testid=\"typed\">typed: {{ typed() }} · submitted: {{ submitted() }}</p>\n\n    <!-- two-way: ngModel on a plain input, model() on a component -->\n    <input data-testid=\"name\" [(ngModel)]=\"name\" />\n    <p data-testid=\"hello\">Hello {{ name || 'stranger' }}</p>\n    <app-quantity-stepper [(value)]=\"qty\" />\n    @let total = qty() * product.price;\n    <p data-testid=\"total\">Total: {{ total }}</p>\n\n    <!-- safe navigation -->\n    <p data-testid=\"selected\">Selected: {{ selected()?.name ?? 'nothing' }}</p>\n    <button type=\"button\" data-testid=\"select\" (click)=\"selected.set(product)\">select</button>\n\n    <!-- legacy ngClass / ngStyle next to [class] / [style] -->\n    <app-legacy-class-style />\n  `,\n  styles: `.low { color: crimson; } .great { color: green; } .sale { background: #fc0; }`,\n})\nexport class BindingPage {\n  protected readonly product: Product = PRODUCTS[0];\n  protected readonly imageUrl = 'assets/none.png';\n  protected readonly typed = signal('');\n  protected readonly submitted = signal('');\n  protected readonly selected = signal<Product | null>(null);\n  protected readonly qty = signal(2);\n  protected readonly bought = signal(0);\n  protected name = '';\n\n  protected buy(): void {\n    this.bought.update((n) => n + 1);\n  }\n\n  protected onInput(event: Event): void {\n    // `$event` is typed as Event; narrow it to read the value.\n    this.typed.set((event.target as HTMLInputElement).value);\n  }\n\n  protected submit(value: string): void {\n    this.submitted.set(value);\n  }\n}\n","import { Component, model } from '@angular/core';\n\n/** Two-way binding the modern way: `model()` creates an input + an output named `valueChange`. */\n@Component({\n  selector: 'app-quantity-stepper',\n  template: `\n    <button type=\"button\" aria-label=\"decrease\" (click)=\"value.set(value() - 1)\" [disabled]=\"value() <= 1\">-</button>\n    <output>{{ value() }}</output>\n    <button type=\"button\" aria-label=\"increase\" (click)=\"value.update(v => v + 1)\">+</button>\n  `,\n})\nexport class QuantityStepper {\n  readonly value = model(1);\n}\n","import { NgClass, NgStyle } from '@angular/common';\nimport { Component } from '@angular/core';\n\n/**\n * LEGACY: NgClass / NgStyle directives. Still work (not deprecated), but the\n * `ngclass-to-class-migration` / `ngstyle-to-style-migration` schematics\n * rewrite them to `[class]` / `[style]`, which are built in and need no import.\n */\n@Component({\n  selector: 'app-legacy-class-style',\n  imports: [NgClass, NgStyle],\n  template: `\n    <p data-testid=\"legacy\" [ngClass]=\"{ low: lowStock, sale: onSale }\" [ngStyle]=\"{ 'font-size.px': size, color: 'teal' }\">\n      legacy\n    </p>\n    <p data-testid=\"modern\" [class]=\"{ low: lowStock, sale: onSale }\" [style.font-size.px]=\"size\" [style.color]=\"'teal'\">\n      modern\n    </p>\n  `,\n})\nexport class LegacyClassStyle {\n  lowStock = true;\n  onSale = false;\n  size = 18;\n}\n"],"file":"/chunk-R74UEGML.js"}

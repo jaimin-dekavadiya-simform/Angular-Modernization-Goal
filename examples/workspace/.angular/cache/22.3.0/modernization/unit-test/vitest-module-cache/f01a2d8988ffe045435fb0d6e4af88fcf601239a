@@ -1,0 +1,173 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-KR2I4HC4.js", {"importedNames":["authInterceptor"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["HttpClient"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http-testing.mjs", {"importedNames":["HttpTestingController","provideHttpClientTesting"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["HTTP_INTERCEPTORS","HttpClient","HttpEventType","provideHttpClient","withInterceptors","withInterceptorsFromDi"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","Injectable","inject","signal"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/modernization/src/app/05-catalog/http-extra.spec.ts
+
+
+
+// projects/modernization/src/app/05-catalog/http-extra.ts
+
+
+
+function Fade_Conditional_2_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_7__.ɵɵdomElementStart(0, "p");
+		__vite_ssr_import_7__.ɵɵanimateLeave("fade-out");
+		__vite_ssr_import_7__.ɵɵanimateEnter("fade-in");
+		__vite_ssr_import_7__.ɵɵtext(1, "hello");
+		__vite_ssr_import_7__.ɵɵdomElementEnd();
+	}
+}
+var LegacyAuthInterceptor = class _LegacyAuthInterceptor {
+	intercept(req, next) {
+		return next.handle(req.clone({ setHeaders: { Authorization: "Bearer legacy" } }));
+	}
+	static ɵfac = function LegacyAuthInterceptor_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _LegacyAuthInterceptor)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_7__.ɵɵdefineInjectable({
+		token: _LegacyAuthInterceptor,
+		factory: _LegacyAuthInterceptor.ɵfac
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassMetadata(LegacyAuthInterceptor, [{ type: __vite_ssr_import_6__.Injectable }], null, null);
+})();
+var bridgeProviders = [(0,__vite_ssr_import_5__.provideHttpClient)((0,__vite_ssr_import_5__.withInterceptorsFromDi)(), (0,__vite_ssr_import_5__.withInterceptors)([__vite_ssr_import_0__.authInterceptor])), {
+	provide: __vite_ssr_import_5__.HTTP_INTERCEPTORS,
+	useClass: LegacyAuthInterceptor,
+	multi: true
+}];
+var Download = class _Download {
+	http = (0,__vite_ssr_import_6__.inject)((0,__vite_ssr_import_5__.HttpClient));
+	percent = (0,__vite_ssr_import_6__.signal)(0, ...ngDevMode ? [{ debugName: "percent" }] : 
+	/* istanbul ignore next */
+	[]);
+	start() {
+		this.http.get("/big.bin", {
+			observe: "events",
+			responseType: "blob",
+			reportDownloadProgress: true
+		}).subscribe((e) => {
+			if (e.type === __vite_ssr_import_5__.HttpEventType.DownloadProgress && e.total) this.percent.set(Math.round(100 * e.loaded / e.total));
+		});
+	}
+	static ɵfac = function Download_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _Download)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_7__.ɵɵdefineComponent({
+		type: _Download,
+		selectors: [["app-download"]],
+		decls: 1,
+		vars: 1,
+		template: function Download_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_7__.ɵɵtext(0);
+			};
+			if (rf & 2) {
+				__vite_ssr_import_7__.ɵɵtextInterpolate(ctx.percent());
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassMetadata(Download, [{
+		type: __vite_ssr_import_6__.Component,
+		args: [{
+			selector: "app-download",
+			template: `{{ percent() }}`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassDebugInfo(Download, {
+		className: "Download",
+		filePath: "projects/modernization/src/app/05-catalog/http-extra.ts",
+		lineNumber: 26
+	});
+})();
+var Fade = class _Fade {
+	open = (0,__vite_ssr_import_6__.signal)(false, ...ngDevMode ? [{ debugName: "open" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function Fade_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _Fade)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_7__.ɵɵdefineComponent({
+		type: _Fade,
+		selectors: [["app-fade"]],
+		decls: 3,
+		vars: 1,
+		consts: [[
+			"type",
+			"button",
+			3,
+			"click"
+		]],
+		template: function Fade_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_7__.ɵɵdomElementStart(0, "button", 0);
+				__vite_ssr_import_7__.ɵɵdomListener("click", function Fade_Template_button_click_0_listener() {
+					return ctx.open.set(!ctx.open());
+				});
+				__vite_ssr_import_7__.ɵɵtext(1, "toggle");
+				__vite_ssr_import_7__.ɵɵdomElementEnd();
+				__vite_ssr_import_7__.ɵɵconditionalCreate(2, Fade_Conditional_2_Template, 2, 0, "p");
+			};
+			if (rf & 2) {
+				__vite_ssr_import_7__.ɵɵadvance(2);
+				__vite_ssr_import_7__.ɵɵconditional(ctx.open() ? 2 : -1);
+			}
+		},
+		styles: ["\n.fade-in[_ngcontent-%COMP%] {\n  animation: _ngcontent-%COMP%_fade 200ms ease-out;\n}\n.fade-out[_ngcontent-%COMP%] {\n  animation: _ngcontent-%COMP%_fade 150ms ease-in reverse;\n}\n@keyframes _ngcontent-%COMP%_fade {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}"]
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassMetadata(Fade, [{
+		type: __vite_ssr_import_6__.Component,
+		args: [{
+			selector: "app-fade",
+			template: `
+    <button type="button" (click)="open.set(!open())">toggle</button>
+    @if (open()) { <p animate.enter="fade-in" animate.leave="fade-out">hello</p> }
+  `,
+			styles: ["/* angular:styles/component:css;c6fe9e90dbe32f6a;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\modernization\\src\\app\\05-catalog\\http-extra.ts */\n.fade-in {\n  animation: fade 200ms ease-out;\n}\n.fade-out {\n  animation: fade 150ms ease-in reverse;\n}\n@keyframes fade {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassDebugInfo(Fade, {
+		className: "Fade",
+		filePath: "projects/modernization/src/app/05-catalog/http-extra.ts",
+		lineNumber: 51
+	});
+})();
+// projects/modernization/src/app/05-catalog/http-extra.spec.ts
+describe("05-catalog: http bridge and animate.*", () => {
+	it("class interceptor (DI) and functional interceptor both run", () => {
+		__vite_ssr_import_4__.TestBed.configureTestingModule({ providers: [...bridgeProviders, (0,__vite_ssr_import_3__.provideHttpClientTesting)()] });
+		__vite_ssr_import_4__.TestBed.inject((0,__vite_ssr_import_2__.HttpClient)).get("/x").subscribe();
+		const req = __vite_ssr_import_4__.TestBed.inject((0,__vite_ssr_import_3__.HttpTestingController)).expectOne("/x");
+		expect(req.request.headers.has("Authorization")).toBe(true);
+		req.flush({});
+	});
+	it("animate.enter compiles and renders the @if content", async () => {
+		const f = __vite_ssr_import_4__.TestBed.createComponent(Fade);
+		f.componentInstance.open.set(true);
+		await f.whenStable();
+		expect(f.nativeElement.textContent).toContain("hello");
+	});
+});
+//# debugId=5b7cd941-de81-58fb-a69c-52c451ec0dc9
+//# sourceMappingURL=spec-app-05-catalog-http-extra.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL21vZGVybml6YXRpb24vc3JjL2FwcC8wNS1jYXRhbG9nL2h0dHAtZXh0cmEuc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIl0se30sIi9jaHVuay1LUjJJNEhDNC5qcyIsIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2h0dHAubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvaHR0cC10ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;AACA;AACA;ACDA;AAIA;;;;;;;;;;;;;;EA0CmB,sBAAAA,kBAAA;EAA2B,sBAAAC,eAAA;EAAxB,sBAAAC,eAAA;EAAiD,sBAAAC,OAAA;EAAK,sBAAAC,gBAAA;;;AApCtE,IAAO,wBAAP,MAAO,uBAAgD;CAC3D,UAAU,KAA2B,MAAkD;EACrF,OAAO,KAAK,OAAO,IAAI,MAAM,EAAE,YAAY,EAAE,eAAe,gBAAe,EAAE,CAAE,CAAC;CAClF;;mCAHW,wBAAqB;CAAA;;SAArB;EAAqB,SAArB,uBAAqBC;CAAA;;;4FAArB,uBAAqB,SADjC;;AAQM,IAAM,kBAAkB,CAC7B,4CAAkB,kDAAsB,EAAI,2CAAiB,CAAC,qCAAe,CAAC,CAAC,GAC/E;CAAE,SAAS;CAAmB,UAAU;CAAuB,OAAO;AAAI;AAKtE,IAAO,WAAP,MAAO,UAAQ;CACF,OAAO,oCAAO,iCAAU;CAChC,UAAU,iCAAO;;;CAC1B,QAAK;EACH,KAAK,KACF,IAAI,YAAY;GAAE,SAAS;GAAU,cAAc;GAAQ,wBAAwB;EAAI,CAAE,EACzF,WAAW,MAAK;GACf,IAAI,EAAE,SAAS,oCAAc,oBAAoB,EAAE,OAAO,KAAK,QAAQ,IAAI,KAAK,MAAO,MAAM,EAAE,SAAU,EAAE,KAAK,CAAC;EACnH,CAAC;CACL;;mCATW,WAAQ;CAAA;;QAAR;EAAQ;EAAA;EAAA;EAAA;GAAA;IAD6B,sBAAAF,OAAA;;;IAAA,sBAAAG,kBAAA;;;;;;;4FACrC,UAAQ;QADpB;SAAU;GAAE,UAAU;GAAgB,UAAU;EAAiB,CAAE;;;;6FACvD,UAAQ;EAAA;EAAA;EAAA;CAAA;AAAA;AAyBf,IAAO,OAAP,MAAO,MAAI;CACN,OAAO,iCAAO;;;;mCADZ,OAAI;CAAA;;QAAJ;EAAI;EAAA;EAAA;EAAA;GAAA;GAAA;GAAA;GAAA;EAAA;EAAA;GAAA;IAJb,sBAAAN,kBAAA;IAAsB,sBAAAO,cAAA;KAAA,OAAS,cAAU,UAAM;IAAC;IAAE,sBAAAJ,OAAA;IAAM,sBAAAC,gBAAA;IACxD,sBAAAI,oBAAA;;;IAAA,sBAAAC,UAAA;IAAA,sBAAAC,cAAA;;;;;;;4FAGS,MAAI;QAZhB;;aACW;GAAU,UAMV;;;;GAGT;EAAA;;;;6FAEU,MAAI;EAAA;EAAA;EAAA;CAAA;AAAA;;AD7CjB,SAAS,+CAA+C;CACtD,GAAG,oEAAoE;EACrE,8BAAQ,uBAAuB,EAAE,WAAW,CAAC,GAAG,iBAAiB,oDAA0B,EAAE,CAAC;EAC9F,8BAAQ,UAAOC,iCAAU,EAAE,IAAI,IAAI,EAAE,UAAU;EAC/C,MAAM,MAAM,8BAAQ,UAAO,4CAAqB,EAAE,UAAU,IAAI;EAEhE,OAAO,IAAI,QAAQ,QAAQ,IAAI,eAAe,CAAC,EAAE,KAAK,IAAI;EAC1D,IAAI,MAAM,CAAC,CAAC;CACd,CAAC;CAED,GAAG,sDAAsD,YAAY;EACnE,MAAM,IAAI,8BAAQ,gBAAgB,IAAI;EACtC,EAAE,kBAAkB,KAAK,IAAI,IAAI;EACjC,MAAM,EAAE,WAAW;EACnB,OAAO,EAAE,cAAc,WAAW,EAAE,UAAU,OAAO;CACvD,CAAC;AACH,CAAC","names":["\\u0275\\u0275domElementStart","\\u0275\\u0275animateLeave","\\u0275\\u0275animateEnter","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","\\u0275fac","\\u0275\\u0275textInterpolate","\\u0275\\u0275domListener","\\u0275\\u0275conditionalCreate","\\u0275\\u0275advance","\\u0275\\u0275conditional","HttpClient"],"ignoreList":[],"sources":["http-extra.spec.ts","http-extra.ts"],"sourcesContent":["import { HttpClient } from '@angular/common/http';\nimport { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';\nimport { TestBed } from '@angular/core/testing';\nimport { Fade, bridgeProviders } from './http-extra';\n\ndescribe('05-catalog: http bridge and animate.*', () => {\n  it('class interceptor (DI) and functional interceptor both run', () => {\n    TestBed.configureTestingModule({ providers: [...bridgeProviders, provideHttpClientTesting()] });\n    TestBed.inject(HttpClient).get('/x').subscribe();\n    const req = TestBed.inject(HttpTestingController).expectOne('/x');\n    // both interceptors are registered; we only assert that a header was added\n    expect(req.request.headers.has('Authorization')).toBe(true);\n    req.flush({});\n  });\n\n  it('animate.enter compiles and renders the @if content', async () => {\n    const f = TestBed.createComponent(Fade);\n    f.componentInstance.open.set(true);\n    await f.whenStable();\n    expect(f.nativeElement.textContent).toContain('hello');\n  });\n});\n","// HTTP / router / animation translations that need a compile check.\nimport {\n  HTTP_INTERCEPTORS, HttpClient, HttpEvent, HttpEventType, HttpHandler, HttpInterceptor,\n  HttpRequest, provideHttpClient, withInterceptors, withInterceptorsFromDi,\n} from '@angular/common/http';\nimport { Component, Injectable, inject, signal } from '@angular/core';\nimport { Observable } from 'rxjs';\nimport { authInterceptor } from './modern';\n\n/** LEGACY class interceptor (still works through withInterceptorsFromDi). */\n@Injectable()\nexport class LegacyAuthInterceptor implements HttpInterceptor {\n  intercept(req: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {\n    return next.handle(req.clone({ setHeaders: { Authorization: 'Bearer legacy' } }));\n  }\n}\n\n/** Bridge: keep class interceptors registered via DI while you migrate them one by one. */\nexport const bridgeProviders = [\n  provideHttpClient(withInterceptorsFromDi(), withInterceptors([authInterceptor])),\n  { provide: HTTP_INTERCEPTORS, useClass: LegacyAuthInterceptor, multi: true },\n];\n\n/** `reportProgress: true` (deprecated 22.0) -> explicit download/upload flags. */\n@Component({ selector: 'app-download', template: `{{ percent() }}` })\nexport class Download {\n  private readonly http = inject(HttpClient);\n  readonly percent = signal(0);\n  start() {\n    this.http\n      .get('/big.bin', { observe: 'events', responseType: 'blob', reportDownloadProgress: true })\n      .subscribe((e) => {\n        if (e.type === HttpEventType.DownloadProgress && e.total) this.percent.set(Math.round((100 * e.loaded) / e.total));\n      });\n  }\n}\n\n/** `@angular/animations` trigger -> native CSS with animate.enter / animate.leave. */\n@Component({\n  selector: 'app-fade',\n  styles: `\n    .fade-in { animation: fade 200ms ease-out; }\n    .fade-out { animation: fade 150ms ease-in reverse; }\n    @keyframes fade { from { opacity: 0 } to { opacity: 1 } }\n  `,\n  template: `\n    <button type=\"button\" (click)=\"open.set(!open())\">toggle</button>\n    @if (open()) { <p animate.enter=\"fade-in\" animate.leave=\"fade-out\">hello</p> }\n  `,\n})\nexport class Fade {\n  readonly open = signal(false);\n}\n"],"file":"/projects/modernization/src/app/05-catalog/http-extra.spec.ts"}

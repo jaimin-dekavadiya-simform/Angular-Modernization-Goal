@@ -1,0 +1,125 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/testing/index.js", {"importedNames":["TestScheduler"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["concat","concatMap","exhaustMap","finalize","map","mergeMap","of","switchMap","tap","throwError","timer"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["catchError","concatMap","debounceTime","distinctUntilChanged","exhaustMap","map","mergeMap","of","switchMap"]});
+
+// projects/rxjs/src/app/12-rxjs-advanced-and-interop/higher-order.spec.ts
+
+
+// projects/rxjs/src/app/12-rxjs-advanced-and-interop/shoplab-streams.ts
+
+function typeahead(term$, api, dueMs = 300) {
+	return term$.pipe((0,__vite_ssr_import_3__.debounceTime)(dueMs), (0,__vite_ssr_import_3__.map)((t) => t.trim()), (0,__vite_ssr_import_3__.distinctUntilChanged)(), (0,__vite_ssr_import_3__.switchMap)((t) => t.length < 2 ? (0,__vite_ssr_import_3__.of)([]) : 
+	// catchError INSIDE switchMap: a failed search must not kill the outer stream
+	api.search(t).pipe((0,__vite_ssr_import_3__.catchError)(() => (0,__vite_ssr_import_3__.of)([])))));
+}
+function uploadAll(files$, upload, concurrency = 3) {
+	return files$.pipe((0,__vite_ssr_import_3__.mergeMap)((f) => upload(f), concurrency));
+}
+function saveInOrder(edits$, save) {
+	return edits$.pipe((0,__vite_ssr_import_3__.concatMap)((e) => save(e)));
+}
+function submitOnce(click$, placeOrder) {
+	return click$.pipe((0,__vite_ssr_import_3__.exhaustMap)(() => placeOrder()));
+}
+// projects/rxjs/src/app/12-rxjs-advanced-and-interop/higher-order.spec.ts
+var scheduler = () => new __vite_ssr_import_1__.TestScheduler((actual, expected) => expect(actual).toEqual(expected));
+var inner = (v) => (0,__vite_ssr_import_2__.concat)((0,__vite_ssr_import_2__.timer)(2).pipe((0,__vite_ssr_import_2__.map)(() => v + "1")), (0,__vite_ssr_import_2__.timer)(2).pipe((0,__vite_ssr_import_2__.map)(() => v + "2")));
+describe("the four flattening operators, same input", () => {
+	const SRC = "-a--b--c-----|";
+	const values = {
+		x: "a1",
+		y: "a2",
+		z: "b1",
+		w: "b2",
+		t: "c1",
+		u: "c2"
+	};
+	it("switchMap: a new source value CANCELS the previous inner", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			expectObservable(cold(SRC).pipe((0,__vite_ssr_import_2__.switchMap)(inner))).toBe("---x--z--t-u-|", values);
+		});
+	});
+	it("mergeMap: all inners run at once, outputs interleave", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			expectObservable(cold(SRC).pipe((0,__vite_ssr_import_2__.mergeMap)(inner))).toBe("---x-yz-wt-u-|", values);
+		});
+	});
+	it("concatMap: inners run one at a time, in order (new ones queue)", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			expectObservable(cold(SRC).pipe((0,__vite_ssr_import_2__.concatMap)(inner))).toBe("---x-y-z-w-t-(u|)", values);
+		});
+	});
+	it("exhaustMap: while an inner runs, new source values are IGNORED", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			expectObservable(cold(SRC).pipe((0,__vite_ssr_import_2__.exhaustMap)(inner))).toBe("---x-y---t-u-|", values);
+		});
+	});
+});
+describe("ShopLab use cases", () => {
+	const shoe = {
+		id: 2,
+		name: "shoe"
+	};
+	it("typeahead (switchMap): the stale slow response is cancelled (finalize without complete) and never overwrites the newer one", () => {
+		const s = scheduler();
+		const log = [];
+		s.run(({ hot, expectObservable }) => {
+			const api = { search: (term) => (0,__vite_ssr_import_2__.timer)(term === "sh" ? 10 : 2).pipe((0,__vite_ssr_import_2__.map)(() => [shoe]), (0,__vite_ssr_import_2__.tap)({ complete: () => log.push(`complete:${term}`) }), (0,__vite_ssr_import_2__.finalize)(() => log.push(`finalize:${term}`))) };
+			expectObservable(typeahead(hot("-a---b-----", {
+				a: "sh",
+				b: "shoe"
+			}), api, 3)).toBe("----------r", { r: [shoe] });
+		});
+		expect(log).toEqual([
+			"finalize:sh",
+			"complete:shoe",
+			"finalize:shoe"
+		]);
+	});
+	it("typeahead: a failing search does not kill the stream (catchError inside switchMap)", () => {
+		scheduler().run(({ hot, expectObservable }) => {
+			const api = { search: (t) => t === "boom" ? (0,__vite_ssr_import_2__.throwError)(() => new Error("500")) : (0,__vite_ssr_import_2__.of)([shoe]) };
+			expectObservable(typeahead(hot("-a---b-----", {
+				a: "boom",
+				b: "shoe"
+			}), api, 3)).toBe("----r---s", {
+				r: [],
+				s: [shoe]
+			});
+		});
+	});
+	it("parallel uploads (mergeMap with concurrency 2): 4 files take two \"waves\"", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			const upload = (f) => (0,__vite_ssr_import_2__.timer)(5).pipe((0,__vite_ssr_import_2__.map)(() => f));
+			expectObservable(uploadAll(cold("(abcd|)"), upload, 2)).toBe("-----(ab)-(cd|)");
+		});
+	});
+	it("ordered saves (concatMap): responses come back in edit order even if a later save is faster", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			const save = (e) => (0,__vite_ssr_import_2__.timer)(e === "e1" ? 6 : 1).pipe((0,__vite_ssr_import_2__.map)(() => e));
+			expectObservable(saveInOrder(cold("(ab|)", {
+				a: "e1",
+				b: "e2"
+			}), save)).toBe("------x(y|)", {
+				x: "e1",
+				y: "e2"
+			});
+		});
+	});
+	it("double-submit guard (exhaustMap): 3 clicks during one request -> one order", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			let orders = 0;
+			const placeOrder = () => (0,__vite_ssr_import_2__.timer)(5).pipe((0,__vite_ssr_import_2__.map)(() => ++orders));
+			expectObservable(submitOnce(cold("abc-------d|"), placeOrder)).toBe("-----x---------(y|)", {
+				x: 1,
+				y: 2
+			});
+		});
+	});
+});
+//# debugId=b97d041e-ca8b-53e3-bbda-2e3b5a3cc51f
+//# sourceMappingURL=spec-app-12-rxjs-advanced-and-interop-higher-order.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3J4anMvc3JjL2FwcC8xMi1yeGpzLWFkdmFuY2VkLWFuZC1pbnRlcm9wL2hpZ2hlci1vcmRlci5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5Il0sW10sWyI3IiwiOCIsIjkiXSx7fSwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9yeGpzL2Rpc3QvY2pzL3Rlc3RpbmcvaW5kZXguanMiLCIvbm9kZV9tb2R1bGVzL3J4anMvZGlzdC9janMvaW5kZXguanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":["map","switchMap","mergeMap","concatMap","exhaustMap","of"],"ignoreList":[],"sources":["higher-order.spec.ts","shoplab-streams.ts"],"sourcesContent":["import { TestScheduler } from 'rxjs/testing';\nimport { Observable, concat, concatMap, exhaustMap, finalize, map, mergeMap, of, switchMap, tap, throwError, timer } from 'rxjs';\nimport { Product, ProductApi, saveInOrder, submitOnce, typeahead, uploadAll } from './shoplab-streams';\n\nconst scheduler = () => new TestScheduler((actual, expected) => expect(actual).toEqual(expected));\n\n// Inner observable for the comparison: value v -> `${v}1` after 2 frames, `${v}2` after 2 more, then complete.\nconst inner = (v: string): Observable<string> =>\n  concat(timer(2).pipe(map(() => v + '1')), timer(2).pipe(map(() => v + '2')));\n\ndescribe('the four flattening operators, same input', () => {\n  // source: a@1, b@4, c@7, complete@13\n  const SRC = '-a--b--c-----|';\n  const values = { x: 'a1', y: 'a2', z: 'b1', w: 'b2', t: 'c1', u: 'c2' };\n\n  it('switchMap: a new source value CANCELS the previous inner', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      // a2 and b2 never arrive: b (frame 4) cancels a, c (frame 7) cancels b\n      expectObservable(cold(SRC).pipe(switchMap(inner))).toBe('---x--z--t-u-|', values);\n    });\n  });\n  it('mergeMap: all inners run at once, outputs interleave', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      expectObservable(cold(SRC).pipe(mergeMap(inner))).toBe('---x-yz-wt-u-|', values);\n    });\n  });\n  it('concatMap: inners run one at a time, in order (new ones queue)', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      expectObservable(cold(SRC).pipe(concatMap(inner))).toBe('---x-y-z-w-t-(u|)', values);\n    });\n  });\n  it('exhaustMap: while an inner runs, new source values are IGNORED', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      // b (frame 4) arrives while a is running -> dropped. c (frame 7) starts a fresh inner.\n      expectObservable(cold(SRC).pipe(exhaustMap(inner))).toBe('---x-y---t-u-|', values);\n    });\n  });\n});\n\ndescribe('ShopLab use cases', () => {\n  const shoe: Product = { id: 2, name: 'shoe' };\n\n  it('typeahead (switchMap): the stale slow response is cancelled (finalize without complete) and never overwrites the newer one', () => {\n    const s = scheduler();\n    const log: string[] = [];\n    s.run(({ hot, expectObservable }) => {\n      const api: ProductApi = {\n        search: (term) =>\n          timer(term === 'sh' ? 10 : 2).pipe(\n            map(() => [shoe]),\n            tap({ complete: () => log.push(`complete:${term}`) }),\n            finalize(() => log.push(`finalize:${term}`)),\n          ),\n      };\n      expectObservable(typeahead(hot('-a---b-----', { a: 'sh', b: 'shoe' }), api, 3)).toBe('----------r', { r: [shoe] });\n    });\n    expect(log).toEqual(['finalize:sh', 'complete:shoe', 'finalize:shoe']);\n  });\n\n  it('typeahead: a failing search does not kill the stream (catchError inside switchMap)', () => {\n    scheduler().run(({ hot, expectObservable }) => {\n      const api: ProductApi = {\n        search: (t) => (t === 'boom' ? throwError(() => new Error('500')) : of([shoe])),\n      };\n      expectObservable(typeahead(hot('-a---b-----', { a: 'boom', b: 'shoe' }), api, 3)).toBe('----r---s', {\n        r: [],\n        s: [shoe],\n      });\n    });\n  });\n\n  it('parallel uploads (mergeMap with concurrency 2): 4 files take two \"waves\"', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      const upload = (f: string) => timer(5).pipe(map(() => f));\n      expectObservable(uploadAll(cold<string>('(abcd|)'), upload, 2)).toBe('-----(ab)-(cd|)');\n    });\n  });\n\n  it('ordered saves (concatMap): responses come back in edit order even if a later save is faster', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      const save = (e: string) => timer(e === 'e1' ? 6 : 1).pipe(map(() => e));\n      expectObservable(saveInOrder(cold('(ab|)', { a: 'e1', b: 'e2' }), save)).toBe('------x(y|)', {\n        x: 'e1',\n        y: 'e2',\n      });\n    });\n  });\n\n  it('double-submit guard (exhaustMap): 3 clicks during one request -> one order', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      let orders = 0;\n      const placeOrder = () => timer(5).pipe(map(() => ++orders));\n      // clicks at 0,1,2 then again at 10 (after the first order finished at 5)\n      expectObservable(submitOnce(cold('abc-------d|'), placeOrder)).toBe('-----x---------(y|)', {\n        x: 1,\n        y: 2,\n      });\n    });\n  });\n});\n","import { Observable, catchError, concatMap, debounceTime, distinctUntilChanged, exhaustMap, map, mergeMap, of, switchMap } from 'rxjs';\n\nexport interface Product {\n  id: number;\n  name: string;\n}\nexport interface ProductApi {\n  search(term: string): Observable<Product[]>;\n}\n\n/** switchMap: typeahead. Only the latest term matters; an in-flight request for an older term is cancelled. */\nexport function typeahead(term$: Observable<string>, api: ProductApi, dueMs = 300): Observable<Product[]> {\n  return term$.pipe(\n    debounceTime(dueMs),\n    map((t) => t.trim()),\n    distinctUntilChanged(),\n    switchMap((t) =>\n      t.length < 2\n        ? of([])\n        : // catchError INSIDE switchMap: a failed search must not kill the outer stream\n          api.search(t).pipe(catchError(() => of([] as Product[]))),\n    ),\n  );\n}\n\n/** mergeMap: parallel uploads, at most `concurrency` at a time. */\nexport function uploadAll<F, R>(files$: Observable<F>, upload: (f: F) => Observable<R>, concurrency = 3): Observable<R> {\n  return files$.pipe(mergeMap((f) => upload(f), concurrency));\n}\n\n/** concatMap: saves that must reach the server in the order the user made them. */\nexport function saveInOrder<E, R>(edits$: Observable<E>, save: (e: E) => Observable<R>): Observable<R> {\n  return edits$.pipe(concatMap((e) => save(e)));\n}\n\n/** exhaustMap: ignore clicks on \"Place order\" while an order request is already in flight. */\nexport function submitOnce<R>(click$: Observable<unknown>, placeOrder: () => Observable<R>): Observable<R> {\n  return click$.pipe(exhaustMap(() => placeOrder()));\n}\n"],"file":"/projects/rxjs/src/app/12-rxjs-advanced-and-interop/higher-order.spec.ts"}

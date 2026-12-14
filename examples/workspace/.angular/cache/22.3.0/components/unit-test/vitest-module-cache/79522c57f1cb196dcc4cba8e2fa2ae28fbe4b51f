@@ -1,0 +1,678 @@
+__vite_ssr_exportName__("LegacyCard", () => { try { return LegacyCard } catch {} });
+__vite_ssr_exportName__("LegacyItem", () => { try { return LegacyItem } catch {} });
+__vite_ssr_exportName__("LegacyList", () => { try { return LegacyList } catch {} });
+__vite_ssr_exportName__("SAMPLE_PRODUCT", () => { try { return SAMPLE_PRODUCT } catch {} });
+__vite_ssr_exportName__("ProductCard", () => { try { return ProductCard } catch {} });
+__vite_ssr_exportName__("Tab", () => { try { return Tab } catch {} });
+__vite_ssr_exportName__("Tabs", () => { try { return Tabs } catch {} });
+__vite_ssr_exportName__("QuantityStepper", () => { try { return QuantityStepper } catch {} });
+__vite_ssr_exportName__("CommunicationPage", () => { try { return CommunicationPage } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component","ContentChildren","EventEmitter","Input","Output","ViewChild"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["booleanAttribute","Component","input","numberAttribute","output"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","computed","contentChildren","input","signal"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","model"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_12__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/components/src/app/07-component-communication/legacy/legacy-comm.ts
+
+
+var _c0 = ["title"];
+var _c1 = ["*"];
+var LegacyCard = class _LegacyCard {
+  /** Input with a setter: runs on every bind, can normalise/validate. */
+  set name(v) {
+    this._name = (v ?? "").trim().toUpperCase();
+  }
+  _name = "";
+  /** Required input (v16+) with alias + transform. */
+  qty = 1;
+  added = new __vite_ssr_import_1__.EventEmitter();
+  /** The "banana in a box" pair: input `amount` (alias of qty) + output `amountChange` == two-way `[(amount)]`. */
+  amountChange = new __vite_ssr_import_1__.EventEmitter();
+  /** static: true -> resolved before the first change detection (usable in ngOnInit). */
+  title;
+  changesSeen = [];
+  ngOnChanges(changes) {
+    this.changesSeen.push(Object.keys(changes).join(","));
+  }
+  static \u0275fac = function LegacyCard_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LegacyCard)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineComponent({ type: _LegacyCard, selectors: [["legacy-card"]], viewQuery: function LegacyCard_Query(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_2__.\u0275\u0275viewQuery(_c0, 7);
+    };
+    if (rf & 2) {
+      let _t;
+      __vite_ssr_import_2__.\u0275\u0275queryRefresh(_t = __vite_ssr_import_2__.\u0275\u0275loadQuery()) && (ctx.title = _t.first);
+    }
+  }, inputs: { name: "name", qty: [2, "amount", "qty", (v) => Number(v)] }, outputs: { added: "added", amountChange: "amountChange" }, features: [__vite_ssr_import_2__.\u0275\u0275NgOnChangesFeature], decls: 7, vars: 1, consts: [["title", ""], ["type", "button", 1, "add", 3, "click"], ["type", "button", 1, "inc", 3, "click"]], template: function LegacyCard_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(0, "h3", null, 0);
+      __vite_ssr_import_2__.\u0275\u0275text(2);
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(3, "button", 1);
+      __vite_ssr_import_2__.\u0275\u0275domListener("click", function LegacyCard_Template_button_click_3_listener() {
+        return ctx.added.emit(ctx._name);
+      });
+      __vite_ssr_import_2__.\u0275\u0275text(4, "add");
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(5, "button", 2);
+      __vite_ssr_import_2__.\u0275\u0275domListener("click", function LegacyCard_Template_button_click_5_listener() {
+        return ctx.amountChange.emit(ctx.qty + 1);
+      });
+      __vite_ssr_import_2__.\u0275\u0275text(6, "inc");
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_2__.\u0275\u0275advance(2);
+      __vite_ssr_import_2__.\u0275\u0275textInterpolate(ctx._name);
+    }
+  }, encapsulation: 2, changeDetection: 1 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(LegacyCard, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{
+      selector: "legacy-card",
+      changeDetection: __vite_ssr_import_1__.ChangeDetectionStrategy.Eager,
+      template: `
+    <h3 #title>{{ _name }}</h3>
+    <button type="button" class="add" (click)="added.emit(_name)">add</button>
+    <button type="button" class="inc" (click)="amountChange.emit(qty + 1)">inc</button>
+  `
+    }]
+  }], null, { name: [{
+    type: __vite_ssr_import_1__.Input
+  }], qty: [{
+    type: __vite_ssr_import_1__.Input,
+    args: [{ required: true, alias: "amount", transform: (v) => Number(v) }]
+  }], added: [{
+    type: __vite_ssr_import_1__.Output
+  }], amountChange: [{
+    type: __vite_ssr_import_1__.Output
+  }], title: [{
+    type: __vite_ssr_import_1__.ViewChild,
+    args: ["title", { static: true }]
+  }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassDebugInfo(LegacyCard, { className: "LegacyCard", filePath: "projects/components/src/app/07-component-communication/legacy/legacy-comm.ts", lineNumber: 26 });
+})();
+var LegacyItem = class _LegacyItem {
+  static \u0275fac = function LegacyItem_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LegacyItem)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineComponent({ type: _LegacyItem, selectors: [["legacy-item"]], ngContentSelectors: _c1, decls: 1, vars: 0, template: function LegacyItem_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_2__.\u0275\u0275projectionDef();
+      __vite_ssr_import_2__.\u0275\u0275projection(0);
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(LegacyItem, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{ selector: "legacy-item", template: `<ng-content />` }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassDebugInfo(LegacyItem, { className: "LegacyItem", filePath: "projects/components/src/app/07-component-communication/legacy/legacy-comm.ts", lineNumber: 52 });
+})();
+var LegacyList = class _LegacyList {
+  items;
+  count = -1;
+  ngAfterContentInit() {
+    this.count = this.items.length;
+    this.items.changes.subscribe(() => this.count = this.items.length);
+  }
+  static \u0275fac = function LegacyList_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LegacyList)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineComponent({ type: _LegacyList, selectors: [["legacy-list"]], contentQueries: function LegacyList_ContentQueries(rf, ctx, dirIndex) {
+    if (rf & 1) {
+      __vite_ssr_import_2__.\u0275\u0275contentQuery(dirIndex, LegacyItem, 4);
+    };
+    if (rf & 2) {
+      let _t;
+      __vite_ssr_import_2__.\u0275\u0275queryRefresh(_t = __vite_ssr_import_2__.\u0275\u0275loadQuery()) && (ctx.items = _t);
+    }
+  }, ngContentSelectors: _c1, decls: 1, vars: 0, template: function LegacyList_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_2__.\u0275\u0275projectionDef();
+      __vite_ssr_import_2__.\u0275\u0275projection(0);
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(LegacyList, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{
+      selector: "legacy-list",
+      template: `<ng-content />`
+    }]
+  }], null, { items: [{
+    type: __vite_ssr_import_1__.ContentChildren,
+    args: [LegacyItem]
+  }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassDebugInfo(LegacyList, { className: "LegacyList", filePath: "projects/components/src/app/07-component-communication/legacy/legacy-comm.ts", lineNumber: 58 });
+})();
+
+// projects/components/src/app/07-component-communication/product.ts
+var SAMPLE_PRODUCT = { id: 1, name: "Mechanical Keyboard", price: 89 };
+
+// projects/components/src/app/07-component-communication/product-card.ts
+
+
+function ProductCard_Conditional_5_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_4__.\u0275\u0275domElementStart(0, "p", 1);
+    __vite_ssr_import_4__.\u0275\u0275text(1);
+    __vite_ssr_import_4__.\u0275\u0275domElementEnd();
+  };
+  if (rf & 2) {
+    const ctx_r0 = __vite_ssr_import_4__.\u0275\u0275nextContext();
+    __vite_ssr_import_4__.\u0275\u0275advance();
+    __vite_ssr_import_4__.\u0275\u0275textInterpolate1("qty: ", ctx_r0.qty());
+  }
+}
+var ProductCard = class _ProductCard {
+  /** Required: the parent MUST bind it (compile-time error otherwise). Type is Signal<Product>. */
+  product = __vite_ssr_import_3__.input.required(
+    ...ngDevMode ? [{ debugName: "product" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  /** Optional with default. */
+  currency = (0,__vite_ssr_import_3__.input)(
+    "USD",
+    ...ngDevMode ? [{ debugName: "currency" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  /** Transform: `<shop-product-card compact>` (attribute with no value) becomes `true`. */
+  compact = (0,__vite_ssr_import_3__.input)(false, (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, ngDevMode ? { debugName: "compact" } : (
+    /* istanbul ignore next */
+    {}
+  )), { transform: __vite_ssr_import_3__.booleanAttribute }));
+  /** Transform + alias: template binds `[amount]="'3'"`, component reads `qty()` as a number. */
+  qty = (0,__vite_ssr_import_3__.input)(1, (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, ngDevMode ? { debugName: "qty" } : (
+    /* istanbul ignore next */
+    {}
+  )), { alias: "amount", transform: __vite_ssr_import_3__.numberAttribute }));
+  /** Output with an alias: parents listen with `(added)="..."`. */
+  addToCart = (0,__vite_ssr_import_3__.output)({ alias: "added" });
+  add() {
+    this.addToCart.emit({ id: this.product().id, qty: this.qty() });
+  }
+  static \u0275fac = function ProductCard_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ProductCard)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_4__.\u0275\u0275defineComponent({ type: _ProductCard, selectors: [["shop-product-card"]], inputs: { product: [1, "product"], currency: [1, "currency"], compact: [1, "compact"], qty: [1, "amount", "qty"] }, outputs: { addToCart: "added" }, decls: 8, vars: 6, consts: [[1, "price"], [1, "qty"], ["type", "button", 3, "click"]], template: function ProductCard_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_4__.\u0275\u0275domElementStart(0, "article")(1, "h3");
+      __vite_ssr_import_4__.\u0275\u0275text(2);
+      __vite_ssr_import_4__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_4__.\u0275\u0275domElementStart(3, "p", 0);
+      __vite_ssr_import_4__.\u0275\u0275text(4);
+      __vite_ssr_import_4__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_4__.\u0275\u0275conditionalCreate(5, ProductCard_Conditional_5_Template, 2, 1, "p", 1);
+      __vite_ssr_import_4__.\u0275\u0275domElementStart(6, "button", 2);
+      __vite_ssr_import_4__.\u0275\u0275domListener("click", function ProductCard_Template_button_click_6_listener() {
+        return ctx.add();
+      });
+      __vite_ssr_import_4__.\u0275\u0275text(7, "Add to cart");
+      __vite_ssr_import_4__.\u0275\u0275domElementEnd()();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_4__.\u0275\u0275classProp("compact", ctx.compact());
+      __vite_ssr_import_4__.\u0275\u0275advance(2);
+      __vite_ssr_import_4__.\u0275\u0275textInterpolate(ctx.product().name);
+      __vite_ssr_import_4__.\u0275\u0275advance(2);
+      __vite_ssr_import_4__.\u0275\u0275textInterpolate2("", ctx.product().price * ctx.qty(), " ", ctx.currency());
+      __vite_ssr_import_4__.\u0275\u0275advance();
+      __vite_ssr_import_4__.\u0275\u0275conditional(!ctx.compact() ? 5 : -1);
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.\u0275setClassMetadata(ProductCard, [{
+    type: __vite_ssr_import_3__.Component,
+    args: [{
+      selector: "shop-product-card",
+      template: `
+    <article [class.compact]="compact()">
+      <h3>{{ product().name }}</h3>
+      <p class="price">{{ product().price * qty() }} {{ currency() }}</p>
+      @if (!compact()) {
+        <p class="qty">qty: {{ qty() }}</p>
+      }
+      <button type="button" (click)="add()">Add to cart</button>
+    </article>
+  `
+    }]
+  }], null, { product: [{ type: __vite_ssr_import_4__.Input, args: [{ isSignal: true, alias: "product", required: true }] }], currency: [{ type: __vite_ssr_import_4__.Input, args: [{ isSignal: true, alias: "currency", required: false }] }], compact: [{ type: __vite_ssr_import_4__.Input, args: [{ isSignal: true, alias: "compact", required: false }] }], qty: [{ type: __vite_ssr_import_4__.Input, args: [{ isSignal: true, alias: "amount", required: false }] }], addToCart: [{ type: __vite_ssr_import_4__.Output, args: ["added"] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.\u0275setClassDebugInfo(ProductCard, { className: "ProductCard", filePath: "projects/components/src/app/07-component-communication/product-card.ts", lineNumber: 22 });
+})();
+
+// projects/components/src/app/07-component-communication/tabs.ts
+
+
+var _c02 = ["*"];
+var _c12 = [[["", "slot", "header"]], "*"];
+var _c2 = ["[slot=header]", "*"];
+var _forTrack0 = ($index, $item) => $item.label();
+function Tabs_ProjectionFallback_1_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_6__.\u0275\u0275text(0, "Default header");
+  }
+}
+function Tabs_For_5_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r1 = __vite_ssr_import_6__.\u0275\u0275getCurrentView();
+    __vite_ssr_import_6__.\u0275\u0275domElementStart(0, "button", 1);
+    __vite_ssr_import_6__.\u0275\u0275domListener("click", function Tabs_For_5_Template_button_click_0_listener() {
+      const t_r2 = __vite_ssr_import_6__.\u0275\u0275restoreView(_r1).$implicit;
+      const ctx_r2 = __vite_ssr_import_6__.\u0275\u0275nextContext();
+      return __vite_ssr_import_6__.\u0275\u0275resetView(ctx_r2.select(t_r2));
+    });
+    __vite_ssr_import_6__.\u0275\u0275text(1);
+    __vite_ssr_import_6__.\u0275\u0275domElementEnd();
+  };
+  if (rf & 2) {
+    const t_r2 = ctx.$implicit;
+    const ctx_r2 = __vite_ssr_import_6__.\u0275\u0275nextContext();
+    __vite_ssr_import_6__.\u0275\u0275attribute("aria-selected", t_r2 === ctx_r2.current());
+    __vite_ssr_import_6__.\u0275\u0275advance();
+    __vite_ssr_import_6__.\u0275\u0275textInterpolate1(" ", t_r2.label(), " ");
+  }
+}
+var Tab = class _Tab {
+  label = __vite_ssr_import_5__.input.required(
+    ...ngDevMode ? [{ debugName: "label" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function Tab_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _Tab)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_6__.\u0275\u0275defineComponent({ type: _Tab, selectors: [["shop-tab"]], inputs: { label: [1, "label"] }, ngContentSelectors: _c02, decls: 1, vars: 0, template: function Tab_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_6__.\u0275\u0275projectionDef();
+      __vite_ssr_import_6__.\u0275\u0275projection(0);
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.\u0275setClassMetadata(Tab, [{
+    type: __vite_ssr_import_5__.Component,
+    args: [{
+      selector: "shop-tab",
+      template: `<ng-content />`
+    }]
+  }], null, { label: [{ type: __vite_ssr_import_6__.Input, args: [{ isSignal: true, alias: "label", required: true }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.\u0275setClassDebugInfo(Tab, { className: "Tab", filePath: "projects/components/src/app/07-component-communication/tabs.ts", lineNumber: 8 });
+})();
+var Tabs = class _Tabs {
+  tabs = (0,__vite_ssr_import_5__.contentChildren)(
+    Tab,
+    ...ngDevMode ? [{ debugName: "tabs" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  picked = (0,__vite_ssr_import_5__.signal)(
+    null,
+    ...ngDevMode ? [{ debugName: "picked" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  current = (0,__vite_ssr_import_5__.computed)(
+    () => this.picked() ?? this.tabs()[0] ?? null,
+    ...ngDevMode ? [{ debugName: "current" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  select(t) {
+    this.picked.set(t);
+  }
+  static \u0275fac = function Tabs_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _Tabs)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_6__.\u0275\u0275defineComponent({ type: _Tabs, selectors: [["shop-tabs"]], contentQueries: function Tabs_ContentQueries(rf, ctx, dirIndex) {
+    if (rf & 1) {
+      __vite_ssr_import_6__.\u0275\u0275contentQuerySignal(dirIndex, ctx.tabs, Tab, 4);
+    };
+    if (rf & 2) {
+      __vite_ssr_import_6__.\u0275\u0275queryAdvance();
+    }
+  }, ngContentSelectors: _c2, decls: 8, vars: 0, consts: [["type", "button"], ["type", "button", 3, "click"]], template: function Tabs_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_6__.\u0275\u0275projectionDef(_c12);
+      __vite_ssr_import_6__.\u0275\u0275domElementStart(0, "header");
+      __vite_ssr_import_6__.\u0275\u0275projection(1, 0, null, Tabs_ProjectionFallback_1_Template, 1, 0);
+      __vite_ssr_import_6__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_6__.\u0275\u0275domElementStart(3, "nav");
+      __vite_ssr_import_6__.\u0275\u0275repeaterCreate(4, Tabs_For_5_Template, 2, 2, "button", 0, _forTrack0);
+      __vite_ssr_import_6__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_6__.\u0275\u0275domElementStart(6, "section");
+      __vite_ssr_import_6__.\u0275\u0275projection(7, 1);
+      __vite_ssr_import_6__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_6__.\u0275\u0275advance(4);
+      __vite_ssr_import_6__.\u0275\u0275repeater(ctx.tabs());
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.\u0275setClassMetadata(Tabs, [{
+    type: __vite_ssr_import_5__.Component,
+    args: [{
+      selector: "shop-tabs",
+      template: `
+    <header>
+      <ng-content select="[slot=header]">Default header</ng-content>
+    </header>
+    <nav>
+      @for (t of tabs(); track t.label()) {
+        <button type="button" [attr.aria-selected]="t === current()" (click)="select(t)">
+          {{ t.label() }}
+        </button>
+      }
+    </nav>
+    <section><ng-content /></section>
+  `
+    }]
+  }], null, { tabs: [{ type: __vite_ssr_import_6__.ContentChildren, args: [__vite_ssr_import_6__.forwardRef(() => Tab), { isSignal: true }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.\u0275setClassDebugInfo(Tabs, { className: "Tabs", filePath: "projects/components/src/app/07-component-communication/tabs.ts", lineNumber: 34 });
+})();
+
+// projects/components/src/app/07-component-communication/quantity-stepper.ts
+
+
+var QuantityStepper = class _QuantityStepper {
+  value = (0,__vite_ssr_import_7__.model)(
+    1,
+    ...ngDevMode ? [{ debugName: "value" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function QuantityStepper_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _QuantityStepper)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_8__.\u0275\u0275defineComponent({ type: _QuantityStepper, selectors: [["shop-quantity-stepper"]], inputs: { value: [1, "value"] }, outputs: { value: "valueChange" }, decls: 6, vars: 1, consts: [["type", "button", "aria-label", "decrease", 3, "click"], ["type", "button", "aria-label", "increase", 3, "click"]], template: function QuantityStepper_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_8__.\u0275\u0275domElementStart(0, "button", 0);
+      __vite_ssr_import_8__.\u0275\u0275domListener("click", function QuantityStepper_Template_button_click_0_listener() {
+        return ctx.value.set(ctx.value() - 1);
+      });
+      __vite_ssr_import_8__.\u0275\u0275text(1, "-");
+      __vite_ssr_import_8__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_8__.\u0275\u0275domElementStart(2, "output");
+      __vite_ssr_import_8__.\u0275\u0275text(3);
+      __vite_ssr_import_8__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_8__.\u0275\u0275domElementStart(4, "button", 1);
+      __vite_ssr_import_8__.\u0275\u0275domListener("click", function QuantityStepper_Template_button_click_4_listener() {
+        return ctx.value.update((v) => v + 1);
+      });
+      __vite_ssr_import_8__.\u0275\u0275text(5, "+");
+      __vite_ssr_import_8__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_8__.\u0275\u0275advance(3);
+      __vite_ssr_import_8__.\u0275\u0275textInterpolate(ctx.value());
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.\u0275setClassMetadata(QuantityStepper, [{
+    type: __vite_ssr_import_7__.Component,
+    args: [{
+      selector: "shop-quantity-stepper",
+      template: `
+    <button type="button" aria-label="decrease" (click)="value.set(value() - 1)">-</button>
+    <output>{{ value() }}</output>
+    <button type="button" aria-label="increase" (click)="value.update((v) => v + 1)">+</button>
+  `
+    }]
+  }], null, { value: [{ type: __vite_ssr_import_8__.Input, args: [{ isSignal: true, alias: "value", required: false }] }, { type: __vite_ssr_import_8__.Output, args: ["valueChange"] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.\u0275setClassDebugInfo(QuantityStepper, { className: "QuantityStepper", filePath: "projects/components/src/app/07-component-communication/quantity-stepper.ts", lineNumber: 15 });
+})();
+
+// projects/components/src/app/07-component-communication/communication-page.ts
+
+
+// projects/components/src/app/07-component-communication/projection-demo.ts
+
+
+var ProjectionDemo = class _ProjectionDemo {
+  static \u0275fac = function ProjectionDemo_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ProjectionDemo)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_11__.\u0275\u0275defineComponent({ type: _ProjectionDemo, selectors: [["shop-projection-demo"]], decls: 16, vars: 0, consts: [["id", "with-header"], ["slot", "header"], ["label", "Specs"], ["label", "Reviews"], ["id", "fallback"], ["label", "Only"], ["id", "projected-as"], ["ngProjectAs", "[slot=header]", 5, ["", "slot", "header"]], ["label", "X"]], template: function ProjectionDemo_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_11__.\u0275\u0275elementStart(0, "shop-tabs", 0)(1, "h2", 1);
+      __vite_ssr_import_11__.\u0275\u0275text(2, "Product details");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(3, "shop-tab", 2);
+      __vite_ssr_import_11__.\u0275\u0275text(4, "Specs panel");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(5, "shop-tab", 3);
+      __vite_ssr_import_11__.\u0275\u0275text(6, "Reviews panel");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(7, "shop-tabs", 4)(8, "shop-tab", 5);
+      __vite_ssr_import_11__.\u0275\u0275text(9, "Only panel");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(10, "shop-tabs", 6);
+      __vite_ssr_import_11__.\u0275\u0275elementContainerStart(11, 7);
+      __vite_ssr_import_11__.\u0275\u0275elementStart(12, "h2");
+      __vite_ssr_import_11__.\u0275\u0275text(13, "Header via ngProjectAs");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementContainerEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(14, "shop-tab", 8);
+      __vite_ssr_import_11__.\u0275\u0275text(15, "X panel");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd()();
+    }
+  }, dependencies: [Tabs, Tab], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassMetadata(ProjectionDemo, [{
+    type: __vite_ssr_import_10__.Component,
+    args: [{
+      selector: "shop-projection-demo",
+      imports: [Tabs, Tab],
+      template: `
+    <shop-tabs id="with-header">
+      <h2 slot="header">Product details</h2>
+      <shop-tab label="Specs">Specs panel</shop-tab>
+      <shop-tab label="Reviews">Reviews panel</shop-tab>
+    </shop-tabs>
+
+    <shop-tabs id="fallback">
+      <shop-tab label="Only">Only panel</shop-tab>
+    </shop-tabs>
+
+    <shop-tabs id="projected-as">
+      <!-- ng-container has no attributes of its own; ngProjectAs makes it match [slot=header] -->
+      <ng-container ngProjectAs="[slot=header]"><h2>Header via ngProjectAs</h2></ng-container>
+      <shop-tab label="X">X panel</shop-tab>
+    </shop-tabs>
+  `
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassDebugInfo(ProjectionDemo, { className: "ProjectionDemo", filePath: "projects/components/src/app/07-component-communication/projection-demo.ts", lineNumber: 26 });
+})();
+
+// projects/components/src/app/07-component-communication/communication-page.ts
+
+var CommunicationPage = class _CommunicationPage {
+  product = SAMPLE_PRODUCT;
+  qty = (0,__vite_ssr_import_9__.signal)(
+    2,
+    ...ngDevMode ? [{ debugName: "qty" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  legacyQty = (0,__vite_ssr_import_9__.signal)(
+    1,
+    ...ngDevMode ? [{ debugName: "legacyQty" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  lastAdded = (0,__vite_ssr_import_9__.signal)(
+    null,
+    ...ngDevMode ? [{ debugName: "lastAdded" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function CommunicationPage_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _CommunicationPage)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_12__.\u0275\u0275defineComponent({ type: _CommunicationPage, selectors: [["shop-communication-page"]], decls: 25, vars: 8, consts: [["compact", "", 3, "added", "product", "amount"], ["id", "last-added"], [3, "valueChange", "value"], ["id", "parent-qty"], ["name", "  keyboard ", 3, "amountChange", "added", "amount"], ["id", "legacy-qty"]], template: function CommunicationPage_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_12__.\u0275\u0275elementStart(0, "h1");
+      __vite_ssr_import_12__.\u0275\u0275text(1, "Component communication");
+      __vite_ssr_import_12__.\u0275\u0275elementEnd();
+      __vite_ssr_import_12__.\u0275\u0275elementStart(2, "h2");
+      __vite_ssr_import_12__.\u0275\u0275text(3, "input() / output()");
+      __vite_ssr_import_12__.\u0275\u0275elementEnd();
+      __vite_ssr_import_12__.\u0275\u0275elementStart(4, "shop-product-card", 0);
+      __vite_ssr_import_12__.\u0275\u0275listener("added", function CommunicationPage_Template_shop_product_card_added_4_listener($event) {
+        return ctx.lastAdded.set($event);
+      });
+      __vite_ssr_import_12__.\u0275\u0275elementEnd();
+      __vite_ssr_import_12__.\u0275\u0275elementStart(5, "p", 1);
+      __vite_ssr_import_12__.\u0275\u0275text(6);
+      __vite_ssr_import_12__.\u0275\u0275elementEnd();
+      __vite_ssr_import_12__.\u0275\u0275elementStart(7, "h2");
+      __vite_ssr_import_12__.\u0275\u0275text(8, "model() two-way");
+      __vite_ssr_import_12__.\u0275\u0275elementEnd();
+      __vite_ssr_import_12__.\u0275\u0275elementStart(9, "shop-quantity-stepper", 2);
+      __vite_ssr_import_12__.\u0275\u0275twoWayListener("valueChange", function CommunicationPage_Template_shop_quantity_stepper_valueChange_9_listener($event) {
+        __vite_ssr_import_12__.\u0275\u0275twoWayBindingSet(ctx.qty, $event) || (ctx.qty = $event);
+        return $event;
+      });
+      __vite_ssr_import_12__.\u0275\u0275elementEnd();
+      __vite_ssr_import_12__.\u0275\u0275elementStart(10, "p", 3);
+      __vite_ssr_import_12__.\u0275\u0275text(11);
+      __vite_ssr_import_12__.\u0275\u0275elementEnd();
+      __vite_ssr_import_12__.\u0275\u0275elementStart(12, "h2");
+      __vite_ssr_import_12__.\u0275\u0275text(13, "Legacy @Input / @Output / [(qty)]");
+      __vite_ssr_import_12__.\u0275\u0275elementEnd();
+      __vite_ssr_import_12__.\u0275\u0275elementStart(14, "legacy-card", 4);
+      __vite_ssr_import_12__.\u0275\u0275twoWayListener("amountChange", function CommunicationPage_Template_legacy_card_amountChange_14_listener($event) {
+        __vite_ssr_import_12__.\u0275\u0275twoWayBindingSet(ctx.legacyQty, $event) || (ctx.legacyQty = $event);
+        return $event;
+      });
+      __vite_ssr_import_12__.\u0275\u0275listener("added", function CommunicationPage_Template_legacy_card_added_14_listener() {
+        return ctx.lastAdded.set({ id: 0, qty: 0 });
+      });
+      __vite_ssr_import_12__.\u0275\u0275elementEnd();
+      __vite_ssr_import_12__.\u0275\u0275elementStart(15, "p", 5);
+      __vite_ssr_import_12__.\u0275\u0275text(16);
+      __vite_ssr_import_12__.\u0275\u0275elementEnd();
+      __vite_ssr_import_12__.\u0275\u0275elementStart(17, "legacy-list")(18, "legacy-item");
+      __vite_ssr_import_12__.\u0275\u0275text(19, "one");
+      __vite_ssr_import_12__.\u0275\u0275elementEnd();
+      __vite_ssr_import_12__.\u0275\u0275elementStart(20, "legacy-item");
+      __vite_ssr_import_12__.\u0275\u0275text(21, "two");
+      __vite_ssr_import_12__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_12__.\u0275\u0275elementStart(22, "h2");
+      __vite_ssr_import_12__.\u0275\u0275text(23, "Projection");
+      __vite_ssr_import_12__.\u0275\u0275elementEnd();
+      __vite_ssr_import_12__.\u0275\u0275element(24, "shop-projection-demo");
+    };
+    if (rf & 2) {
+      __vite_ssr_import_12__.\u0275\u0275advance(4);
+      __vite_ssr_import_12__.\u0275\u0275property("product", ctx.product)("amount", ctx.qty());
+      __vite_ssr_import_12__.\u0275\u0275advance(2);
+      __vite_ssr_import_12__.\u0275\u0275textInterpolate2("last added: ", ctx.lastAdded()?.id, " x ", ctx.lastAdded()?.qty);
+      __vite_ssr_import_12__.\u0275\u0275advance(3);
+      __vite_ssr_import_12__.\u0275\u0275twoWayProperty("value", ctx.qty);
+      __vite_ssr_import_12__.\u0275\u0275advance(2);
+      __vite_ssr_import_12__.\u0275\u0275textInterpolate1("parent qty = ", ctx.qty());
+      __vite_ssr_import_12__.\u0275\u0275advance(3);
+      __vite_ssr_import_12__.\u0275\u0275twoWayProperty("amount", ctx.legacyQty);
+      __vite_ssr_import_12__.\u0275\u0275advance(2);
+      __vite_ssr_import_12__.\u0275\u0275textInterpolate1("legacy qty = ", ctx.legacyQty());
+    }
+  }, dependencies: [ProductCard, QuantityStepper, LegacyCard, LegacyList, LegacyItem, ProjectionDemo], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_12__.\u0275setClassMetadata(CommunicationPage, [{
+    type: __vite_ssr_import_9__.Component,
+    args: [{
+      selector: "shop-communication-page",
+      imports: [ProductCard, QuantityStepper, LegacyCard, LegacyList, LegacyItem, ProjectionDemo],
+      template: `
+    <h1>Component communication</h1>
+
+    <h2>input() / output()</h2>
+    <shop-product-card
+      [product]="product"
+      [amount]="qty()"
+      compact
+      (added)="lastAdded.set($event)"
+    />
+    <p id="last-added">last added: {{ lastAdded()?.id }} x {{ lastAdded()?.qty }}</p>
+
+    <h2>model() two-way</h2>
+    <shop-quantity-stepper [(value)]="qty" />
+    <p id="parent-qty">parent qty = {{ qty() }}</p>
+
+    <h2>Legacy @Input / @Output / [(qty)]</h2>
+    <legacy-card name="  keyboard " [(amount)]="legacyQty" (added)="lastAdded.set({ id: 0, qty: 0 })" />
+    <p id="legacy-qty">legacy qty = {{ legacyQty() }}</p>
+
+    <legacy-list>
+      <legacy-item>one</legacy-item>
+      <legacy-item>two</legacy-item>
+    </legacy-list>
+
+    <h2>Projection</h2>
+    <shop-projection-demo />
+  `
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_12__.\u0275setClassDebugInfo(CommunicationPage, { className: "CommunicationPage", filePath: "projects/components/src/app/07-component-communication/communication-page.ts", lineNumber: 41 });
+})();
+
+
+//# debugId=f0a86a18-437e-5ba6-8f51-874a2e971765
+//# sourceMappingURL=chunk-XSFPLP6P.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLVhTRlBMUDZQLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":["Component","input","_c0","signal"],"ignoreList":[],"sources":["projects/components/src/app/07-component-communication/legacy/legacy-comm.ts","projects/components/src/app/07-component-communication/product-card.ts","projects/components/src/app/07-component-communication/tabs.ts","projects/components/src/app/07-component-communication/quantity-stepper.ts","projects/components/src/app/07-component-communication/communication-page.ts","projects/components/src/app/07-component-communication/projection-demo.ts","projects/components/src/app/07-component-communication/product.ts"],"sourcesContent":["import {\n  AfterContentInit,\n  ChangeDetectionStrategy,\n  Component,\n  ContentChildren,\n  ElementRef,\n  EventEmitter,\n  Input,\n  OnChanges,\n  Output,\n  QueryList,\n  SimpleChanges,\n  ViewChild,\n} from '@angular/core';\n\n/** LEGACY decorator style (what you will meet in v8-v16 codebases). */\n@Component({\n  selector: 'legacy-card',\n  changeDetection: ChangeDetectionStrategy.Eager,\n  template: `\n    <h3 #title>{{ _name }}</h3>\n    <button type=\"button\" class=\"add\" (click)=\"added.emit(_name)\">add</button>\n    <button type=\"button\" class=\"inc\" (click)=\"amountChange.emit(qty + 1)\">inc</button>\n  `,\n})\nexport class LegacyCard implements OnChanges {\n  /** Input with a setter: runs on every bind, can normalise/validate. */\n  @Input()\n  set name(v: string) {\n    this._name = (v ?? '').trim().toUpperCase();\n  }\n  _name = '';\n\n  /** Required input (v16+) with alias + transform. */\n  @Input({ required: true, alias: 'amount', transform: (v: string | number) => Number(v) })\n  qty = 1;\n\n  @Output() added = new EventEmitter<string>();\n  /** The \"banana in a box\" pair: input `amount` (alias of qty) + output `amountChange` == two-way `[(amount)]`. */\n  @Output() amountChange = new EventEmitter<number>();\n\n  /** static: true -> resolved before the first change detection (usable in ngOnInit). */\n  @ViewChild('title', { static: true }) title!: ElementRef<HTMLElement>;\n\n  changesSeen: string[] = [];\n  ngOnChanges(changes: SimpleChanges<LegacyCard>): void {\n    this.changesSeen.push(Object.keys(changes).join(','));\n  }\n}\n\n@Component({ selector: 'legacy-item', template: `<ng-content />` })\nexport class LegacyItem {}\n\n@Component({\n  selector: 'legacy-list',\n  template: `<ng-content />`,\n})\nexport class LegacyList implements AfterContentInit {\n  @ContentChildren(LegacyItem) items!: QueryList<LegacyItem>;\n  count = -1;\n  ngAfterContentInit(): void {\n    this.count = this.items.length;\n    // QueryList.changes emits when the set of projected items changes.\n    this.items.changes.subscribe(() => (this.count = this.items.length));\n  }\n}\n","import { booleanAttribute, Component, input, numberAttribute, output } from '@angular/core';\nimport { Product } from './product';\n\n/**\n * Signal-based API surface: input(), input.required(), transform, alias, output().\n * Uses the v22 default change detection (OnPush): inputs are signals, so the view\n * refreshes when they change.\n */\n@Component({\n  selector: 'shop-product-card',\n  template: `\n    <article [class.compact]=\"compact()\">\n      <h3>{{ product().name }}</h3>\n      <p class=\"price\">{{ product().price * qty() }} {{ currency() }}</p>\n      @if (!compact()) {\n        <p class=\"qty\">qty: {{ qty() }}</p>\n      }\n      <button type=\"button\" (click)=\"add()\">Add to cart</button>\n    </article>\n  `,\n})\nexport class ProductCard {\n  /** Required: the parent MUST bind it (compile-time error otherwise). Type is Signal<Product>. */\n  readonly product = input.required<Product>();\n\n  /** Optional with default. */\n  readonly currency = input('USD');\n\n  /** Transform: `<shop-product-card compact>` (attribute with no value) becomes `true`. */\n  readonly compact = input(false, { transform: booleanAttribute });\n\n  /** Transform + alias: template binds `[amount]=\"'3'\"`, component reads `qty()` as a number. */\n  readonly qty = input(1, { alias: 'amount', transform: numberAttribute });\n\n  /** Output with an alias: parents listen with `(added)=\"...\"`. */\n  readonly addToCart = output<{ id: number; qty: number }>({ alias: 'added' });\n\n  add(): void {\n    this.addToCart.emit({ id: this.product().id, qty: this.qty() });\n  }\n}\n","import { Component, computed, contentChildren, input, signal } from '@angular/core';\n\n/** A projected panel. The container discovers instances with contentChildren(). */\n@Component({\n  selector: 'shop-tab',\n  template: `<ng-content />`,\n})\nexport class Tab {\n  readonly label = input.required<string>();\n}\n\n/**\n * Content projection + signal content queries.\n * - `select` slot: [slot=header], with fallback content\n * - default slot for everything else\n * - contentChildren(Tab): Signal<readonly Tab[]>\n */\n@Component({\n  selector: 'shop-tabs',\n  template: `\n    <header>\n      <ng-content select=\"[slot=header]\">Default header</ng-content>\n    </header>\n    <nav>\n      @for (t of tabs(); track t.label()) {\n        <button type=\"button\" [attr.aria-selected]=\"t === current()\" (click)=\"select(t)\">\n          {{ t.label() }}\n        </button>\n      }\n    </nav>\n    <section><ng-content /></section>\n  `,\n})\nexport class Tabs {\n  readonly tabs = contentChildren(Tab);\n  private readonly picked = signal<Tab | null>(null);\n  readonly current = computed(() => this.picked() ?? this.tabs()[0] ?? null);\n\n  select(t: Tab): void {\n    this.picked.set(t);\n  }\n}\n","import { Component, model } from '@angular/core';\n\n/**\n * model(): a writable signal that is ALSO an input and an output named `valueChange`.\n * Parent: `<shop-quantity-stepper [(value)]=\"qty\" />`\n */\n@Component({\n  selector: 'shop-quantity-stepper',\n  template: `\n    <button type=\"button\" aria-label=\"decrease\" (click)=\"value.set(value() - 1)\">-</button>\n    <output>{{ value() }}</output>\n    <button type=\"button\" aria-label=\"increase\" (click)=\"value.update((v) => v + 1)\">+</button>\n  `,\n})\nexport class QuantityStepper {\n  readonly value = model(1);\n}\n","import { Component, signal } from '@angular/core';\nimport { LegacyCard, LegacyItem, LegacyList } from './legacy/legacy-comm';\nimport { SAMPLE_PRODUCT } from './product';\nimport { ProductCard } from './product-card';\nimport { ProjectionDemo } from './projection-demo';\nimport { QuantityStepper } from './quantity-stepper';\n\n/** Route page for doc 07: every communication mechanism side by side. */\n@Component({\n  selector: 'shop-communication-page',\n  imports: [ProductCard, QuantityStepper, LegacyCard, LegacyList, LegacyItem, ProjectionDemo],\n  template: `\n    <h1>Component communication</h1>\n\n    <h2>input() / output()</h2>\n    <shop-product-card\n      [product]=\"product\"\n      [amount]=\"qty()\"\n      compact\n      (added)=\"lastAdded.set($event)\"\n    />\n    <p id=\"last-added\">last added: {{ lastAdded()?.id }} x {{ lastAdded()?.qty }}</p>\n\n    <h2>model() two-way</h2>\n    <shop-quantity-stepper [(value)]=\"qty\" />\n    <p id=\"parent-qty\">parent qty = {{ qty() }}</p>\n\n    <h2>Legacy @Input / @Output / [(qty)]</h2>\n    <legacy-card name=\"  keyboard \" [(amount)]=\"legacyQty\" (added)=\"lastAdded.set({ id: 0, qty: 0 })\" />\n    <p id=\"legacy-qty\">legacy qty = {{ legacyQty() }}</p>\n\n    <legacy-list>\n      <legacy-item>one</legacy-item>\n      <legacy-item>two</legacy-item>\n    </legacy-list>\n\n    <h2>Projection</h2>\n    <shop-projection-demo />\n  `,\n})\nexport class CommunicationPage {\n  readonly product = SAMPLE_PRODUCT;\n  readonly qty = signal(2);\n  readonly legacyQty = signal(1);\n  readonly lastAdded = signal<{ id: number; qty: number } | null>(null);\n}\n","import { Component } from '@angular/core';\nimport { Tab, Tabs } from './tabs';\n\n/** Host page showing multi-slot projection, ngProjectAs and ng-content fallback. */\n@Component({\n  selector: 'shop-projection-demo',\n  imports: [Tabs, Tab],\n  template: `\n    <shop-tabs id=\"with-header\">\n      <h2 slot=\"header\">Product details</h2>\n      <shop-tab label=\"Specs\">Specs panel</shop-tab>\n      <shop-tab label=\"Reviews\">Reviews panel</shop-tab>\n    </shop-tabs>\n\n    <shop-tabs id=\"fallback\">\n      <shop-tab label=\"Only\">Only panel</shop-tab>\n    </shop-tabs>\n\n    <shop-tabs id=\"projected-as\">\n      <!-- ng-container has no attributes of its own; ngProjectAs makes it match [slot=header] -->\n      <ng-container ngProjectAs=\"[slot=header]\"><h2>Header via ngProjectAs</h2></ng-container>\n      <shop-tab label=\"X\">X panel</shop-tab>\n    </shop-tabs>\n  `,\n})\nexport class ProjectionDemo {}\n","/** ShopLab product shape used by the communication examples (mirrors shoplab-api's list item). */\nexport interface Product {\n  id: number;\n  name: string;\n  price: number;\n}\n\nexport const SAMPLE_PRODUCT: Product = { id: 1, name: 'Mechanical Keyboard', price: 89 };\n"],"file":"/chunk-XSFPLP6P.js"}

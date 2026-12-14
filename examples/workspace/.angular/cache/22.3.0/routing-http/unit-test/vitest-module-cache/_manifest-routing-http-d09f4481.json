@@ -1,0 +1,46 @@
+{
+  "name": "routing-http",
+  "root": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace",
+  "modules": {
+    "client": {
+      "/init-compiler.js": "1576dfef29fac130aedda7df5631b3c018dbf4f8",
+      "/init-testbed.js": "cb4ff1b6e03e64cbdc06e5e397ac412d7d61b001",
+      "/chunk-RSTWSNOR.js": "282a0ed0a20447b562c2120c26797b195662c0c9",
+      "/vitest-mock-patch.js": "a9b8739c70d4042001b9469a6bbfa381ca9b56a2",
+      "/projects/routing-http/src/app/app.spec.ts": "2814159f5e90cab3efa3f477871a21f65625969c",
+      "/projects/routing-http/src/app/13-routing/routing.spec.ts": "957c8fc40befa152e5f47b2e338e4a20cfca6bfd",
+      "/chunk-XSDT7IDL.js": "25a0a384b125d58b94f660f306b518f1f4a548fe",
+      "/chunk-JSC5LSA3.js": "96434b4ca1001a89d5dde02b077a9fb6a4a063f9",
+      "/chunk-QJCJOAD5.js": "1011c9e6afdf3a3be63b2c0297053fb89cd71c8a",
+      "/chunk-NOTZGFR5.js": "d64045fe91a140b41623fb558d1b041e271e477d",
+      "/chunk-764JDAUG.js": "354c68e26841bc4227c3250127b657832b91c91a",
+      "/chunk-PSH7T5CB.js": "8fb29acc33a7a31fc49b33bdbc84a76b731c760f",
+      "/chunk-YVMPOLNM.js": "ccb76f818fdf06bcc1f1ebee1e5bc0a293db6cf9",
+      "/chunk-RDEB5BOK.js": "32cca59a2e411e50fc9caf8ae51da1949d0bd02c",
+      "/projects/routing-http/src/app/17-resource/resource.spec.ts": "337ca0989ed0fde8d3e4d25b2f38521f206c831a",
+      "/projects/routing-http/src/app/16-http/http.spec.ts": "1d14a73d0a78f9b56d264e46f76170f45f2ef2d5",
+      "/chunk-5XE7DGQH.js": "85b29f7110d3e786efd45e78ae12831e2e44bfe9",
+      "/chunk-D475GJGK.js": "70c4d823c1b154326f29edb02b752b198d514905",
+      "/chunk-TNHX2WMH.js": "df2b76dd14d1865ecba7b9044213a62685a7d08a",
+      "/chunk-33BXAAQ3.js": "f87bcf2d112ba3c17f023889f400c74c61cacdc1",
+      "/chunk-NR4O27JE.js": "71d22342165a0cf7aace67d7c6f05a102c30398a"
+    }
+  },
+  "externalized": {
+    "client": {
+      "/node_modules/@angular/compiler/fesm2022/compiler.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/compiler/fesm2022/compiler.mjs",
+      "/node_modules/@angular/localize/fesm2022/init.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/localize/fesm2022/init.mjs",
+      "/node_modules/@angular/core/fesm2022/core.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/core.mjs",
+      "/node_modules/@angular/core/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/testing.mjs",
+      "/node_modules/@angular/platform-browser/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/platform-browser/fesm2022/testing.mjs",
+      "/node_modules/@angular/common/fesm2022/common.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/common.mjs",
+      "/node_modules/@angular/router/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/router/fesm2022/testing.mjs",
+      "/node_modules/@angular/router/fesm2022/router.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/router/fesm2022/router.mjs",
+      "/node_modules/@angular/core/fesm2022/rxjs-interop.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/rxjs-interop.mjs",
+      "/node_modules/rxjs/dist/cjs/index.js": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/rxjs/dist/cjs/index.js",
+      "/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "/node_modules/@angular/common/fesm2022/http.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/http.mjs",
+      "/node_modules/@angular/common/fesm2022/http-testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/http-testing.mjs"
+    }
+  }
+}

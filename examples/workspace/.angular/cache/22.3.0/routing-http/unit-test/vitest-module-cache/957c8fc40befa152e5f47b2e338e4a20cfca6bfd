@@ -1,0 +1,319 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-XSDT7IDL.js", {"importedNames":["RouteErrorPage"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-JSC5LSA3.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-QJCJOAD5.js", {"importedNames":["SessionStore"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["Location"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs", {"importedNames":["Title"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["EventType","NavigationCancellationCode","Router","provideRouter","withComponentInputBinding","withErrorBoundaries","withRouterConfig"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/testing.mjs", {"importedNames":["RouterTestingHarness"]});
+
+
+
+
+// projects/routing-http/src/app/13-routing/routing.spec.ts
+
+
+
+
+
+var ROOT = [{
+	path: "routing",
+	loadChildren: () => __vite_ssr_dynamic_import__("/chunk-33BXAAQ3.js")
+}];
+function setup(paramsInheritanceStrategy = "always") {
+	__vite_ssr_import_5__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_7__.provideRouter)(ROOT, (0,__vite_ssr_import_7__.withComponentInputBinding)(), (0,__vite_ssr_import_7__.withRouterConfig)({ paramsInheritanceStrategy }), (0,__vite_ssr_import_7__.withErrorBoundaries)({ defaultErrorComponent: __vite_ssr_import_0__.RouteErrorPage }))] });
+	return {
+		session: __vite_ssr_import_5__.TestBed.inject((0,__vite_ssr_import_2__.SessionStore)),
+		router: __vite_ssr_import_5__.TestBed.inject((0,__vite_ssr_import_7__.Router))
+	};
+}
+var text = (h) => h.routeNativeElement?.textContent ?? "";
+describe("13 routing", () => {
+	afterEach(() => vi.restoreAllMocks());
+	it("redirects the empty child path to products (pathMatch full)", async () => {
+		const { router } = setup();
+		const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+		await h.navigateByUrl("/routing");
+		expect(router.url).toBe("/routing/products");
+	});
+	it("binds query params to signal inputs, with a transform", async () => {
+		setup();
+		const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+		await h.navigateByUrl("/routing/products?category=bags&page=2");
+		expect(text(h)).toContain("Products (bags) · page 2");
+		expect(h.routeNativeElement?.querySelectorAll("app-product-list li").length).toBe(2);
+	});
+	it("sets the input back to undefined when the query param disappears", async () => {
+		setup();
+		const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+		await h.navigateByUrl("/routing/products?category=bags");
+		await h.navigateByUrl("/routing/products");
+		expect(text(h)).toContain("Products  · page 1");
+	});
+	it("Router.navigate with queryParamsHandling merge keeps ?category", async () => {
+		const { router } = setup();
+		const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+		await h.navigateByUrl("/routing/products?category=bags");
+		(h.routeNativeElement?.querySelector("app-product-list button")).click();
+		await h.fixture.whenStable();
+		expect(router.url).toBe("/routing/products?category=bags&page=2");
+	});
+	it("passes resolver data to an input and sets the title from a ResolveFn", async () => {
+		setup();
+		const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+		await h.navigateByUrl("/routing/products/1");
+		expect(text(h)).toContain("Trail Runner");
+		expect(text(h)).toContain("Route param id = 1");
+		expect(__vite_ssr_import_5__.TestBed.inject((0,__vite_ssr_import_6__.Title)).getTitle()).toBe("Trail Runner · ShopLab");
+	});
+	it("resolver returns a RedirectCommand for an unknown id", async () => {
+		const { router } = setup();
+		const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+		await h.navigateByUrl("/routing/products/999");
+		expect(text(h)).toContain("404");
+		expect(__vite_ssr_import_5__.TestBed.inject((0,__vite_ssr_import_4__.Location)).path()).not.toBe("/routing/not-found");
+		expect(router.url).toBe("/routing/not-found");
+	});
+	it("redirectTo can be a function", async () => {
+		const { router } = setup();
+		const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+		await h.navigateByUrl("/routing/old-products/3");
+		expect(router.url).toBe("/routing/products/3");
+	});
+	describe("paramsInheritanceStrategy", () => {
+		it("'always' (v22 default): the child sees the parent's :slug", async () => {
+			setup("always");
+			const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+			await h.navigateByUrl("/routing/categories/bags/4");
+			expect(text(h)).toContain("slug = bags · productId = 4");
+		});
+		it("'emptyOnly' (pre-22 default): the child does NOT see :slug", async () => {
+			setup("emptyOnly");
+			const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+			await h.navigateByUrl("/routing/categories/bags/4");
+			expect(text(h)).toContain("(not inherited) · productId = 4");
+		});
+	});
+	describe("guards", () => {
+		it("authGuard returns a UrlTree redirect to /login with returnUrl", async () => {
+			const { router } = setup();
+			const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+			await h.navigateByUrl("/routing/account");
+			expect(router.url).toBe("/routing/login?returnUrl=%2Frouting%2Faccount");
+			expect(text(h)).toContain("returnUrl = /routing/account");
+		});
+		it("after login the lazy default-export component loads", async () => {
+			const { session } = setup();
+			session.logIn("customer");
+			const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+			await h.navigateByUrl("/routing/account");
+			expect(text(h)).toContain("Logged in as customer");
+		});
+		it("canMatch false skips the lazy admin config and falls through to the next route", async () => {
+			const { session } = setup();
+			const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+			await h.navigateByUrl("/routing/admin");
+			expect(text(h)).toContain("Admins only");
+			session.logIn("admin");
+			await h.navigateByUrl("/routing/admin/orders");
+			expect(text(h)).toContain("Admin › orders");
+		});
+		it("canDeactivate asks for confirmation when dirty", async () => {
+			const { router } = setup();
+			const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+			const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+			await h.navigateByUrl("/routing/edit/1");
+			const input = h.routeNativeElement?.querySelector("app-product-edit input");
+			input.dispatchEvent(new Event("input"));
+			await h.navigateByUrl("/routing/products");
+			expect(confirm).toHaveBeenCalledTimes(1);
+			expect(router.url).toBe("/routing/edit/1");
+			confirm.mockReturnValue(true);
+			await h.navigateByUrl("/routing/products");
+			expect(router.url).toBe("/routing/products");
+		});
+	});
+	it("legacy: lazy NgModule + class guard + class resolver still work", async () => {
+		const { session, router } = setup();
+		const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+		await h.navigateByUrl("/routing/legacy");
+		expect(router.url).toContain("/routing/login");
+		session.logIn("customer");
+		await h.navigateByUrl("/routing/legacy");
+		expect(text(h)).toContain("Resolved by a class resolver: Trail Runner");
+	});
+	it("wildcard route catches unknown URLs", async () => {
+		setup();
+		const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+		await h.navigateByUrl("/routing/definitely/not/here");
+		expect(text(h)).toContain("404");
+	});
+	it("error boundary (22.3, Developer Preview): the route errorComponent replaces the failed one", async () => {
+		setup();
+		const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+		await h.navigateByUrl("/routing/boom");
+		await h.fixture.whenStable();
+		expect(text(h)).toContain("Something went wrong on this page");
+		expect(text(h)).toContain("Boom: failed to initialise");
+	});
+	describe("router events (the data behind visuals/router-lifecycle.html)", () => {
+		const names = (events) => events.map((t) => __vite_ssr_import_7__.EventType[t]);
+		function record(router) {
+			const seen = [];
+			router.events.subscribe((e) => seen.push(e.type));
+			return seen;
+		}
+		it("happy path with guard + resolver", async () => {
+			const { router, session } = setup();
+			session.logIn("customer");
+			const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+			await h.navigateByUrl("/routing/products");
+			const seen = record(router);
+			await h.navigateByUrl("/routing/products/2");
+			expect(names(seen)).toMatchInlineSnapshot(`
+        [
+          "NavigationStart",
+          "RoutesRecognized",
+          "GuardsCheckStart",
+          "ChildActivationStart",
+          "ActivationStart",
+          "GuardsCheckEnd",
+          "ResolveStart",
+          "ResolveEnd",
+          "ActivationEnd",
+          "ChildActivationEnd",
+          "ActivationEnd",
+          "ChildActivationEnd",
+          "ActivationEnd",
+          "ChildActivationEnd",
+          "NavigationEnd",
+        ]
+      `);
+		});
+		it("guard returns a UrlTree: first navigation is cancelled (Redirect), a second one starts", async () => {
+			const { router } = setup();
+			const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+			await h.navigateByUrl("/routing/products");
+			const seen = record(router);
+			await h.navigateByUrl("/routing/account");
+			expect(names(seen)).toMatchInlineSnapshot(`
+        [
+          "NavigationStart",
+          "RoutesRecognized",
+          "GuardsCheckStart",
+          "ChildActivationStart",
+          "ActivationStart",
+          "NavigationCancel",
+          "NavigationStart",
+          "RoutesRecognized",
+          "GuardsCheckStart",
+          "ChildActivationStart",
+          "ActivationStart",
+          "GuardsCheckEnd",
+          "ResolveStart",
+          "ResolveEnd",
+          "ActivationEnd",
+          "ChildActivationEnd",
+          "ActivationEnd",
+          "ChildActivationEnd",
+          "ActivationEnd",
+          "ChildActivationEnd",
+          "NavigationEnd",
+        ]
+      `);
+		});
+		it("resolver throws: NavigationError", async () => {
+			const { router } = setup();
+			const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+			await h.navigateByUrl("/routing/products");
+			router.resetConfig([{
+				path: "x",
+				resolve: { a: () => {
+					throw new Error("resolver failed");
+				} },
+				children: []
+			}]);
+			const seen = record(router);
+			await expect(router.navigateByUrl("/x")).rejects.toThrow("resolver failed");
+			expect(names(seen)).toMatchInlineSnapshot(`
+        [
+          "NavigationStart",
+          "RoutesRecognized",
+          "GuardsCheckStart",
+          "ChildActivationStart",
+          "ActivationStart",
+          "GuardsCheckEnd",
+          "ResolveStart",
+          "NavigationError",
+        ]
+      `);
+		});
+		it("guard returns false: NavigationCancel with code GuardRejected, no second navigation", async () => {
+			const { router } = setup();
+			const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+			await h.navigateByUrl("/routing/products");
+			router.resetConfig([{
+				path: "x",
+				canActivate: [() => false],
+				children: []
+			}]);
+			const codes = [];
+			router.events.subscribe((e) => {
+				if (e.type === __vite_ssr_import_7__.EventType.NavigationCancel) codes.push(e.code ?? -1);
+			});
+			const seen = record(router);
+			expect(await router.navigateByUrl("/x")).toBe(false);
+			expect(codes).toEqual([__vite_ssr_import_7__.NavigationCancellationCode.GuardRejected]);
+			expect(names(seen)).toMatchInlineSnapshot();
+		});
+		it("lazy chunk fails to load: NavigationError right after RouteConfigLoadStart", async () => {
+			const { router } = setup();
+			const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+			await h.navigateByUrl("/routing/products");
+			router.resetConfig([{
+				path: "x",
+				loadChildren: () => Promise.reject(new Error("chunk 404"))
+			}]);
+			const seen = record(router);
+			await expect(router.navigateByUrl("/x")).rejects.toThrow("chunk 404");
+			expect(names(seen)).toMatchInlineSnapshot();
+		});
+		it("first visit to a lazy route fires RouteConfigLoadStart/End", async () => {
+			const { router } = setup();
+			const seen = record(router);
+			const h = await __vite_ssr_import_8__.RouterTestingHarness.create();
+			await h.navigateByUrl("/routing/products");
+			expect(names(seen)).toMatchInlineSnapshot(`
+        [
+          "NavigationStart",
+          "RouteConfigLoadStart",
+          "RouteConfigLoadEnd",
+          "RoutesRecognized",
+          "GuardsCheckStart",
+          "ChildActivationStart",
+          "ActivationStart",
+          "ChildActivationStart",
+          "ActivationStart",
+          "ChildActivationStart",
+          "ActivationStart",
+          "GuardsCheckEnd",
+          "ResolveStart",
+          "ResolveEnd",
+          "ActivationEnd",
+          "ChildActivationEnd",
+          "ActivationEnd",
+          "ChildActivationEnd",
+          "ActivationEnd",
+          "ChildActivationEnd",
+          "NavigationEnd",
+        ]
+      `);
+		});
+	});
+});
+//# debugId=bdec8539-91a3-54b2-89c7-8e614b3b4609
+//# sourceMappingURL=spec-app-13-routing-routing.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3JvdXRpbmctaHR0cC9zcmMvYXBwLzEzLXJvdXRpbmcvcm91dGluZy5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCIsIjE1Il0sWyIxNiJdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCIsIjE1IiwiMTYiXSx7fSwiL2NodW5rLVhTRFQ3SURMLmpzIiwiL2NodW5rLUpTQzVMU0EzLmpzIiwiL2NodW5rLVFKQ0pPQUQ1LmpzIiwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvY29tbW9uLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcGxhdGZvcm0tYnJvd3Nlci9mZXNtMjAyMi9wbGF0Zm9ybS1icm93c2VyLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcm91dGVyL2Zlc20yMDIyL3JvdXRlci5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL3JvdXRlci9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9jaHVuay0zM0JYQUFRMy5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["routing.spec.ts"],"sourcesContent":["import { Location } from '@angular/common';\nimport { TestBed } from '@angular/core/testing';\nimport { Title } from '@angular/platform-browser';\nimport {\n  EventType,\n  NavigationCancellationCode,\n  Router,\n  provideRouter,\n  withComponentInputBinding,\n  withErrorBoundaries,\n  withRouterConfig,\n} from '@angular/router';\nimport { RouterTestingHarness } from '@angular/router/testing';\nimport { SessionStore } from '../shared/session.store';\nimport { RouteErrorPage } from './pages';\n\nconst ROOT = [{ path: 'routing', loadChildren: () => import('./routing.routes') }];\n\nfunction setup(paramsInheritanceStrategy: 'always' | 'emptyOnly' = 'always') {\n  TestBed.configureTestingModule({\n    providers: [\n      provideRouter(\n        ROOT,\n        withComponentInputBinding(),\n        withRouterConfig({ paramsInheritanceStrategy }),\n        withErrorBoundaries({ defaultErrorComponent: RouteErrorPage }),\n      ),\n    ],\n  });\n  return { session: TestBed.inject(SessionStore), router: TestBed.inject(Router) };\n}\n\nconst text = (h: RouterTestingHarness) => h.routeNativeElement?.textContent ?? '';\n\ndescribe('13 routing', () => {\n  afterEach(() => vi.restoreAllMocks());\n\n  it('redirects the empty child path to products (pathMatch full)', async () => {\n    const { router } = setup();\n    const h = await RouterTestingHarness.create();\n    await h.navigateByUrl('/routing');\n    expect(router.url).toBe('/routing/products');\n  });\n\n  it('binds query params to signal inputs, with a transform', async () => {\n    setup();\n    const h = await RouterTestingHarness.create();\n    await h.navigateByUrl('/routing/products?category=bags&page=2');\n    expect(text(h)).toContain('Products (bags) · page 2');\n    expect(h.routeNativeElement?.querySelectorAll('app-product-list li').length).toBe(2); // Canvas Tote, Laptop Backpack\n  });\n\n  it('sets the input back to undefined when the query param disappears', async () => {\n    setup();\n    const h = await RouterTestingHarness.create();\n    await h.navigateByUrl('/routing/products?category=bags');\n    await h.navigateByUrl('/routing/products');\n    expect(text(h)).toContain('Products  · page 1');\n  });\n\n  it('Router.navigate with queryParamsHandling merge keeps ?category', async () => {\n    const { router } = setup();\n    const h = await RouterTestingHarness.create();\n    await h.navigateByUrl('/routing/products?category=bags');\n    (h.routeNativeElement?.querySelector('app-product-list button') as HTMLButtonElement).click();\n    await h.fixture.whenStable();\n    expect(router.url).toBe('/routing/products?category=bags&page=2');\n  });\n\n  it('passes resolver data to an input and sets the title from a ResolveFn', async () => {\n    setup();\n    const h = await RouterTestingHarness.create();\n    await h.navigateByUrl('/routing/products/1');\n    expect(text(h)).toContain('Trail Runner');\n    expect(text(h)).toContain('Route param id = 1');\n    expect(TestBed.inject(Title).getTitle()).toBe('Trail Runner · ShopLab');\n  });\n\n  it('resolver returns a RedirectCommand for an unknown id', async () => {\n    const { router } = setup();\n    const h = await RouterTestingHarness.create();\n    await h.navigateByUrl('/routing/products/999');\n    expect(text(h)).toContain('404');\n    // skipLocationChange: the browser URL (Location) was not updated for the redirect\n    expect(TestBed.inject(Location).path()).not.toBe('/routing/not-found');\n    expect(router.url).toBe('/routing/not-found');\n  });\n\n  it('redirectTo can be a function', async () => {\n    const { router } = setup();\n    const h = await RouterTestingHarness.create();\n    await h.navigateByUrl('/routing/old-products/3');\n    expect(router.url).toBe('/routing/products/3');\n  });\n\n  describe('paramsInheritanceStrategy', () => {\n    it(\"'always' (v22 default): the child sees the parent's :slug\", async () => {\n      setup('always');\n      const h = await RouterTestingHarness.create();\n      await h.navigateByUrl('/routing/categories/bags/4');\n      expect(text(h)).toContain('slug = bags · productId = 4');\n    });\n\n    it(\"'emptyOnly' (pre-22 default): the child does NOT see :slug\", async () => {\n      setup('emptyOnly');\n      const h = await RouterTestingHarness.create();\n      await h.navigateByUrl('/routing/categories/bags/4');\n      expect(text(h)).toContain('(not inherited) · productId = 4');\n    });\n  });\n\n  describe('guards', () => {\n    it('authGuard returns a UrlTree redirect to /login with returnUrl', async () => {\n      const { router } = setup();\n      const h = await RouterTestingHarness.create();\n      await h.navigateByUrl('/routing/account');\n      expect(router.url).toBe('/routing/login?returnUrl=%2Frouting%2Faccount');\n      expect(text(h)).toContain('returnUrl = /routing/account');\n    });\n\n    it('after login the lazy default-export component loads', async () => {\n      const { session } = setup();\n      session.logIn('customer');\n      const h = await RouterTestingHarness.create();\n      await h.navigateByUrl('/routing/account');\n      expect(text(h)).toContain('Logged in as customer');\n    });\n\n    it('canMatch false skips the lazy admin config and falls through to the next route', async () => {\n      const { session } = setup();\n      const h = await RouterTestingHarness.create();\n      await h.navigateByUrl('/routing/admin');\n      expect(text(h)).toContain('Admins only');\n      session.logIn('admin');\n      await h.navigateByUrl('/routing/admin/orders');\n      expect(text(h)).toContain('Admin › orders');\n    });\n\n    it('canDeactivate asks for confirmation when dirty', async () => {\n      const { router } = setup();\n      const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);\n      const h = await RouterTestingHarness.create();\n      await h.navigateByUrl('/routing/edit/1');\n      const input = h.routeNativeElement?.querySelector('app-product-edit input') as HTMLInputElement;\n      input.dispatchEvent(new Event('input')); // marks the form dirty\n\n      await h.navigateByUrl('/routing/products');\n      expect(confirm).toHaveBeenCalledTimes(1);\n      expect(router.url).toBe('/routing/edit/1'); // stayed\n\n      confirm.mockReturnValue(true);\n      await h.navigateByUrl('/routing/products');\n      expect(router.url).toBe('/routing/products');\n    });\n  });\n\n  it('legacy: lazy NgModule + class guard + class resolver still work', async () => {\n    const { session, router } = setup();\n    const h = await RouterTestingHarness.create();\n    await h.navigateByUrl('/routing/legacy');\n    expect(router.url).toContain('/routing/login'); // LegacyAuthGuard redirected\n    session.logIn('customer');\n    await h.navigateByUrl('/routing/legacy');\n    expect(text(h)).toContain('Resolved by a class resolver: Trail Runner');\n  });\n\n  it('wildcard route catches unknown URLs', async () => {\n    setup();\n    const h = await RouterTestingHarness.create();\n    await h.navigateByUrl('/routing/definitely/not/here');\n    expect(text(h)).toContain('404');\n  });\n\n  it('error boundary (22.3, Developer Preview): the route errorComponent replaces the failed one', async () => {\n    setup();\n    const h = await RouterTestingHarness.create();\n    await h.navigateByUrl('/routing/boom');\n    await h.fixture.whenStable();\n    expect(text(h)).toContain('Something went wrong on this page');\n    expect(text(h)).toContain('Boom: failed to initialise');\n  });\n\n  describe('router events (the data behind visuals/router-lifecycle.html)', () => {\n    const names = (events: EventType[]) => events.map((t) => EventType[t]);\n\n    function record(router: Router): EventType[] {\n      const seen: EventType[] = [];\n      router.events.subscribe((e) => seen.push(e.type));\n      return seen;\n    }\n\n    it('happy path with guard + resolver', async () => {\n      const { router, session } = setup();\n      session.logIn('customer');\n      const h = await RouterTestingHarness.create();\n      await h.navigateByUrl('/routing/products'); // warm up: loads the lazy `routing` chunk\n      const seen = record(router);\n      await h.navigateByUrl('/routing/products/2');\n      expect(names(seen)).toMatchInlineSnapshot(`\n        [\n          \"NavigationStart\",\n          \"RoutesRecognized\",\n          \"GuardsCheckStart\",\n          \"ChildActivationStart\",\n          \"ActivationStart\",\n          \"GuardsCheckEnd\",\n          \"ResolveStart\",\n          \"ResolveEnd\",\n          \"ActivationEnd\",\n          \"ChildActivationEnd\",\n          \"ActivationEnd\",\n          \"ChildActivationEnd\",\n          \"ActivationEnd\",\n          \"ChildActivationEnd\",\n          \"NavigationEnd\",\n        ]\n      `);\n    });\n\n    it('guard returns a UrlTree: first navigation is cancelled (Redirect), a second one starts', async () => {\n      const { router } = setup();\n      const h = await RouterTestingHarness.create();\n      await h.navigateByUrl('/routing/products');\n      const seen = record(router);\n      await h.navigateByUrl('/routing/account');\n      expect(names(seen)).toMatchInlineSnapshot(`\n        [\n          \"NavigationStart\",\n          \"RoutesRecognized\",\n          \"GuardsCheckStart\",\n          \"ChildActivationStart\",\n          \"ActivationStart\",\n          \"NavigationCancel\",\n          \"NavigationStart\",\n          \"RoutesRecognized\",\n          \"GuardsCheckStart\",\n          \"ChildActivationStart\",\n          \"ActivationStart\",\n          \"GuardsCheckEnd\",\n          \"ResolveStart\",\n          \"ResolveEnd\",\n          \"ActivationEnd\",\n          \"ChildActivationEnd\",\n          \"ActivationEnd\",\n          \"ChildActivationEnd\",\n          \"ActivationEnd\",\n          \"ChildActivationEnd\",\n          \"NavigationEnd\",\n        ]\n      `);\n    });\n\n    it('resolver throws: NavigationError', async () => {\n      const { router } = setup();\n      const h = await RouterTestingHarness.create();\n      await h.navigateByUrl('/routing/products');\n      router.resetConfig([\n        {\n          path: 'x',\n          resolve: {\n            a: () => {\n              throw new Error('resolver failed');\n            },\n          },\n          children: [],\n        },\n      ]);\n      const seen = record(router);\n      await expect(router.navigateByUrl('/x')).rejects.toThrow('resolver failed');\n      expect(names(seen)).toMatchInlineSnapshot(`\n        [\n          \"NavigationStart\",\n          \"RoutesRecognized\",\n          \"GuardsCheckStart\",\n          \"ChildActivationStart\",\n          \"ActivationStart\",\n          \"GuardsCheckEnd\",\n          \"ResolveStart\",\n          \"NavigationError\",\n        ]\n      `);\n    });\n\n    it('guard returns false: NavigationCancel with code GuardRejected, no second navigation', async () => {\n      const { router } = setup();\n      const h = await RouterTestingHarness.create();\n      await h.navigateByUrl('/routing/products');\n      router.resetConfig([{ path: 'x', canActivate: [() => false], children: [] }]);\n      const codes: number[] = [];\n      router.events.subscribe((e) => {\n        if (e.type === EventType.NavigationCancel) codes.push(e.code ?? -1);\n      });\n      const seen = record(router);\n      expect(await router.navigateByUrl('/x')).toBe(false);\n      expect(codes).toEqual([NavigationCancellationCode.GuardRejected]);\n      expect(names(seen)).toMatchInlineSnapshot();\n    });\n\n    it('lazy chunk fails to load: NavigationError right after RouteConfigLoadStart', async () => {\n      const { router } = setup();\n      const h = await RouterTestingHarness.create();\n      await h.navigateByUrl('/routing/products');\n      router.resetConfig([{ path: 'x', loadChildren: () => Promise.reject(new Error('chunk 404')) }]);\n      const seen = record(router);\n      await expect(router.navigateByUrl('/x')).rejects.toThrow('chunk 404');\n      expect(names(seen)).toMatchInlineSnapshot();\n    });\n\n    it('first visit to a lazy route fires RouteConfigLoadStart/End', async () => {\n      const { router } = setup();\n      const seen = record(router);\n      const h = await RouterTestingHarness.create();\n      await h.navigateByUrl('/routing/products');\n      expect(names(seen)).toMatchInlineSnapshot(`\n        [\n          \"NavigationStart\",\n          \"RouteConfigLoadStart\",\n          \"RouteConfigLoadEnd\",\n          \"RoutesRecognized\",\n          \"GuardsCheckStart\",\n          \"ChildActivationStart\",\n          \"ActivationStart\",\n          \"ChildActivationStart\",\n          \"ActivationStart\",\n          \"ChildActivationStart\",\n          \"ActivationStart\",\n          \"GuardsCheckEnd\",\n          \"ResolveStart\",\n          \"ResolveEnd\",\n          \"ActivationEnd\",\n          \"ChildActivationEnd\",\n          \"ActivationEnd\",\n          \"ChildActivationEnd\",\n          \"ActivationEnd\",\n          \"ChildActivationEnd\",\n          \"NavigationEnd\",\n        ]\n      `);\n    });\n  });\n});\n"],"file":"/projects/routing-http/src/app/13-routing/routing.spec.ts"}

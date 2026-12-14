@@ -1,0 +1,104 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RGOCDDYS.js", {"importedNames":["LegacyDynamic"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-PERJBGJ4.js", {"importedNames":["ADMIN_ROUTES"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-CZ3HFWH4.js", {"importedNames":["routes"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["firstValueFrom","of"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["EMPTY","timer","switchMap"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+
+// projects/rendering/src/app/20-defer-and-lazy-loading/legacy-and-routing.spec.ts
+
+
+// projects/rendering/src/app/20-defer-and-lazy-loading/selective-preloading.ts
+
+
+
+var SelectivePreloading = class _SelectivePreloading {
+	/** Paths we decided to preload (exposed so tests and the demo page can show it). */
+	preloaded = [];
+	preload(route, load) {
+		if (route.data?.["preload"] !== true) {
+			return __vite_ssr_import_7__.EMPTY;
+		};
+		const delayMs = route.data["preloadDelayMs"] ?? 2e3;
+		return (0,__vite_ssr_import_7__.timer)(delayMs).pipe((0,__vite_ssr_import_7__.switchMap)(() => {
+			this.preloaded.push(route.path ?? "");
+			return load();
+		}));
+	}
+	static ɵfac = function SelectivePreloading_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _SelectivePreloading)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineInjectable({
+		token: _SelectivePreloading,
+		factory: _SelectivePreloading.ɵfac,
+		providedIn: "root"
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(SelectivePreloading, [{
+		type: __vite_ssr_import_6__.Injectable,
+		args: [{ providedIn: "root" }]
+	}], null, null);
+})();
+// projects/rendering/src/app/20-defer-and-lazy-loading/legacy-and-routing.spec.ts
+describe("legacy dynamic loading", () => {
+	it("loads a component with import() + ViewContainerRef.createComponent", async () => {
+		const fixture = __vite_ssr_import_4__.TestBed.createComponent((0,__vite_ssr_import_0__.LegacyDynamic));
+		await fixture.componentInstance.loadWithViewContainer();
+		await fixture.whenStable();
+		expect(fixture.nativeElement.textContent).toContain("Loaded via ViewContainerRef.createComponent");
+	});
+	it("loads a component with import() + NgComponentOutlet", async () => {
+		const fixture = __vite_ssr_import_4__.TestBed.createComponent((0,__vite_ssr_import_0__.LegacyDynamic));
+		await fixture.componentInstance.loadWithOutlet();
+		await fixture.whenStable();
+		expect(fixture.nativeElement.textContent).toContain("Loaded via NgComponentOutlet");
+	});
+});
+describe("SelectivePreloading", () => {
+	it("ignores routes without data.preload", async () => {
+		const strategy = __vite_ssr_import_4__.TestBed.inject(SelectivePreloading);
+		let loaded = false;
+		const route = { path: "x" };
+		await (0,__vite_ssr_import_5__.firstValueFrom)(strategy.preload(route, () => {
+			loaded = true;
+			return (0,__vite_ssr_import_5__.of)(null);
+		}), { defaultValue: null });
+		expect(loaded).toBe(false);
+	});
+	it("preloads marked routes after the delay", async () => {
+		const strategy = __vite_ssr_import_4__.TestBed.inject(SelectivePreloading);
+		const route = {
+			path: "admin",
+			data: {
+				preload: true,
+				preloadDelayMs: 0
+			}
+		};
+		await (0,__vite_ssr_import_5__.firstValueFrom)(strategy.preload(route, () => (0,__vite_ssr_import_5__.of)("chunk")));
+		expect(strategy.preloaded).toEqual(["admin"]);
+	});
+});
+describe("lazy routes", () => {
+	it("the admin route tree resolves its component with a dynamic import", async () => {
+		const child = __vite_ssr_import_1__.ADMIN_ROUTES[0];
+		const component = await child.loadComponent();
+		expect(component).toBeDefined();
+	});
+	it("app routes mark admin for preloading and load children lazily", () => {
+		const admin = __vite_ssr_import_2__.routes.find((r) => r.path === "admin");
+		expect(admin.data?.["preload"]).toBe(true);
+		expect(typeof admin.loadChildren).toBe("function");
+	});
+});
+//# debugId=25a5b2d0-d2e5-531f-a085-093feef2e0f5
+//# sourceMappingURL=spec-app-20-defer-and-lazy-loading-legacy-and-routing.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3JlbmRlcmluZy9zcmMvYXBwLzIwLWRlZmVyLWFuZC1sYXp5LWxvYWRpbmcvbGVnYWN5LWFuZC1yb3V0aW5nLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiLCIxMyJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiXSx7fSwiL2NodW5rLVJHT0NERFlTLmpzIiwiL2NodW5rLVBFUkpCR0o0LmpzIiwiL2NodW5rLUNaM0hGV0g0LmpzIiwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9yeGpzL2Rpc3QvY2pzL2luZGV4LmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;;AAAA;AAEA;ACFA;AAEA;;;;;;;;;;;;;AASM,IAAO,sBAAP,MAAO,qBAAiD;;CAEnD,YAAsB;CAE/B,QAAQ,OAAc,MAAqD;EACzE,IAAI,MAAM,OAAO,eAAe,MAAM;GACpC,OAAO;EACT;EACA,MAAM,UAAW,MAAM,KAAK,qBAA4C;EACxE,OAAO,gCAAM,OAAO,EAAE,KACpB,0CAAe;GACb,KAAK,UAAU,KAAK,MAAM,QAAQ,EAAE;GACpC,OAAO,KAAI;EACb,CAAC,CAAC;CAEN;;mCAfW,sBAAmB;CAAA;;SAAnB;EAAmB,SAAnB,qBAAmBA;EAAA,YADN;CAAM;;;4FACnB,qBAAmB;QAD/B;SAAW,EAAE,YAAY,OAAM,CAAE;;;;ADFlC,SAAS,gCAAgC;CACvC,GAAG,sEAAsE,YAAY;EACnF,MAAM,UAAU,8BAAQ,mBAAgB,oCAAa;EACrD,MAAM,QAAQ,kBAAkB,sBAAsB;EACtD,MAAM,QAAQ,WAAW;EACzB,OAAQ,QAAQ,cAA8B,WAAW,EAAE,UACzD,6CACF;CACF,CAAC;CAED,GAAG,uDAAuD,YAAY;EACpE,MAAM,UAAU,8BAAQ,mBAAgB,oCAAa;EACrD,MAAM,QAAQ,kBAAkB,eAAe;EAC/C,MAAM,QAAQ,WAAW;EACzB,OAAQ,QAAQ,cAA8B,WAAW,EAAE,UACzD,8BACF;CACF,CAAC;AACH,CAAC;AAED,SAAS,6BAA6B;CACpC,GAAG,uCAAuC,YAAY;EACpD,MAAM,WAAW,8BAAQ,OAAO,mBAAmB;EACnD,IAAI,SAAS;EACb,MAAM,QAAe,EAAE,MAAM,IAAI;EACjC,MAAM,yCACJ,SAAS,QAAQ,aAAa;GAC5B,SAAS;GACT,OAAO,6BAAG,IAAI;EAChB,CAAC,GACD,EAAE,cAAc,KAAK,CACvB;EACA,OAAO,MAAM,EAAE,KAAK,KAAK;CAC3B,CAAC;CAED,GAAG,0CAA0C,YAAY;EACvD,MAAM,WAAW,8BAAQ,OAAO,mBAAmB;EACnD,MAAM,QAAe;GAAE,MAAM;GAAS,MAAM;IAAE,SAAS;IAAM,gBAAgB;GAAE;EAAE;EACjF,MAAM,yCAAe,SAAS,QAAQ,aAAa,6BAAG,OAAO,CAAC,CAAC;EAC/D,OAAO,SAAS,SAAS,EAAE,QAAQ,CAAC,OAAO,CAAC;CAC9C,CAAC;AACH,CAAC;AAED,SAAS,qBAAqB;CAC5B,GAAG,qEAAqE,YAAY;EAClF,MAAM,QAAQ,mCAAa;EAC3B,MAAM,YAAY,MAAO,MAAM,cAAyC;EACxE,OAAO,SAAS,EAAE,YAAY;CAChC,CAAC;CAED,GAAG,uEAAuE;EACxE,MAAM,QAAQ,6BAAO,MAAM,MAAM,EAAE,SAAS,OAAO;EACnD,OAAO,MAAM,OAAO,UAAU,EAAE,KAAK,IAAI;EACzC,OAAO,OAAO,MAAM,YAAY,EAAE,KAAK,UAAU;CACnD,CAAC;AACH,CAAC","names":["\\u0275fac"],"ignoreList":[],"sources":["legacy-and-routing.spec.ts","selective-preloading.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { Route } from '@angular/router';\nimport { firstValueFrom, of } from 'rxjs';\nimport { LegacyDynamic } from './legacy-dynamic';\nimport { SelectivePreloading } from './selective-preloading';\nimport { ADMIN_ROUTES } from './admin/admin.routes';\nimport { routes } from '../app.routes';\n\ndescribe('legacy dynamic loading', () => {\n  it('loads a component with import() + ViewContainerRef.createComponent', async () => {\n    const fixture = TestBed.createComponent(LegacyDynamic);\n    await fixture.componentInstance.loadWithViewContainer();\n    await fixture.whenStable();\n    expect((fixture.nativeElement as HTMLElement).textContent).toContain(\n      'Loaded via ViewContainerRef.createComponent',\n    );\n  });\n\n  it('loads a component with import() + NgComponentOutlet', async () => {\n    const fixture = TestBed.createComponent(LegacyDynamic);\n    await fixture.componentInstance.loadWithOutlet();\n    await fixture.whenStable();\n    expect((fixture.nativeElement as HTMLElement).textContent).toContain(\n      'Loaded via NgComponentOutlet',\n    );\n  });\n});\n\ndescribe('SelectivePreloading', () => {\n  it('ignores routes without data.preload', async () => {\n    const strategy = TestBed.inject(SelectivePreloading);\n    let loaded = false;\n    const route: Route = { path: 'x' };\n    await firstValueFrom(\n      strategy.preload(route, () => {\n        loaded = true;\n        return of(null);\n      }),\n      { defaultValue: null },\n    );\n    expect(loaded).toBe(false);\n  });\n\n  it('preloads marked routes after the delay', async () => {\n    const strategy = TestBed.inject(SelectivePreloading);\n    const route: Route = { path: 'admin', data: { preload: true, preloadDelayMs: 0 } };\n    await firstValueFrom(strategy.preload(route, () => of('chunk')));\n    expect(strategy.preloaded).toEqual(['admin']);\n  });\n});\n\ndescribe('lazy routes', () => {\n  it('the admin route tree resolves its component with a dynamic import', async () => {\n    const child = ADMIN_ROUTES[0];\n    const component = await (child.loadComponent as () => Promise<unknown>)();\n    expect(component).toBeDefined();\n  });\n\n  it('app routes mark admin for preloading and load children lazily', () => {\n    const admin = routes.find((r) => r.path === 'admin')!;\n    expect(admin.data?.['preload']).toBe(true);\n    expect(typeof admin.loadChildren).toBe('function');\n  });\n});\n","import { Injectable } from '@angular/core';\nimport { PreloadingStrategy, Route } from '@angular/router';\nimport { Observable, EMPTY, timer, switchMap } from 'rxjs';\n\n/**\n * Custom preloading strategy: preload only routes marked `data: { preload: true }`,\n * and wait a little so preloading never competes with the first render.\n *\n * Built-ins for comparison: `NoPreloading` (the default) and `PreloadAllModules`.\n */\n@Injectable({ providedIn: 'root' })\nexport class SelectivePreloading implements PreloadingStrategy {\n  /** Paths we decided to preload (exposed so tests and the demo page can show it). */\n  readonly preloaded: string[] = [];\n\n  preload(route: Route, load: () => Observable<unknown>): Observable<unknown> {\n    if (route.data?.['preload'] !== true) {\n      return EMPTY;\n    }\n    const delayMs = (route.data['preloadDelayMs'] as number | undefined) ?? 2000;\n    return timer(delayMs).pipe(\n      switchMap(() => {\n        this.preloaded.push(route.path ?? '');\n        return load();\n      }),\n    );\n  }\n}\n"],"file":"/projects/rendering/src/app/20-defer-and-lazy-loading/legacy-and-routing.spec.ts"}

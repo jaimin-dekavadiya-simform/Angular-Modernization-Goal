@@ -1,0 +1,85 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-P2D4QZ6U.js", {"importedNames":["ClassicParent","SignalParent"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-4BE72QJS.js", {"importedNames":["LifecycleLog"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+
+
+
+// projects/components/src/app/08-lifecycle-hooks/lifecycle-order.spec.ts
+
+function runScenario(component) {
+	const log = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_1__.LifecycleLog));
+	log.clear();
+	log.phase("creation");
+	const fixture = __vite_ssr_import_3__.TestBed.createComponent(component);
+	__vite_ssr_import_3__.TestBed.tick();
+	log.phase("input change");
+	fixture.componentInstance.value.set(2);
+	__vite_ssr_import_3__.TestBed.tick();
+	log.phase("child toggled off");
+	fixture.componentInstance.showChild.set(false);
+	__vite_ssr_import_3__.TestBed.tick();
+	log.phase("destroy");
+	fixture.destroy();
+	return log.snapshot();
+}
+describe("Lifecycle order (recorded)", () => {
+	it("classic hooks", () => {
+		expect(runScenario((0,__vite_ssr_import_0__.ClassicParent))).toEqual([
+			"--- creation ---",
+			"parent.constructor",
+			"parent.ngOnInit",
+			"parent.ngDoCheck",
+			"parent.ngAfterContentInit",
+			"parent.ngAfterContentChecked",
+			"child.constructor(value=0)",
+			"child.ngOnChanges(value undefined->1, first=true)",
+			"child.ngOnInit(value=1)",
+			"child.ngDoCheck",
+			"child.ngAfterContentInit",
+			"child.ngAfterContentChecked",
+			"child.ngAfterViewInit",
+			"child.ngAfterViewChecked",
+			"parent.ngAfterViewInit",
+			"parent.ngAfterViewChecked",
+			"--- input change ---",
+			"child.ngOnChanges(value 1->2, first=false)",
+			"child.ngDoCheck",
+			"child.ngAfterContentChecked",
+			"child.ngAfterViewChecked",
+			"--- child toggled off ---",
+			"child.ngOnDestroy",
+			"--- destroy ---",
+			"parent.ngOnDestroy"
+		]);
+	});
+	it("signal-era hooks", () => {
+		expect(runScenario((0,__vite_ssr_import_0__.SignalParent))).toEqual([
+			"--- creation ---",
+			"parent.constructor",
+			"parent.effect(value=1, showChild=true)",
+			"child.constructor(value=0)",
+			"child.effect(value=1)",
+			"child.afterRenderEffect.write(doubled=2)",
+			"child.afterNextRender(read)",
+			"child.afterRenderEffect.read",
+			"parent.afterNextRender(read)",
+			"parent.afterRenderEffect.read(value=1)",
+			"--- input change ---",
+			"parent.effect(value=2, showChild=true)",
+			"child.effect(value=2)",
+			"child.afterRenderEffect.write(doubled=4)",
+			"parent.afterRenderEffect.read(value=2)",
+			"--- child toggled off ---",
+			"parent.effect(value=2, showChild=false)",
+			"child.DestroyRef.onDestroy",
+			"--- destroy ---",
+			"parent.DestroyRef.onDestroy"
+		]);
+	});
+});
+//# debugId=771f3014-5cb5-5b90-a4e3-beff20bb6c8a
+//# sourceMappingURL=spec-app-08-lifecycle-hooks-lifecycle-order.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2NvbXBvbmVudHMvc3JjL2FwcC8wOC1saWZlY3ljbGUtaG9va3MvbGlmZWN5Y2xlLW9yZGVyLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiXSx7fSwiL2NodW5rLVAyRDRRWjZVLmpzIiwiL2NodW5rLTRCRTcyUUpTLmpzIiwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;AACA;;;;;;AAeA,SAAS,YAAY,WAA+B;CAClD,MAAM,MAAM,8BAAQ,UAAO,mCAAY;CACvC,IAAI,MAAM;CAEV,IAAI,MAAM,UAAU;CACpB,MAAM,UAAU,8BAAQ,gBAAgB,SAAS;CACjD,8BAAQ,KAAK;CAEb,IAAI,MAAM,cAAc;CACxB,QAAQ,kBAAkB,MAAM,IAAI,CAAC;CACrC,8BAAQ,KAAK;CAEb,IAAI,MAAM,mBAAmB;CAC7B,QAAQ,kBAAkB,UAAU,IAAI,KAAK;CAC7C,8BAAQ,KAAK;CAEb,IAAI,MAAM,SAAS;CACnB,QAAQ,QAAQ;CAEhB,OAAO,IAAI,SAAS;AACtB;AAEA,SAAS,oCAAoC;CAC3C,GAAG,uBAAuB;EACxB,OAAO,eAAY,oCAAa,CAAC,EAAE,QAAQ;GACzC;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;EACF,CAAC;CACH,CAAC;CAED,GAAG,0BAA0B;EAC3B,OAAO,eAAY,mCAAY,CAAC,EAAE,QAAQ;GACxC;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;GACA;EACF,CAAC;CACH,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["lifecycle-order.spec.ts"],"sourcesContent":["import { Type, WritableSignal } from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport { ClassicParent } from './classic-hooks';\nimport { LifecycleLog } from './lifecycle-log';\nimport { SignalParent } from './signal-hooks';\n\ntype Scenario = Type<{ value: WritableSignal<number>; showChild: WritableSignal<boolean> }>;\n\n/**\n * Drives a parent + one child through four phases and records the real hook order:\n *   1. creation   2. input change   3. child toggled off   4. parent destroyed\n * `TestBed.tick()` runs what the app does on a scheduled pass:\n * ApplicationRef.tick() = root effects -> change detection (+ view effects) -> render hooks.\n *\n * The expected arrays below are the recorded truth; `visuals/component-lifecycle.html` replays them.\n */\nfunction runScenario(component: Scenario): string[] {\n  const log = TestBed.inject(LifecycleLog);\n  log.clear();\n\n  log.phase('creation');\n  const fixture = TestBed.createComponent(component);\n  TestBed.tick();\n\n  log.phase('input change');\n  fixture.componentInstance.value.set(2);\n  TestBed.tick();\n\n  log.phase('child toggled off');\n  fixture.componentInstance.showChild.set(false);\n  TestBed.tick();\n\n  log.phase('destroy');\n  fixture.destroy();\n\n  return log.snapshot();\n}\n\ndescribe('Lifecycle order (recorded)', () => {\n  it('classic hooks', () => {\n    expect(runScenario(ClassicParent)).toEqual([\n      '--- creation ---',\n      'parent.constructor',\n      'parent.ngOnInit',\n      'parent.ngDoCheck',\n      'parent.ngAfterContentInit',\n      'parent.ngAfterContentChecked',\n      'child.constructor(value=0)',\n      'child.ngOnChanges(value undefined->1, first=true)',\n      'child.ngOnInit(value=1)',\n      'child.ngDoCheck',\n      'child.ngAfterContentInit',\n      'child.ngAfterContentChecked',\n      'child.ngAfterViewInit',\n      'child.ngAfterViewChecked',\n      'parent.ngAfterViewInit',\n      'parent.ngAfterViewChecked',\n      '--- input change ---',\n      'child.ngOnChanges(value 1->2, first=false)',\n      'child.ngDoCheck',\n      'child.ngAfterContentChecked',\n      'child.ngAfterViewChecked',\n      '--- child toggled off ---',\n      'child.ngOnDestroy',\n      '--- destroy ---',\n      'parent.ngOnDestroy',\n    ]);\n  });\n\n  it('signal-era hooks', () => {\n    expect(runScenario(SignalParent)).toEqual([\n      '--- creation ---',\n      'parent.constructor',\n      'parent.effect(value=1, showChild=true)',\n      'child.constructor(value=0)',\n      'child.effect(value=1)',\n      'child.afterRenderEffect.write(doubled=2)',\n      'child.afterNextRender(read)',\n      'child.afterRenderEffect.read',\n      'parent.afterNextRender(read)',\n      'parent.afterRenderEffect.read(value=1)',\n      '--- input change ---',\n      'parent.effect(value=2, showChild=true)',\n      'child.effect(value=2)',\n      'child.afterRenderEffect.write(doubled=4)',\n      'parent.afterRenderEffect.read(value=2)',\n      '--- child toggled off ---',\n      'parent.effect(value=2, showChild=false)',\n      'child.DestroyRef.onDestroy',\n      '--- destroy ---',\n      'parent.DestroyRef.onDestroy',\n    ]);\n  });\n});\n"],"file":"/projects/components/src/app/08-lifecycle-hooks/lifecycle-order.spec.ts"}

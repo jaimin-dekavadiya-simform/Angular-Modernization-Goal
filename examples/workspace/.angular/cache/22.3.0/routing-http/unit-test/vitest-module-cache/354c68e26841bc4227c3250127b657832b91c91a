@@ -1,0 +1,37 @@
+__vite_ssr_exportName__("CatalogService", () => { try { return CatalogService } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-JSC5LSA3.js", {"importedNames":["PRODUCTS"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/routing-http/src/app/shared/catalog.service.ts
+
+
+var CatalogService = class _CatalogService {
+  /** Resolves to the product, or `undefined` when the id is unknown. */
+  async findProduct(id) {
+    await Promise.resolve();
+    return __vite_ssr_import_0__.PRODUCTS.find((p) => p.id === id);
+  }
+  async listByCategory(slug) {
+    await Promise.resolve();
+    return __vite_ssr_import_0__.PRODUCTS.filter((p) => p.category.slug === slug);
+  }
+  static \u0275fac = function CatalogService_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _CatalogService)();
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineInjectable({ token: _CatalogService, factory: _CatalogService.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(CatalogService, [{
+    type: __vite_ssr_import_1__.Injectable,
+    args: [{ providedIn: "root" }]
+  }], null, null);
+})();
+
+
+//# debugId=999d065f-1074-5f27-a3d3-5754674830a1
+//# sourceMappingURL=chunk-764JDAUG.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLTc2NEpEQVVHLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9jaHVuay1KU0M1TFNBMy5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;;;;;;;AASM,IAAO,iBAAP,MAAO,gBAAc;;EAEzB,MAAM,YAAY,IAAyC;AACzD,UAAM,QAAQ,QAAO;AACrB,WAAO,+BAAS,KAAK,CAAC,MAAM,EAAE,OAAO,EAAE;EACzC;EAEA,MAAM,eAAe,MAAiC;AACpD,UAAM,QAAQ,QAAO;AACrB,WAAO,+BAAS,OAAO,CAAC,MAAM,EAAE,SAAS,SAAS,IAAI;EACxD;;qCAVW,iBAAc;EAAA;kGAAd,iBAAc,SAAd,gBAAc,uBADD,OAAM;;;kGACnB,gBAAc;UAD1B;WAAW,EAAE,YAAY,OAAM,CAAE","names":[],"ignoreList":[],"sources":["projects/routing-http/src/app/shared/catalog.service.ts"],"sourcesContent":["import { Injectable } from '@angular/core';\nimport { PRODUCTS } from './fake-data';\nimport { Product } from './shoplab.models';\n\n/**\n * In-memory catalog used by the routing examples (13-routing) so that guards and resolvers\n * can be tested without HTTP. The HTTP version lives in 16-http/product-api.service.ts.\n */\n@Injectable({ providedIn: 'root' })\nexport class CatalogService {\n  /** Resolves to the product, or `undefined` when the id is unknown. */\n  async findProduct(id: number): Promise<Product | undefined> {\n    await Promise.resolve(); // pretend to be async\n    return PRODUCTS.find((p) => p.id === id);\n  }\n\n  async listByCategory(slug: string): Promise<Product[]> {\n    await Promise.resolve();\n    return PRODUCTS.filter((p) => p.category.slug === slug);\n  }\n}\n"],"file":"/chunk-764JDAUG.js"}

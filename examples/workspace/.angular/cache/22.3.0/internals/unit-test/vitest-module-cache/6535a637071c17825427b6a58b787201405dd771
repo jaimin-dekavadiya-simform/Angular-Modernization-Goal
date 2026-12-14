@@ -1,0 +1,370 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ɵgetLContext"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","Injectable","input","model","output","signal","computed"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/internals/src/app/01-compile/compile-demo.spec.ts
+
+
+// projects/internals/src/app/01-compile/compile-demo.ts
+
+
+var CompileDemo_Defer_12_DepsFn = () => [HeavyChart];
+var _forTrack0 = ($index, $item) => $item.id;
+function CompileDemo_Conditional_4_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_4__.ɵɵelementStart(0, "p", 2);
+		__vite_ssr_import_4__.ɵɵtext(1, "count is big");
+		__vite_ssr_import_4__.ɵɵelementEnd();
+	}
+}
+function CompileDemo_Conditional_5_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_4__.ɵɵelementStart(0, "p", 3);
+		__vite_ssr_import_4__.ɵɵtext(1, "count is small");
+		__vite_ssr_import_4__.ɵɵelementEnd();
+	}
+}
+function CompileDemo_For_8_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_4__.ɵɵelementStart(0, "li");
+		__vite_ssr_import_4__.ɵɵtext(1);
+		__vite_ssr_import_4__.ɵɵelementEnd();
+	};
+	if (rf & 2) {
+		const item_r1 = ctx.$implicit;
+		__vite_ssr_import_4__.ɵɵadvance();
+		__vite_ssr_import_4__.ɵɵtextInterpolate(item_r1.label);
+	}
+}
+function CompileDemo_ForEmpty_9_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_4__.ɵɵelementStart(0, "li");
+		__vite_ssr_import_4__.ɵɵtext(1, "nothing");
+		__vite_ssr_import_4__.ɵɵelementEnd();
+	}
+}
+function CompileDemo_Defer_10_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_4__.ɵɵelement(0, "app-heavy-chart", 4);
+	};
+	if (rf & 2) {
+		const ctx_r1 = __vite_ssr_import_4__.ɵɵnextContext();
+		__vite_ssr_import_4__.ɵɵproperty("label", ctx_r1.name());
+	}
+}
+function CompileDemo_DeferPlaceholder_11_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_4__.ɵɵelementStart(0, "p");
+		__vite_ssr_import_4__.ɵɵtext(1, "placeholder");
+		__vite_ssr_import_4__.ɵɵelementEnd();
+	}
+}
+var CompileLog = class _CompileLog {
+	lines = (0,__vite_ssr_import_3__.signal)([], ...ngDevMode ? [{ debugName: "lines" }] : 
+	/* istanbul ignore next */
+	[]);
+	add(line) {
+		this.lines.update((l) => [...l, line]);
+	}
+	static ɵfac = function CompileLog_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _CompileLog)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_4__.ɵɵdefineInjectable({
+		token: _CompileLog,
+		factory: _CompileLog.ɵfac,
+		providedIn: "root"
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassMetadata(CompileLog, [{
+		type: __vite_ssr_import_3__.Injectable,
+		args: [{ providedIn: "root" }]
+	}], null, null);
+})();
+var HeavyChart = class _HeavyChart {
+	label = __vite_ssr_import_3__.input.required(...ngDevMode ? [{ debugName: "label" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function HeavyChart_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _HeavyChart)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_4__.ɵɵdefineComponent({
+		type: _HeavyChart,
+		selectors: [["app-heavy-chart"]],
+		inputs: { label: [1, "label"] },
+		decls: 2,
+		vars: 1,
+		consts: [[1, "heavy"]],
+		template: function HeavyChart_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_4__.ɵɵdomElementStart(0, "p", 0);
+				__vite_ssr_import_4__.ɵɵtext(1);
+				__vite_ssr_import_4__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_4__.ɵɵadvance();
+				__vite_ssr_import_4__.ɵɵtextInterpolate1("chart for ", ctx.label());
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassMetadata(HeavyChart, [{
+		type: __vite_ssr_import_3__.Component,
+		args: [{
+			selector: "app-heavy-chart",
+			template: `<p class="heavy">chart for {{ label() }}</p>`
+		}]
+	}], null, { label: [{
+		type: __vite_ssr_import_4__.Input,
+		args: [{
+			isSignal: true,
+			alias: "label",
+			required: true
+		}]
+	}] });
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassDebugInfo(HeavyChart, {
+		className: "HeavyChart",
+		filePath: "projects/internals/src/app/01-compile/compile-demo.ts",
+		lineNumber: 17
+	});
+})();
+var CompileDemo = class _CompileDemo {
+	name = (0,__vite_ssr_import_3__.input)("world", ...ngDevMode ? [{ debugName: "name" }] : 
+	/* istanbul ignore next */
+	[]);
+	count = (0,__vite_ssr_import_3__.model)(0, ...ngDevMode ? [{ debugName: "count" }] : 
+	/* istanbul ignore next */
+	[]);
+	bumped = (0,__vite_ssr_import_3__.output)();
+	items = (0,__vite_ssr_import_3__.signal)([{
+		id: 1,
+		label: "one"
+	}, {
+		id: 2,
+		label: "two"
+	}], ...ngDevMode ? [{ debugName: "items" }] : 
+	/* istanbul ignore next */
+	[]);
+	heading = (0,__vite_ssr_import_3__.computed)(() => `Greeting for ${this.name()}`, ...ngDevMode ? [{ debugName: "heading" }] : 
+	/* istanbul ignore next */
+	[]);
+	bump() {
+		this.count.update((c) => c + 1);
+		this.bumped.emit(this.count());
+	}
+	static ɵfac = function CompileDemo_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _CompileDemo)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_4__.ɵɵdefineComponent({
+		type: _CompileDemo,
+		selectors: [["app-compile-demo"]],
+		inputs: {
+			name: [1, "name"],
+			count: [1, "count"]
+		},
+		outputs: {
+			count: "countChange",
+			bumped: "bumped"
+		},
+		decls: 14,
+		vars: 5,
+		consts: [
+			[3, "title"],
+			[
+				"type",
+				"button",
+				3,
+				"click"
+			],
+			[1, "big"],
+			[1, "small"],
+			[3, "label"]
+		],
+		template: function CompileDemo_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_4__.ɵɵelementStart(0, "h2", 0);
+				__vite_ssr_import_4__.ɵɵtext(1);
+				__vite_ssr_import_4__.ɵɵelementEnd();
+				__vite_ssr_import_4__.ɵɵelementStart(2, "button", 1);
+				__vite_ssr_import_4__.ɵɵlistener("click", function CompileDemo_Template_button_click_2_listener() {
+					return ctx.bump();
+				});
+				__vite_ssr_import_4__.ɵɵtext(3);
+				__vite_ssr_import_4__.ɵɵelementEnd();
+				__vite_ssr_import_4__.ɵɵconditionalCreate(4, CompileDemo_Conditional_4_Template, 2, 0, "p", 2)(5, CompileDemo_Conditional_5_Template, 2, 0, "p", 3);
+				__vite_ssr_import_4__.ɵɵelementStart(6, "ul");
+				__vite_ssr_import_4__.ɵɵrepeaterCreate(7, CompileDemo_For_8_Template, 2, 1, "li", null, _forTrack0, false, CompileDemo_ForEmpty_9_Template, 2, 0, "li");
+				__vite_ssr_import_4__.ɵɵelementEnd();
+				__vite_ssr_import_4__.ɵɵdomTemplate(10, CompileDemo_Defer_10_Template, 1, 1)(11, CompileDemo_DeferPlaceholder_11_Template, 2, 0);
+				__vite_ssr_import_4__.ɵɵdefer(12, 10, CompileDemo_Defer_12_DepsFn, null, 11);
+				__vite_ssr_import_4__.ɵɵdeferOnViewport(0, -1);
+			};
+			if (rf & 2) {
+				__vite_ssr_import_4__.ɵɵproperty("title", ctx.heading());
+				__vite_ssr_import_4__.ɵɵadvance();
+				__vite_ssr_import_4__.ɵɵtextInterpolate1("Hello ", ctx.name(), "!");
+				__vite_ssr_import_4__.ɵɵadvance(2);
+				__vite_ssr_import_4__.ɵɵtextInterpolate1("count: ", ctx.count());
+				__vite_ssr_import_4__.ɵɵadvance();
+				__vite_ssr_import_4__.ɵɵconditional(ctx.count() > 2 ? 4 : 5);
+				__vite_ssr_import_4__.ɵɵadvance(3);
+				__vite_ssr_import_4__.ɵɵrepeater(ctx.items());
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassMetadata(CompileDemo, [{
+		type: __vite_ssr_import_3__.Component,
+		args: [{
+			selector: "app-compile-demo",
+			imports: [HeavyChart],
+			template: `
+    <h2 [title]="heading()">Hello {{ name() }}!</h2>
+    <button type="button" (click)="bump()">count: {{ count() }}</button>
+
+    @if (count() > 2) {
+      <p class="big">count is big</p>
+    } @else {
+      <p class="small">count is small</p>
+    }
+
+    <ul>
+      @for (item of items(); track item.id) {
+        <li>{{ item.label }}</li>
+      } @empty {
+        <li>nothing</li>
+      }
+    </ul>
+
+    @defer (on viewport) {
+      <app-heavy-chart [label]="name()" />
+    } @placeholder {
+      <p>placeholder</p>
+    }
+  `
+		}]
+	}], null, {
+		name: [{
+			type: __vite_ssr_import_4__.Input,
+			args: [{
+				isSignal: true,
+				alias: "name",
+				required: false
+			}]
+		}],
+		count: [{
+			type: __vite_ssr_import_4__.Input,
+			args: [{
+				isSignal: true,
+				alias: "count",
+				required: false
+			}]
+		}, {
+			type: __vite_ssr_import_4__.Output,
+			args: ["countChange"]
+		}],
+		bumped: [{
+			type: __vite_ssr_import_4__.Output,
+			args: ["bumped"]
+		}]
+	});
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassDebugInfo(CompileDemo, {
+		className: "CompileDemo",
+		filePath: "projects/internals/src/app/01-compile/compile-demo.ts",
+		lineNumber: 54
+	});
+})();
+// projects/internals/src/app/01-compile/compile-demo.spec.ts
+var HOST = 0;
+var TVIEW = 1;
+var CONTEXT = 8;
+describe("01-compile: what the compiler leaves on the class", () => {
+	it("writes static ɵfac / ɵcmp on components and ɵfac / ɵprov on services", () => {
+		const cmp = CompileDemo.ɵcmp;
+		expect(typeof CompileDemo.ɵfac).toBe("function");
+		expect(cmp.selectors).toEqual([["app-compile-demo"]]);
+		expect(typeof cmp.template).toBe("function");
+		expect(cmp.decls).toBeGreaterThan(0);
+		expect(cmp.vars).toBeGreaterThan(0);
+		expect(CompileLog.ɵprov.providedIn).toBe("root");
+		expect(typeof CompileLog.ɵfac).toBe("function");
+	});
+	it("records signal inputs as [flags, publicName] pairs, not as @Input metadata", () => {
+		const cmp = HeavyChart.ɵcmp;
+		expect(cmp.inputs["label"]).toEqual([1, "label"]);
+	});
+});
+describe("01-compile: the compiled template at runtime", () => {
+	it("renders @if / @for / @defer placeholder", async () => {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(CompileDemo);
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		expect(el.querySelector(".small")).not.toBeNull();
+		expect(el.querySelector(".big")).toBeNull();
+		expect([...el.querySelectorAll("li")].map((li) => li.textContent)).toEqual(["one", "two"]);
+		expect(el.textContent).toContain("placeholder");
+	});
+	it("swaps the @if branch when the signal crosses the threshold", async () => {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(CompileDemo);
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		fixture.componentInstance.count.set(3);
+		await fixture.whenStable();
+		expect(el.querySelector(".big")).not.toBeNull();
+		expect(el.querySelector(".small")).toBeNull();
+	});
+	it("shows the @empty block for an empty collection", async () => {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(CompileDemo);
+		fixture.componentInstance.items.set([]);
+		await fixture.whenStable();
+		expect(fixture.nativeElement.querySelector("li")?.textContent).toBe("nothing");
+	});
+	it("reflects a signal input via setInput (ɵɵtextInterpolate1 re-ran)", async () => {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(CompileDemo);
+		fixture.componentRef.setInput("name", "Ada");
+		await fixture.whenStable();
+		expect(fixture.nativeElement.querySelector("h2").textContent).toBe("Hello Ada!");
+		expect(fixture.nativeElement.querySelector("h2").title).toBe("Greeting for Ada");
+	});
+	it("emits the click listener registered by ɵɵlistener", async () => {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(CompileDemo);
+		const seen = [];
+		fixture.componentInstance.bumped.subscribe((n) => seen.push(n));
+		await fixture.whenStable();
+		fixture.nativeElement.querySelector("button").click();
+		await fixture.whenStable();
+		expect(seen).toEqual([1]);
+		expect(fixture.nativeElement.querySelector("button").textContent).toContain("count: 1");
+	});
+});
+describe("01-compile: TView is shared, LView is per instance (private API ɵgetLContext)", () => {
+	it("two instances of one component share a TView but not an LView", async () => {
+		const a = __vite_ssr_import_1__.TestBed.createComponent(CompileDemo);
+		const b = __vite_ssr_import_1__.TestBed.createComponent(CompileDemo);
+		await a.whenStable();
+		const ctxA = (0,__vite_ssr_import_2__.ɵgetLContext)(a.nativeElement);
+		const ctxB = (0,__vite_ssr_import_2__.ɵgetLContext)(b.nativeElement);
+		const compViewA = ctxA.lView[ctxA.nodeIndex];
+		const compViewB = ctxB.lView[ctxB.nodeIndex];
+		expect(compViewA).not.toBe(compViewB);
+		expect(compViewA[TVIEW]).toBe(compViewB[TVIEW]);
+		expect(compViewA[CONTEXT]).toBe(a.componentInstance);
+		expect(compViewA[HOST]).toBe(a.nativeElement);
+		expect(compViewA[TVIEW].type).toBe(1);
+	});
+});
+//# debugId=98ef6f63-19ec-554d-a465-0b7e5643788f
+//# sourceMappingURL=spec-app-01-compile-compile-demo.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2ludGVybmFscy9zcmMvYXBwLzAxLWNvbXBpbGUvY29tcGlsZS1kZW1vLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiXSxbXSxbIjciLCI4IiwiOSJdLHt9LCIvY2h1bmstQ0daQlY2QkQuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;ACDA;;;;;;;;;yCAgBa,UAAU;;;;EAiBjB,sBAAAA,eAAA;EAAe,sBAAAC,OAAA;EAAY,sBAAAC,aAAA;;;;;EAE3B,sBAAAF,eAAA;EAAiB,sBAAAC,OAAA;EAAc,sBAAAC,aAAA;;;;;EAK7B,sBAAAF,eAAA;EAAI,sBAAAC,OAAA;EAAgB,sBAAAC,aAAA;;;;EAAhB,sBAAAC,UAAA;EAAA,sBAAAC,kBAAA;;;;;EAEJ,sBAAAJ,eAAA;EAAI,sBAAAC,OAAA;EAAO,sBAAAC,aAAA;;;;;EAKb,sBAAAG,UAAA;;;;EAAiB,sBAAAC,WAAA;;;;;EAEjB,sBAAAN,eAAA;EAAG,sBAAAC,OAAA;EAAW,sBAAAC,aAAA;;;AA7Cd,IAAO,aAAP,MAAO,YAAU;CACZ,QAAQ,iCAAiB;;;CAClC,IAAI,MAAmB;EACrB,KAAK,MAAM,QAAQ,MAAM,CAAC,GAAG,GAAG,IAAI,CAAC;CACvC;;mCAJW,aAAU;CAAA;;SAAV;EAAU,SAAV,YAAUK;EAAA,YADG;CAAM;;;4FACnB,YAAU;QADtB;SAAW,EAAE,YAAY,OAAM,CAAE;;;AAa5B,IAAO,aAAP,MAAO,YAAU;CACZ,QAAQ,4BAAM;;;;mCADZ,aAAU;CAAA;;QAAV;EAAU;EAAA;EAAA;EAAA;EAAA;EAAA;GAAA;IAFV,sBAAAC,kBAAA;IAAiB,sBAAAP,OAAA;IAAuB,sBAAAQ,gBAAA;;;IAAvB,sBAAAN,UAAA;IAAA,sBAAAO,mBAAA;;;;;;;4FAEjB,YAAU;QAJtB;SAAU;GACT,UAAU;GACV,UAAU;GACX;;;;;;;;;;;6FACY,YAAU;EAAA;EAAA;EAAA;CAAA;AAAA;AAqCjB,IAAO,cAAP,MAAO,aAAW;CACb,OAAO,gCAAM;;;CACb,QAAQ,gCAAM;;;CACd,SAAS,kCAAa;CACtB,QAAQ,iCAAO,CACtB;EAAE,IAAI;EAAG,OAAO;CAAK,GACrB;EAAE,IAAI;EAAG,OAAO;CAAK;;;CAEd,UAAU,yCAAe,gBAAgB,KAAK,KAAI;;;CAE3D,OAAY;EACV,KAAK,MAAM,QAAQ,MAAM,IAAI,CAAC;EAC9B,KAAK,OAAO,KAAK,KAAK,MAAK,CAAE;CAC/B;;mCAbW,cAAW;CAAA;;QAAX;EAAW;EAAA;GAAA;GAAA;EAAA;EAAA;GAAA;GAAA;EAAA;EAAA;EAAA;EAAA;GAAA;GAAA;IAAA;IAAA;IAAA;IAAA;GAAA;GAAA;GAAA;GAAA;EAAA;EAAA;GAAA;IAxBpB,sBAAAV,eAAA;IAAwB,sBAAAC,OAAA;IAAmB,sBAAAC,aAAA;IAC3C,sBAAAF,eAAA;IAAsB,sBAAAW,WAAA;KAAA,OAAS;IAAM;IAAE,sBAAAV,OAAA;IAAoB,sBAAAC,aAAA;IAE3D,sBAAAU,oBAAA,qDAAmB;IAMnB,sBAAAZ,eAAA;IACE,sBAAAa,iBAAA;IAKF,sBAAAX,aAAA;IAEA,sBAAAY,cAAA,yCAIC;IAJD,sBAAAC,QAAA;IAAQ,sBAAAC,kBAAA;;;IAjBJ,sBAAAV,WAAA;IAAoB,sBAAAH,UAAA;IAAA,sBAAAO,mBAAA;IACe,sBAAAP,UAAA;IAAA,sBAAAO,mBAAA;IAEvC,sBAAAP,UAAA;IAAA,sBAAAc,cAAA;IAOE,sBAAAd,UAAA;IAAA,sBAAAe,WAAA,WAAO;;;;;;;4FAcA,aAAW;QA5BvB;SAAU;GACT,UAAU;GACV,SAAS,CAAC,UAAU;GACpB,UAAU;;;;;;;;;;;;;;;;;;;;;;;;GAwBX;;;;;;;;;;;;;;;;;;;;;;;;;;;;6FACY,aAAW;EAAA;EAAA;EAAA;CAAA;AAAA;;ADhDxB,IAAM,OAAO;AACb,IAAM,QAAQ;AACd,IAAM,UAAU;AAEhB,SAAS,2DAA2D;CAClE,GAAG,8EAA8E;EAC/E,MAAM,MAAO,YAAoBC;EACjC,OAAO,OAAQ,YAAoBZ,IAAI,EAAE,KAAK,UAAU;EACxD,OAAO,IAAI,SAAS,EAAE,QAAQ,CAAC,CAAC,kBAAkB,CAAC,CAAC;EACpD,OAAO,OAAO,IAAI,QAAQ,EAAE,KAAK,UAAU;EAC3C,OAAO,IAAI,KAAK,EAAE,gBAAgB,CAAC;EACnC,OAAO,IAAI,IAAI,EAAE,gBAAgB,CAAC;EAElC,OAAQ,WAAmBa,MAAM,UAAU,EAAE,KAAK,MAAM;EACxD,OAAO,OAAQ,WAAmBb,IAAI,EAAE,KAAK,UAAU;CACzD,CAAC;CAED,GAAG,oFAAoF;EACrF,MAAM,MAAO,WAAmBY;EAChC,OAAO,IAAI,OAAO,QAAQ,EAAE,QAAQ,CAAC,GAAG,OAAO,CAAC;CAClD,CAAC;AACH,CAAC;AAED,SAAS,sDAAsD;CAC7D,GAAG,2CAA2C,YAAY;EACxD,MAAM,UAAU,8BAAQ,gBAAgB,WAAW;EACnD,MAAM,QAAQ,WAAW;EACzB,MAAM,KAAkB,QAAQ;EAEhC,OAAO,GAAG,cAAc,QAAQ,CAAC,EAAE,IAAI,SAAS;EAChD,OAAO,GAAG,cAAc,MAAM,CAAC,EAAE,SAAS;EAC1C,OAAO,CAAC,GAAG,GAAG,iBAAiB,IAAI,CAAC,EAAE,KAAK,OAAO,GAAG,WAAW,CAAC,EAAE,QAAQ,CAAC,OAAO,KAAK,CAAC;EACzF,OAAO,GAAG,WAAW,EAAE,UAAU,aAAa;CAChD,CAAC;CAED,GAAG,8DAA8D,YAAY;EAC3E,MAAM,UAAU,8BAAQ,gBAAgB,WAAW;EACnD,MAAM,QAAQ,WAAW;EACzB,MAAM,KAAkB,QAAQ;EAEhC,QAAQ,kBAAkB,MAAM,IAAI,CAAC;EACrC,MAAM,QAAQ,WAAW;EACzB,OAAO,GAAG,cAAc,MAAM,CAAC,EAAE,IAAI,SAAS;EAC9C,OAAO,GAAG,cAAc,QAAQ,CAAC,EAAE,SAAS;CAC9C,CAAC;CAED,GAAG,kDAAkD,YAAY;EAC/D,MAAM,UAAU,8BAAQ,gBAAgB,WAAW;EACnD,QAAQ,kBAAkB,MAAM,IAAI,CAAC,CAAC;EACtC,MAAM,QAAQ,WAAW;EACzB,OAAO,QAAQ,cAAc,cAAc,IAAI,GAAG,WAAW,EAAE,KAAK,SAAS;CAC/E,CAAC;CAED,GAAG,oEAAoE,YAAY;EACjF,MAAM,UAAU,8BAAQ,gBAAgB,WAAW;EACnD,QAAQ,aAAa,SAAS,QAAQ,KAAK;EAC3C,MAAM,QAAQ,WAAW;EACzB,OAAO,QAAQ,cAAc,cAAc,IAAI,EAAE,WAAW,EAAE,KAAK,YAAY;EAC/E,OAAO,QAAQ,cAAc,cAAc,IAAI,EAAE,KAAK,EAAE,KAAK,kBAAkB;CACjF,CAAC;CAED,GAAG,qDAAqD,YAAY;EAClE,MAAM,UAAU,8BAAQ,gBAAgB,WAAW;EACnD,MAAM,OAAiB,CAAC;EACxB,QAAQ,kBAAkB,OAAO,WAAW,MAAM,KAAK,KAAK,CAAC,CAAC;EAC9D,MAAM,QAAQ,WAAW;EACzB,QAAQ,cAAc,cAAc,QAAQ,EAAE,MAAM;EACpD,MAAM,QAAQ,WAAW;EACzB,OAAO,IAAI,EAAE,QAAQ,CAAC,CAAC,CAAC;EACxB,OAAO,QAAQ,cAAc,cAAc,QAAQ,EAAE,WAAW,EAAE,UAAU,UAAU;CACxF,CAAC;AACH,CAAC;AAED,SAAS,uFAAuF;CAC9F,GAAG,iEAAiE,YAAY;EAC9E,MAAM,IAAI,8BAAQ,gBAAgB,WAAW;EAC7C,MAAM,IAAI,8BAAQ,gBAAgB,WAAW;EAC7C,MAAM,EAAE,WAAW;EAInB,MAAM,OAAO,uCAAY,EAAE,aAAa;EACxC,MAAM,OAAO,uCAAY,EAAE,aAAa;EACxC,MAAM,YAAY,KAAK,MAAO,KAAK;EACnC,MAAM,YAAY,KAAK,MAAO,KAAK;EAEnC,OAAO,SAAS,EAAE,IAAI,KAAK,SAAS;EACpC,OAAO,UAAU,MAAM,EAAE,KAAK,UAAU,MAAM;EAC9C,OAAO,UAAU,QAAQ,EAAE,KAAK,EAAE,iBAAiB;EACnD,OAAO,UAAU,KAAK,EAAE,KAAK,EAAE,aAAa;EAC5C,OAAQ,UAAU,MAAK,CAAU,IAAI,EAAE,KAAK,CAAC;CAC/C,CAAC;AACH,CAAC","names":["\\u0275\\u0275elementStart","\\u0275\\u0275text","\\u0275\\u0275elementEnd","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate","\\u0275\\u0275element","\\u0275\\u0275property","\\u0275fac","\\u0275\\u0275domElementStart","\\u0275\\u0275domElementEnd","\\u0275\\u0275textInterpolate1","\\u0275\\u0275listener","\\u0275\\u0275conditionalCreate","\\u0275\\u0275repeaterCreate","\\u0275\\u0275domTemplate","\\u0275\\u0275defer","\\u0275\\u0275deferOnViewport","\\u0275\\u0275conditional","\\u0275\\u0275repeater","\\u0275cmp","\\u0275prov"],"ignoreList":[],"sources":["compile-demo.spec.ts","compile-demo.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { ɵgetLContext as getLContext } from '@angular/core';\nimport { CompileDemo, CompileLog, HeavyChart } from './compile-demo';\n\n// Indices into an LView header (see doc 04-internals/02). Verified against 22.3 source.\nconst HOST = 0;\nconst TVIEW = 1;\nconst CONTEXT = 8;\n\ndescribe('01-compile: what the compiler leaves on the class', () => {\n  it('writes static ɵfac / ɵcmp on components and ɵfac / ɵprov on services', () => {\n    const cmp = (CompileDemo as any).ɵcmp;\n    expect(typeof (CompileDemo as any).ɵfac).toBe('function');\n    expect(cmp.selectors).toEqual([['app-compile-demo']]);\n    expect(typeof cmp.template).toBe('function');\n    expect(cmp.decls).toBeGreaterThan(0); // number of node slots the template needs\n    expect(cmp.vars).toBeGreaterThan(0); // number of binding slots\n\n    expect((CompileLog as any).ɵprov.providedIn).toBe('root');\n    expect(typeof (CompileLog as any).ɵfac).toBe('function');\n  });\n\n  it('records signal inputs as [flags, publicName] pairs, not as @Input metadata', () => {\n    const cmp = (HeavyChart as any).ɵcmp;\n    expect(cmp.inputs['label']).toEqual([1, 'label']); // 1 = SignalBased flag\n  });\n});\n\ndescribe('01-compile: the compiled template at runtime', () => {\n  it('renders @if / @for / @defer placeholder', async () => {\n    const fixture = TestBed.createComponent(CompileDemo);\n    await fixture.whenStable();\n    const el: HTMLElement = fixture.nativeElement;\n\n    expect(el.querySelector('.small')).not.toBeNull();\n    expect(el.querySelector('.big')).toBeNull();\n    expect([...el.querySelectorAll('li')].map((li) => li.textContent)).toEqual(['one', 'two']);\n    expect(el.textContent).toContain('placeholder'); // @defer (on viewport) has not fired\n  });\n\n  it('swaps the @if branch when the signal crosses the threshold', async () => {\n    const fixture = TestBed.createComponent(CompileDemo);\n    await fixture.whenStable();\n    const el: HTMLElement = fixture.nativeElement;\n\n    fixture.componentInstance.count.set(3);\n    await fixture.whenStable();\n    expect(el.querySelector('.big')).not.toBeNull();\n    expect(el.querySelector('.small')).toBeNull();\n  });\n\n  it('shows the @empty block for an empty collection', async () => {\n    const fixture = TestBed.createComponent(CompileDemo);\n    fixture.componentInstance.items.set([]);\n    await fixture.whenStable();\n    expect(fixture.nativeElement.querySelector('li')?.textContent).toBe('nothing');\n  });\n\n  it('reflects a signal input via setInput (ɵɵtextInterpolate1 re-ran)', async () => {\n    const fixture = TestBed.createComponent(CompileDemo);\n    fixture.componentRef.setInput('name', 'Ada');\n    await fixture.whenStable();\n    expect(fixture.nativeElement.querySelector('h2').textContent).toBe('Hello Ada!');\n    expect(fixture.nativeElement.querySelector('h2').title).toBe('Greeting for Ada'); // ɵɵproperty(\"title\", …)\n  });\n\n  it('emits the click listener registered by ɵɵlistener', async () => {\n    const fixture = TestBed.createComponent(CompileDemo);\n    const seen: number[] = [];\n    fixture.componentInstance.bumped.subscribe((n) => seen.push(n));\n    await fixture.whenStable();\n    fixture.nativeElement.querySelector('button').click();\n    await fixture.whenStable();\n    expect(seen).toEqual([1]);\n    expect(fixture.nativeElement.querySelector('button').textContent).toContain('count: 1');\n  });\n});\n\ndescribe('01-compile: TView is shared, LView is per instance (private API ɵgetLContext)', () => {\n  it('two instances of one component share a TView but not an LView', async () => {\n    const a = TestBed.createComponent(CompileDemo);\n    const b = TestBed.createComponent(CompileDemo);\n    await a.whenStable();\n\n    // getLContext(hostElement) returns the LView that *contains* the host element,\n    // i.e. the root view. The component's own LView lives in a slot of that view.\n    const ctxA = getLContext(a.nativeElement)!;\n    const ctxB = getLContext(b.nativeElement)!;\n    const compViewA = ctxA.lView![ctxA.nodeIndex] as any[];\n    const compViewB = ctxB.lView![ctxB.nodeIndex] as any[];\n\n    expect(compViewA).not.toBe(compViewB); // two LViews (instance data)\n    expect(compViewA[TVIEW]).toBe(compViewB[TVIEW]); // one TView (static data)\n    expect(compViewA[CONTEXT]).toBe(a.componentInstance); // LView[CONTEXT] is the class instance\n    expect(compViewA[HOST]).toBe(a.nativeElement); // LView[HOST] is the DOM host\n    expect((compViewA[TVIEW] as any).type).toBe(1); // TViewType.Component\n  });\n});\n","import { Component, Injectable, input, model, output, signal, computed } from '@angular/core';\n\n/** A tiny service: compiles to static ɵfac + ɵprov. */\n@Injectable({ providedIn: 'root' })\nexport class CompileLog {\n  readonly lines = signal<string[]>([]);\n  add(line: string): void {\n    this.lines.update((l) => [...l, line]);\n  }\n}\n\n/** Deferred child, so @defer has something to load. */\n@Component({\n  selector: 'app-heavy-chart',\n  template: `<p class=\"heavy\">chart for {{ label() }}</p>`,\n})\nexport class HeavyChart {\n  readonly label = input.required<string>();\n}\n\n/**\n * The experiment component. Its template deliberately uses every construct the\n * compile doc talks about: interpolation, property binding, event listener,\n * @if/@else, @for/@empty, @defer, signal input/model/output.\n */\n@Component({\n  selector: 'app-compile-demo',\n  imports: [HeavyChart],\n  template: `\n    <h2 [title]=\"heading()\">Hello {{ name() }}!</h2>\n    <button type=\"button\" (click)=\"bump()\">count: {{ count() }}</button>\n\n    @if (count() > 2) {\n      <p class=\"big\">count is big</p>\n    } @else {\n      <p class=\"small\">count is small</p>\n    }\n\n    <ul>\n      @for (item of items(); track item.id) {\n        <li>{{ item.label }}</li>\n      } @empty {\n        <li>nothing</li>\n      }\n    </ul>\n\n    @defer (on viewport) {\n      <app-heavy-chart [label]=\"name()\" />\n    } @placeholder {\n      <p>placeholder</p>\n    }\n  `,\n})\nexport class CompileDemo {\n  readonly name = input('world');\n  readonly count = model(0);\n  readonly bumped = output<number>();\n  readonly items = signal([\n    { id: 1, label: 'one' },\n    { id: 2, label: 'two' },\n  ]);\n  readonly heading = computed(() => `Greeting for ${this.name()}`);\n\n  bump(): void {\n    this.count.update((c) => c + 1);\n    this.bumped.emit(this.count());\n  }\n}\n"],"file":"/projects/internals/src/app/01-compile/compile-demo.spec.ts"}

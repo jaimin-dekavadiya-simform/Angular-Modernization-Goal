@@ -1,0 +1,1 @@
+var e=[{id:1,name:`Ceramic Mug`,price:1200,category:`kitchen`},{id:2,name:`Travel Mug`,price:2400,category:`kitchen`},{id:3,name:`Linen Apron`,price:3500,category:`kitchen`},{id:4,name:`Desk Lamp`,price:4900,category:`office`}];export{e as t};

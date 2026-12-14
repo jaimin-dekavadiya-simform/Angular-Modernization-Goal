@@ -1,0 +1,15 @@
+__vite_ssr_exportName__("ADMIN_ROUTES", () => { try { return ADMIN_ROUTES } catch {} });
+// projects/rendering/src/app/20-defer-and-lazy-loading/admin/admin.routes.ts
+var ADMIN_ROUTES = [
+  {
+    path: "",
+    loadComponent: () => __vite_ssr_dynamic_import__("/chunk-JCHBOGJ3.js").then((m) => m.AdminDashboard)
+  }
+];
+
+
+//# debugId=8e4d21a3-637e-5281-998a-f4f0c0253a0c
+//# sourceMappingURL=chunk-PERJBGJ4.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLVBFUkpCR0o0LmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFtdLFsiNyJdLFsiNyJdLHt9LCIvY2h1bmstSkNIQk9HSjMuanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAGO,IAAM,eAAuB;AAAA,EAClC;AAAA,IACE,MAAM;AAAA,IACN,eAAe,MAAM,4BAAO,qBAAmB,KAAE,EAAK,CAAC,MAAM,eAAE;AAAc,EAC/E;AACF","names":[],"ignoreList":[],"sources":["projects/rendering/src/app/20-defer-and-lazy-loading/admin/admin.routes.ts"],"sourcesContent":["import { Routes } from '@angular/router';\n\n/** A lazily loaded route tree (modern replacement for a lazy `AdminModule`). */\nexport const ADMIN_ROUTES: Routes = [\n  {\n    path: '',\n    loadComponent: () => import('./admin-dashboard').then((m) => m.AdminDashboard),\n  },\n];\n"],"file":"/chunk-PERJBGJ4.js"}

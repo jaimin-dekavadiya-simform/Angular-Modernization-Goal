@@ -1,0 +1,85 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["Observable","Subject","defer","of","share","shareReplay"]});
+// projects/rxjs/src/app/11-rxjs-fundamentals/multicast.spec.ts
+
+describe("cold vs hot, and multicasting operators", () => {
+	it("cold: each subscriber triggers its own execution", () => {
+		let executions = 0;
+		const cold$ = new __vite_ssr_import_0__.Observable((s) => {
+			executions++;
+			s.next(executions);
+			s.complete();
+		});
+		const a = [], b = [];
+		cold$.subscribe((v) => a.push(v));
+		cold$.subscribe((v) => b.push(v));
+		expect(executions).toBe(2);
+		expect([a, b]).toEqual([[1], [2]]);
+	});
+	it("share(): one source subscription for many subscribers; late ones miss values", () => {
+		const src = new __vite_ssr_import_0__.Subject();
+		let subscribeCount = 0;
+		const shared$ = (0,__vite_ssr_import_0__.defer)(() => {
+			subscribeCount++;
+			return src;
+		}).pipe((0,__vite_ssr_import_0__.share)());
+		const a = [], b = [];
+		shared$.subscribe((v) => a.push(v));
+		src.next(1);
+		shared$.subscribe((v) => b.push(v));
+		src.next(2);
+		expect(subscribeCount).toBe(1);
+		expect(a).toEqual([1, 2]);
+		expect(b).toEqual([2]);
+	});
+	it("share(): when the last subscriber leaves, the source is unsubscribed", () => {
+		const src = new __vite_ssr_import_0__.Subject();
+		const sub = src.pipe((0,__vite_ssr_import_0__.share)()).subscribe();
+		expect(src.observed).toBe(true);
+		sub.unsubscribe();
+		expect(src.observed).toBe(false);
+	});
+	it("shareReplay({bufferSize:1, refCount:true}) replays to late subscribers AND tears down at zero", () => {
+		const src = new __vite_ssr_import_0__.Subject();
+		const shared$ = src.pipe((0,__vite_ssr_import_0__.shareReplay)({
+			bufferSize: 1,
+			refCount: true
+		}));
+		const first = shared$.subscribe();
+		src.next(7);
+		const late = [];
+		const second = shared$.subscribe((v) => late.push(v));
+		expect(late).toEqual([7]);
+		first.unsubscribe();
+		expect(src.observed).toBe(true);
+		second.unsubscribe();
+		expect(src.observed).toBe(false);
+	});
+	it("shareReplay(1) WITHOUT refCount keeps the source connected after everyone leaves (a classic leak)", () => {
+		const src = new __vite_ssr_import_0__.Subject();
+		src.pipe((0,__vite_ssr_import_0__.shareReplay)(1)).subscribe().unsubscribe();
+		expect(src.observed).toBe(true);
+		const src2 = new __vite_ssr_import_0__.Subject();
+		src2.pipe((0,__vite_ssr_import_0__.shareReplay)({
+			bufferSize: 1,
+			refCount: true
+		})).subscribe().unsubscribe();
+		expect(src2.observed).toBe(false);
+	});
+	it("a finite source with shareReplay(1) acts like a cache: one request, many readers", () => {
+		let requests = 0;
+		const http$ = (0,__vite_ssr_import_0__.defer)(() => {
+			requests++;
+			return (0,__vite_ssr_import_0__.of)("products");
+		}).pipe((0,__vite_ssr_import_0__.shareReplay)(1));
+		const out = [];
+		http$.subscribe((v) => out.push(v));
+		http$.subscribe((v) => out.push(v));
+		expect(requests).toBe(1);
+		expect(out).toEqual(["products", "products"]);
+	});
+});
+//# debugId=795fc938-91d9-5e01-8885-c5313653c75f
+//# sourceMappingURL=spec-app-11-rxjs-fundamentals-multicast.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3J4anMvc3JjL2FwcC8xMS1yeGpzLWZ1bmRhbWVudGFscy9tdWx0aWNhc3Quc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciXSxbXSxbIjciXSx7fSwiL25vZGVfbW9kdWxlcy9yeGpzL2Rpc3QvY2pzL2luZGV4LmpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA;;;AAEA,SAAS,iDAAiD;CACxD,GAAG,0DAA0D;EAC3D,IAAI,aAAa;EACjB,MAAM,QAAQ,IAAI,kCAAoB,MAAM;GAAE;GAAc,EAAE,KAAK,UAAU;GAAG,EAAE,SAAS;EAAG,CAAC;EAC/F,MAAM,IAAc,CAAC,GAAG,IAAc,CAAC;EACvC,MAAM,WAAW,MAAM,EAAE,KAAK,CAAC,CAAC;EAChC,MAAM,WAAW,MAAM,EAAE,KAAK,CAAC,CAAC;EAChC,OAAO,UAAU,EAAE,KAAK,CAAC;EACzB,OAAO,CAAC,GAAG,CAAC,CAAC,EAAE,QAAQ,CAAC,CAAC,CAAC,GAAG,CAAC,CAAC,CAAC,CAAC;CACnC,CAAC;CAED,GAAG,sFAAsF;EACvF,MAAM,MAAM,IAAI,8BAAgB;EAChC,IAAI,iBAAiB;EACrB,MAAM,UAAU,sCAAY;GAAE;GAAkB,OAAO;EAAK,CAAC,EAAE,KAAK,iCAAO;EAC3E,MAAM,IAAc,CAAC,GAAG,IAAc,CAAC;EACvC,QAAQ,WAAW,MAAM,EAAE,KAAK,CAAC,CAAC;EAClC,IAAI,KAAK,CAAC;EACV,QAAQ,WAAW,MAAM,EAAE,KAAK,CAAC,CAAC;EAClC,IAAI,KAAK,CAAC;EACV,OAAO,cAAc,EAAE,KAAK,CAAC;EAC7B,OAAO,CAAC,EAAE,QAAQ,CAAC,GAAG,CAAC,CAAC;EACxB,OAAO,CAAC,EAAE,QAAQ,CAAC,CAAC,CAAC;CACvB,CAAC;CAED,GAAG,8EAA8E;EAC/E,MAAM,MAAM,IAAI,8BAAgB;EAChC,MAAM,MAAM,IAAI,KAAK,iCAAO,EAAE,UAAU;EACxC,OAAO,IAAI,QAAQ,EAAE,KAAK,IAAI;EAC9B,IAAI,YAAY;EAChB,OAAO,IAAI,QAAQ,EAAE,KAAK,KAAK;CACjC,CAAC;CAED,GAAG,uGAAuG;EACxG,MAAM,MAAM,IAAI,8BAAgB;EAChC,MAAM,UAAU,IAAI,KAAK,sCAAY;GAAE,YAAY;GAAG,UAAU;EAAK,CAAC,CAAC;EACvE,MAAM,QAAQ,QAAQ,UAAU;EAChC,IAAI,KAAK,CAAC;EACV,MAAM,OAAiB,CAAC;EACxB,MAAM,SAAS,QAAQ,WAAW,MAAM,KAAK,KAAK,CAAC,CAAC;EACpD,OAAO,IAAI,EAAE,QAAQ,CAAC,CAAC,CAAC;EACxB,MAAM,YAAY;EAClB,OAAO,IAAI,QAAQ,EAAE,KAAK,IAAI;EAC9B,OAAO,YAAY;EACnB,OAAO,IAAI,QAAQ,EAAE,KAAK,KAAK;CACjC,CAAC;CAED,GAAG,2GAA2G;EAC5G,MAAM,MAAM,IAAI,8BAAgB;EAChC,IAAI,KAAK,sCAAY,CAAC,CAAC,EAAE,UAAU,EAAE,YAAY;EACjD,OAAO,IAAI,QAAQ,EAAE,KAAK,IAAI;EAE9B,MAAM,OAAO,IAAI,8BAAgB;EACjC,KAAK,KAAK,sCAAY;GAAE,YAAY;GAAG,UAAU;EAAK,CAAC,CAAC,EAAE,UAAU,EAAE,YAAY;EAClF,OAAO,KAAK,QAAQ,EAAE,KAAK,KAAK;CAClC,CAAC;CAED,GAAG,0FAA0F;EAC3F,IAAI,WAAW;EACf,MAAM,QAAQ,sCAAY;GAAE;GAAY,OAAO,6BAAG,UAAU;EAAG,CAAC,EAAE,KAAK,sCAAY,CAAC,CAAC;EACrF,MAAM,MAAgB,CAAC;EACvB,MAAM,WAAW,MAAM,IAAI,KAAK,CAAC,CAAC;EAClC,MAAM,WAAW,MAAM,IAAI,KAAK,CAAC,CAAC;EAClC,OAAO,QAAQ,EAAE,KAAK,CAAC;EACvB,OAAO,GAAG,EAAE,QAAQ,CAAC,YAAY,UAAU,CAAC;CAC9C,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["multicast.spec.ts"],"sourcesContent":["import { Observable, Subject, defer, of, share, shareReplay } from 'rxjs';\n\ndescribe('cold vs hot, and multicasting operators', () => {\n  it('cold: each subscriber triggers its own execution', () => {\n    let executions = 0;\n    const cold$ = new Observable<number>((s) => { executions++; s.next(executions); s.complete(); });\n    const a: number[] = [], b: number[] = [];\n    cold$.subscribe((v) => a.push(v));\n    cold$.subscribe((v) => b.push(v));\n    expect(executions).toBe(2);\n    expect([a, b]).toEqual([[1], [2]]);\n  });\n\n  it('share(): one source subscription for many subscribers; late ones miss values', () => {\n    const src = new Subject<number>();\n    let subscribeCount = 0;\n    const shared$ = defer(() => { subscribeCount++; return src; }).pipe(share());\n    const a: number[] = [], b: number[] = [];\n    shared$.subscribe((v) => a.push(v));\n    src.next(1);\n    shared$.subscribe((v) => b.push(v));\n    src.next(2);\n    expect(subscribeCount).toBe(1);\n    expect(a).toEqual([1, 2]);\n    expect(b).toEqual([2]);\n  });\n\n  it('share(): when the last subscriber leaves, the source is unsubscribed', () => {\n    const src = new Subject<number>();\n    const sub = src.pipe(share()).subscribe();\n    expect(src.observed).toBe(true);\n    sub.unsubscribe();\n    expect(src.observed).toBe(false);\n  });\n\n  it('shareReplay({bufferSize:1, refCount:true}) replays to late subscribers AND tears down at zero', () => {\n    const src = new Subject<number>();\n    const shared$ = src.pipe(shareReplay({ bufferSize: 1, refCount: true }));\n    const first = shared$.subscribe();\n    src.next(7);\n    const late: number[] = [];\n    const second = shared$.subscribe((v) => late.push(v));\n    expect(late).toEqual([7]);\n    first.unsubscribe();\n    expect(src.observed).toBe(true); // second subscriber still there\n    second.unsubscribe();\n    expect(src.observed).toBe(false);\n  });\n\n  it('shareReplay(1) WITHOUT refCount keeps the source connected after everyone leaves (a classic leak)', () => {\n    const src = new Subject<number>();\n    src.pipe(shareReplay(1)).subscribe().unsubscribe();\n    expect(src.observed).toBe(true);\n\n    const src2 = new Subject<number>();\n    src2.pipe(shareReplay({ bufferSize: 1, refCount: true })).subscribe().unsubscribe();\n    expect(src2.observed).toBe(false);\n  });\n\n  it('a finite source with shareReplay(1) acts like a cache: one request, many readers', () => {\n    let requests = 0;\n    const http$ = defer(() => { requests++; return of('products'); }).pipe(shareReplay(1));\n    const out: string[] = [];\n    http$.subscribe((v) => out.push(v));\n    http$.subscribe((v) => out.push(v));\n    expect(requests).toBe(1);\n    expect(out).toEqual(['products', 'products']);\n  });\n});\n"],"file":"/projects/rxjs/src/app/11-rxjs-fundamentals/multicast.spec.ts"}

@@ -1,0 +1,64 @@
+__vite_ssr_exportName__("AdminDashboard", () => { try { return AdminDashboard } catch {} });
+__vite_ssr_exportName__("AdminOrders", () => { try { return AdminOrders } catch {} });
+__vite_ssr_exportName__("default", () => { try { return admin_routes_default } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/routing-http/src/app/13-routing/admin/admin.routes.ts
+
+
+var AdminDashboard = class _AdminDashboard {
+  static \u0275fac = function AdminDashboard_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _AdminDashboard)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineComponent({ type: _AdminDashboard, selectors: [["app-admin-dashboard"]], decls: 2, vars: 0, template: function AdminDashboard_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(0, "h2");
+      __vite_ssr_import_2__.\u0275\u0275text(1, "Admin dashboard");
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(AdminDashboard, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{ selector: "app-admin-dashboard", template: `<h2>Admin dashboard</h2>` }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassDebugInfo(AdminDashboard, { className: "AdminDashboard", filePath: "projects/routing-http/src/app/13-routing/admin/admin.routes.ts", lineNumber: 5 });
+})();
+var AdminOrders = class _AdminOrders {
+  static \u0275fac = function AdminOrders_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _AdminOrders)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineComponent({ type: _AdminOrders, selectors: [["app-admin-orders"]], decls: 2, vars: 0, template: function AdminOrders_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(0, "h2");
+      __vite_ssr_import_2__.\u0275\u0275text(1, "Admin \u203A orders");
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(AdminOrders, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{ selector: "app-admin-orders", template: `<h2>Admin \u203A orders</h2>` }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassDebugInfo(AdminOrders, { className: "AdminOrders", filePath: "projects/routing-http/src/app/13-routing/admin/admin.routes.ts", lineNumber: 8 });
+})();
+var ADMIN_ROUTES = [
+  { path: "", component: AdminDashboard, title: "Admin" },
+  { path: "orders", component: AdminOrders, title: "Admin \xB7 Orders" }
+];
+var admin_routes_default = ADMIN_ROUTES;
+
+//# debugId=2460a238-8ca4-597d-a655-e98e6aebaa9c
+//# sourceMappingURL=chunk-YVMPOLNM.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLVlWTVBPTE5NLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;;AAAA;;;;;;;AAIM,IAAO,iBAAP,MAAO,gBAAc;;qCAAd,iBAAc;EAAA;+FAAd,iBAAc;AAAA;AAD8B;AAAI;AAAe;;;;;kGAC/D,gBAAc;UAD1B;WAAU,EAAE,UAAU,uBAAuB,UAAU,2BAA0B,CAAE;;;;mGACvE,gBAAc;AAAA;AAGrB,IAAO,cAAP,MAAO,aAAW;;qCAAX,cAAW;EAAA;+FAAX,cAAW;AAAA;AAD8B;AAAI;AAAc;;;;;kGAC3D,aAAW;UADvB;WAAU,EAAE,UAAU,oBAAoB,UAAU,+BAAyB,CAAE;;;;mGACnE,aAAW;AAAA;AAMxB,IAAM,eAAuB;EAC3B,EAAE,MAAM,IAAI,WAAW,gBAAgB,OAAO,QAAO;EACrD,EAAE,MAAM,UAAU,WAAW,aAAa,OAAO,oBAAgB;;AAEnE,2BAAe","names":[],"ignoreList":[],"sources":["projects/routing-http/src/app/13-routing/admin/admin.routes.ts"],"sourcesContent":["import { Component } from '@angular/core';\nimport { Routes } from '@angular/router';\n\n@Component({ selector: 'app-admin-dashboard', template: `<h2>Admin dashboard</h2>` })\nexport class AdminDashboard {}\n\n@Component({ selector: 'app-admin-orders', template: `<h2>Admin › orders</h2>` })\nexport class AdminOrders {}\n\n/**\n * A lazy ROUTES ARRAY (modern replacement for a lazy NgModule).\n * Loaded with `loadChildren: () => import('./admin/admin.routes')`: default export, no `.then`.\n */\nconst ADMIN_ROUTES: Routes = [\n  { path: '', component: AdminDashboard, title: 'Admin' },\n  { path: 'orders', component: AdminOrders, title: 'Admin · Orders' },\n];\nexport default ADMIN_ROUTES;\n"],"file":"/chunk-YVMPOLNM.js"}

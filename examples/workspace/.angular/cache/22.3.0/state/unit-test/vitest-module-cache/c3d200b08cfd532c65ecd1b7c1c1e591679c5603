@@ -1,0 +1,82 @@
+__vite_ssr_exportName__("linesFromDto", () => { try { return linesFromDto } catch {} });
+__vite_ssr_exportName__("addLine", () => { try { return addLine } catch {} });
+__vite_ssr_exportName__("setLineQuantity", () => { try { return setLineQuantity } catch {} });
+__vite_ssr_exportName__("removeLine", () => { try { return removeLine } catch {} });
+__vite_ssr_exportName__("cartCount", () => { try { return cartCount } catch {} });
+__vite_ssr_exportName__("cartTotal", () => { try { return cartTotal } catch {} });
+__vite_ssr_exportName__("API_BASE_URL", () => { try { return API_BASE_URL } catch {} });
+__vite_ssr_exportName__("CartApi", () => { try { return CartApi } catch {} });
+__vite_ssr_exportName__("DEMO_PRODUCTS", () => { try { return DEMO_PRODUCTS } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-ZP2WWVMR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["HttpClient"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["inject","Injectable","InjectionToken"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/state/src/app/18-state-management/shared/cart-api.ts
+
+
+
+var API_BASE_URL = new __vite_ssr_import_2__.InjectionToken("API_BASE_URL", {
+  providedIn: "root",
+  factory: () => "http://localhost:3000"
+});
+var CartApi = class _CartApi {
+  http = (0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_1__.HttpClient));
+  base = (0,__vite_ssr_import_2__.inject)(API_BASE_URL);
+  getCart() {
+    return this.http.get(`${this.base}/cart`);
+  }
+  addItem(productId, quantity = 1) {
+    return this.http.post(`${this.base}/cart/items`, { productId, quantity });
+  }
+  static \u0275fac = function CartApi_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _CartApi)();
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_3__.\u0275\u0275defineInjectable({ token: _CartApi, factory: _CartApi.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassMetadata(CartApi, [{
+    type: __vite_ssr_import_2__.Injectable,
+    args: [{ providedIn: "root" }]
+  }], null, null);
+})();
+var DEMO_PRODUCTS = [
+  { id: 1, name: "Mechanical Keyboard", price: 89.99, stock: 12 },
+  { id: 2, name: "USB-C Hub", price: 34.5, stock: 40 },
+  { id: 3, name: "Noise-cancelling Headphones", price: 199, stock: 5 }
+];
+
+// projects/state/src/app/18-state-management/shared/cart.models.ts
+var round2 = (n) => Math.round(n * 100) / 100;
+function linesFromDto(dto) {
+  return dto.items.map((i) => ({
+    id: i.productId,
+    name: i.product.name,
+    price: i.product.price,
+    quantity: i.quantity
+  }));
+}
+function addLine(lines, product) {
+  const existing = lines.find((l) => l.id === product.id);
+  if (existing) {
+    return lines.map((l) => l.id === product.id ? (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, l), { quantity: l.quantity + 1 }) : l);
+  };
+  return [...lines, { id: product.id, name: product.name, price: product.price, quantity: 1 }];
+}
+function setLineQuantity(lines, productId, quantity) {
+  if (quantity <= 0) return removeLine(lines, productId);
+  return lines.map((l) => l.id === productId ? (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, l), { quantity }) : l);
+}
+function removeLine(lines, productId) {
+  return lines.filter((l) => l.id !== productId);
+}
+var cartCount = (lines) => lines.reduce((sum, l) => sum + l.quantity, 0);
+var cartTotal = (lines) => round2(lines.reduce((sum, l) => sum + l.price * l.quantity, 0));
+
+
+//# debugId=7c8a638d-8e6b-57a9-bcb1-dc80e636d58e
+//# sourceMappingURL=chunk-DKYWTIDV.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLURLWVdUSURWLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5Il0sW10sWyI3IiwiOCIsIjkiXSx7fSwiL2NodW5rLVpQMldXVk1SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvaHR0cC5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;;;;;;;;AAAA;AACA;;;;;;;;AAKO,IAAM,eAAe,IAAI,qCAAuB,gBAAgB;EACrE,YAAY;EACZ,SAAS,MAAM;CAChB;AAIK,IAAO,UAAP,MAAO,SAAO;EACD,OAAO,oCAAO,iCAAU;EACxB,OAAO,iCAAO,YAAY;EAE3C,UAA8B;AAC5B,WAAO,KAAK,KAAK,IAAa,GAAG,KAAK,IAAI,OAAO;EACnD;EAEA,QAAQ,WAAmB,WAAW,GAAuB;AAC3D,WAAO,KAAK,KAAK,KAAc,GAAG,KAAK,IAAI,eAAe,EAAE,WAAW,SAAQ,CAAE;EACnF;;qCAVW,UAAO;EAAA;kGAAP,UAAO,SAAP,SAAO,uBADM,OAAM;;;kGACnB,SAAO;UADnB;WAAW,EAAE,YAAY,OAAM,CAAE;;;AAe3B,IAAM,gBAA2B;EACtC,EAAE,IAAI,GAAG,MAAM,uBAAuB,OAAO,OAAO,OAAO,GAAE;EAC7D,EAAE,IAAI,GAAG,MAAM,aAAa,OAAO,MAAM,OAAO,GAAE;EAClD,EAAE,IAAI,GAAG,MAAM,+BAA+B,OAAO,KAAK,OAAO,EAAC;;;;ACF7D,IAAM,SAAS,CAAC,MAAc,KAAK,MAAM,IAAI,GAAG,IAAI;AAGpD,SAAS,aAAa,KAA0B;AACrD,SAAO,IAAI,MAAM,IAAI,CAAC,OAAO;AAAA,IAC3B,IAAI,EAAE;AAAA,IACN,MAAM,EAAE,QAAQ;AAAA,IAChB,OAAO,EAAE,QAAQ;AAAA,IACjB,UAAU,EAAE;AAAA,EACd,EAAE;AACJ;AAGO,SAAS,QAAQ,OAA4B,SAA8B;AAChF,QAAM,WAAW,MAAM,KAAK,CAAC,MAAM,EAAE,OAAO,QAAQ,EAAE;AACtD,MAAI,UAAU;AACZ,WAAO,MAAM,IAAI,CAAC,MAAO,EAAE,OAAO,QAAQ,KAAK,qFAAK,IAAL,EAAQ,UAAU,EAAE,WAAW,EAAE,KAAI,CAAE;AAAA,EACxF;AACA,SAAO,CAAC,GAAG,OAAO,EAAE,IAAI,QAAQ,IAAI,MAAM,QAAQ,MAAM,OAAO,QAAQ,OAAO,UAAU,EAAE,CAAC;AAC7F;AAGO,SAAS,gBACd,OACA,WACA,UACY;AACZ,MAAI,YAAY,EAAG,QAAO,WAAW,OAAO,SAAS;AACrD,SAAO,MAAM,IAAI,CAAC,MAAO,EAAE,OAAO,YAAY,qFAAK,IAAL,EAAQ,SAAS,KAAI,CAAE;AACvE;AAEO,SAAS,WAAW,OAA4B,WAA+B;AACpF,SAAO,MAAM,OAAO,CAAC,MAAM,EAAE,OAAO,SAAS;AAC/C;AAEO,IAAM,YAAY,CAAC,UACxB,MAAM,OAAO,CAAC,KAAK,MAAM,MAAM,EAAE,UAAU,CAAC;AAEvC,IAAM,YAAY,CAAC,UACxB,OAAO,MAAM,OAAO,CAAC,KAAK,MAAM,MAAM,EAAE,QAAQ,EAAE,UAAU,CAAC,CAAC","names":[],"ignoreList":[],"sources":["projects/state/src/app/18-state-management/shared/cart-api.ts","projects/state/src/app/18-state-management/shared/cart.models.ts"],"sourcesContent":["import { HttpClient } from '@angular/common/http';\nimport { inject, Injectable, InjectionToken } from '@angular/core';\nimport { Observable } from 'rxjs';\nimport { CartDto, Product } from './cart.models';\n\n/** Base URL of the ShopLab API (shoplab-api runs on port 3000 by default). */\nexport const API_BASE_URL = new InjectionToken<string>('API_BASE_URL', {\n  providedIn: 'root',\n  factory: () => 'http://localhost:3000',\n});\n\n/** Thin HttpClient wrapper around the ShopLab `/cart` endpoints. */\n@Injectable({ providedIn: 'root' })\nexport class CartApi {\n  private readonly http = inject(HttpClient);\n  private readonly base = inject(API_BASE_URL);\n\n  getCart(): Observable<CartDto> {\n    return this.http.get<CartDto>(`${this.base}/cart`);\n  }\n\n  addItem(productId: number, quantity = 1): Observable<CartDto> {\n    return this.http.post<CartDto>(`${this.base}/cart/items`, { productId, quantity });\n  }\n}\n\n/** Offline catalogue so every demo works without the API running. */\nexport const DEMO_PRODUCTS: Product[] = [\n  { id: 1, name: 'Mechanical Keyboard', price: 89.99, stock: 12 },\n  { id: 2, name: 'USB-C Hub', price: 34.5, stock: 40 },\n  { id: 3, name: 'Noise-cancelling Headphones', price: 199, stock: 5 },\n];\n","// Shared ShopLab cart types + pure update functions.\n// All four implementations (BehaviorSubject, signals, SignalStore, NgRx Store)\n// use the SAME pure functions, so the only thing that differs between them is\n// *where the state lives* and *how change is propagated*.\n\n/** Subset of the ShopLab `GET /products` item that the cart needs. */\nexport interface Product {\n  id: number;\n  name: string;\n  price: number;\n  stock: number;\n}\n\n/** One line in the client-side cart. `id` is the productId (so entity helpers work). */\nexport interface CartLine {\n  id: number;\n  name: string;\n  price: number;\n  quantity: number;\n}\n\n/** Shape returned by ShopLab `GET /cart` (see shoplab-api/src/cart/cart.service.ts). */\nexport interface CartDto {\n  items: { productId: number; quantity: number; product: Product; lineTotal: number }[];\n  itemCount: number;\n  total: number;\n}\n\nexport const round2 = (n: number) => Math.round(n * 100) / 100;\n\n/** Map the server DTO to our client-side lines. */\nexport function linesFromDto(dto: CartDto): CartLine[] {\n  return dto.items.map((i) => ({\n    id: i.productId,\n    name: i.product.name,\n    price: i.product.price,\n    quantity: i.quantity,\n  }));\n}\n\n/** Add one unit of `product`; never mutates the input array. */\nexport function addLine(lines: readonly CartLine[], product: Product): CartLine[] {\n  const existing = lines.find((l) => l.id === product.id);\n  if (existing) {\n    return lines.map((l) => (l.id === product.id ? { ...l, quantity: l.quantity + 1 } : l));\n  }\n  return [...lines, { id: product.id, name: product.name, price: product.price, quantity: 1 }];\n}\n\n/** Set an absolute quantity; 0 or less removes the line. */\nexport function setLineQuantity(\n  lines: readonly CartLine[],\n  productId: number,\n  quantity: number,\n): CartLine[] {\n  if (quantity <= 0) return removeLine(lines, productId);\n  return lines.map((l) => (l.id === productId ? { ...l, quantity } : l));\n}\n\nexport function removeLine(lines: readonly CartLine[], productId: number): CartLine[] {\n  return lines.filter((l) => l.id !== productId);\n}\n\nexport const cartCount = (lines: readonly CartLine[]) =>\n  lines.reduce((sum, l) => sum + l.quantity, 0);\n\nexport const cartTotal = (lines: readonly CartLine[]) =>\n  round2(lines.reduce((sum, l) => sum + l.price * l.quantity, 0));\n"],"file":"/chunk-DKYWTIDV.js"}

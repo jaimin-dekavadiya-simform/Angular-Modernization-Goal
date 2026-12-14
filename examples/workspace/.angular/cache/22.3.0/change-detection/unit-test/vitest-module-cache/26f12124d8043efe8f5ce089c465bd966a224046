@@ -1,0 +1,261 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs", {"importedNames":["By"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","ChangeDetectorRef","Component","inject","input","signal"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/change-detection/src/app/19-change-detection/3-onpush-input/badges.spec.ts
+
+
+// projects/change-detection/src/app/19-change-detection/3-onpush-input/badges.ts
+
+
+var OnPushBadge = class _OnPushBadge {
+	user = __vite_ssr_import_3__.input.required(...ngDevMode ? [{ debugName: "user" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function OnPushBadge_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _OnPushBadge)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_4__.ɵɵdefineComponent({
+		type: _OnPushBadge,
+		selectors: [["app-onpush-badge"]],
+		inputs: { user: [1, "user"] },
+		decls: 2,
+		vars: 1,
+		consts: [[1, "onpush"]],
+		template: function OnPushBadge_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_4__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_4__.ɵɵtext(1);
+				__vite_ssr_import_4__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_4__.ɵɵadvance();
+				__vite_ssr_import_4__.ɵɵtextInterpolate(ctx.user().name);
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassMetadata(OnPushBadge, [{
+		type: __vite_ssr_import_3__.Component,
+		args: [{
+			selector: "app-onpush-badge",
+			template: `<span class="onpush">{{ user().name }}</span>`
+		}]
+	}], null, { user: [{
+		type: __vite_ssr_import_4__.Input,
+		args: [{
+			isSignal: true,
+			alias: "user",
+			required: true
+		}]
+	}] });
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassDebugInfo(OnPushBadge, {
+		className: "OnPushBadge",
+		filePath: "projects/change-detection/src/app/19-change-detection/3-onpush-input/badges.ts",
+		lineNumber: 12
+	});
+})();
+var EagerBadge = class _EagerBadge {
+	user = __vite_ssr_import_3__.input.required(...ngDevMode ? [{ debugName: "user" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function EagerBadge_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _EagerBadge)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_4__.ɵɵdefineComponent({
+		type: _EagerBadge,
+		selectors: [["app-eager-badge"]],
+		inputs: { user: [1, "user"] },
+		decls: 2,
+		vars: 1,
+		consts: [[1, "eager"]],
+		template: function EagerBadge_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_4__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_4__.ɵɵtext(1);
+				__vite_ssr_import_4__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_4__.ɵɵadvance();
+				__vite_ssr_import_4__.ɵɵtextInterpolate(ctx.user().name);
+			}
+		},
+		encapsulation: 2,
+		changeDetection: 1
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassMetadata(EagerBadge, [{
+		type: __vite_ssr_import_3__.Component,
+		args: [{
+			selector: "app-eager-badge",
+			changeDetection: __vite_ssr_import_3__.ChangeDetectionStrategy.Eager,
+			template: `<span class="eager">{{ user().name }}</span>`
+		}]
+	}], null, { user: [{
+		type: __vite_ssr_import_4__.Input,
+		args: [{
+			isSignal: true,
+			alias: "user",
+			required: true
+		}]
+	}] });
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassDebugInfo(EagerBadge, {
+		className: "EagerBadge",
+		filePath: "projects/change-detection/src/app/19-change-detection/3-onpush-input/badges.ts",
+		lineNumber: 22
+	});
+})();
+var SignalBadge = class _SignalBadge {
+	name = (0,__vite_ssr_import_3__.signal)("Ada", ...ngDevMode ? [{ debugName: "name" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function SignalBadge_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _SignalBadge)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_4__.ɵɵdefineComponent({
+		type: _SignalBadge,
+		selectors: [["app-signal-badge"]],
+		decls: 2,
+		vars: 1,
+		consts: [[1, "signal"]],
+		template: function SignalBadge_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_4__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_4__.ɵɵtext(1);
+				__vite_ssr_import_4__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_4__.ɵɵadvance();
+				__vite_ssr_import_4__.ɵɵtextInterpolate(ctx.name());
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassMetadata(SignalBadge, [{
+		type: __vite_ssr_import_3__.Component,
+		args: [{
+			selector: "app-signal-badge",
+			template: `<span class="signal">{{ name() }}</span>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassDebugInfo(SignalBadge, {
+		className: "SignalBadge",
+		filePath: "projects/change-detection/src/app/19-change-detection/3-onpush-input/badges.ts",
+		lineNumber: 31
+	});
+})();
+var BadgesHost = class _BadgesHost {
+	cdr = (0,__vite_ssr_import_3__.inject)((0,__vite_ssr_import_3__.ChangeDetectorRef));
+	user = { name: "Ada" };
+	/** Same reference, new content. Marking the host dirty re-runs the host, not the OnPush child. */
+	mutateInPlace() {
+		this.user.name = "Grace";
+		this.cdr.markForCheck();
+	}
+	replaceReference() {
+		this.user = (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, this.user), { name: "Linus" });
+		this.cdr.markForCheck();
+	}
+	static ɵfac = function BadgesHost_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _BadgesHost)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_4__.ɵɵdefineComponent({
+		type: _BadgesHost,
+		selectors: [["app-badges-host"]],
+		decls: 3,
+		vars: 2,
+		consts: [[3, "user"]],
+		template: function BadgesHost_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_4__.ɵɵelement(0, "app-onpush-badge", 0)(1, "app-eager-badge", 0)(2, "app-signal-badge");
+			};
+			if (rf & 2) {
+				__vite_ssr_import_4__.ɵɵproperty("user", ctx.user);
+				__vite_ssr_import_4__.ɵɵadvance();
+				__vite_ssr_import_4__.ɵɵproperty("user", ctx.user);
+			}
+		},
+		dependencies: [
+			OnPushBadge,
+			EagerBadge,
+			SignalBadge
+		],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassMetadata(BadgesHost, [{
+		type: __vite_ssr_import_3__.Component,
+		args: [{
+			selector: "app-badges-host",
+			imports: [
+				OnPushBadge,
+				EagerBadge,
+				SignalBadge
+			],
+			template: `
+    <app-onpush-badge [user]="user" />
+    <app-eager-badge [user]="user" />
+    <app-signal-badge />
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassDebugInfo(BadgesHost, {
+		className: "BadgesHost",
+		filePath: "projects/change-detection/src/app/19-change-detection/3-onpush-input/badges.ts",
+		lineNumber: 44
+	});
+})();
+// projects/change-detection/src/app/19-change-detection/3-onpush-input/badges.spec.ts
+describe("19 change detection: OnPush vs Eager child, in-place mutation vs new reference", () => {
+	async function setup() {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(BadgesHost);
+		await fixture.whenStable();
+		const text = (cls) => fixture.nativeElement.querySelector(`.${cls}`).textContent;
+		return {
+			fixture,
+			host: fixture.componentInstance,
+			text
+		};
+	}
+	it("in-place mutation: Eager child updates, OnPush child shows the STALE value", async () => {
+		const { fixture, host, text } = await setup();
+		host.mutateInPlace();
+		await fixture.whenStable();
+		expect(text("eager")).toBe("Grace");
+		expect(text("onpush")).toBe("Ada");
+	});
+	it("new reference: both update", async () => {
+		const { fixture, host, text } = await setup();
+		host.replaceReference();
+		await fixture.whenStable();
+		expect(text("eager")).toBe("Linus");
+		expect(text("onpush")).toBe("Linus");
+	});
+	it("a signal read in the OnPush template re-renders just that component", async () => {
+		const { fixture, text } = await setup();
+		fixture.debugElement.query(__vite_ssr_import_2__.By.directive(SignalBadge)).componentInstance.name.set("Margaret");
+		await fixture.whenStable();
+		expect(text("signal")).toBe("Margaret");
+	});
+});
+//# debugId=a6c7d2ee-7954-51f4-ae3b-47bfac59db34
+//# sourceMappingURL=spec-app-19-change-detection-3-onpush-input-badges.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2NoYW5nZS1kZXRlY3Rpb24vc3JjL2FwcC8xOS1jaGFuZ2UtZGV0ZWN0aW9uLzMtb25wdXNoLWlucHV0L2JhZGdlcy5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiXSxbXSxbIjciLCI4IiwiOSIsIjEwIl0se30sIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcGxhdGZvcm0tYnJvd3Nlci9mZXNtMjAyMi9wbGF0Zm9ybS1icm93c2VyLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275\\u0275domElementStart","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate","\\u0275\\u0275element","\\u0275\\u0275property"],"ignoreList":[],"sources":["badges.spec.ts","badges.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { By } from '@angular/platform-browser';\nimport { BadgesHost, SignalBadge } from './badges';\n\ndescribe('19 change detection: OnPush vs Eager child, in-place mutation vs new reference', () => {\n  async function setup() {\n    const fixture = TestBed.createComponent(BadgesHost);\n    await fixture.whenStable();\n    const text = (cls: string) => fixture.nativeElement.querySelector(`.${cls}`).textContent;\n    return { fixture, host: fixture.componentInstance, text };\n  }\n\n  it('in-place mutation: Eager child updates, OnPush child shows the STALE value', async () => {\n    const { fixture, host, text } = await setup();\n    host.mutateInPlace();\n    await fixture.whenStable();\n    expect(text('eager')).toBe('Grace');\n    expect(text('onpush')).toBe('Ada'); // not re-rendered: same input reference\n  });\n\n  it('new reference: both update', async () => {\n    const { fixture, host, text } = await setup();\n    host.replaceReference();\n    await fixture.whenStable();\n    expect(text('eager')).toBe('Linus');\n    expect(text('onpush')).toBe('Linus');\n  });\n\n  it('a signal read in the OnPush template re-renders just that component', async () => {\n    const { fixture, text } = await setup();\n    fixture.debugElement.query(By.directive(SignalBadge)).componentInstance.name.set('Margaret');\n    await fixture.whenStable();\n    expect(text('signal')).toBe('Margaret');\n  });\n});\n","import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, input, signal } from '@angular/core';\n\nexport interface User {\n  name: string;\n}\n\n/** No strategy set => OnPush in v22. Re-renders only when its input REFERENCE changes (or it is marked). */\n@Component({\n  selector: 'app-onpush-badge',\n  template: `<span class=\"onpush\">{{ user().name }}</span>`,\n})\nexport class OnPushBadge {\n  readonly user = input.required<User>();\n}\n\n/** Legacy behaviour, now spelled out. `Default` is a deprecated alias of `Eager`. */\n@Component({\n  selector: 'app-eager-badge',\n  changeDetection: ChangeDetectionStrategy.Eager,\n  template: `<span class=\"eager\">{{ user().name }}</span>`,\n})\nexport class EagerBadge {\n  readonly user = input.required<User>();\n}\n\n/** OnPush + a signal that lives inside the component: the signal read marks the view dirty. */\n@Component({\n  selector: 'app-signal-badge',\n  template: `<span class=\"signal\">{{ name() }}</span>`,\n})\nexport class SignalBadge {\n  readonly name = signal('Ada');\n}\n\n@Component({\n  selector: 'app-badges-host',\n  imports: [OnPushBadge, EagerBadge, SignalBadge],\n  template: `\n    <app-onpush-badge [user]=\"user\" />\n    <app-eager-badge [user]=\"user\" />\n    <app-signal-badge />\n  `,\n})\nexport class BadgesHost {\n  private readonly cdr = inject(ChangeDetectorRef);\n  user: User = { name: 'Ada' };\n\n  /** Same reference, new content. Marking the host dirty re-runs the host, not the OnPush child. */\n  mutateInPlace(): void {\n    this.user.name = 'Grace';\n    this.cdr.markForCheck();\n  }\n\n  replaceReference(): void {\n    this.user = { ...this.user, name: 'Linus' };\n    this.cdr.markForCheck();\n  }\n}\n"],"file":"/projects/change-detection/src/app/19-change-detection/3-onpush-input/badges.spec.ts"}

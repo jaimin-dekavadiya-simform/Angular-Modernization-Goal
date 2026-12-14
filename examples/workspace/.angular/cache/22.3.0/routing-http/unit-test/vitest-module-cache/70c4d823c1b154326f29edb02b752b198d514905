@@ -1,0 +1,56 @@
+__vite_ssr_exportName__("toApiError", () => { try { return toApiError } catch {} });
+__vite_ssr_exportName__("HttpLog", () => { try { return HttpLog } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["HttpErrorResponse"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","signal"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// projects/routing-http/src/app/16-http/api-error.ts
+
+function toApiError(err) {
+  if (!(err instanceof __vite_ssr_import_0__.HttpErrorResponse)) {
+    return { status: -1, messages: [String(err)], kind: "client" };
+  };
+  if (err.status === 0) {
+    return { status: 0, messages: ["Cannot reach the server"], kind: "network" };
+  };
+  const body = err.error;
+  const raw = body?.message ?? err.message;
+  const messages = Array.isArray(raw) ? raw : [raw];
+  const kind = err.status === 400 ? "validation" : err.status === 401 || err.status === 403 ? "auth" : err.status >= 500 ? "server" : "client";
+  return { status: err.status, messages, kind };
+}
+
+// projects/routing-http/src/app/16-http/http-log.ts
+
+
+var HttpLog = class _HttpLog {
+  lines = (0,__vite_ssr_import_1__.signal)(
+    [],
+    ...ngDevMode ? [{ debugName: "lines" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  add(line) {
+    this.lines.update((l) => [...l, line]);
+  }
+  clear() {
+    this.lines.set([]);
+  }
+  static \u0275fac = function HttpLog_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _HttpLog)();
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineInjectable({ token: _HttpLog, factory: _HttpLog.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(HttpLog, [{
+    type: __vite_ssr_import_1__.Injectable,
+    args: [{ providedIn: "root" }]
+  }], null, null);
+})();
+
+
+//# debugId=5617e744-e20b-5956-b915-446c7c93b5e7
+//# sourceMappingURL=chunk-D475GJGK.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUQ0NzVHSkdLLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2h0dHAubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;ACAA;;;;ADeO,SAAS,WAAW,KAAwB;AACjD,MAAI,EAAE,eAAe,0CAAoB;AACvC,WAAO,EAAE,QAAQ,IAAI,UAAU,CAAC,OAAO,GAAG,CAAC,GAAG,MAAM,SAAS;AAAA,EAC/D;AACA,MAAI,IAAI,WAAW,GAAG;AACpB,WAAO,EAAE,QAAQ,GAAG,UAAU,CAAC,yBAAyB,GAAG,MAAM,UAAU;AAAA,EAC7E;AACA,QAAM,OAAO,IAAI;AACjB,QAAM,MAAM,MAAM,WAAW,IAAI;AACjC,QAAM,WAAW,MAAM,QAAQ,GAAG,IAAI,MAAM,CAAC,GAAG;AAChD,QAAM,OACJ,IAAI,WAAW,MACX,eACA,IAAI,WAAW,OAAO,IAAI,WAAW,MACnC,SACA,IAAI,UAAU,MACZ,WACA;AACV,SAAO,EAAE,QAAQ,IAAI,QAAQ,UAAU,KAAK;AAC9C;;;;;AC9BM,IAAO,UAAP,MAAO,SAAO;EACT,QAAQ;AAAA,IAAiB;;;;;;EAClC,IAAI,MAAmB;AACrB,SAAK,MAAM,OAAO,CAAC,MAAM,CAAC,GAAG,GAAG,IAAI,CAAC;EACvC;EACA,QAAa;AACX,SAAK,MAAM,IAAI,EAAE;EACnB;;qCAPW,UAAO;EAAA;kGAAP,UAAO,SAAP,SAAO,uBADM,OAAM;;;kGACnB,SAAO;UADnB;WAAW,EAAE,YAAY,OAAM,CAAE","names":[],"ignoreList":[],"sources":["projects/routing-http/src/app/16-http/api-error.ts","projects/routing-http/src/app/16-http/http-log.ts"],"sourcesContent":["import { HttpErrorResponse } from '@angular/common/http';\nimport { ShopLabErrorBody } from '../shared/shoplab.models';\n\nexport interface ApiError {\n  /** 0 means \"no response at all\" (offline, CORS, DNS). -1 means \"not an HTTP error\". */\n  status: number;\n  messages: string[];\n  kind: 'network' | 'validation' | 'auth' | 'server' | 'client';\n}\n\n/**\n * Turns whatever HttpClient threw into one predictable shape.\n * ShopLab sends `{ statusCode, message: string | string[], error }`; validation errors (400)\n * use the array form.\n */\nexport function toApiError(err: unknown): ApiError {\n  if (!(err instanceof HttpErrorResponse)) {\n    return { status: -1, messages: [String(err)], kind: 'client' };\n  }\n  if (err.status === 0) {\n    return { status: 0, messages: ['Cannot reach the server'], kind: 'network' };\n  }\n  const body = err.error as Partial<ShopLabErrorBody> | null;\n  const raw = body?.message ?? err.message;\n  const messages = Array.isArray(raw) ? raw : [raw];\n  const kind =\n    err.status === 400\n      ? 'validation'\n      : err.status === 401 || err.status === 403\n        ? 'auth'\n        : err.status >= 500\n          ? 'server'\n          : 'client';\n  return { status: err.status, messages, kind };\n}\n","import { Injectable, signal } from '@angular/core';\n\n/** The demo page shows this list; the logging interceptor fills it. */\n@Injectable({ providedIn: 'root' })\nexport class HttpLog {\n  readonly lines = signal<string[]>([]);\n  add(line: string): void {\n    this.lines.update((l) => [...l, line]);\n  }\n  clear(): void {\n    this.lines.set([]);\n  }\n}\n"],"file":"/chunk-D475GJGK.js"}

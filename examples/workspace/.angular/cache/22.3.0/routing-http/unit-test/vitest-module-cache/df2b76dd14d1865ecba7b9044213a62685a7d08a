@@ -1,0 +1,100 @@
+__vite_ssr_exportName__("SKIP_AUTH", () => { try { return SKIP_AUTH } catch {} });
+__vite_ssr_exportName__("SKIP_REFRESH", () => { try { return SKIP_REFRESH } catch {} });
+__vite_ssr_exportName__("RETRY_COUNT", () => { try { return RETRY_COUNT } catch {} });
+__vite_ssr_exportName__("RETRY_BASE_DELAY_MS", () => { try { return RETRY_BASE_DELAY_MS } catch {} });
+__vite_ssr_exportName__("API_BASE_URL", () => { try { return API_BASE_URL } catch {} });
+__vite_ssr_exportName__("ProductApi", () => { try { return ProductApi } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["HttpContextToken"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["InjectionToken"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["HttpClient","HttpContext","HttpHeaders","HttpParams"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","inject"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["InjectionToken"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// projects/routing-http/src/app/16-http/http-context.ts
+
+
+var SKIP_AUTH = new __vite_ssr_import_0__.HttpContextToken(() => false);
+var SKIP_REFRESH = new __vite_ssr_import_0__.HttpContextToken(() => false);
+var RETRY_COUNT = new __vite_ssr_import_0__.HttpContextToken(() => 2);
+var RETRY_BASE_DELAY_MS = new __vite_ssr_import_1__.InjectionToken("RETRY_BASE_DELAY_MS", {
+  factory: () => 200
+});
+
+// projects/routing-http/src/app/16-http/product-api.service.ts
+
+
+
+// projects/routing-http/src/app/shared/api-base-url.ts
+
+var API_BASE_URL = new __vite_ssr_import_4__.InjectionToken("API_BASE_URL", {
+  factory: () => "/api"
+});
+
+// projects/routing-http/src/app/16-http/product-api.service.ts
+
+var ProductApi = class _ProductApi {
+  http = (0,__vite_ssr_import_3__.inject)((0,__vite_ssr_import_2__.HttpClient));
+  base = (0,__vite_ssr_import_3__.inject)(API_BASE_URL);
+  /** GET /products?search=..&category=..  HttpParams is immutable: `set` returns a NEW object. */
+  list(q = {}) {
+    let params = new __vite_ssr_import_2__.HttpParams();
+    for (const [key, value] of Object.entries(q)) {
+      if (value !== void 0 && value !== "")
+        params = params.set(key, String(value));
+    };
+    return this.http.get(`${this.base}/products`, { params });
+  }
+  /** Or pass a plain object: HttpClient builds the HttpParams for you. */
+  listSimple(search) {
+    return this.http.get(`${this.base}/products`, { params: { search } });
+  }
+  get(id) {
+    return this.http.get(`${this.base}/products/${id}`);
+  }
+  reviews(id) {
+    return this.http.get(`${this.base}/products/${id}/reviews`);
+  }
+  /** Per-request context + headers. This call opts out of retries. */
+  getNoRetry(id) {
+    return this.http.get(`${this.base}/products/${id}`, {
+      headers: new __vite_ssr_import_2__.HttpHeaders({ "X-Request-Source": "docs" }),
+      context: new __vite_ssr_import_2__.HttpContext().set(RETRY_COUNT, 0)
+    });
+  }
+  /** `observe: 'response'` gives headers and status, not just the body. */
+  getWithResponse(id) {
+    return this.http.get(`${this.base}/products/${id}`, { observe: "response" });
+  }
+  /** A mutation. No retries (the retry interceptor skips non-GET). */
+  create(body) {
+    return this.http.post(`${this.base}/products`, body);
+  }
+  /** The cart needs a valid token: used to demo refresh-on-401. */
+  cart() {
+    return this.http.get(`${this.base}/cart`);
+  }
+  /**
+   * New in 22.3: the HTTP QUERY method (a safe, idempotent request that carries a body).
+   * ShopLab does not implement it, so the demo never calls this.
+   */
+  searchWithBody(filter) {
+    return this.http.query(`${this.base}/products/search`, filter);
+  }
+  static \u0275fac = function ProductApi_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ProductApi)();
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_5__.\u0275\u0275defineInjectable({ token: _ProductApi, factory: _ProductApi.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.\u0275setClassMetadata(ProductApi, [{
+    type: __vite_ssr_import_3__.Injectable,
+    args: [{ providedIn: "root" }]
+  }], null, null);
+})();
+
+
+//# debugId=2d9b8037-a680-589a-8344-e42345d5b7b0
+//# sourceMappingURL=chunk-TNHX2WMH.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLVROSFgyV01ILmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2h0dHAubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;;;;AAAA;AACA;ACDA;AACA;ACDA;;;;;AFOO,IAAM,YAAY,IAAI,uCAA0B,MAAM,KAAK;AAC3D,IAAM,eAAe,IAAI,uCAA0B,MAAM,KAAK;AAE9D,IAAM,cAAc,IAAI,uCAAyB,MAAM,CAAC;AAGxD,IAAM,sBAAsB,IAAI,qCAAuB,uBAAuB;AAAA,EACnF,SAAS,MAAM;AACjB,CAAC;;;;;;;;AEZM,IAAM,eAAe,IAAIA,qCAAuB,gBAAgB;AAAA,EACrE,SAAS,MAAM;AACjB,CAAC;;;;ADIK,IAAO,aAAP,MAAO,YAAU;EACJ,OAAO,oCAAO,iCAAU;EACxB,OAAO,iCAAO,YAAY;;EAG3C,KAAK,IAAkB,IAA4B;AACjD,QAAI,SAAS,IAAI,iCAAU;AAC3B,eAAW,CAAC,KAAK,KAAK,KAAK,OAAO,QAAQ,CAAC,GAAG;AAC5C,UAAI,UAAU,UAAa,UAAU;AAAI,iBAAS,OAAO,IAAI,KAAK,OAAO,KAAK,CAAC;IACjF;AACA,WAAO,KAAK,KAAK,IAAiB,GAAG,KAAK,IAAI,aAAa,EAAE,OAAM,CAAE;EACvE;;EAGA,WAAW,QAAwC;AACjD,WAAO,KAAK,KAAK,IAAiB,GAAG,KAAK,IAAI,aAAa,EAAE,QAAQ,EAAE,OAAM,EAAE,CAAE;EACnF;EAEA,IAAI,IAAgC;AAClC,WAAO,KAAK,KAAK,IAAa,GAAG,KAAK,IAAI,aAAa,EAAE,EAAE;EAC7D;EAEA,QAAQ,IAAiC;AACvC,WAAO,KAAK,KAAK,IAAc,GAAG,KAAK,IAAI,aAAa,EAAE,UAAU;EACtE;;EAGA,WAAW,IAAgC;AACzC,WAAO,KAAK,KAAK,IAAa,GAAG,KAAK,IAAI,aAAa,EAAE,IAAI;MAC3D,SAAS,IAAI,kCAAY,EAAE,oBAAoB,OAAM,CAAE;MACvD,SAAS,IAAI,kCAAW,EAAG,IAAI,aAAa,CAAC;KAC9C;EACH;;EAGA,gBAAgB,IAAU;AACxB,WAAO,KAAK,KAAK,IAAa,GAAG,KAAK,IAAI,aAAa,EAAE,IAAI,EAAE,SAAS,WAAU,CAAE;EACtF;;EAGA,OAAO,MAA0D;AAC/D,WAAO,KAAK,KAAK,KAAc,GAAG,KAAK,IAAI,aAAa,IAAI;EAC9D;;EAGA,OAA0E;AACxE,WAAO,KAAK,KAAK,IAA4D,GAAG,KAAK,IAAI,OAAO;EAClG;;;;;EAMA,eAAe,QAAwC;AACrD,WAAO,KAAK,KAAK,MAAmB,GAAG,KAAK,IAAI,oBAAoB,MAAM;EAC5E;;qCAvDW,aAAU;EAAA;kGAAV,aAAU,SAAV,YAAU,uBADG,OAAM;;;kGACnB,YAAU;UADtB;WAAW,EAAE,YAAY,OAAM,CAAE","names":["InjectionToken"],"ignoreList":[],"sources":["projects/routing-http/src/app/16-http/http-context.ts","projects/routing-http/src/app/16-http/product-api.service.ts","projects/routing-http/src/app/shared/api-base-url.ts"],"sourcesContent":["import { HttpContextToken } from '@angular/common/http';\nimport { InjectionToken } from '@angular/core';\n\n/**\n * HttpContext = typed per-request metadata that travels with the request through every interceptor\n * but is NOT sent over the wire (unlike headers). Interceptors read it with `req.context.get(TOKEN)`.\n */\nexport const SKIP_AUTH = new HttpContextToken<boolean>(() => false);\nexport const SKIP_REFRESH = new HttpContextToken<boolean>(() => false);\n/** How many times a failed idempotent request may be retried. Default 2. */\nexport const RETRY_COUNT = new HttpContextToken<number>(() => 2);\n\n/** Base delay for exponential backoff. A token so tests can set it to 0. */\nexport const RETRY_BASE_DELAY_MS = new InjectionToken<number>('RETRY_BASE_DELAY_MS', {\n  factory: () => 200,\n});\n","import { HttpClient, HttpContext, HttpHeaders, HttpParams } from '@angular/common/http';\nimport { Injectable, inject } from '@angular/core';\nimport { Observable } from 'rxjs';\nimport { API_BASE_URL } from '../shared/api-base-url';\nimport { Product, ProductPage, ProductQuery, Review } from '../shared/shoplab.models';\nimport { RETRY_COUNT } from './http-context';\n\n/** Typed HttpClient calls against shoplab-api. */\n@Injectable({ providedIn: 'root' })\nexport class ProductApi {\n  private readonly http = inject(HttpClient);\n  private readonly base = inject(API_BASE_URL);\n\n  /** GET /products?search=..&category=..  HttpParams is immutable: `set` returns a NEW object. */\n  list(q: ProductQuery = {}): Observable<ProductPage> {\n    let params = new HttpParams();\n    for (const [key, value] of Object.entries(q)) {\n      if (value !== undefined && value !== '') params = params.set(key, String(value));\n    }\n    return this.http.get<ProductPage>(`${this.base}/products`, { params });\n  }\n\n  /** Or pass a plain object: HttpClient builds the HttpParams for you. */\n  listSimple(search: string): Observable<ProductPage> {\n    return this.http.get<ProductPage>(`${this.base}/products`, { params: { search } });\n  }\n\n  get(id: number): Observable<Product> {\n    return this.http.get<Product>(`${this.base}/products/${id}`);\n  }\n\n  reviews(id: number): Observable<Review[]> {\n    return this.http.get<Review[]>(`${this.base}/products/${id}/reviews`);\n  }\n\n  /** Per-request context + headers. This call opts out of retries. */\n  getNoRetry(id: number): Observable<Product> {\n    return this.http.get<Product>(`${this.base}/products/${id}`, {\n      headers: new HttpHeaders({ 'X-Request-Source': 'docs' }),\n      context: new HttpContext().set(RETRY_COUNT, 0),\n    });\n  }\n\n  /** `observe: 'response'` gives headers and status, not just the body. */\n  getWithResponse(id: number) {\n    return this.http.get<Product>(`${this.base}/products/${id}`, { observe: 'response' });\n  }\n\n  /** A mutation. No retries (the retry interceptor skips non-GET). */\n  create(body: Omit<Product, 'id' | 'rating'>): Observable<Product> {\n    return this.http.post<Product>(`${this.base}/products`, body);\n  }\n\n  /** The cart needs a valid token: used to demo refresh-on-401. */\n  cart(): Observable<{ items: unknown[]; itemCount: number; total: number }> {\n    return this.http.get<{ items: unknown[]; itemCount: number; total: number }>(`${this.base}/cart`);\n  }\n\n  /**\n   * New in 22.3: the HTTP QUERY method (a safe, idempotent request that carries a body).\n   * ShopLab does not implement it, so the demo never calls this.\n   */\n  searchWithBody(filter: object): Observable<ProductPage> {\n    return this.http.query<ProductPage>(`${this.base}/products/search`, filter);\n  }\n}\n","import { InjectionToken } from '@angular/core';\n\n/** Base URL of shoplab-api. `/api` works with the fake backend and with a dev-server proxy. */\nexport const API_BASE_URL = new InjectionToken<string>('API_BASE_URL', {\n  factory: () => '/api',\n});\n"],"file":"/chunk-TNHX2WMH.js"}

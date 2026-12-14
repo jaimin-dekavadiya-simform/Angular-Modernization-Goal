@@ -1,0 +1,172 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/testing/index.js", {"importedNames":["TestScheduler"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["EMPTY","NEVER","combineLatest","concat","debounceTime","defer","distinctUntilChanged","filter","first","forkJoin","from","map","merge","of","reduce","scan","startWith","take","takeUntil","tap","throttleTime","throwError","timer","withLatestFrom","zip"]});
+// projects/rxjs/src/app/11-rxjs-fundamentals/operators.spec.ts
+
+
+var scheduler = () => new __vite_ssr_import_0__.TestScheduler((actual, expected) => expect(actual).toEqual(expected));
+describe("marbles: creation functions", () => {
+	it("of / from emit synchronously, then complete", () => {
+		scheduler().run(({ expectObservable }) => {
+			expectObservable((0,__vite_ssr_import_1__.of)(1, 2, 3)).toBe("(abc|)", {
+				a: 1,
+				b: 2,
+				c: 3
+			});
+			expectObservable((0,__vite_ssr_import_1__.from)([1, 2])).toBe("(ab|)", {
+				a: 1,
+				b: 2
+			});
+		});
+	});
+	it("timer, EMPTY, NEVER, throwError", () => {
+		scheduler().run(({ expectObservable }) => {
+			expectObservable((0,__vite_ssr_import_1__.timer)(3)).toBe("---(a|)", { a: 0 });
+			expectObservable((0,__vite_ssr_import_1__.EMPTY)).toBe("|");
+			expectObservable((0,__vite_ssr_import_1__.NEVER)).toBe("-");
+			expectObservable((0,__vite_ssr_import_1__.throwError)(() => "boom")).toBe("#", void 0, "boom");
+		});
+	});
+	it("defer builds a fresh observable per subscriber", () => {
+		let n = 0;
+		const d$ = (0,__vite_ssr_import_1__.defer)(() => (0,__vite_ssr_import_1__.of)(++n));
+		const seen = [];
+		d$.subscribe((v) => seen.push(v));
+		d$.subscribe((v) => seen.push(v));
+		expect(seen).toEqual([1, 2]);
+	});
+});
+describe("marbles: transforming & filtering", () => {
+	it("map, filter, tap, take", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			const src = cold("-a-b-c-d-|", {
+				a: 1,
+				b: 2,
+				c: 3,
+				d: 4
+			});
+			const tapped = [];
+			expectObservable(src.pipe((0,__vite_ssr_import_1__.tap)((v) => tapped.push(v)), (0,__vite_ssr_import_1__.filter)((v) => v % 2 === 0), (0,__vite_ssr_import_1__.map)((v) => v * 10))).toBe("---x---y-|", {
+				x: 20,
+				y: 40
+			});
+			expectObservable(src.pipe((0,__vite_ssr_import_1__.take)(2))).toBe("-a-(b|)", {
+				a: 1,
+				b: 2
+			});
+		});
+	});
+	it("first() completes at the first value, and errors on an empty source", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			expectObservable(cold("-a-b|", {
+				a: 1,
+				b: 2
+			}).pipe((0,__vite_ssr_import_1__.first)())).toBe("-(a|)", { a: 1 });
+			expectObservable(cold("--|").pipe((0,__vite_ssr_import_1__.first)())).toBe("--#", void 0, expect.anything());
+		});
+	});
+	it("takeUntil completes when the notifier emits", () => {
+		scheduler().run(({ cold, hot, expectObservable }) => {
+			expectObservable(cold("-a-b-c-d-e-").pipe((0,__vite_ssr_import_1__.takeUntil)(hot("-------x---")))).toBe("-a-b-c-|");
+		});
+	});
+	it("scan emits every accumulation; reduce only the final one", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			const src = cold("-a-b-c-|", {
+				a: 1,
+				b: 2,
+				c: 3
+			});
+			expectObservable(src.pipe((0,__vite_ssr_import_1__.scan)((acc, v) => acc + v, 0))).toBe("-x-y-z-|", {
+				x: 1,
+				y: 3,
+				z: 6
+			});
+			expectObservable(src.pipe((0,__vite_ssr_import_1__.reduce)((acc, v) => acc + v, 0))).toBe("-------(z|)", { z: 6 });
+		});
+	});
+	it("startWith and distinctUntilChanged", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			expectObservable(cold("-a-b|", {
+				a: 1,
+				b: 2
+			}).pipe((0,__vite_ssr_import_1__.startWith)(0))).toBe("sa-b|", {
+				s: 0,
+				a: 1,
+				b: 2
+			});
+			expectObservable(cold("-a-a-b-b-a|").pipe((0,__vite_ssr_import_1__.distinctUntilChanged)())).toBe("-a---b---a|");
+		});
+	});
+});
+describe("marbles: time", () => {
+	it("debounceTime waits for silence and flushes on complete", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			expectObservable(cold("-a-b----c-|").pipe((0,__vite_ssr_import_1__.debounceTime)(3))).toBe("------b---(c|)");
+		});
+	});
+	it("throttleTime(3) lets the first through, then ignores for 3 frames", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			expectObservable(cold("-a-b-c----d|").pipe((0,__vite_ssr_import_1__.throttleTime)(3))).toBe("-a---c----d|");
+		});
+	});
+});
+describe("marbles: combining", () => {
+	it("combineLatest emits when ANY input emits (after all have emitted once)", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			const a = cold("a--b---|", {
+				a: 1,
+				b: 2
+			});
+			const b = cold("-x---y-|");
+			expectObservable((0,__vite_ssr_import_1__.combineLatest)([a, b])).toBe("-p-q-r-|", {
+				p: [1, "x"],
+				q: [2, "x"],
+				r: [2, "y"]
+			});
+		});
+	});
+	it("merge interleaves; completes when all complete", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			expectObservable((0,__vite_ssr_import_1__.merge)(cold("-a---c|"), cold("--b---d|"))).toBe("-ab--cd|");
+		});
+	});
+	it("concat runs one after another", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			expectObservable((0,__vite_ssr_import_1__.concat)(cold("-a-|"), cold("-b-|"))).toBe("-a--b-|");
+		});
+	});
+	it("zip pairs by index", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			expectObservable((0,__vite_ssr_import_1__.zip)(cold("a-b-c|"), cold("-x--y--z|"))).toBe("-p--q--(r|)", {
+				p: ["a", "x"],
+				q: ["b", "y"],
+				r: ["c", "z"]
+			});
+		});
+	});
+	it("forkJoin emits the LAST value of each, once, when all complete", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			expectObservable((0,__vite_ssr_import_1__.forkJoin)({
+				a: cold("-a-b|"),
+				b: cold("--x---y|")
+			})).toBe("-------(r|)", { r: {
+				a: "b",
+				b: "y"
+			} });
+		});
+	});
+	it("withLatestFrom samples the other stream only when the source emits", () => {
+		scheduler().run(({ cold, expectObservable }) => {
+			expectObservable(cold("--a--b--c|").pipe((0,__vite_ssr_import_1__.withLatestFrom)(cold("x---y-----")))).toBe("--p--q--r|", {
+				p: ["a", "x"],
+				q: ["b", "y"],
+				r: ["c", "y"]
+			});
+		});
+	});
+});
+//# debugId=4464ffea-6dd0-5c08-ae01-9b9470e3e06f
+//# sourceMappingURL=spec-app-11-rxjs-fundamentals-operators.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3J4anMvc3JjL2FwcC8xMS1yeGpzLWZ1bmRhbWVudGFscy9vcGVyYXRvcnMuc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4Il0sW10sWyI3IiwiOCJdLHt9LCIvbm9kZV9tb2R1bGVzL3J4anMvZGlzdC9janMvdGVzdGluZy9pbmRleC5qcyIsIi9ub2RlX21vZHVsZXMvcnhqcy9kaXN0L2Nqcy9pbmRleC5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["operators.spec.ts"],"sourcesContent":["import { TestScheduler } from 'rxjs/testing';\nimport {\n  EMPTY, NEVER, combineLatest, concat, debounceTime, defer, distinctUntilChanged, filter, first, forkJoin, from, map, merge,\n  of, reduce, scan, startWith, take, takeUntil, tap, throttleTime, throwError, timer, withLatestFrom, zip,\n} from 'rxjs';\n\n// One frame = 1 virtual ms in run mode. '-' = a frame, a letter = next, '|' = complete, '#' = error,\n// '(ab|)' = several notifications in the same frame.\nconst scheduler = () => new TestScheduler((actual, expected) => expect(actual).toEqual(expected));\n\ndescribe('marbles: creation functions', () => {\n  it('of / from emit synchronously, then complete', () => {\n    scheduler().run(({ expectObservable }) => {\n      expectObservable(of(1, 2, 3)).toBe('(abc|)', { a: 1, b: 2, c: 3 });\n      expectObservable(from([1, 2])).toBe('(ab|)', { a: 1, b: 2 });\n    });\n  });\n  it('timer, EMPTY, NEVER, throwError', () => {\n    scheduler().run(({ expectObservable }) => {\n      expectObservable(timer(3)).toBe('---(a|)', { a: 0 });\n      expectObservable(EMPTY).toBe('|');\n      expectObservable(NEVER).toBe('-');\n      expectObservable(throwError(() => 'boom')).toBe('#', undefined, 'boom');\n    });\n  });\n  it('defer builds a fresh observable per subscriber', () => {\n    let n = 0;\n    const d$ = defer(() => of(++n));\n    const seen: number[] = [];\n    d$.subscribe((v) => seen.push(v));\n    d$.subscribe((v) => seen.push(v));\n    expect(seen).toEqual([1, 2]);\n  });\n});\n\ndescribe('marbles: transforming & filtering', () => {\n  it('map, filter, tap, take', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      const src = cold('-a-b-c-d-|', { a: 1, b: 2, c: 3, d: 4 });\n      const tapped: number[] = [];\n      expectObservable(src.pipe(tap((v) => tapped.push(v)), filter((v) => v % 2 === 0), map((v) => v * 10))).toBe(\n        '---x---y-|',\n        { x: 20, y: 40 },\n      );\n      expectObservable(src.pipe(take(2))).toBe('-a-(b|)', { a: 1, b: 2 });\n    });\n  });\n  it('first() completes at the first value, and errors on an empty source', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      expectObservable(cold('-a-b|', { a: 1, b: 2 }).pipe(first())).toBe('-(a|)', { a: 1 });\n      expectObservable(cold('--|').pipe(first())).toBe('--#', undefined, expect.anything());\n    });\n  });\n  it('takeUntil completes when the notifier emits', () => {\n    scheduler().run(({ cold, hot, expectObservable }) => {\n      expectObservable(cold('-a-b-c-d-e-').pipe(takeUntil(hot('-------x---')))).toBe('-a-b-c-|');\n    });\n  });\n  it('scan emits every accumulation; reduce only the final one', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      const src = cold('-a-b-c-|', { a: 1, b: 2, c: 3 });\n      expectObservable(src.pipe(scan((acc, v) => acc + v, 0))).toBe('-x-y-z-|', { x: 1, y: 3, z: 6 });\n      expectObservable(src.pipe(reduce((acc, v) => acc + v, 0))).toBe('-------(z|)', { z: 6 });\n    });\n  });\n  it('startWith and distinctUntilChanged', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      expectObservable(cold('-a-b|', { a: 1, b: 2 }).pipe(startWith(0))).toBe('sa-b|', { s: 0, a: 1, b: 2 });\n      expectObservable(cold('-a-a-b-b-a|').pipe(distinctUntilChanged())).toBe('-a---b---a|');\n    });\n  });\n});\n\ndescribe('marbles: time', () => {\n  it('debounceTime waits for silence and flushes on complete', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      expectObservable(cold('-a-b----c-|').pipe(debounceTime(3))).toBe('------b---(c|)');\n    });\n  });\n  it('throttleTime(3) lets the first through, then ignores for 3 frames', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      expectObservable(cold('-a-b-c----d|').pipe(throttleTime(3))).toBe('-a---c----d|');\n    });\n  });\n});\n\ndescribe('marbles: combining', () => {\n  it('combineLatest emits when ANY input emits (after all have emitted once)', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      const a = cold('a--b---|', { a: 1, b: 2 });\n      const b = cold('-x---y-|');\n      expectObservable(combineLatest([a, b])).toBe('-p-q-r-|', { p: [1, 'x'], q: [2, 'x'], r: [2, 'y'] });\n    });\n  });\n  it('merge interleaves; completes when all complete', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      expectObservable(merge(cold('-a---c|'), cold('--b---d|'))).toBe('-ab--cd|');\n    });\n  });\n  it('concat runs one after another', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      expectObservable(concat(cold('-a-|'), cold('-b-|'))).toBe('-a--b-|');\n    });\n  });\n  it('zip pairs by index', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      expectObservable(zip(cold('a-b-c|'), cold('-x--y--z|'))).toBe('-p--q--(r|)', {\n        p: ['a', 'x'], q: ['b', 'y'], r: ['c', 'z'],\n      });\n    });\n  });\n  it('forkJoin emits the LAST value of each, once, when all complete', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      expectObservable(forkJoin({ a: cold('-a-b|'), b: cold('--x---y|') })).toBe('-------(r|)', {\n        r: { a: 'b', b: 'y' },\n      });\n    });\n  });\n  it('withLatestFrom samples the other stream only when the source emits', () => {\n    scheduler().run(({ cold, expectObservable }) => {\n      expectObservable(cold('--a--b--c|').pipe(withLatestFrom(cold('x---y-----')))).toBe('--p--q--r|', {\n        p: ['a', 'x'], q: ['b', 'y'], r: ['c', 'y'],\n      });\n    });\n  });\n});\n"],"file":"/projects/rxjs/src/app/11-rxjs-fundamentals/operators.spec.ts"}

@@ -1,0 +1,34 @@
+{
+  "name": "basics",
+  "root": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace",
+  "modules": {
+    "client": {
+      "/init-compiler.js": "1576dfef29fac130aedda7df5631b3c018dbf4f8",
+      "/init-testbed.js": "5e16445a81c5de02de2b6c17aeff2be8f2abf4fd",
+      "/chunk-SHTMZ5XJ.js": "1e7c3f5b2f853985c3d2b39fa21159e28f9dec28",
+      "/vitest-mock-patch.js": "a9b8739c70d4042001b9469a6bbfa381ca9b56a2",
+      "/projects/basics/src/app/04-control-flow/control-flow-page.spec.ts": "34ffaa5bd97b3e8cf62ad27e1e85db929207c18c",
+      "/chunk-6NI2HJP6.js": "58fbb86a101fcd9ce73d3546903ef816018b506d",
+      "/projects/basics/src/app/01-cli-and-project-anatomy/anatomy-page.spec.ts": "b203564c707d42fc5f686c7c4b2c58a0fbc2ebda",
+      "/chunk-AU6A2A4Q.js": "628d4a4d3f68eea9a723d8d1c00aff07fedb25ea",
+      "/chunk-GLHD4LAO.js": "7b4cfcf8054656896cf181e06257841344b743ca",
+      "/projects/basics/src/app/app.spec.ts": "a6f7060f7a1fd232a2b589231ba20645003efe44",
+      "/projects/basics/src/app/02-components-and-templates/components-page.spec.ts": "75ec3a5082a23289c3c0e4ba856b7c318494c256",
+      "/chunk-FBO4N3ER.js": "a18bb2625a8b06670cd5ae7f608654c3cd965fae",
+      "/chunk-R74UEGML.js": "68542e877c417a5c33a20e7903041f354d9ae206",
+      "/projects/basics/src/app/03-data-binding/binding-page.spec.ts": "5593ed822c25bcafcdf94783ac1c60ca8a8dc699"
+    }
+  },
+  "externalized": {
+    "client": {
+      "/node_modules/@angular/compiler/fesm2022/compiler.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/compiler/fesm2022/compiler.mjs",
+      "/node_modules/@angular/localize/fesm2022/init.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/localize/fesm2022/init.mjs",
+      "/node_modules/@angular/core/fesm2022/core.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/core.mjs",
+      "/node_modules/@angular/core/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/testing.mjs",
+      "/node_modules/@angular/platform-browser/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/platform-browser/fesm2022/testing.mjs",
+      "/node_modules/@angular/common/fesm2022/common.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/common.mjs",
+      "/node_modules/@angular/forms/fesm2022/forms.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/forms/fesm2022/forms.mjs",
+      "/node_modules/@angular/router/fesm2022/router.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/router/fesm2022/router.mjs"
+    }
+  }
+}

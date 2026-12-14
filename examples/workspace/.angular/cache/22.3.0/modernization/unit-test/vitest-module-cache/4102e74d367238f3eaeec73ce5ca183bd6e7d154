@@ -1,0 +1,41 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-XXK6JB6U.js", {"importedNames":["DefaultsDemo"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["FetchBackend","HttpBackend","HttpXhrBackend","provideHttpClient","withXhr"]});
+
+
+// projects/modernization/src/app/02-standalone/v22-defaults/defaults-demo.spec.ts
+
+
+
+describe("v22 defaults", () => {
+	it("ChangeDetectionStrategy: OnPush is 0 (the default), Eager === Default === 1", () => {
+		expect(__vite_ssr_import_2__.ChangeDetectionStrategy.OnPush).toBe(0);
+		expect(__vite_ssr_import_2__.ChangeDetectionStrategy.Eager).toBe(1);
+		expect(__vite_ssr_import_2__.ChangeDetectionStrategy.Default).toBe(__vite_ssr_import_2__.ChangeDetectionStrategy.Eager);
+	});
+	it("a component with no strategy (OnPush default) ignores outside field mutation; Eager and signals update", async () => {
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.DefaultsDemo));
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		fixture.componentInstance.mutateAll();
+		fixture.detectChanges();
+		expect(el.querySelector(".default").textContent).toBe("initial");
+		expect(el.querySelector(".eager").textContent).toBe("changed 1");
+		expect(el.querySelector(".signal").textContent).toBe("changed 1");
+	});
+	it("provideHttpClient() uses the Fetch backend by default in v22", () => {
+		__vite_ssr_import_3__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_4__.provideHttpClient)()] });
+		expect(__vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_4__.HttpBackend))).toBeInstanceOf((0,__vite_ssr_import_4__.FetchBackend));
+	});
+	it("withXhr() opts back into XHR (needed for upload progress)", () => {
+		__vite_ssr_import_3__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_4__.provideHttpClient)((0,__vite_ssr_import_4__.withXhr)())] });
+		expect(__vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_4__.HttpBackend))).toBeInstanceOf((0,__vite_ssr_import_4__.HttpXhrBackend));
+	});
+});
+//# debugId=76a25515-ab5d-5b8b-a9cd-c0a6d6dd58a5
+//# sourceMappingURL=spec-app-02-standalone-v22-defaults-defaults-demo.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL21vZGVybml6YXRpb24vc3JjL2FwcC8wMi1zdGFuZGFsb25lL3YyMi1kZWZhdWx0cy9kZWZhdWx0cy1kZW1vLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIl0sW10sWyI3IiwiOCIsIjkiLCIxMCIsIjExIl0se30sIi9jaHVuay1YWEs2SkI2VS5qcyIsIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2h0dHAubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;AACA;AACA;;;;;;;AAGA,SAAS,sBAAsB;CAC7B,GAAG,qFAAqF;EACtF,OAAO,8CAAwB,MAAM,EAAE,KAAK,CAAC;EAC7C,OAAO,8CAAwB,KAAK,EAAE,KAAK,CAAC;EAE5C,OAAO,8CAAwB,OAAO,EAAE,KAAK,8CAAwB,KAAK;CAC5E,CAAC;CAED,GAAG,0GAA0G,YAAY;EACvH,MAAM,UAAU,8BAAQ,mBAAgB,mCAAY;EACpD,MAAM,QAAQ,WAAW;EACzB,MAAM,KAAK,QAAQ;EAEnB,QAAQ,kBAAkB,UAAU;EACpC,QAAQ,cAAc;EAEtB,OAAO,GAAG,cAAc,UAAU,EAAG,WAAW,EAAE,KAAK,SAAS;EAChE,OAAO,GAAG,cAAc,QAAQ,EAAG,WAAW,EAAE,KAAK,WAAW;EAChE,OAAO,GAAG,cAAc,SAAS,EAAG,WAAW,EAAE,KAAK,WAAW;CACnE,CAAC;CAED,GAAG,sEAAsE;EACvE,8BAAQ,uBAAuB,EAAE,WAAW,CAAC,6CAAmB,EAAE,CAAC;EACnE,OAAO,8BAAQ,UAAO,kCAAW,CAAC,EAAE,kBAAe,mCAAY;CACjE,CAAC;CAED,GAAG,mEAAmE;EACpE,8BAAQ,uBAAuB,EAAE,WAAW,CAAC,4CAAkB,mCAAS,CAAC,EAAE,CAAC;EAC5E,OAAO,8BAAQ,UAAO,kCAAW,CAAC,EAAE,kBAAe,qCAAc;CACnE,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["defaults-demo.spec.ts"],"sourcesContent":["import { ChangeDetectionStrategy } from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport { FetchBackend, HttpBackend, HttpXhrBackend, provideHttpClient, withXhr } from '@angular/common/http';\nimport { DefaultsDemo } from './defaults-demo';\n\ndescribe('v22 defaults', () => {\n  it('ChangeDetectionStrategy: OnPush is 0 (the default), Eager === Default === 1', () => {\n    expect(ChangeDetectionStrategy.OnPush).toBe(0);\n    expect(ChangeDetectionStrategy.Eager).toBe(1);\n    // Default is a deprecated alias of Eager.\n    expect(ChangeDetectionStrategy.Default).toBe(ChangeDetectionStrategy.Eager);\n  });\n\n  it('a component with no strategy (OnPush default) ignores outside field mutation; Eager and signals update', async () => {\n    const fixture = TestBed.createComponent(DefaultsDemo);\n    await fixture.whenStable();\n    const el = fixture.nativeElement as HTMLElement;\n\n    fixture.componentInstance.mutateAll();\n    fixture.detectChanges();\n\n    expect(el.querySelector('.default')!.textContent).toBe('initial'); // OnPush default: stale\n    expect(el.querySelector('.eager')!.textContent).toBe('changed 1'); // Eager: refreshed\n    expect(el.querySelector('.signal')!.textContent).toBe('changed 1'); // signal marked it dirty\n  });\n\n  it('provideHttpClient() uses the Fetch backend by default in v22', () => {\n    TestBed.configureTestingModule({ providers: [provideHttpClient()] });\n    expect(TestBed.inject(HttpBackend)).toBeInstanceOf(FetchBackend);\n  });\n\n  it('withXhr() opts back into XHR (needed for upload progress)', () => {\n    TestBed.configureTestingModule({ providers: [provideHttpClient(withXhr())] });\n    expect(TestBed.inject(HttpBackend)).toBeInstanceOf(HttpXhrBackend);\n  });\n});\n"],"file":"/projects/modernization/src/app/02-standalone/v22-defaults/defaults-demo.spec.ts"}

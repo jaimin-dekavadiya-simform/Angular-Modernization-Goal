@@ -1,0 +1,134 @@
+__vite_ssr_exportName__("SHOP_CONFIG", () => { try { return SHOP_CONFIG } catch {} });
+__vite_ssr_exportName__("AnatomyPage", () => { try { return AnatomyPage } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["InjectionToken"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","VERSION","inject"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// projects/basics/src/app/01-cli-and-project-anatomy/shop-config.ts
+
+var SHOP_CONFIG = new __vite_ssr_import_0__.InjectionToken("SHOP_CONFIG", {
+  providedIn: "root",
+  // Default used when nobody provides a value (dev default).
+  factory: () => ({ apiBaseUrl: "http://localhost:3000/api", currency: "USD" })
+});
+
+// projects/basics/src/app/01-cli-and-project-anatomy/anatomy-page.ts
+
+
+var _forTrack0 = ($index, $item) => $item.path;
+function AnatomyPage_For_26_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_2__.\u0275\u0275domElementStart(0, "tr")(1, "td")(2, "code");
+    __vite_ssr_import_2__.\u0275\u0275text(3);
+    __vite_ssr_import_2__.\u0275\u0275domElementEnd()();
+    __vite_ssr_import_2__.\u0275\u0275domElementStart(4, "td");
+    __vite_ssr_import_2__.\u0275\u0275text(5);
+    __vite_ssr_import_2__.\u0275\u0275domElementEnd()();
+  };
+  if (rf & 2) {
+    const file_r1 = ctx.$implicit;
+    __vite_ssr_import_2__.\u0275\u0275advance(3);
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate(file_r1.path);
+    __vite_ssr_import_2__.\u0275\u0275advance(2);
+    __vite_ssr_import_2__.\u0275\u0275textInterpolate(file_r1.role);
+  }
+}
+var AnatomyPage = class _AnatomyPage {
+  version = __vite_ssr_import_1__.VERSION.full;
+  // `Zone` is a global only when zone.js is in the polyfills.
+  zoneLoaded = typeof globalThis.Zone !== "undefined";
+  config = (0,__vite_ssr_import_1__.inject)(SHOP_CONFIG);
+  files = [
+    { path: "src/main.ts", role: "Entry point: bootstrapApplication(App, appConfig)" },
+    { path: "src/app/app.config.ts", role: "Application-wide providers (router, error listeners, ...)" },
+    { path: "src/app/app.ts", role: "Root component (selector app-root)" },
+    { path: "src/app/app.routes.ts", role: "Route table passed to provideRouter()" },
+    { path: "src/index.html", role: "Host page containing <app-root>" },
+    { path: "src/styles.css", role: "Global (unencapsulated) styles" },
+    { path: "public/", role: "Static files copied as-is to the output" }
+  ];
+  static \u0275fac = function AnatomyPage_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _AnatomyPage)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineComponent({ type: _AnatomyPage, selectors: [["app-anatomy-page"]], decls: 27, vars: 3, consts: [["data-testid", "ng-version"], ["data-testid", "zone"], ["data-testid", "api"]], template: function AnatomyPage_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(0, "h2");
+      __vite_ssr_import_2__.\u0275\u0275text(1, "01 \xB7 CLI & project anatomy");
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(2, "p");
+      __vite_ssr_import_2__.\u0275\u0275text(3, " Running Angular ");
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(4, "strong", 0);
+      __vite_ssr_import_2__.\u0275\u0275text(5);
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_2__.\u0275\u0275text(6, ", zone.js loaded: ");
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(7, "strong", 1);
+      __vite_ssr_import_2__.\u0275\u0275text(8);
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd()();
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(9, "p", 2);
+      __vite_ssr_import_2__.\u0275\u0275text(10, "API base URL from ");
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(11, "code");
+      __vite_ssr_import_2__.\u0275\u0275text(12, "SHOP_CONFIG");
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_2__.\u0275\u0275text(13);
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(14, "table")(15, "caption");
+      __vite_ssr_import_2__.\u0275\u0275text(16, "What ");
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(17, "code");
+      __vite_ssr_import_2__.\u0275\u0275text(18, "ng new");
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_2__.\u0275\u0275text(19, " generated for this app");
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(20, "tr")(21, "th");
+      __vite_ssr_import_2__.\u0275\u0275text(22, "File");
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(23, "th");
+      __vite_ssr_import_2__.\u0275\u0275text(24, "Role");
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd()();
+      __vite_ssr_import_2__.\u0275\u0275repeaterCreate(25, AnatomyPage_For_26_Template, 6, 2, "tr", null, _forTrack0);
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_2__.\u0275\u0275advance(5);
+      __vite_ssr_import_2__.\u0275\u0275textInterpolate(ctx.version);
+      __vite_ssr_import_2__.\u0275\u0275advance(3);
+      __vite_ssr_import_2__.\u0275\u0275textInterpolate(ctx.zoneLoaded ? "yes" : "no (zoneless)");
+      __vite_ssr_import_2__.\u0275\u0275advance(5);
+      __vite_ssr_import_2__.\u0275\u0275textInterpolate1(": ", ctx.config.apiBaseUrl);
+      __vite_ssr_import_2__.\u0275\u0275advance(12);
+      __vite_ssr_import_2__.\u0275\u0275repeater(ctx.files);
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(AnatomyPage, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{
+      selector: "app-anatomy-page",
+      template: `
+    <h2>01 \xB7 CLI &amp; project anatomy</h2>
+    <p>
+      Running Angular <strong data-testid="ng-version">{{ version }}</strong>,
+      zone.js loaded: <strong data-testid="zone">{{ zoneLoaded ? 'yes' : 'no (zoneless)' }}</strong>
+    </p>
+    <p data-testid="api">API base URL from <code>SHOP_CONFIG</code>: {{ config.apiBaseUrl }}</p>
+
+    <table>
+      <caption>What <code>ng new</code> generated for this app</caption>
+      <tr><th>File</th><th>Role</th></tr>
+      @for (file of files; track file.path) {
+        <tr><td><code>{{ file.path }}</code></td><td>{{ file.role }}</td></tr>
+      }
+    </table>
+  `
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassDebugInfo(AnatomyPage, { className: "AnatomyPage", filePath: "projects/basics/src/app/01-cli-and-project-anatomy/anatomy-page.ts", lineNumber: 28 });
+})();
+
+
+//# debugId=0e9a4756-4961-515f-b578-9614d8ce08b1
+//# sourceMappingURL=chunk-AU6A2A4Q.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUFVNkEyQTRRLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyJdLFtdLFsiNyJdLHt9LCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;ACAA;;;;ADYO,IAAM,cAAc,IAAI,qCAA2B,eAAe;AAAA,EACvE,YAAY;AAAA;AAAA,EAEZ,SAAS,OAAO,EAAE,YAAY,6BAA6B,UAAU,MAAM;AAC7E,CAAC;;;;;;;;ACMO,+DAAI,SAAI;AAAM;AAAe,sDAAO;AAAK;AAAI;AAAe,sDAAK;;;;AAAnD;AAAA;AAA+B;AAAA;;;AAK/C,IAAO,cAAP,MAAO,aAAW;EACH,UAAU,8BAAQ;;EAElB,aAAa,OAAQ,WAAkC,SAAS;EAChE,SAAS,iCAAO,WAAW;EAE3B,QAAyB;IAC1C,EAAE,MAAM,eAAe,MAAM,oDAAmD;IAChF,EAAE,MAAM,yBAAyB,MAAM,4DAA2D;IAClG,EAAE,MAAM,kBAAkB,MAAM,qCAAoC;IACpE,EAAE,MAAM,yBAAyB,MAAM,wCAAuC;IAC9E,EAAE,MAAM,kBAAkB,MAAM,kCAAiC;IACjE,EAAE,MAAM,kBAAkB,MAAM,iCAAgC;IAChE,EAAE,MAAM,WAAW,MAAM,0CAAyC;;;qCAbzD,cAAW;EAAA;+FAAX,cAAW;AAAA;AAhBpB;AAAI;AAA8B;AAClC;AACE;AAAgB;AAAiC;AAAa;AAAS;AACvD;AAA2B;AAA0C,wDAAS;AAEhG;AAAqB;AAAkB;AAAM;AAAW;AAAO;AAAyB;AAExF,qEAAO;AACI;AAAK;AAAM;AAAM;AAAQ;AAAsB;AACxD,kEAAI;AAAI;AAAI;AAAK;AAAI;AAAI,wDAAK;AAC9B;AAGF;;;AAXmD;AAAA;AACN;AAAA;AAEkB;AAAA;AAK7D;AAAA;;;;;kGAMO,aAAW;UAnBvB;WAAU;MACT,UAAU;MACV,UAAU;;;;;;;;;;;;;;;;KAgBX;;;;mGACY,aAAW;AAAA","names":[],"ignoreList":[],"sources":["projects/basics/src/app/01-cli-and-project-anatomy/shop-config.ts","projects/basics/src/app/01-cli-and-project-anatomy/anatomy-page.ts"],"sourcesContent":["import { InjectionToken } from '@angular/core';\n\n/**\n * Modern alternative to `src/environments/environment*.ts` + `fileReplacements`:\n * a typed DI token. Each app (or each test) provides the value it needs, so the\n * same build can be configured differently without swapping source files.\n */\nexport interface ShopConfig {\n  apiBaseUrl: string;\n  currency: string;\n}\n\nexport const SHOP_CONFIG = new InjectionToken<ShopConfig>('SHOP_CONFIG', {\n  providedIn: 'root',\n  // Default used when nobody provides a value (dev default).\n  factory: () => ({ apiBaseUrl: 'http://localhost:3000/api', currency: 'USD' }),\n});\n","import { Component, VERSION, inject } from '@angular/core';\nimport { SHOP_CONFIG } from './shop-config';\n\ninterface GeneratedFile {\n  path: string;\n  role: string;\n}\n\n@Component({\n  selector: 'app-anatomy-page',\n  template: `\n    <h2>01 · CLI &amp; project anatomy</h2>\n    <p>\n      Running Angular <strong data-testid=\"ng-version\">{{ version }}</strong>,\n      zone.js loaded: <strong data-testid=\"zone\">{{ zoneLoaded ? 'yes' : 'no (zoneless)' }}</strong>\n    </p>\n    <p data-testid=\"api\">API base URL from <code>SHOP_CONFIG</code>: {{ config.apiBaseUrl }}</p>\n\n    <table>\n      <caption>What <code>ng new</code> generated for this app</caption>\n      <tr><th>File</th><th>Role</th></tr>\n      @for (file of files; track file.path) {\n        <tr><td><code>{{ file.path }}</code></td><td>{{ file.role }}</td></tr>\n      }\n    </table>\n  `,\n})\nexport class AnatomyPage {\n  protected readonly version = VERSION.full;\n  // `Zone` is a global only when zone.js is in the polyfills.\n  protected readonly zoneLoaded = typeof (globalThis as { Zone?: unknown }).Zone !== 'undefined';\n  protected readonly config = inject(SHOP_CONFIG);\n\n  protected readonly files: GeneratedFile[] = [\n    { path: 'src/main.ts', role: 'Entry point: bootstrapApplication(App, appConfig)' },\n    { path: 'src/app/app.config.ts', role: 'Application-wide providers (router, error listeners, ...)' },\n    { path: 'src/app/app.ts', role: 'Root component (selector app-root)' },\n    { path: 'src/app/app.routes.ts', role: 'Route table passed to provideRouter()' },\n    { path: 'src/index.html', role: 'Host page containing <app-root>' },\n    { path: 'src/styles.css', role: 'Global (unencapsulated) styles' },\n    { path: 'public/', role: 'Static files copied as-is to the output' },\n  ];\n}\n"],"file":"/chunk-AU6A2A4Q.js"}

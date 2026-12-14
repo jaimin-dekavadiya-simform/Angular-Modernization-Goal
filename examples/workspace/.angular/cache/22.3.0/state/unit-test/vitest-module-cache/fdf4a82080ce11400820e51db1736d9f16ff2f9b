@@ -1,0 +1,436 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-DKYWTIDV.js", {"importedNames":["API_BASE_URL","DEMO_PRODUCTS","addLine","cartCount","cartTotal","removeLine","setLineQuantity"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-ZP2WWVMR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["provideHttpClient"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http-testing.mjs", {"importedNames":["HttpTestingController","provideHttpClientTesting"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["computed","signal"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["computed","Injectable","signal"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/rxjs-interop.mjs", {"importedNames":["toObservable"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["CurrencyPipe"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["httpResource"]});
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","computed","inject","resource","signal"]});
+const __vite_ssr_import_12__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/state/src/app/18-state-management/2-signals/cart-signals.spec.ts
+
+
+
+
+// projects/state/src/app/18-state-management/2-signals/cart-signal.service.ts
+
+
+
+var CartSignalService = class _CartSignalService {
+	_lines = (0,__vite_ssr_import_6__.signal)([], ...ngDevMode ? [{ debugName: "_lines" }] : 
+	/* istanbul ignore next */
+	[]);
+	lines = this._lines.asReadonly();
+	count = (0,__vite_ssr_import_6__.computed)(() => (0,__vite_ssr_import_0__.cartCount)(this._lines()), ...ngDevMode ? [{ debugName: "count" }] : 
+	/* istanbul ignore next */
+	[]);
+	total = (0,__vite_ssr_import_6__.computed)(() => (0,__vite_ssr_import_0__.cartTotal)(this._lines()), ...ngDevMode ? [{ debugName: "total" }] : 
+	/* istanbul ignore next */
+	[]);
+	isEmpty = (0,__vite_ssr_import_6__.computed)(() => this.count() === 0, ...ngDevMode ? [{ debugName: "isEmpty" }] : 
+	/* istanbul ignore next */
+	[]);
+	/**
+	* Migration bridge: legacy consumers that still `subscribe()` keep working.
+	* NOTE: toObservable emits asynchronously (on effect flush) and coalesces
+	* synchronous writes; see the spec and the doc's "risks" section.
+	* Remove once every consumer reads the signal directly.
+	*/
+	lines$ = (0,__vite_ssr_import_7__.toObservable)(this._lines);
+	count$ = (0,__vite_ssr_import_7__.toObservable)(this.count);
+	add(product) {
+		this._lines.update((lines) => (0,__vite_ssr_import_0__.addLine)(lines, product));
+	}
+	setQuantity(productId, quantity) {
+		this._lines.update((lines) => (0,__vite_ssr_import_0__.setLineQuantity)(lines, productId, quantity));
+	}
+	remove(productId) {
+		this._lines.update((lines) => (0,__vite_ssr_import_0__.removeLine)(lines, productId));
+	}
+	clear() {
+		this._lines.set([]);
+	}
+	/** Replace everything, e.g. with the server cart after login. */
+	replaceAll(lines) {
+		this._lines.set(lines);
+	}
+	static ɵfac = function CartSignalService_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _CartSignalService)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineInjectable({
+		token: _CartSignalService,
+		factory: _CartSignalService.ɵfac,
+		providedIn: "root"
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(CartSignalService, [{
+		type: __vite_ssr_import_6__.Injectable,
+		args: [{ providedIn: "root" }]
+	}], null, null);
+})();
+// projects/state/src/app/18-state-management/2-signals/cart-signals.component.ts
+
+
+
+
+var _forTrack0 = ($index, $item) => $item.id;
+function CartSignalsComponent_Conditional_6_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_12__.ɵɵdomElementStart(0, "p");
+		__vite_ssr_import_12__.ɵɵtext(1, "Loading products…");
+		__vite_ssr_import_12__.ɵɵdomElementEnd();
+	}
+}
+function CartSignalsComponent_Conditional_7_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_12__.ɵɵdomElementStart(0, "p", 2);
+		__vite_ssr_import_12__.ɵɵtext(1, "API offline: showing the demo catalogue.");
+		__vite_ssr_import_12__.ɵɵdomElementEnd();
+	}
+}
+function CartSignalsComponent_For_9_Template(rf, ctx) {
+	if (rf & 1) {
+		const _r3 = __vite_ssr_import_12__.ɵɵgetCurrentView();
+		__vite_ssr_import_12__.ɵɵdomElementStart(0, "button", 7);
+		__vite_ssr_import_12__.ɵɵdomListener("click", function CartSignalsComponent_For_9_Template_button_click_0_listener() {
+			const p_r4 = __vite_ssr_import_12__.ɵɵrestoreView(_r3).$implicit;
+			const ctx_r4 = __vite_ssr_import_12__.ɵɵnextContext();
+			return __vite_ssr_import_12__.ɵɵresetView(ctx_r4.cart.add(p_r4));
+		});
+		__vite_ssr_import_12__.ɵɵtext(1);
+		__vite_ssr_import_12__.ɵɵdomElementEnd();
+	};
+	if (rf & 2) {
+		const p_r4 = ctx.$implicit;
+		__vite_ssr_import_12__.ɵɵadvance();
+		__vite_ssr_import_12__.ɵɵtextInterpolate1("Add ", p_r4.name);
+	}
+}
+function CartSignalsComponent_Conditional_19_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_12__.ɵɵdomElementStart(0, "strong", 6);
+		__vite_ssr_import_12__.ɵɵtext(1);
+		__vite_ssr_import_12__.ɵɵpipe(2, "currency");
+		__vite_ssr_import_12__.ɵɵdomElementEnd();
+	};
+	if (rf & 2) {
+		const ctx_r4 = __vite_ssr_import_12__.ɵɵnextContext();
+		__vite_ssr_import_12__.ɵɵadvance();
+		__vite_ssr_import_12__.ɵɵtextInterpolate(__vite_ssr_import_12__.ɵɵpipeBind2(2, 1, ctx_r4.shipping.value(), "USD"));
+	}
+}
+function CartSignalsComponent_Conditional_20_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_12__.ɵɵdomElementStart(0, "em");
+		__vite_ssr_import_12__.ɵɵtext(1, "calculating…");
+		__vite_ssr_import_12__.ɵɵdomElementEnd();
+	}
+}
+function CartSignalsComponent_For_23_Template(rf, ctx) {
+	if (rf & 1) {
+		const _r6 = __vite_ssr_import_12__.ɵɵgetCurrentView();
+		__vite_ssr_import_12__.ɵɵdomElementStart(0, "li");
+		__vite_ssr_import_12__.ɵɵtext(1);
+		__vite_ssr_import_12__.ɵɵdomElementStart(2, "button", 7);
+		__vite_ssr_import_12__.ɵɵdomListener("click", function CartSignalsComponent_For_23_Template_button_click_2_listener() {
+			const line_r7 = __vite_ssr_import_12__.ɵɵrestoreView(_r6).$implicit;
+			const ctx_r4 = __vite_ssr_import_12__.ɵɵnextContext();
+			return __vite_ssr_import_12__.ɵɵresetView(ctx_r4.cart.setQuantity(line_r7.id, line_r7.quantity - 1));
+		});
+		__vite_ssr_import_12__.ɵɵtext(3, "−");
+		__vite_ssr_import_12__.ɵɵdomElementEnd();
+		__vite_ssr_import_12__.ɵɵdomElementStart(4, "button", 7);
+		__vite_ssr_import_12__.ɵɵdomListener("click", function CartSignalsComponent_For_23_Template_button_click_4_listener() {
+			const line_r7 = __vite_ssr_import_12__.ɵɵrestoreView(_r6).$implicit;
+			const ctx_r4 = __vite_ssr_import_12__.ɵɵnextContext();
+			return __vite_ssr_import_12__.ɵɵresetView(ctx_r4.cart.remove(line_r7.id));
+		});
+		__vite_ssr_import_12__.ɵɵtext(5, "Remove");
+		__vite_ssr_import_12__.ɵɵdomElementEnd()();
+	};
+	if (rf & 2) {
+		const line_r7 = ctx.$implicit;
+		__vite_ssr_import_12__.ɵɵadvance();
+		__vite_ssr_import_12__.ɵɵtextInterpolate2(" ", line_r7.name, " × ", line_r7.quantity, " ");
+	}
+}
+function quoteShipping(total, signal4) {
+	return new Promise((resolve, reject) => {
+		const id = setTimeout(() => resolve(total === 0 || total >= 100 ? 0 : 7.5), 10);
+		signal4?.addEventListener("abort", () => {
+			clearTimeout(id);
+			reject(new DOMException("aborted", "AbortError"));
+		});
+	});
+}
+var CartSignalsComponent = class _CartSignalsComponent {
+	cart = (0,__vite_ssr_import_11__.inject)(CartSignalService);
+	base = (0,__vite_ssr_import_11__.inject)((0,__vite_ssr_import_0__.API_BASE_URL));
+	/** Local UI state: lives in the component, not in a store. */
+	search = (0,__vite_ssr_import_11__.signal)("", ...ngDevMode ? [{ debugName: "search" }] : 
+	/* istanbul ignore next */
+	[]);
+	/** SERVER state: cached, re-fetched when `search` changes, with status signals. */
+	products = (0,__vite_ssr_import_10__.httpResource)(() => `${this.base}/products?limit=6&search=${encodeURIComponent(this.search())}`, ...ngDevMode ? [{ debugName: "products" }] : 
+	/* istanbul ignore next */
+	[]);
+	catalogue = (0,__vite_ssr_import_11__.computed)(() => this.products.hasValue() ? this.products.value().data : __vite_ssr_import_0__.DEMO_PRODUCTS, ...ngDevMode ? [{ debugName: "catalogue" }] : 
+	/* istanbul ignore next */
+	[]);
+	/** Derived async state: recomputed whenever the cart total changes. */
+	shipping = (0,__vite_ssr_import_11__.resource)((0,__vite_ssr_import_1__.__spreadProps)((0,__vite_ssr_import_1__.__spreadValues)({}, ngDevMode ? { debugName: "shipping" } : 
+	/* istanbul ignore next */
+	{}), {
+		params: () => ({ total: this.cart.total() }),
+		loader: ({ params, abortSignal }) => quoteShipping(params.total, abortSignal)
+	}));
+	static ɵfac = function CartSignalsComponent_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _CartSignalsComponent)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_12__.ɵɵdefineComponent({
+		type: _CartSignalsComponent,
+		selectors: [["app-cart-signals"]],
+		decls: 24,
+		vars: 8,
+		consts: [
+			["q", ""],
+			[3, "input"],
+			[
+				"data-testid",
+				"offline",
+				1,
+				"hint"
+			],
+			["type", "button"],
+			["data-testid", "badge"],
+			["data-testid", "total"],
+			["data-testid", "shipping"],
+			[
+				"type",
+				"button",
+				3,
+				"click"
+			]
+		],
+		template: function CartSignalsComponent_Template(rf, ctx) {
+			if (rf & 1) {
+				const _r1 = __vite_ssr_import_12__.ɵɵgetCurrentView();
+				__vite_ssr_import_12__.ɵɵdomElementStart(0, "h2");
+				__vite_ssr_import_12__.ɵɵtext(1, "2 · Modern: signal service + httpResource/resource");
+				__vite_ssr_import_12__.ɵɵdomElementEnd();
+				__vite_ssr_import_12__.ɵɵdomElementStart(2, "label");
+				__vite_ssr_import_12__.ɵɵtext(3, "Search products ");
+				__vite_ssr_import_12__.ɵɵdomElementStart(4, "input", 1, 0);
+				__vite_ssr_import_12__.ɵɵdomListener("input", function CartSignalsComponent_Template_input_input_4_listener() {
+					__vite_ssr_import_12__.ɵɵrestoreView(_r1);
+					const q_r2 = __vite_ssr_import_12__.ɵɵreference(5);
+					return __vite_ssr_import_12__.ɵɵresetView(ctx.search.set(q_r2.value));
+				});
+				__vite_ssr_import_12__.ɵɵdomElementEnd()();
+				__vite_ssr_import_12__.ɵɵconditionalCreate(6, CartSignalsComponent_Conditional_6_Template, 2, 0, "p");
+				__vite_ssr_import_12__.ɵɵconditionalCreate(7, CartSignalsComponent_Conditional_7_Template, 2, 0, "p", 2);
+				__vite_ssr_import_12__.ɵɵrepeaterCreate(8, CartSignalsComponent_For_9_Template, 2, 1, "button", 3, _forTrack0);
+				__vite_ssr_import_12__.ɵɵdomElementStart(10, "p");
+				__vite_ssr_import_12__.ɵɵtext(11, " Badge: ");
+				__vite_ssr_import_12__.ɵɵdomElementStart(12, "strong", 4);
+				__vite_ssr_import_12__.ɵɵtext(13);
+				__vite_ssr_import_12__.ɵɵdomElementEnd();
+				__vite_ssr_import_12__.ɵɵtext(14, " · Total: ");
+				__vite_ssr_import_12__.ɵɵdomElementStart(15, "strong", 5);
+				__vite_ssr_import_12__.ɵɵtext(16);
+				__vite_ssr_import_12__.ɵɵpipe(17, "currency");
+				__vite_ssr_import_12__.ɵɵdomElementEnd();
+				__vite_ssr_import_12__.ɵɵtext(18, " · Shipping: ");
+				__vite_ssr_import_12__.ɵɵconditionalCreate(19, CartSignalsComponent_Conditional_19_Template, 3, 4, "strong", 6)(20, CartSignalsComponent_Conditional_20_Template, 2, 0, "em");
+				__vite_ssr_import_12__.ɵɵdomElementEnd();
+				__vite_ssr_import_12__.ɵɵdomElementStart(21, "ul");
+				__vite_ssr_import_12__.ɵɵrepeaterCreate(22, CartSignalsComponent_For_23_Template, 6, 2, "li", null, _forTrack0);
+				__vite_ssr_import_12__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_12__.ɵɵadvance(6);
+				__vite_ssr_import_12__.ɵɵconditional(ctx.products.isLoading() ? 6 : -1);
+				__vite_ssr_import_12__.ɵɵadvance();
+				__vite_ssr_import_12__.ɵɵconditional(ctx.products.error() ? 7 : -1);
+				__vite_ssr_import_12__.ɵɵadvance();
+				__vite_ssr_import_12__.ɵɵrepeater(ctx.catalogue());
+				__vite_ssr_import_12__.ɵɵadvance(5);
+				__vite_ssr_import_12__.ɵɵtextInterpolate(ctx.cart.count());
+				__vite_ssr_import_12__.ɵɵadvance(3);
+				__vite_ssr_import_12__.ɵɵtextInterpolate(__vite_ssr_import_12__.ɵɵpipeBind2(17, 5, ctx.cart.total(), "USD"));
+				__vite_ssr_import_12__.ɵɵadvance(3);
+				__vite_ssr_import_12__.ɵɵconditional(ctx.shipping.hasValue() ? 19 : 20);
+				__vite_ssr_import_12__.ɵɵadvance(3);
+				__vite_ssr_import_12__.ɵɵrepeater(ctx.cart.lines());
+			}
+		},
+		dependencies: [__vite_ssr_import_9__.CurrencyPipe],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_12__.ɵsetClassMetadata(CartSignalsComponent, [{
+		type: __vite_ssr_import_11__.Component,
+		args: [{
+			selector: "app-cart-signals",
+			imports: [__vite_ssr_import_9__.CurrencyPipe],
+			template: `
+    <h2>2 \xB7 Modern: signal service + httpResource/resource</h2>
+    <label>Search products <input #q (input)="search.set(q.value)" /></label>
+    @if (products.isLoading()) {
+      <p>Loading products\u2026</p>
+    }
+    @if (products.error()) {
+      <p class="hint" data-testid="offline">API offline: showing the demo catalogue.</p>
+    }
+    @for (p of catalogue(); track p.id) {
+      <button type="button" (click)="cart.add(p)">Add {{ p.name }}</button>
+    }
+    <p>
+      Badge: <strong data-testid="badge">{{ cart.count() }}</strong> \xB7 Total:
+      <strong data-testid="total">{{ cart.total() | currency: 'USD' }}</strong> \xB7 Shipping:
+      @if (shipping.hasValue()) {
+        <strong data-testid="shipping">{{ shipping.value() | currency: 'USD' }}</strong>
+      } @else {
+        <em>calculating\u2026</em>
+      }
+    </p>
+    <ul>
+      @for (line of cart.lines(); track line.id) {
+        <li>
+          {{ line.name }} \xD7 {{ line.quantity }}
+          <button type="button" (click)="cart.setQuantity(line.id, line.quantity - 1)">\u2212</button>
+          <button type="button" (click)="cart.remove(line.id)">Remove</button>
+        </li>
+      }
+    </ul>
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_12__.ɵsetClassDebugInfo(CartSignalsComponent, {
+		className: "CartSignalsComponent",
+		filePath: "projects/state/src/app/18-state-management/2-signals/cart-signals.component.ts",
+		lineNumber: 54
+	});
+})();
+// projects/state/src/app/18-state-management/2-signals/cart-signals.spec.ts
+var [keyboard, hub] = __vite_ssr_import_0__.DEMO_PRODUCTS;
+describe("CartSignalService", () => {
+	let cart;
+	beforeEach(() => cart = __vite_ssr_import_5__.TestBed.inject(CartSignalService));
+	it("derives count/total with computed()", () => {
+		cart.add(keyboard);
+		cart.add(keyboard);
+		cart.add(hub);
+		expect(cart.count()).toBe(3);
+		expect(cart.total()).toBe(214.48);
+		cart.setQuantity(keyboard.id, 0);
+		expect(cart.lines().map((l) => l.id)).toEqual([hub.id]);
+	});
+	it("exposes a read-only signal (no set/update at runtime)", () => {
+		expect("set" in cart.lines).toBe(false);
+	});
+	it("reads are synchronous: no subscribe, no snapshot getter", () => {
+		cart.add(hub);
+		expect(cart.total()).toBe(34.5);
+	});
+});
+describe("Migration risks: toObservable bridge", () => {
+	it("emits ASYNCHRONOUSLY and COALESCES synchronous writes", () => {
+		const cart = __vite_ssr_import_5__.TestBed.inject(CartSignalService);
+		const seen = [];
+		cart.count$.subscribe((c) => seen.push(c));
+		expect(seen).toEqual([]);
+		__vite_ssr_import_5__.TestBed.tick();
+		expect(seen).toEqual([0]);
+		cart.add(keyboard);
+		cart.add(keyboard);
+		cart.add(hub);
+		expect(seen).toEqual([0]);
+		__vite_ssr_import_5__.TestBed.tick();
+		expect(seen).toEqual([0, 3]);
+	});
+});
+describe("Migration risks: equality", () => {
+	it("signals skip notifications when the SAME reference is set (mutation trap)", () => {
+		const lines = (0,__vite_ssr_import_4__.signal)([{
+			id: 1,
+			quantity: 1
+		}], ...ngDevMode ? [{ debugName: "lines" }] : 
+		/* istanbul ignore next */
+		[]);
+		let runs = 0;
+		const qty = (0,__vite_ssr_import_4__.computed)(() => {
+			runs++;
+			return lines()[0].quantity;
+		}, ...ngDevMode ? [{ debugName: "qty" }] : 
+		/* istanbul ignore next */
+		[]);
+		expect(qty()).toBe(1);
+		const arr = lines();
+		arr[0].quantity = 5;
+		lines.set(arr);
+		expect(qty()).toBe(1);
+		expect(runs).toBe(1);
+		lines.set([(0,__vite_ssr_import_1__.__spreadValues)({}, arr[0])]);
+		expect(qty()).toBe(5);
+	});
+	it("a custom equal works like distinctUntilChanged", () => {
+		const total = (0,__vite_ssr_import_4__.signal)(10, (0,__vite_ssr_import_1__.__spreadProps)((0,__vite_ssr_import_1__.__spreadValues)({}, ngDevMode ? { debugName: "total" } : 
+		/* istanbul ignore next */
+		{}), { equal: (a, b) => Math.abs(a - b) < .01 }));
+		let runs = 0;
+		const label = (0,__vite_ssr_import_4__.computed)(() => (runs++, `$${total()}`), ...ngDevMode ? [{ debugName: "label" }] : 
+		/* istanbul ignore next */
+		[]);
+		label();
+		total.set(10.001);
+		label();
+		expect(runs).toBe(1);
+	});
+});
+describe("CartSignalsComponent (httpResource + resource)", () => {
+	beforeEach(() => __vite_ssr_import_5__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_2__.provideHttpClient)(), (0,__vite_ssr_import_3__.provideHttpClientTesting)()] }));
+	it("loads products via httpResource, re-fetches on search, and quotes shipping", async () => {
+		const fixture = __vite_ssr_import_5__.TestBed.createComponent(CartSignalsComponent);
+		const http = __vite_ssr_import_5__.TestBed.inject((0,__vite_ssr_import_3__.HttpTestingController));
+		fixture.detectChanges();
+		__vite_ssr_import_5__.TestBed.tick();
+		http.expectOne("http://localhost:3000/products?limit=6&search=").flush({ data: [{
+			id: 9,
+			name: "Server Mouse",
+			price: 20,
+			stock: 3
+		}] });
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		const addButtons = el.querySelectorAll("button");
+		expect(addButtons[0].textContent).toContain("Server Mouse");
+		addButtons[0].click();
+		await fixture.whenStable();
+		await new Promise((r) => setTimeout(r, 30));
+		await fixture.whenStable();
+		expect(el.querySelector("[data-testid=badge]")?.textContent).toBe("1");
+		expect(el.querySelector("[data-testid=shipping]")?.textContent).toContain("$7.50");
+		fixture.componentInstance.search.set("usb");
+		__vite_ssr_import_5__.TestBed.tick();
+		http.expectOne("http://localhost:3000/products?limit=6&search=usb").error(new ProgressEvent("offline"));
+		await fixture.whenStable();
+		expect(el.querySelector("[data-testid=offline]")).not.toBeNull();
+		http.verify();
+	});
+});
+//# debugId=d46622af-e767-5cb3-bae2-c4e31517c80c
+//# sourceMappingURL=spec-app-18-state-management-2-signals-cart-signals.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3N0YXRlL3NyYy9hcHAvMTgtc3RhdGUtbWFuYWdlbWVudC8yLXNpZ25hbHMvY2FydC1zaWduYWxzLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiLCIxMyIsIjE0Il0sW10sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiLCIxMyIsIjE0Il0se30sIi9jaHVuay1ES1lXVElEVi5qcyIsIi9jaHVuay1aUDJXV1ZNUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2h0dHAubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvaHR0cC10ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9yeGpzLWludGVyb3AubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvY29tbW9uLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275fac","\\u0275\\u0275domElementStart","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","\\u0275\\u0275domListener","\\u0275\\u0275restoreView","\\u0275\\u0275nextContext","\\u0275\\u0275resetView","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate1","\\u0275\\u0275textInterpolate","\\u0275\\u0275pipeBind2","\\u0275\\u0275textInterpolate2","signal","computed","\\u0275\\u0275reference","\\u0275\\u0275conditionalCreate","\\u0275\\u0275repeaterCreate","\\u0275\\u0275conditional","\\u0275\\u0275repeater"],"ignoreList":[],"sources":["cart-signals.spec.ts","cart-signal.service.ts","cart-signals.component.ts"],"sourcesContent":["import { provideHttpClient } from '@angular/common/http';\nimport { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';\nimport { computed, signal } from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport { DEMO_PRODUCTS } from '../shared/cart-api';\nimport { CartSignalService } from './cart-signal.service';\nimport { CartSignalsComponent } from './cart-signals.component';\n\nconst [keyboard, hub] = DEMO_PRODUCTS;\n\ndescribe('CartSignalService', () => {\n  let cart: CartSignalService;\n  beforeEach(() => (cart = TestBed.inject(CartSignalService)));\n\n  it('derives count/total with computed()', () => {\n    cart.add(keyboard);\n    cart.add(keyboard);\n    cart.add(hub);\n    expect(cart.count()).toBe(3);\n    expect(cart.total()).toBe(214.48);\n    cart.setQuantity(keyboard.id, 0);\n    expect(cart.lines().map((l) => l.id)).toEqual([hub.id]);\n  });\n\n  it('exposes a read-only signal (no set/update at runtime)', () => {\n    expect('set' in cart.lines).toBe(false);\n  });\n\n  it('reads are synchronous: no subscribe, no snapshot getter', () => {\n    cart.add(hub);\n    expect(cart.total()).toBe(34.5); // value is ready immediately after the write\n  });\n});\n\ndescribe('Migration risks: toObservable bridge', () => {\n  it('emits ASYNCHRONOUSLY and COALESCES synchronous writes', () => {\n    const cart = TestBed.inject(CartSignalService);\n    const seen: number[] = [];\n    cart.count$.subscribe((c) => seen.push(c));\n    expect(seen).toEqual([]); // nothing yet: unlike BehaviorSubject, no sync replay\n\n    TestBed.tick(); // flush effects\n    expect(seen).toEqual([0]);\n\n    cart.add(keyboard);\n    cart.add(keyboard);\n    cart.add(hub);\n    expect(seen).toEqual([0]); // still nothing: writes are batched\n    TestBed.tick();\n    expect(seen).toEqual([0, 3]); // only the LAST value; 1 and 2 were never emitted\n  });\n});\n\ndescribe('Migration risks: equality', () => {\n  it('signals skip notifications when the SAME reference is set (mutation trap)', () => {\n    const lines = signal([{ id: 1, quantity: 1 }]);\n    let runs = 0;\n    const qty = computed(() => {\n      runs++;\n      return lines()[0].quantity;\n    });\n    expect(qty()).toBe(1);\n\n    const arr = lines();\n    arr[0].quantity = 5; // mutate in place …\n    lines.set(arr); // … and set the same reference: Object.is says \"unchanged\"\n    expect(qty()).toBe(1); // stale!\n    expect(runs).toBe(1);\n\n    lines.set([{ ...arr[0] }]); // new reference → recompute\n    expect(qty()).toBe(5);\n  });\n\n  it('a custom equal works like distinctUntilChanged', () => {\n    const total = signal(10, { equal: (a, b) => Math.abs(a - b) < 0.01 });\n    let runs = 0;\n    const label = computed(() => (runs++, `$${total()}`));\n    label();\n    total.set(10.001);\n    label();\n    expect(runs).toBe(1);\n  });\n});\n\ndescribe('CartSignalsComponent (httpResource + resource)', () => {\n  beforeEach(() =>\n    TestBed.configureTestingModule({\n      providers: [provideHttpClient(), provideHttpClientTesting()],\n    }),\n  );\n\n  it('loads products via httpResource, re-fetches on search, and quotes shipping', async () => {\n    const fixture = TestBed.createComponent(CartSignalsComponent);\n    const http = TestBed.inject(HttpTestingController);\n    fixture.detectChanges();\n    TestBed.tick();\n\n    http\n      .expectOne('http://localhost:3000/products?limit=6&search=')\n      .flush({ data: [{ id: 9, name: 'Server Mouse', price: 20, stock: 3 }] });\n    await fixture.whenStable();\n    const el: HTMLElement = fixture.nativeElement;\n    const addButtons = el.querySelectorAll('button');\n    expect(addButtons[0].textContent).toContain('Server Mouse');\n\n    addButtons[0].click();\n    await fixture.whenStable();\n    await new Promise((r) => setTimeout(r, 30)); // let the fake shipping quote resolve\n    await fixture.whenStable();\n    expect(el.querySelector('[data-testid=badge]')?.textContent).toBe('1');\n    expect(el.querySelector('[data-testid=shipping]')?.textContent).toContain('$7.50');\n\n    fixture.componentInstance.search.set('usb');\n    TestBed.tick();\n    http\n      .expectOne('http://localhost:3000/products?limit=6&search=usb')\n      .error(new ProgressEvent('offline'));\n    await fixture.whenStable();\n    expect(el.querySelector('[data-testid=offline]')).not.toBeNull();\n    http.verify();\n  });\n});\n","import { computed, Injectable, signal } from '@angular/core';\nimport { toObservable } from '@angular/core/rxjs-interop';\nimport {\n  addLine,\n  CartLine,\n  cartCount,\n  cartTotal,\n  Product,\n  removeLine,\n  setLineQuantity,\n} from '../shared/cart.models';\n\n/**\n * MODERN pattern (Angular 17+; the default recommendation in v22):\n * - private writable signal = the single source of truth\n * - public read-only view via asReadonly()\n * - derived state via computed() (memoised, lazy, glitch-free)\n * - intent-named methods are the ONLY way to write\n */\n@Injectable({ providedIn: 'root' })\nexport class CartSignalService {\n  private readonly _lines = signal<CartLine[]>([]);\n\n  readonly lines = this._lines.asReadonly();\n  readonly count = computed(() => cartCount(this._lines()));\n  readonly total = computed(() => cartTotal(this._lines()));\n  readonly isEmpty = computed(() => this.count() === 0);\n\n  /**\n   * Migration bridge: legacy consumers that still `subscribe()` keep working.\n   * NOTE: toObservable emits asynchronously (on effect flush) and coalesces\n   * synchronous writes; see the spec and the doc's \"risks\" section.\n   * Remove once every consumer reads the signal directly.\n   */\n  readonly lines$ = toObservable(this._lines);\n  readonly count$ = toObservable(this.count);\n\n  add(product: Product): void {\n    this._lines.update((lines) => addLine(lines, product));\n  }\n\n  setQuantity(productId: number, quantity: number): void {\n    this._lines.update((lines) => setLineQuantity(lines, productId, quantity));\n  }\n\n  remove(productId: number): void {\n    this._lines.update((lines) => removeLine(lines, productId));\n  }\n\n  clear(): void {\n    this._lines.set([]);\n  }\n\n  /** Replace everything, e.g. with the server cart after login. */\n  replaceAll(lines: CartLine[]): void {\n    this._lines.set(lines);\n  }\n}\n","import { CurrencyPipe } from '@angular/common';\nimport { httpResource } from '@angular/common/http';\nimport { Component, computed, inject, resource, signal } from '@angular/core';\nimport { API_BASE_URL, DEMO_PRODUCTS } from '../shared/cart-api';\nimport { Product } from '../shared/cart.models';\nimport { CartSignalService } from './cart-signal.service';\n\n/** Fake async shipping calculator (stands in for a pricing microservice). */\nexport function quoteShipping(total: number, signal?: AbortSignal): Promise<number> {\n  return new Promise((resolve, reject) => {\n    const id = setTimeout(() => resolve(total === 0 || total >= 100 ? 0 : 7.5), 10);\n    signal?.addEventListener('abort', () => {\n      clearTimeout(id);\n      reject(new DOMException('aborted', 'AbortError'));\n    });\n  });\n}\n\n@Component({\n  selector: 'app-cart-signals',\n  imports: [CurrencyPipe],\n  template: `\n    <h2>2 · Modern: signal service + httpResource/resource</h2>\n    <label>Search products <input #q (input)=\"search.set(q.value)\" /></label>\n    @if (products.isLoading()) {\n      <p>Loading products…</p>\n    }\n    @if (products.error()) {\n      <p class=\"hint\" data-testid=\"offline\">API offline: showing the demo catalogue.</p>\n    }\n    @for (p of catalogue(); track p.id) {\n      <button type=\"button\" (click)=\"cart.add(p)\">Add {{ p.name }}</button>\n    }\n    <p>\n      Badge: <strong data-testid=\"badge\">{{ cart.count() }}</strong> · Total:\n      <strong data-testid=\"total\">{{ cart.total() | currency: 'USD' }}</strong> · Shipping:\n      @if (shipping.hasValue()) {\n        <strong data-testid=\"shipping\">{{ shipping.value() | currency: 'USD' }}</strong>\n      } @else {\n        <em>calculating…</em>\n      }\n    </p>\n    <ul>\n      @for (line of cart.lines(); track line.id) {\n        <li>\n          {{ line.name }} × {{ line.quantity }}\n          <button type=\"button\" (click)=\"cart.setQuantity(line.id, line.quantity - 1)\">−</button>\n          <button type=\"button\" (click)=\"cart.remove(line.id)\">Remove</button>\n        </li>\n      }\n    </ul>\n  `,\n})\nexport class CartSignalsComponent {\n  protected readonly cart = inject(CartSignalService);\n  private readonly base = inject(API_BASE_URL);\n\n  /** Local UI state: lives in the component, not in a store. */\n  readonly search = signal('');\n\n  /** SERVER state: cached, re-fetched when `search` changes, with status signals. */\n  readonly products = httpResource<{ data: Product[] }>(\n    () => `${this.base}/products?limit=6&search=${encodeURIComponent(this.search())}`,\n  );\n\n  readonly catalogue = computed(() =>\n    this.products.hasValue() ? this.products.value().data : DEMO_PRODUCTS,\n  );\n\n  /** Derived async state: recomputed whenever the cart total changes. */\n  readonly shipping = resource({\n    params: () => ({ total: this.cart.total() }),\n    loader: ({ params, abortSignal }) => quoteShipping(params.total, abortSignal),\n  });\n}\n"],"file":"/projects/state/src/app/18-state-management/2-signals/cart-signals.spec.ts"}

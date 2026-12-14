@@ -1,0 +1,70 @@
+__vite_ssr_exportName__("AdminAudit", () => { try { return AdminAudit } catch {} });
+__vite_ssr_exportName__("AdminDashboard", () => { try { return AdminDashboard } catch {} });
+__vite_ssr_exportName__("default", () => { try { return admin_routes_default } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","inject","Injectable"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/modernization/src/app/02-standalone/modern/admin/admin.routes.ts
+
+
+var AdminAudit = class _AdminAudit {
+  createdAt = "admin-route-injector";
+  static \u0275fac = function AdminAudit_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _AdminAudit)();
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineInjectable({ token: _AdminAudit, factory: _AdminAudit.\u0275fac });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(AdminAudit, [{
+    type: __vite_ssr_import_1__.Injectable
+  }], null, null);
+})();
+var AdminDashboard = class _AdminDashboard {
+  audit = (0,__vite_ssr_import_1__.inject)(AdminAudit);
+  static \u0275fac = function AdminDashboard_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _AdminDashboard)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineComponent({ type: _AdminDashboard, selectors: [["app-admin-dashboard"]], decls: 4, vars: 1, template: function AdminDashboard_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(0, "h2");
+      __vite_ssr_import_2__.\u0275\u0275text(1, "Admin");
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(2, "p");
+      __vite_ssr_import_2__.\u0275\u0275text(3);
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_2__.\u0275\u0275advance(3);
+      __vite_ssr_import_2__.\u0275\u0275textInterpolate1("Audit service from: ", ctx.audit.createdAt);
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(AdminDashboard, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{
+      selector: "app-admin-dashboard",
+      template: `<h2>Admin</h2><p>Audit service from: {{ audit.createdAt }}</p>`
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassDebugInfo(AdminDashboard, { className: "AdminDashboard", filePath: "projects/modernization/src/app/02-standalone/modern/admin/admin.routes.ts", lineNumber: 14 });
+})();
+var ADMIN_ROUTES = [
+  {
+    path: "",
+    providers: [AdminAudit],
+    // creates a child EnvironmentInjector, like a lazy NgModule did
+    children: [{ path: "", component: AdminDashboard }]
+  }
+];
+var admin_routes_default = ADMIN_ROUTES;
+
+//# debugId=2742791a-3ffe-5ad1-8f33-ede199820ae4
+//# sourceMappingURL=chunk-BY3KMCFG.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUJZM0tNQ0ZHLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;;AAAA;;;;;;;AAKM,IAAO,aAAP,MAAO,YAAU;EACZ,YAAY;;qCADV,aAAU;EAAA;kGAAV,aAAU,SAAV,YAAU;;;kGAAV,YAAU;UADtB;;;AASK,IAAO,iBAAP,MAAO,gBAAc;EACN,QAAQ,iCAAO,UAAU;;qCADjC,iBAAc;EAAA;+FAAd,iBAAc;AAAA;AAFd;AAAI;AAAK;AAAK;AAAG;AAAyC;;;AAAzC;AAAA;;;;;kGAEjB,gBAAc;UAJ1B;WAAU;MACT,UAAU;MACV,UAAU;KACX;;;;mGACY,gBAAc;AAAA;AAU3B,IAAM,eAAuB;EAC3B;IACE,MAAM;IACN,WAAW,CAAC,UAAU;;IACtB,UAAU,CAAC,EAAE,MAAM,IAAI,WAAW,eAAc,CAAE;;;AAItD,2BAAe","names":[],"ignoreList":[],"sources":["projects/modernization/src/app/02-standalone/modern/admin/admin.routes.ts"],"sourcesContent":["import { Component, inject, Injectable } from '@angular/core';\nimport { Routes } from '@angular/router';\n\n/** Provided only by the admin route below: the modern replacement for a lazy NgModule's providers. */\n@Injectable()\nexport class AdminAudit {\n  readonly createdAt = 'admin-route-injector';\n}\n\n@Component({\n  selector: 'app-admin-dashboard',\n  template: `<h2>Admin</h2><p>Audit service from: {{ audit.createdAt }}</p>`,\n})\nexport class AdminDashboard {\n  protected readonly audit = inject(AdminAudit);\n}\n\n/**\n * MODERN: lazy children are a plain Routes array, loaded with\n * `loadChildren: () => import('./modern/admin/admin.routes')`.\n * LEGACY equivalent: `loadChildren: () => import('./admin/admin.module').then(m => m.AdminModule)`\n * where AdminModule had `RouterModule.forChild(routes)` and its own providers.\n */\nconst ADMIN_ROUTES: Routes = [\n  {\n    path: '',\n    providers: [AdminAudit], // creates a child EnvironmentInjector, like a lazy NgModule did\n    children: [{ path: '', component: AdminDashboard }],\n  },\n];\n\nexport default ADMIN_ROUTES;\n"],"file":"/chunk-BY3KMCFG.js"}

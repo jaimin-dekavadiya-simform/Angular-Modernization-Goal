@@ -1,0 +1,101 @@
+__vite_ssr_exportName__("formatCard", () => { try { return formatCard } catch {} });
+__vite_ssr_exportName__("CardNumberInput", () => { try { return CardNumberInput } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","forwardRef","signal"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/forms.mjs", {"importedNames":["NG_VALUE_ACCESSOR"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// projects/forms/src/app/14-forms-template-and-reactive/card-number-input.ts
+
+
+
+function formatCard(digits) {
+  return digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+}
+var CardNumberInput = class _CardNumberInput {
+  display = (0,__vite_ssr_import_0__.signal)(
+    "",
+    ...ngDevMode ? [{ debugName: "display" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  disabled = (0,__vite_ssr_import_0__.signal)(
+    false,
+    ...ngDevMode ? [{ debugName: "disabled" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  onChange = () => {
+  };
+  onTouched = () => {
+  };
+  writeValue(value) {
+    this.display.set(formatCard(value ?? ""));
+  }
+  registerOnChange(fn) {
+    this.onChange = fn;
+  }
+  registerOnTouched(fn) {
+    this.onTouched = fn;
+  }
+  setDisabledState(isDisabled) {
+    this.disabled.set(isDisabled);
+  }
+  onInput(raw) {
+    const digits = raw.replace(/\D/g, "").slice(0, 16);
+    this.display.set(formatCard(digits));
+    this.onChange(digits);
+  }
+  static \u0275fac = function CardNumberInput_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _CardNumberInput)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineComponent({ type: _CardNumberInput, selectors: [["app-card-number-input"]], features: [__vite_ssr_import_2__.\u0275\u0275ProvidersFeature([
+    // Tell the forms directives on <app-card-number-input> to talk to THIS class.
+    { provide: __vite_ssr_import_1__.NG_VALUE_ACCESSOR, useExisting: (0,__vite_ssr_import_0__.forwardRef)(() => _CardNumberInput), multi: true }
+  ])], decls: 1, vars: 2, consts: [["inputmode", "numeric", "autocomplete", "cc-number", 3, "input", "blur", "value", "disabled"]], template: function CardNumberInput_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(0, "input", 0);
+      __vite_ssr_import_2__.\u0275\u0275domListener("input", function CardNumberInput_Template_input_input_0_listener($event) {
+        return ctx.onInput($event.target.value);
+      })("blur", function CardNumberInput_Template_input_blur_0_listener() {
+        return ctx.onTouched();
+      });
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_2__.\u0275\u0275domProperty("value", ctx.display())("disabled", ctx.disabled());
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(CardNumberInput, [{
+    type: __vite_ssr_import_0__.Component,
+    args: [{
+      selector: "app-card-number-input",
+      template: `
+    <input
+      inputmode="numeric"
+      autocomplete="cc-number"
+      [value]="display()"
+      [disabled]="disabled()"
+      (input)="onInput($any($event.target).value)"
+      (blur)="onTouched()"
+    />
+  `,
+      providers: [
+        // Tell the forms directives on <app-card-number-input> to talk to THIS class.
+        { provide: __vite_ssr_import_1__.NG_VALUE_ACCESSOR, useExisting: (0,__vite_ssr_import_0__.forwardRef)(() => CardNumberInput), multi: true }
+      ]
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassDebugInfo(CardNumberInput, { className: "CardNumberInput", filePath: "projects/forms/src/app/14-forms-template-and-reactive/card-number-input.ts", lineNumber: 34 });
+})();
+
+
+//# debugId=d691dbcb-a7f1-508c-bd86-dcea489ab53b
+//# sourceMappingURL=chunk-QEPJRJLG.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLVFFUEpSSkxHLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvZm9ybXMvZmVzbTIwMjIvZm9ybXMubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;AACA;;;;;;AAGM,SAAU,WAAW,QAAuB;AAChD,SAAO,OAAO,QAAQ,kBAAkB,KAAK;AAC/C;AA2BM,IAAO,kBAAP,MAAO,iBAA+C;EACvC,UAAU;AAAA,IAAO;;;;;;EACjB,WAAW;AAAA,IAAO;;;;;;EAE7B,WAAoC,MAAK;EAAE;EACzC,YAAwB,MAAK;EAAE;EAEzC,WAAW,OAA2B;AAEpC,SAAK,QAAQ,IAAI,WAAW,SAAS,EAAE,CAAC;EAC1C;EACA,iBAAiB,IAAkC;AACjD,SAAK,WAAW;EAClB;EACA,kBAAkB,IAAqB;AACrC,SAAK,YAAY;EACnB;EACA,iBAAiB,YAA0B;AACzC,SAAK,SAAS,IAAI,UAAU;EAC9B;EAEU,QAAQ,KAAW;AAC3B,UAAM,SAAS,IAAI,QAAQ,OAAO,EAAE,EAAE,MAAM,GAAG,EAAE;AACjD,SAAK,QAAQ,IAAI,WAAW,MAAM,CAAC;AACnC,SAAK,SAAS,MAAM;EACtB;;qCAzBW,kBAAe;EAAA;+FAAf,kBAAe,sGALf;;IAET,EAAE,SAAS,yCAAmB,aAAa,qCAAW,MAAM,gBAAe,GAAG,OAAO,KAAI;GAC1F;AAAA;AAZC;AAKE;AAAA,eAAS;MAAkC,GAAC;AAAA,eACpC;MAAW;AANrB;;;AAGE,4EAAmB;;;;;kGAWZ,iBAAe;UAjB3B;WAAU;MACT,UAAU;MACV,UAAU;;;;;;;;;;MAUV,WAAW;;QAET,EAAE,SAAS,yCAAmB,aAAa,qCAAW,MAAK,eAAgB,GAAG,OAAO,KAAI;;KAE5F;;;;mGACY,iBAAe;AAAA","names":[],"ignoreList":[],"sources":["projects/forms/src/app/14-forms-template-and-reactive/card-number-input.ts"],"sourcesContent":["import { Component, forwardRef, signal } from '@angular/core';\nimport { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';\n\n/** \"4242424242424242\" -> \"4242 4242 4242 4242\" */\nexport function formatCard(digits: string): string {\n  return digits.replace(/(\\d{4})(?=\\d)/g, '$1 ');\n}\n\n/**\n * A custom form control for Reactive AND template-driven forms.\n * The form model stores digits only; the user sees groups of four.\n *\n * ControlValueAccessor is the 4-method bridge between a FormControl and a UI element:\n *   form -> UI : writeValue(), setDisabledState()\n *   UI -> form : the callbacks handed over by registerOnChange()/registerOnTouched()\n */\n@Component({\n  selector: 'app-card-number-input',\n  template: `\n    <input\n      inputmode=\"numeric\"\n      autocomplete=\"cc-number\"\n      [value]=\"display()\"\n      [disabled]=\"disabled()\"\n      (input)=\"onInput($any($event.target).value)\"\n      (blur)=\"onTouched()\"\n    />\n  `,\n  providers: [\n    // Tell the forms directives on <app-card-number-input> to talk to THIS class.\n    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => CardNumberInput), multi: true },\n  ],\n})\nexport class CardNumberInput implements ControlValueAccessor {\n  protected readonly display = signal('');\n  protected readonly disabled = signal(false);\n\n  private onChange: (value: string) => void = () => {};\n  protected onTouched: () => void = () => {};\n\n  writeValue(value: string | null): void {\n    // Called by the form when the model changes (setValue, reset, initial value).\n    this.display.set(formatCard(value ?? ''));\n  }\n  registerOnChange(fn: (value: string) => void): void {\n    this.onChange = fn;\n  }\n  registerOnTouched(fn: () => void): void {\n    this.onTouched = fn;\n  }\n  setDisabledState(isDisabled: boolean): void {\n    this.disabled.set(isDisabled);\n  }\n\n  protected onInput(raw: string) {\n    const digits = raw.replace(/\\D/g, '').slice(0, 16);\n    this.display.set(formatCard(digits));\n    this.onChange(digits); // the form receives digits only\n  }\n}\n"],"file":"/chunk-QEPJRJLG.js"}

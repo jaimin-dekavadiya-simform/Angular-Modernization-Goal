@@ -1,0 +1,227 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/testing.mjs", {"importedNames":["RouterTestingHarness"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink","RouterLinkActive","RouterOutlet"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/routing-http/src/app/app.spec.ts
+
+
+
+// projects/routing-http/src/app/app.ts
+
+
+
+var _c0 = () => ({ exact: true });
+var App = class _App {
+	static ɵfac = function App_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _App)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_6__.ɵɵdefineComponent({
+		type: _App,
+		selectors: [["app-root"]],
+		decls: 13,
+		vars: 2,
+		consts: [
+			[1, "top"],
+			[
+				"routerLink",
+				"/",
+				"routerLinkActive",
+				"active",
+				3,
+				"routerLinkActiveOptions"
+			],
+			[
+				"routerLink",
+				"/routing",
+				"routerLinkActive",
+				"active"
+			],
+			[
+				"routerLink",
+				"/http",
+				"routerLinkActive",
+				"active"
+			],
+			[
+				"routerLink",
+				"/resource",
+				"routerLinkActive",
+				"active"
+			]
+		],
+		template: function App_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_6__.ɵɵelementStart(0, "header", 0)(1, "strong");
+				__vite_ssr_import_6__.ɵɵtext(2, "routing-http");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+				__vite_ssr_import_6__.ɵɵelementStart(3, "a", 1);
+				__vite_ssr_import_6__.ɵɵtext(4, "Home");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+				__vite_ssr_import_6__.ɵɵelementStart(5, "a", 2);
+				__vite_ssr_import_6__.ɵɵtext(6, "Routing");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+				__vite_ssr_import_6__.ɵɵelementStart(7, "a", 3);
+				__vite_ssr_import_6__.ɵɵtext(8, "HTTP");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+				__vite_ssr_import_6__.ɵɵelementStart(9, "a", 4);
+				__vite_ssr_import_6__.ɵɵtext(10, "resource");
+				__vite_ssr_import_6__.ɵɵelementEnd()();
+				__vite_ssr_import_6__.ɵɵelementStart(11, "main");
+				__vite_ssr_import_6__.ɵɵelement(12, "router-outlet");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_6__.ɵɵadvance(3);
+				__vite_ssr_import_6__.ɵɵproperty("routerLinkActiveOptions", __vite_ssr_import_6__.ɵɵpureFunction0(1, _c0));
+			}
+		},
+		dependencies: [
+			__vite_ssr_import_5__.RouterOutlet,
+			__vite_ssr_import_5__.RouterLink,
+			__vite_ssr_import_5__.RouterLinkActive
+		],
+		styles: ["\n[_nghost-%COMP%] {\n  display: block;\n  font-family: system-ui, sans-serif;\n}\n.top[_ngcontent-%COMP%] {\n  display: flex;\n  gap: 1rem;\n  padding: 0.75rem 1rem;\n  border-bottom: 1px solid #ccc;\n}\n.top[_ngcontent-%COMP%]   a.active[_ngcontent-%COMP%] {\n  font-weight: 700;\n  text-decoration: underline;\n}\nmain[_ngcontent-%COMP%] {\n  padding: 1rem;\n}"]
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassMetadata(App, [{
+		type: __vite_ssr_import_4__.Component,
+		args: [{
+			selector: "app-root",
+			imports: [
+				__vite_ssr_import_5__.RouterOutlet,
+				__vite_ssr_import_5__.RouterLink,
+				__vite_ssr_import_5__.RouterLinkActive
+			],
+			template: "<header class=\"top\">\n  <strong>routing-http</strong>\n  <a routerLink=\"/\" routerLinkActive=\"active\" [routerLinkActiveOptions]=\"{ exact: true }\">Home</a>\n  <a routerLink=\"/routing\" routerLinkActive=\"active\">Routing</a>\n  <a routerLink=\"/http\" routerLinkActive=\"active\">HTTP</a>\n  <a routerLink=\"/resource\" routerLinkActive=\"active\">resource</a>\n</header>\n<main>\n  <router-outlet />\n</main>\n",
+			styles: ["/* projects/routing-http/src/app/app.css */\n:host {\n  display: block;\n  font-family: system-ui, sans-serif;\n}\n.top {\n  display: flex;\n  gap: 1rem;\n  padding: 0.75rem 1rem;\n  border-bottom: 1px solid #ccc;\n}\n.top a.active {\n  font-weight: 700;\n  text-decoration: underline;\n}\nmain {\n  padding: 1rem;\n}\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassDebugInfo(App, {
+		className: "App",
+		filePath: "projects/routing-http/src/app/app.ts",
+		lineNumber: 10
+	});
+})();
+// projects/routing-http/src/app/home.page.ts
+
+
+
+var HomePage = class _HomePage {
+	static ɵfac = function HomePage_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _HomePage)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_9__.ɵɵdefineComponent({
+		type: _HomePage,
+		selectors: [["app-home"]],
+		decls: 14,
+		vars: 0,
+		consts: [
+			["routerLink", "/routing"],
+			["routerLink", "/http"],
+			["routerLink", "/resource"]
+		],
+		template: function HomePage_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_9__.ɵɵelementStart(0, "h1");
+				__vite_ssr_import_9__.ɵɵtext(1, "routing-http");
+				__vite_ssr_import_9__.ɵɵelementEnd();
+				__vite_ssr_import_9__.ɵɵelementStart(2, "p");
+				__vite_ssr_import_9__.ɵɵtext(3, "Examples for docs 13, 16 and 17 of module 03.");
+				__vite_ssr_import_9__.ɵɵelementEnd();
+				__vite_ssr_import_9__.ɵɵelementStart(4, "ul")(5, "li")(6, "a", 0);
+				__vite_ssr_import_9__.ɵɵtext(7, "13 · Routing");
+				__vite_ssr_import_9__.ɵɵelementEnd()();
+				__vite_ssr_import_9__.ɵɵelementStart(8, "li")(9, "a", 1);
+				__vite_ssr_import_9__.ɵɵtext(10, "16 · HTTP and interceptors");
+				__vite_ssr_import_9__.ɵɵelementEnd()();
+				__vite_ssr_import_9__.ɵɵelementStart(11, "li")(12, "a", 2);
+				__vite_ssr_import_9__.ɵɵtext(13, "17 · resource and httpResource");
+				__vite_ssr_import_9__.ɵɵelementEnd()()();
+			}
+		},
+		dependencies: [__vite_ssr_import_8__.RouterLink],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.ɵsetClassMetadata(HomePage, [{
+		type: __vite_ssr_import_7__.Component,
+		args: [{
+			selector: "app-home",
+			imports: [__vite_ssr_import_8__.RouterLink],
+			template: `
+    <h1>routing-http</h1>
+    <p>Examples for docs 13, 16 and 17 of module 03.</p>
+    <ul>
+      <li><a routerLink="/routing">13 \xB7 Routing</a></li>
+      <li><a routerLink="/http">16 \xB7 HTTP and interceptors</a></li>
+      <li><a routerLink="/resource">17 \xB7 resource and httpResource</a></li>
+    </ul>
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.ɵsetClassDebugInfo(HomePage, {
+		className: "HomePage",
+		filePath: "projects/routing-http/src/app/home.page.ts",
+		lineNumber: 17
+	});
+})();
+// projects/routing-http/src/app/app.routes.ts
+var routes = [
+	{
+		path: "",
+		component: HomePage,
+		pathMatch: "full",
+		title: "routing-http · home"
+	},
+	{
+		path: "routing",
+		loadChildren: () => __vite_ssr_dynamic_import__("/chunk-NOTZGFR5.js")
+	},
+	{
+		path: "http",
+		loadComponent: () => __vite_ssr_dynamic_import__("/chunk-DTH7WSGV.js"),
+		title: "HTTP demo"
+	},
+	{
+		path: "resource",
+		loadComponent: () => __vite_ssr_dynamic_import__("/chunk-Y2SCXUCG.js"),
+		title: "resource demo"
+	},
+	{
+		path: "**",
+		redirectTo: ""
+	}
+];
+// projects/routing-http/src/app/app.spec.ts
+describe("App", () => {
+	beforeEach(() => {
+		__vite_ssr_import_1__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_3__.provideRouter)(routes)] });
+	});
+	it("creates the shell", () => {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(App);
+		expect(fixture.componentInstance).toBeTruthy();
+	});
+	it("renders the home page at /", async () => {
+		const harness = await __vite_ssr_import_2__.RouterTestingHarness.create();
+		await harness.navigateByUrl("/");
+		expect(harness.routeNativeElement?.querySelector("h1")?.textContent).toContain("routing-http");
+	});
+});
+//# debugId=7081c4ae-e877-5b34-9946-2dc256677fe8
+//# sourceMappingURL=spec-app-app.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3JvdXRpbmctaHR0cC9zcmMvYXBwL2FwcC5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSJdLFsiMTIiLCIxMyIsIjE0Il0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiLCIxMyIsIjE0Il0se30sIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcm91dGVyL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9yb3V0ZXIvZmVzbTIwMjIvcm91dGVyLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9jaHVuay1OT1RaR0ZSNS5qcyIsIi9jaHVuay1EVEg3V1NHVi5qcyIsIi9jaHVuay1ZMlNDWFVDRy5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;AACA;ACFA;AACA;;ACDA;AACA;;;;;;;;;;;;ADQM,IAAO,MAAP,MAAO,KAAG;;mCAAH,MAAG;CAAA;;QAAH;EAAG;EAAA;EAAA;EAAA;GAAA;GAAA;IAAA;IAAA;IAAA;IAAA;IAAA;IAAA;GAAA;GAAA;IAAA;IAAA;IAAA;IAAA;GAAA;GAAA;IAAA;IAAA;IAAA;IAAA;GAAA;GAAA;IAAA;IAAA;IAAA;IAAA;GAAA;EAAA;EAAA;GAAA;IEThB,sBAAAA,eAAA,gBAAoB;IACV,sBAAAC,OAAA;IAAY,sBAAAC,aAAA;IACpB,sBAAAF,eAAA;IAAwF,sBAAAC,OAAA;IAAI,sBAAAC,aAAA;IAC5F,sBAAAF,eAAA;IAAmD,sBAAAC,OAAA;IAAO,sBAAAC,aAAA;IAC1D,sBAAAF,eAAA;IAAgD,sBAAAC,OAAA;IAAI,sBAAAC,aAAA;IACpD,sBAAAF,eAAA;IAAoD,sBAAAC,OAAA;IAAQ,sBAAAC,aAAA,EAAI;IAElE,sBAAAF,eAAA;IACE,sBAAAG,UAAA;IACF,sBAAAD,aAAA;;;IAP8C,sBAAAE,UAAA;IAAA,sBAAAC,WAAA,iDAAAC,gBAAA;;;;GFGlC;GAAc;GAAY;EAAgB;EAAA;CAAA;;;4FAIzC,KAAG;QANf;;aACW;GAAU,SACX;IAAC;IAAc;IAAY;GAAgB;GAAC;GAAA;EAAA;;;;6FAI1C,KAAG;EAAA;EAAA;EAAA;CAAA;AAAA;;;;;ACOV,IAAO,WAAP,MAAO,UAAQ;;mCAAR,WAAQ;CAAA;;QAAR;EAAQ;EAAA;EAAA;EAAA;GAAA;GAAA;GAAA;EAAA;EAAA;GAAA;IATjB,sBAAAN,eAAA;IAAI,sBAAAC,OAAA;IAAY,sBAAAC,aAAA;IAChB,sBAAAF,eAAA;IAAG,sBAAAC,OAAA;IAA6C,sBAAAC,aAAA;IAChD,sBAAAF,eAAA,SAAI,SACE;IAAyB,sBAAAC,OAAA;IAAY,sBAAAC,aAAA,EAAI;IAC7C,sBAAAF,eAAA,SAAI;IAAsB,sBAAAC,OAAA;IAA0B,sBAAAC,aAAA,EAAI;IACxD,sBAAAF,eAAA,UAAI;IAA0B,sBAAAC,OAAA;IAA8B,sBAAAC,aAAA,EAAI,EAAK;;;iBAP/DK,gCAAU;EAAA;CAAA;;;4FAWT,UAAQ;QAbpBC;SAAU;GACT,UAAU;GACV,SAAS,CAACD,gCAAU;GACpB,UAAU;;;;;;;;;GASX;;;;6FACY,UAAQ;EAAA;EAAA;EAAA;CAAA;AAAA;;AETd,IAAM,SAAiB;CAC5B;EAAE,MAAM;EAAI,WAAW;EAAU,WAAW;EAAQ,OAAO;CAAsB;CACjF;EAAE,MAAM;EAAW,oBAAoB,4BAAO;CAA+B;CAC7E;EAAE,MAAM;EAAQ,qBAAqB,4BAAO;EAA6B,OAAO;CAAY;CAC5F;EACE,MAAM;EACN,qBAAqB,4BAAO;EAC5B,OAAO;CACT;CACA;EAAE,MAAM;EAAM,YAAY;CAAG;AAC/B;;AJXA,SAAS,aAAa;CACpB,iBAAiB;EACf,8BAAQ,uBAAuB,EAAE,WAAW,CAAC,wCAAc,MAAM,CAAC,EAAE,CAAC;CACvE,CAAC;CAED,GAAG,2BAA2B;EAC5B,MAAM,UAAU,8BAAQ,gBAAgB,GAAG;EAC3C,OAAO,QAAQ,iBAAiB,EAAE,WAAW;CAC/C,CAAC;CAED,GAAG,8BAA8B,YAAY;EAC3C,MAAM,UAAU,MAAM,2CAAqB,OAAO;EAClD,MAAM,QAAQ,cAAc,GAAG;EAC/B,OAAO,QAAQ,oBAAoB,cAAc,IAAI,GAAG,WAAW,EAAE,UAAU,cAAc;CAC/F,CAAC;AACH,CAAC","names":["\\u0275\\u0275elementStart","\\u0275\\u0275text","\\u0275\\u0275elementEnd","\\u0275\\u0275element","\\u0275\\u0275advance","\\u0275\\u0275property","\\u0275\\u0275pureFunction0","RouterLink","Component"],"ignoreList":[],"sources":["app.spec.ts","app.ts","home.page.ts","app.html","app.routes.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { RouterTestingHarness } from '@angular/router/testing';\nimport { provideRouter } from '@angular/router';\nimport { App } from './app';\nimport { routes } from './app.routes';\n\ndescribe('App', () => {\n  beforeEach(() => {\n    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });\n  });\n\n  it('creates the shell', () => {\n    const fixture = TestBed.createComponent(App);\n    expect(fixture.componentInstance).toBeTruthy();\n  });\n\n  it('renders the home page at /', async () => {\n    const harness = await RouterTestingHarness.create();\n    await harness.navigateByUrl('/');\n    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('routing-http');\n  });\n});\n","import { Component } from '@angular/core';\nimport { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';\n\n@Component({\n  selector: 'app-root',\n  imports: [RouterOutlet, RouterLink, RouterLinkActive],\n  styleUrl: './app.css',\n  templateUrl: './app.html',\n})\nexport class App {}\n","import { Component } from '@angular/core';\nimport { RouterLink } from '@angular/router';\n\n@Component({\n  selector: 'app-home',\n  imports: [RouterLink],\n  template: `\n    <h1>routing-http</h1>\n    <p>Examples for docs 13, 16 and 17 of module 03.</p>\n    <ul>\n      <li><a routerLink=\"/routing\">13 · Routing</a></li>\n      <li><a routerLink=\"/http\">16 · HTTP and interceptors</a></li>\n      <li><a routerLink=\"/resource\">17 · resource and httpResource</a></li>\n    </ul>\n  `,\n})\nexport class HomePage {}\n","<header class=\"top\">\n  <strong>routing-http</strong>\n  <a routerLink=\"/\" routerLinkActive=\"active\" [routerLinkActiveOptions]=\"{ exact: true }\">Home</a>\n  <a routerLink=\"/routing\" routerLinkActive=\"active\">Routing</a>\n  <a routerLink=\"/http\" routerLinkActive=\"active\">HTTP</a>\n  <a routerLink=\"/resource\" routerLinkActive=\"active\">resource</a>\n</header>\n<main>\n  <router-outlet />\n</main>\n","import { Routes } from '@angular/router';\nimport { HomePage } from './home.page';\n\n/**\n * Top-level routes. Each doc's demo is lazy-loaded so that you can see separate chunks in the\n * build output (`routing`, `http`, `resource`).\n */\nexport const routes: Routes = [\n  { path: '', component: HomePage, pathMatch: 'full', title: 'routing-http · home' },\n  { path: 'routing', loadChildren: () => import('./13-routing/routing.routes') },\n  { path: 'http', loadComponent: () => import('./16-http/http-demo.page'), title: 'HTTP demo' },\n  {\n    path: 'resource',\n    loadComponent: () => import('./17-resource/resource-demo.page'),\n    title: 'resource demo',\n  },\n  { path: '**', redirectTo: '' },\n];\n"],"file":"/projects/routing-http/src/app/app.spec.ts"}

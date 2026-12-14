@@ -1,0 +1,71 @@
+__vite_ssr_exportName__("SessionStore", () => { try { return SessionStore } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","computed","signal"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// projects/routing-http/src/app/shared/session.store.ts
+
+
+var SessionStore = class _SessionStore {
+  accessToken = (0,__vite_ssr_import_0__.signal)(
+    null,
+    ...ngDevMode ? [{ debugName: "accessToken" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  refreshToken = (0,__vite_ssr_import_0__.signal)(
+    null,
+    ...ngDevMode ? [{ debugName: "refreshToken" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  role = (0,__vite_ssr_import_0__.signal)(
+    null,
+    ...ngDevMode ? [{ debugName: "role" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  isLoggedIn = (0,__vite_ssr_import_0__.computed)(
+    () => this.accessToken() !== null,
+    ...ngDevMode ? [{ debugName: "isLoggedIn" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  isAdmin = (0,__vite_ssr_import_0__.computed)(
+    () => this.role() === "admin",
+    ...ngDevMode ? [{ debugName: "isAdmin" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  /** Fake login: the demo app has no real API, so we just store fake tokens. */
+  logIn(role) {
+    this.accessToken.set(`access-${role}-1`);
+    this.refreshToken.set(`refresh-${role}-1`);
+    this.role.set(role);
+  }
+  logOut() {
+    this.accessToken.set(null);
+    this.refreshToken.set(null);
+    this.role.set(null);
+  }
+  static \u0275fac = function SessionStore_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _SessionStore)();
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_1__.\u0275\u0275defineInjectable({ token: _SessionStore, factory: _SessionStore.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_1__.\u0275setClassMetadata(SessionStore, [{
+    type: __vite_ssr_import_0__.Injectable,
+    args: [{ providedIn: "root" }]
+  }], null, null);
+})();
+
+
+//# debugId=f4e04f85-c98b-5125-b2a9-c8c24a927432
+//# sourceMappingURL=chunk-QJCJOAD5.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLVFKQ0pPQUQ1LmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyJdLFtdLFsiNyJdLHt9LCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;;;;;AASM,IAAO,eAAP,MAAO,cAAY;EACd,cAAc;AAAA,IAAsB;;;;;;EACpC,eAAe;AAAA,IAAsB;;;;;;EACrC,OAAO;AAAA,IAAoB;;;;;;EAE3B,aAAa;AAAA,IAAS,MAAM,KAAK,YAAW,MAAO;;;;;;EACnD,UAAU;AAAA,IAAS,MAAM,KAAK,KAAI,MAAO;;;;;;;EAGlD,MAAM,MAAiB;AACrB,SAAK,YAAY,IAAI,UAAU,IAAI,IAAI;AACvC,SAAK,aAAa,IAAI,WAAW,IAAI,IAAI;AACzC,SAAK,KAAK,IAAI,IAAI;EACpB;EAEA,SAAc;AACZ,SAAK,YAAY,IAAI,IAAI;AACzB,SAAK,aAAa,IAAI,IAAI;AAC1B,SAAK,KAAK,IAAI,IAAI;EACpB;;qCAnBW,eAAY;EAAA;kGAAZ,eAAY,SAAZ,cAAY,uBADC,OAAM;;;kGACnB,cAAY;UADxB;WAAW,EAAE,YAAY,OAAM,CAAE","names":[],"ignoreList":[],"sources":["projects/routing-http/src/app/shared/session.store.ts"],"sourcesContent":["import { Injectable, computed, signal } from '@angular/core';\n\nexport type Role = 'admin' | 'customer';\n\n/**\n * A tiny signal store for the logged-in user and the tokens.\n * Used by the route guards (13-routing) and the auth interceptors (16-http).\n */\n@Injectable({ providedIn: 'root' })\nexport class SessionStore {\n  readonly accessToken = signal<string | null>(null);\n  readonly refreshToken = signal<string | null>(null);\n  readonly role = signal<Role | null>(null);\n\n  readonly isLoggedIn = computed(() => this.accessToken() !== null);\n  readonly isAdmin = computed(() => this.role() === 'admin');\n\n  /** Fake login: the demo app has no real API, so we just store fake tokens. */\n  logIn(role: Role): void {\n    this.accessToken.set(`access-${role}-1`);\n    this.refreshToken.set(`refresh-${role}-1`);\n    this.role.set(role);\n  }\n\n  logOut(): void {\n    this.accessToken.set(null);\n    this.refreshToken.set(null);\n    this.role.set(null);\n  }\n}\n"],"file":"/chunk-QJCJOAD5.js"}

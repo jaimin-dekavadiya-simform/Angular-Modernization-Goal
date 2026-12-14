@@ -1,0 +1,373 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-DKYWTIDV.js", {"importedNames":["CartApi","DEMO_PRODUCTS","addLine","cartCount","cartTotal","linesFromDto","removeLine","setLineQuantity"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-ZP2WWVMR.js", {"importedNames":["__export","__spreadProps","__spreadValues"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["provideHttpClient"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http-testing.mjs", {"importedNames":["HttpTestingController","provideHttpClientTesting"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@ngrx/store/fesm2022/ngrx-store.mjs", {"importedNames":["provideState","provideStore","Store"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@ngrx/effects/fesm2022/ngrx-effects.mjs", {"importedNames":["provideEffects"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["firstValueFrom","of","throwError","toArray"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@ngrx/store/fesm2022/ngrx-store.mjs", {"importedNames":["createActionGroup","emptyProps","props"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@ngrx/store/fesm2022/ngrx-store.mjs", {"importedNames":["createFeature","createReducer","createSelector","on"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["inject"]});
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@ngrx/effects/fesm2022/ngrx-effects.mjs", {"importedNames":["Actions","createEffect","ofType"]});
+const __vite_ssr_import_12__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["catchError","exhaustMap","map","of"]});
+const __vite_ssr_import_13__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["CurrencyPipe"]});
+const __vite_ssr_import_14__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","inject"]});
+const __vite_ssr_import_15__ = await __vite_ssr_import__("/node_modules/@ngrx/store/fesm2022/ngrx-store.mjs", {"importedNames":["Store"]});
+const __vite_ssr_import_16__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/state/src/app/18-state-management/4-ngrx-store/cart-ngrx.spec.ts
+
+
+
+
+
+
+// projects/state/src/app/18-state-management/4-ngrx-store/cart.actions.ts
+
+var CartPageActions = (0,__vite_ssr_import_8__.createActionGroup)({
+	source: "Cart Page",
+	events: {
+		Opened: (0,__vite_ssr_import_8__.emptyProps)(),
+		"Add Item": (0,__vite_ssr_import_8__.props)(),
+		"Set Quantity": (0,__vite_ssr_import_8__.props)(),
+		"Remove Item": (0,__vite_ssr_import_8__.props)(),
+		"Clear Cart": (0,__vite_ssr_import_8__.emptyProps)()
+	}
+});
+var CartApiActions = (0,__vite_ssr_import_8__.createActionGroup)({
+	source: "Cart API",
+	events: {
+		"Load Success": (0,__vite_ssr_import_8__.props)(),
+		"Load Failure": (0,__vite_ssr_import_8__.props)()
+	}
+});
+// projects/state/src/app/18-state-management/4-ngrx-store/cart.feature.ts
+
+var initialCartState = {
+	lines: [],
+	status: "idle",
+	error: null
+};
+var cartFeature = (0,__vite_ssr_import_9__.createFeature)({
+	name: "cart",
+	reducer: (0,__vite_ssr_import_9__.createReducer)(initialCartState, (0,__vite_ssr_import_9__.on)(CartPageActions.opened, (s) => (0,__vite_ssr_import_1__.__spreadProps)((0,__vite_ssr_import_1__.__spreadValues)({}, s), {
+		status: "loading",
+		error: null
+	})), (0,__vite_ssr_import_9__.on)(CartPageActions.addItem, (s, { product }) => (0,__vite_ssr_import_1__.__spreadProps)((0,__vite_ssr_import_1__.__spreadValues)({}, s), { lines: (0,__vite_ssr_import_0__.addLine)(s.lines, product) })), (0,__vite_ssr_import_9__.on)(CartPageActions.setQuantity, (s, { productId, quantity }) => (0,__vite_ssr_import_1__.__spreadProps)((0,__vite_ssr_import_1__.__spreadValues)({}, s), { lines: (0,__vite_ssr_import_0__.setLineQuantity)(s.lines, productId, quantity) })), (0,__vite_ssr_import_9__.on)(CartPageActions.removeItem, (s, { productId }) => (0,__vite_ssr_import_1__.__spreadProps)((0,__vite_ssr_import_1__.__spreadValues)({}, s), { lines: (0,__vite_ssr_import_0__.removeLine)(s.lines, productId) })), (0,__vite_ssr_import_9__.on)(CartPageActions.clearCart, (s) => (0,__vite_ssr_import_1__.__spreadProps)((0,__vite_ssr_import_1__.__spreadValues)({}, s), { lines: [] })), (0,__vite_ssr_import_9__.on)(CartApiActions.loadSuccess, (s, { lines }) => (0,__vite_ssr_import_1__.__spreadProps)((0,__vite_ssr_import_1__.__spreadValues)({}, s), {
+		lines,
+		status: "loaded"
+	})), (0,__vite_ssr_import_9__.on)(CartApiActions.loadFailure, (s, { error }) => (0,__vite_ssr_import_1__.__spreadProps)((0,__vite_ssr_import_1__.__spreadValues)({}, s), {
+		status: "error",
+		error
+	}))),
+	extraSelectors: ({ selectLines }) => ({
+		selectCount: (0,__vite_ssr_import_9__.createSelector)(selectLines, (0,__vite_ssr_import_0__.cartCount)),
+		selectTotal: (0,__vite_ssr_import_9__.createSelector)(selectLines, (0,__vite_ssr_import_0__.cartTotal))
+	})
+});
+// projects/state/src/app/18-state-management/4-ngrx-store/cart.effects.ts
+var cart_effects_exports = {};
+(0,__vite_ssr_import_1__.__export)(cart_effects_exports, { loadCart: () => loadCart });
+
+
+
+var loadCart = (0,__vite_ssr_import_11__.createEffect)((actions$ = (0,__vite_ssr_import_10__.inject)((0,__vite_ssr_import_11__.Actions)), api = (0,__vite_ssr_import_10__.inject)((0,__vite_ssr_import_0__.CartApi))) => actions$.pipe((0,__vite_ssr_import_11__.ofType)(CartPageActions.opened), (0,__vite_ssr_import_12__.exhaustMap)(() => api.getCart().pipe(
+	(0,__vite_ssr_import_12__.map)((dto) => CartApiActions.loadSuccess({ lines: (0,__vite_ssr_import_0__.linesFromDto)(dto) })),
+	// catchError INSIDE the inner pipe, so one failure doesn't kill the effect
+	(0,__vite_ssr_import_12__.catchError)((e) => (0,__vite_ssr_import_12__.of)(CartApiActions.loadFailure({ error: e.message ?? "Failed to load cart" })))
+))), { functional: true });
+// projects/state/src/app/18-state-management/4-ngrx-store/cart-ngrx.component.ts
+
+
+
+
+var _forTrack0 = ($index, $item) => $item.id;
+function CartNgrxComponent_Conditional_2_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_16__.ɵɵdomElementStart(0, "p", 0);
+		__vite_ssr_import_16__.ɵɵtext(1);
+		__vite_ssr_import_16__.ɵɵdomElementEnd();
+	};
+	if (rf & 2) {
+		const ctx_r0 = __vite_ssr_import_16__.ɵɵnextContext();
+		__vite_ssr_import_16__.ɵɵadvance();
+		__vite_ssr_import_16__.ɵɵtextInterpolate1("Server cart unavailable (", ctx_r0.error(), "). Local cart still works.");
+	}
+}
+function CartNgrxComponent_For_4_Template(rf, ctx) {
+	if (rf & 1) {
+		const _r2 = __vite_ssr_import_16__.ɵɵgetCurrentView();
+		__vite_ssr_import_16__.ɵɵdomElementStart(0, "button", 4);
+		__vite_ssr_import_16__.ɵɵdomListener("click", function CartNgrxComponent_For_4_Template_button_click_0_listener() {
+			const p_r3 = __vite_ssr_import_16__.ɵɵrestoreView(_r2).$implicit;
+			const ctx_r0 = __vite_ssr_import_16__.ɵɵnextContext();
+			return __vite_ssr_import_16__.ɵɵresetView(ctx_r0.add(p_r3));
+		});
+		__vite_ssr_import_16__.ɵɵtext(1);
+		__vite_ssr_import_16__.ɵɵdomElementEnd();
+	};
+	if (rf & 2) {
+		const p_r3 = ctx.$implicit;
+		__vite_ssr_import_16__.ɵɵadvance();
+		__vite_ssr_import_16__.ɵɵtextInterpolate1("Add ", p_r3.name);
+	}
+}
+function CartNgrxComponent_For_15_Template(rf, ctx) {
+	if (rf & 1) {
+		const _r4 = __vite_ssr_import_16__.ɵɵgetCurrentView();
+		__vite_ssr_import_16__.ɵɵdomElementStart(0, "li");
+		__vite_ssr_import_16__.ɵɵtext(1);
+		__vite_ssr_import_16__.ɵɵdomElementStart(2, "button", 4);
+		__vite_ssr_import_16__.ɵɵdomListener("click", function CartNgrxComponent_For_15_Template_button_click_2_listener() {
+			const line_r5 = __vite_ssr_import_16__.ɵɵrestoreView(_r4).$implicit;
+			const ctx_r0 = __vite_ssr_import_16__.ɵɵnextContext();
+			return __vite_ssr_import_16__.ɵɵresetView(ctx_r0.setQuantity(line_r5.id, line_r5.quantity - 1));
+		});
+		__vite_ssr_import_16__.ɵɵtext(3, "−");
+		__vite_ssr_import_16__.ɵɵdomElementEnd();
+		__vite_ssr_import_16__.ɵɵdomElementStart(4, "button", 4);
+		__vite_ssr_import_16__.ɵɵdomListener("click", function CartNgrxComponent_For_15_Template_button_click_4_listener() {
+			const line_r5 = __vite_ssr_import_16__.ɵɵrestoreView(_r4).$implicit;
+			const ctx_r0 = __vite_ssr_import_16__.ɵɵnextContext();
+			return __vite_ssr_import_16__.ɵɵresetView(ctx_r0.remove(line_r5.id));
+		});
+		__vite_ssr_import_16__.ɵɵtext(5, "Remove");
+		__vite_ssr_import_16__.ɵɵdomElementEnd()();
+	};
+	if (rf & 2) {
+		const line_r5 = ctx.$implicit;
+		__vite_ssr_import_16__.ɵɵadvance();
+		__vite_ssr_import_16__.ɵɵtextInterpolate2(" ", line_r5.name, " × ", line_r5.quantity, " ");
+	}
+}
+var CartNgrxComponent = class _CartNgrxComponent {
+	store = (0,__vite_ssr_import_14__.inject)((0,__vite_ssr_import_15__.Store));
+	products = __vite_ssr_import_0__.DEMO_PRODUCTS;
+	// selectSignal: selector → Signal (no async pipe, no subscribe)
+	lines = this.store.selectSignal(cartFeature.selectLines);
+	count = this.store.selectSignal(cartFeature.selectCount);
+	total = this.store.selectSignal(cartFeature.selectTotal);
+	status = this.store.selectSignal(cartFeature.selectStatus);
+	error = this.store.selectSignal(cartFeature.selectError);
+	ngOnInit() {
+		this.store.dispatch(CartPageActions.opened());
+	}
+	add(product) {
+		this.store.dispatch(CartPageActions.addItem({ product }));
+	}
+	setQuantity(productId, quantity) {
+		this.store.dispatch(CartPageActions.setQuantity({
+			productId,
+			quantity
+		}));
+	}
+	remove(productId) {
+		this.store.dispatch(CartPageActions.removeItem({ productId }));
+	}
+	static ɵfac = function CartNgrxComponent_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _CartNgrxComponent)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_16__.ɵɵdefineComponent({
+		type: _CartNgrxComponent,
+		selectors: [["app-cart-ngrx"]],
+		decls: 16,
+		vars: 6,
+		consts: [
+			[
+				"data-testid",
+				"error",
+				1,
+				"hint"
+			],
+			["type", "button"],
+			["data-testid", "badge"],
+			["data-testid", "total"],
+			[
+				"type",
+				"button",
+				3,
+				"click"
+			]
+		],
+		template: function CartNgrxComponent_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_16__.ɵɵdomElementStart(0, "h2");
+				__vite_ssr_import_16__.ɵɵtext(1, "4 · Classic NgRx Store (actions → reducer → selectors, effects)");
+				__vite_ssr_import_16__.ɵɵdomElementEnd();
+				__vite_ssr_import_16__.ɵɵconditionalCreate(2, CartNgrxComponent_Conditional_2_Template, 2, 1, "p", 0);
+				__vite_ssr_import_16__.ɵɵrepeaterCreate(3, CartNgrxComponent_For_4_Template, 2, 1, "button", 1, _forTrack0);
+				__vite_ssr_import_16__.ɵɵdomElementStart(5, "p");
+				__vite_ssr_import_16__.ɵɵtext(6, " Badge: ");
+				__vite_ssr_import_16__.ɵɵdomElementStart(7, "strong", 2);
+				__vite_ssr_import_16__.ɵɵtext(8);
+				__vite_ssr_import_16__.ɵɵdomElementEnd();
+				__vite_ssr_import_16__.ɵɵtext(9, " · Total: ");
+				__vite_ssr_import_16__.ɵɵdomElementStart(10, "strong", 3);
+				__vite_ssr_import_16__.ɵɵtext(11);
+				__vite_ssr_import_16__.ɵɵpipe(12, "currency");
+				__vite_ssr_import_16__.ɵɵdomElementEnd()();
+				__vite_ssr_import_16__.ɵɵdomElementStart(13, "ul");
+				__vite_ssr_import_16__.ɵɵrepeaterCreate(14, CartNgrxComponent_For_15_Template, 6, 2, "li", null, _forTrack0);
+				__vite_ssr_import_16__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_16__.ɵɵadvance(2);
+				__vite_ssr_import_16__.ɵɵconditional(ctx.status() === "error" ? 2 : -1);
+				__vite_ssr_import_16__.ɵɵadvance();
+				__vite_ssr_import_16__.ɵɵrepeater(ctx.products);
+				__vite_ssr_import_16__.ɵɵadvance(5);
+				__vite_ssr_import_16__.ɵɵtextInterpolate(ctx.count());
+				__vite_ssr_import_16__.ɵɵadvance(3);
+				__vite_ssr_import_16__.ɵɵtextInterpolate(__vite_ssr_import_16__.ɵɵpipeBind2(12, 3, ctx.total(), "USD"));
+				__vite_ssr_import_16__.ɵɵadvance(3);
+				__vite_ssr_import_16__.ɵɵrepeater(ctx.lines());
+			}
+		},
+		dependencies: [__vite_ssr_import_13__.CurrencyPipe],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_16__.ɵsetClassMetadata(CartNgrxComponent, [{
+		type: __vite_ssr_import_14__.Component,
+		args: [{
+			selector: "app-cart-ngrx",
+			imports: [__vite_ssr_import_13__.CurrencyPipe],
+			template: `
+    <h2>4 \xB7 Classic NgRx Store (actions \u2192 reducer \u2192 selectors, effects)</h2>
+    @if (status() === 'error') {
+      <p class="hint" data-testid="error">Server cart unavailable ({{ error() }}). Local cart still works.</p>
+    }
+    @for (p of products; track p.id) {
+      <button type="button" (click)="add(p)">Add {{ p.name }}</button>
+    }
+    <p>
+      Badge: <strong data-testid="badge">{{ count() }}</strong> \xB7
+      Total: <strong data-testid="total">{{ total() | currency: 'USD' }}</strong>
+    </p>
+    <ul>
+      @for (line of lines(); track line.id) {
+        <li>
+          {{ line.name }} \xD7 {{ line.quantity }}
+          <button type="button" (click)="setQuantity(line.id, line.quantity - 1)">\u2212</button>
+          <button type="button" (click)="remove(line.id)">Remove</button>
+        </li>
+      }
+    </ul>
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_16__.ɵsetClassDebugInfo(CartNgrxComponent, {
+		className: "CartNgrxComponent",
+		filePath: "projects/state/src/app/18-state-management/4-ngrx-store/cart-ngrx.component.ts",
+		lineNumber: 35
+	});
+})();
+// projects/state/src/app/18-state-management/4-ngrx-store/cart-ngrx.spec.ts
+var [keyboard, hub] = __vite_ssr_import_0__.DEMO_PRODUCTS;
+var reducer = cartFeature.reducer;
+describe("cart reducer (pure function)", () => {
+	it("handles page actions without mutating the previous state", () => {
+		const s1 = reducer(initialCartState, CartPageActions.addItem({ product: keyboard }));
+		const s2 = reducer(s1, CartPageActions.addItem({ product: keyboard }));
+		expect(s1.lines[0].quantity).toBe(1);
+		expect(s2.lines[0].quantity).toBe(2);
+		const s3 = reducer(s2, CartPageActions.setQuantity({
+			productId: keyboard.id,
+			quantity: 0
+		}));
+		expect(s3.lines).toEqual([]);
+	});
+	it("action types are \"[Source] Event\"", () => {
+		expect(CartPageActions.addItem.type).toBe("[Cart Page] Add Item");
+		expect(CartApiActions.loadFailure.type).toBe("[Cart API] Load Failure");
+	});
+});
+describe("cart selectors", () => {
+	it("extraSelectors derive count/total (tested via projector)", () => {
+		const lines = [{
+			id: 1,
+			name: "a",
+			price: 10,
+			quantity: 2
+		}, {
+			id: 2,
+			name: "b",
+			price: .1,
+			quantity: 3
+		}];
+		expect(cartFeature.selectCount.projector(lines)).toBe(5);
+		expect(cartFeature.selectTotal.projector(lines)).toBe(20.3);
+	});
+	it("are memoised: same input reference → same output reference", () => {
+		const state = { cart: reducer(initialCartState, CartPageActions.addItem({ product: hub })) };
+		expect(cartFeature.selectLines(state)).toBe(cartFeature.selectLines(state));
+	});
+});
+describe("loadCart functional effect (called directly with fakes)", () => {
+	const dto = {
+		items: [{
+			productId: 2,
+			quantity: 1,
+			product: hub,
+			lineTotal: 34.5
+		}],
+		itemCount: 1,
+		total: 34.5
+	};
+	it("maps opened → loadSuccess", async () => {
+		const api = { getCart: () => (0,__vite_ssr_import_7__.of)(dto) };
+		const out = await (0,__vite_ssr_import_7__.firstValueFrom)(loadCart((0,__vite_ssr_import_7__.of)(CartPageActions.opened()), api).pipe((0,__vite_ssr_import_7__.toArray)()));
+		expect(out).toEqual([CartApiActions.loadSuccess({ lines: [{
+			id: 2,
+			name: "USB-C Hub",
+			price: 34.5,
+			quantity: 1
+		}] })]);
+	});
+	it("maps an HTTP error → loadFailure and keeps the effect alive", async () => {
+		const api = { getCart: () => (0,__vite_ssr_import_7__.throwError)(() => new Error("boom")) };
+		const out = await (0,__vite_ssr_import_7__.firstValueFrom)(loadCart((0,__vite_ssr_import_7__.of)(CartPageActions.opened(), CartPageActions.opened()), api).pipe((0,__vite_ssr_import_7__.toArray)()));
+		expect(out.map((a) => a.type)).toEqual(["[Cart API] Load Failure", "[Cart API] Load Failure"]);
+	});
+});
+describe("CartNgrxComponent (real store + effects + HttpTestingController)", () => {
+	beforeEach(() => __vite_ssr_import_4__.TestBed.configureTestingModule({ providers: [
+		(0,__vite_ssr_import_2__.provideHttpClient)(),
+		(0,__vite_ssr_import_3__.provideHttpClientTesting)(),
+		(0,__vite_ssr_import_5__.provideStore)(),
+		(0,__vite_ssr_import_5__.provideState)(cartFeature),
+		(0,__vite_ssr_import_6__.provideEffects)(cart_effects_exports)
+	] }));
+	it("dispatches opened, loads server cart, then updates via selectSignal", async () => {
+		const fixture = __vite_ssr_import_4__.TestBed.createComponent(CartNgrxComponent);
+		await fixture.whenStable();
+		const store = __vite_ssr_import_4__.TestBed.inject((0,__vite_ssr_import_5__.Store));
+		expect(store.selectSignal(cartFeature.selectStatus)()).toBe("loading");
+		__vite_ssr_import_4__.TestBed.inject((0,__vite_ssr_import_3__.HttpTestingController)).expectOne("http://localhost:3000/cart").flush({
+			items: [{
+				productId: 1,
+				quantity: 1,
+				product: keyboard,
+				lineTotal: 89.99
+			}],
+			itemCount: 1,
+			total: 89.99
+		});
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		expect(el.querySelector("[data-testid=badge]")?.textContent).toBe("1");
+		el.querySelectorAll("button")[1].click();
+		await fixture.whenStable();
+		expect(el.querySelector("[data-testid=total]")?.textContent).toContain("$124.49");
+	});
+});
+//# debugId=c6c26db4-409e-5fef-9d4d-618e3d7f9251
+//# sourceMappingURL=spec-app-18-state-management-4-ngrx-store-cart-ngrx.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3N0YXRlL3NyYy9hcHAvMTgtc3RhdGUtbWFuYWdlbWVudC80LW5ncngtc3RvcmUvY2FydC1uZ3J4LnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiLCIxMyIsIjE0IiwiMTUiLCIxNiJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCIsIjE1IiwiMTYiXSx7fSwiL2NodW5rLURLWVdUSURWLmpzIiwiL2NodW5rLVpQMldXVk1SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvaHR0cC5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9odHRwLXRlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AbmdyeC9zdG9yZS9mZXNtMjAyMi9uZ3J4LXN0b3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQG5ncngvZWZmZWN0cy9mZXNtMjAyMi9uZ3J4LWVmZmVjdHMubWpzIiwiL25vZGVfbW9kdWxlcy9yeGpzL2Rpc3QvY2pzL2luZGV4LmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvY29tbW9uLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275\\u0275domElementStart","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate1","\\u0275\\u0275domListener","\\u0275\\u0275restoreView","\\u0275\\u0275nextContext","\\u0275\\u0275resetView","\\u0275\\u0275textInterpolate2","inject","\\u0275\\u0275conditionalCreate","\\u0275\\u0275repeaterCreate","\\u0275\\u0275conditional","\\u0275\\u0275repeater","\\u0275\\u0275textInterpolate","\\u0275\\u0275pipeBind2","of","Store"],"ignoreList":[],"sources":["cart-ngrx.spec.ts","cart.actions.ts","cart.feature.ts","cart.effects.ts","cart-ngrx.component.ts"],"sourcesContent":["import { provideHttpClient } from '@angular/common/http';\nimport { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';\nimport { TestBed } from '@angular/core/testing';\nimport { Action, provideState, provideStore, Store } from '@ngrx/store';\nimport { provideEffects } from '@ngrx/effects';\nimport { firstValueFrom, of, throwError, toArray } from 'rxjs';\nimport { CartApi, DEMO_PRODUCTS } from '../shared/cart-api';\nimport { CartDto } from '../shared/cart.models';\nimport { CartApiActions, CartPageActions } from './cart.actions';\nimport { cartFeature, CartState, initialCartState } from './cart.feature';\nimport * as cartEffects from './cart.effects';\nimport { CartNgrxComponent } from './cart-ngrx.component';\n\nconst [keyboard, hub] = DEMO_PRODUCTS;\nconst reducer = cartFeature.reducer;\n\ndescribe('cart reducer (pure function)', () => {\n  it('handles page actions without mutating the previous state', () => {\n    const s1 = reducer(initialCartState, CartPageActions.addItem({ product: keyboard }));\n    const s2 = reducer(s1, CartPageActions.addItem({ product: keyboard }));\n    expect(s1.lines[0].quantity).toBe(1); // s1 untouched\n    expect(s2.lines[0].quantity).toBe(2);\n    const s3 = reducer(s2, CartPageActions.setQuantity({ productId: keyboard.id, quantity: 0 }));\n    expect(s3.lines).toEqual([]);\n  });\n\n  it('action types are \"[Source] Event\"', () => {\n    expect(CartPageActions.addItem.type).toBe('[Cart Page] Add Item');\n    expect(CartApiActions.loadFailure.type).toBe('[Cart API] Load Failure');\n  });\n});\n\ndescribe('cart selectors', () => {\n  it('extraSelectors derive count/total (tested via projector)', () => {\n    const lines = [\n      { id: 1, name: 'a', price: 10, quantity: 2 },\n      { id: 2, name: 'b', price: 0.1, quantity: 3 },\n    ];\n    expect(cartFeature.selectCount.projector(lines)).toBe(5);\n    expect(cartFeature.selectTotal.projector(lines)).toBe(20.3);\n  });\n\n  it('are memoised: same input reference → same output reference', () => {\n    const state = { cart: reducer(initialCartState, CartPageActions.addItem({ product: hub })) };\n    expect(cartFeature.selectLines(state)).toBe(cartFeature.selectLines(state));\n  });\n});\n\ndescribe('loadCart functional effect (called directly with fakes)', () => {\n  const dto: CartDto = { items: [{ productId: 2, quantity: 1, product: hub, lineTotal: 34.5 }], itemCount: 1, total: 34.5 };\n\n  it('maps opened → loadSuccess', async () => {\n    const api = { getCart: () => of(dto) } as unknown as CartApi;\n    const out = await firstValueFrom(\n      cartEffects.loadCart(of(CartPageActions.opened()) as never, api).pipe(toArray()),\n    );\n    expect(out).toEqual([\n      CartApiActions.loadSuccess({ lines: [{ id: 2, name: 'USB-C Hub', price: 34.5, quantity: 1 }] }),\n    ]);\n  });\n\n  it('maps an HTTP error → loadFailure and keeps the effect alive', async () => {\n    const api = { getCart: () => throwError(() => new Error('boom')) } as unknown as CartApi;\n    const out = await firstValueFrom(\n      cartEffects\n        .loadCart(of(CartPageActions.opened(), CartPageActions.opened()) as never, api)\n        .pipe(toArray()),\n    );\n    expect(out.map((a: Action) => a.type)).toEqual(['[Cart API] Load Failure', '[Cart API] Load Failure']);\n  });\n});\n\ndescribe('CartNgrxComponent (real store + effects + HttpTestingController)', () => {\n  beforeEach(() =>\n    TestBed.configureTestingModule({\n      providers: [\n        provideHttpClient(),\n        provideHttpClientTesting(),\n        provideStore(),\n        provideState(cartFeature),\n        provideEffects(cartEffects),\n      ],\n    }),\n  );\n\n  it('dispatches opened, loads server cart, then updates via selectSignal', async () => {\n    const fixture = TestBed.createComponent(CartNgrxComponent);\n    await fixture.whenStable();\n    const store = TestBed.inject(Store<{ cart: CartState }>);\n    expect(store.selectSignal(cartFeature.selectStatus)()).toBe('loading');\n\n    TestBed.inject(HttpTestingController)\n      .expectOne('http://localhost:3000/cart')\n      .flush({ items: [{ productId: 1, quantity: 1, product: keyboard, lineTotal: 89.99 }], itemCount: 1, total: 89.99 });\n    await fixture.whenStable();\n\n    const el: HTMLElement = fixture.nativeElement;\n    expect(el.querySelector('[data-testid=badge]')?.textContent).toBe('1');\n    (el.querySelectorAll('button')[1] as HTMLButtonElement).click(); // add hub\n    await fixture.whenStable();\n    expect(el.querySelector('[data-testid=total]')?.textContent).toContain('$124.49');\n  });\n});\n","import { createActionGroup, emptyProps, props } from '@ngrx/store';\nimport { CartLine, Product } from '../shared/cart.models';\n\n/** Events that happen ON THE CART PAGE (\"source\" = where it happened, not what to do). */\nexport const CartPageActions = createActionGroup({\n  source: 'Cart Page',\n  events: {\n    Opened: emptyProps(),\n    'Add Item': props<{ product: Product }>(),\n    'Set Quantity': props<{ productId: number; quantity: number }>(),\n    'Remove Item': props<{ productId: number }>(),\n    'Clear Cart': emptyProps(),\n  },\n});\n\n/** Results that come back FROM THE API (dispatched by effects). */\nexport const CartApiActions = createActionGroup({\n  source: 'Cart API',\n  events: {\n    'Load Success': props<{ lines: CartLine[] }>(),\n    'Load Failure': props<{ error: string }>(),\n  },\n});\n","import { createFeature, createReducer, createSelector, on } from '@ngrx/store';\nimport {\n  addLine,\n  CartLine,\n  cartCount,\n  cartTotal,\n  removeLine,\n  setLineQuantity,\n} from '../shared/cart.models';\nimport { CartApiActions, CartPageActions } from './cart.actions';\n\nexport interface CartState {\n  lines: CartLine[];\n  status: 'idle' | 'loading' | 'loaded' | 'error';\n  error: string | null;\n}\n\nexport const initialCartState: CartState = { lines: [], status: 'idle', error: null };\n\n/**\n * createFeature = reducer + auto-generated selectors (selectCartState, selectLines,\n * selectStatus, selectError) + extraSelectors for derived data.\n */\nexport const cartFeature = createFeature({\n  name: 'cart',\n  reducer: createReducer(\n    initialCartState,\n    on(CartPageActions.opened, (s): CartState => ({ ...s, status: 'loading', error: null })),\n    on(CartPageActions.addItem, (s, { product }): CartState => ({ ...s, lines: addLine(s.lines, product) })),\n    on(\n      CartPageActions.setQuantity,\n      (s, { productId, quantity }): CartState => ({ ...s, lines: setLineQuantity(s.lines, productId, quantity) }),\n    ),\n    on(CartPageActions.removeItem, (s, { productId }): CartState => ({ ...s, lines: removeLine(s.lines, productId) })),\n    on(CartPageActions.clearCart, (s): CartState => ({ ...s, lines: [] })),\n    on(CartApiActions.loadSuccess, (s, { lines }): CartState => ({ ...s, lines, status: 'loaded' })),\n    on(CartApiActions.loadFailure, (s, { error }): CartState => ({ ...s, status: 'error', error })),\n  ),\n  extraSelectors: ({ selectLines }) => ({\n    selectCount: createSelector(selectLines, cartCount),\n    selectTotal: createSelector(selectLines, cartTotal),\n  }),\n});\n","import { inject } from '@angular/core';\nimport { Actions, createEffect, ofType } from '@ngrx/effects';\nimport { catchError, exhaustMap, map, of } from 'rxjs';\nimport { CartApi } from '../shared/cart-api';\nimport { linesFromDto } from '../shared/cart.models';\nimport { CartApiActions, CartPageActions } from './cart.actions';\n\n/**\n * Functional effect: a plain function (no class), registered with provideEffects().\n * Default parameters run in an injection context, and tests can pass fakes instead.\n */\nexport const loadCart = createEffect(\n  (actions$ = inject(Actions), api = inject(CartApi)) =>\n    actions$.pipe(\n      ofType(CartPageActions.opened),\n      exhaustMap(() =>\n        api.getCart().pipe(\n          map((dto) => CartApiActions.loadSuccess({ lines: linesFromDto(dto) })),\n          // catchError INSIDE the inner pipe, so one failure doesn't kill the effect\n          catchError((e: { message?: string }) =>\n            of(CartApiActions.loadFailure({ error: e.message ?? 'Failed to load cart' })),\n          ),\n        ),\n      ),\n    ),\n  { functional: true },\n);\n","import { CurrencyPipe } from '@angular/common';\nimport { Component, inject, OnInit } from '@angular/core';\nimport { Store } from '@ngrx/store';\nimport { DEMO_PRODUCTS } from '../shared/cart-api';\nimport { Product } from '../shared/cart.models';\nimport { CartPageActions } from './cart.actions';\nimport { cartFeature } from './cart.feature';\n\n@Component({\n  selector: 'app-cart-ngrx',\n  imports: [CurrencyPipe],\n  template: `\n    <h2>4 · Classic NgRx Store (actions → reducer → selectors, effects)</h2>\n    @if (status() === 'error') {\n      <p class=\"hint\" data-testid=\"error\">Server cart unavailable ({{ error() }}). Local cart still works.</p>\n    }\n    @for (p of products; track p.id) {\n      <button type=\"button\" (click)=\"add(p)\">Add {{ p.name }}</button>\n    }\n    <p>\n      Badge: <strong data-testid=\"badge\">{{ count() }}</strong> ·\n      Total: <strong data-testid=\"total\">{{ total() | currency: 'USD' }}</strong>\n    </p>\n    <ul>\n      @for (line of lines(); track line.id) {\n        <li>\n          {{ line.name }} × {{ line.quantity }}\n          <button type=\"button\" (click)=\"setQuantity(line.id, line.quantity - 1)\">−</button>\n          <button type=\"button\" (click)=\"remove(line.id)\">Remove</button>\n        </li>\n      }\n    </ul>\n  `,\n})\nexport class CartNgrxComponent implements OnInit {\n  private readonly store = inject(Store);\n  protected readonly products = DEMO_PRODUCTS;\n\n  // selectSignal: selector → Signal (no async pipe, no subscribe)\n  protected readonly lines = this.store.selectSignal(cartFeature.selectLines);\n  protected readonly count = this.store.selectSignal(cartFeature.selectCount);\n  protected readonly total = this.store.selectSignal(cartFeature.selectTotal);\n  protected readonly status = this.store.selectSignal(cartFeature.selectStatus);\n  protected readonly error = this.store.selectSignal(cartFeature.selectError);\n\n  ngOnInit(): void {\n    this.store.dispatch(CartPageActions.opened());\n  }\n\n  add(product: Product) {\n    this.store.dispatch(CartPageActions.addItem({ product }));\n  }\n  setQuantity(productId: number, quantity: number) {\n    this.store.dispatch(CartPageActions.setQuantity({ productId, quantity }));\n  }\n  remove(productId: number) {\n    this.store.dispatch(CartPageActions.removeItem({ productId }));\n  }\n}\n"],"file":"/projects/state/src/app/18-state-management/4-ngrx-store/cart-ngrx.spec.ts"}

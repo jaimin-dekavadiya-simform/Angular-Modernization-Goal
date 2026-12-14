@@ -1,0 +1,1 @@
+var o=[{path:``,loadComponent:()=>import(`./chunk-DmHHiuKa.js`).then(e=>e.AdminDashboard)}];export{o as ADMIN_ROUTES};

@@ -1,0 +1,150 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["HttpClient","provideHttpClient","withInterceptors","withXsrfConfiguration"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http-testing.mjs", {"importedNames":["HttpTestingController","provideHttpClientTesting"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["HttpErrorResponse"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","inject","signal"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["HttpClient"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["Observable","catchError","firstValueFrom","switchMap","throwError"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/platform/src/app/27-security/xsrf-auth.spec.ts
+
+
+
+// projects/platform/src/app/27-security/auth-session.ts
+
+
+
+
+
+var AuthSession = class _AuthSession {
+	http = (0,__vite_ssr_import_5__.inject)((0,__vite_ssr_import_6__.HttpClient));
+	_accessToken = (0,__vite_ssr_import_5__.signal)(null, ...ngDevMode ? [{ debugName: "_accessToken" }] : 
+	/* istanbul ignore next */
+	[]);
+	accessToken = this._accessToken.asReadonly();
+	refreshing = null;
+	setTokens(pair) {
+		this._accessToken.set(pair.accessToken);
+		sessionStorage.setItem("refreshToken", pair.refreshToken);
+	}
+	clear() {
+		this._accessToken.set(null);
+		sessionStorage.removeItem("refreshToken");
+	}
+	/** POST /auth/refresh rotates the refresh token: the old one stops working. Share one in-flight call. */
+	refresh() {
+		this.refreshing ??= (0,__vite_ssr_import_7__.firstValueFrom)(this.http.post("/auth/refresh", { refreshToken: sessionStorage.getItem("refreshToken") })).then((pair) => {
+			this.setTokens(pair);
+			return pair.accessToken;
+		}).catch((err) => {
+			this.clear();
+			throw err;
+		}).finally(() => this.refreshing = null);
+		return this.refreshing;
+	}
+	static ɵfac = function AuthSession_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _AuthSession)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineInjectable({
+		token: _AuthSession,
+		factory: _AuthSession.ɵfac,
+		providedIn: "root"
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(AuthSession, [{
+		type: __vite_ssr_import_5__.Injectable,
+		args: [{ providedIn: "root" }]
+	}], null, null);
+})();
+function withBearer(req, token) {
+	return token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req;
+}
+var authInterceptor = (req, next) => {
+	const session = (0,__vite_ssr_import_5__.inject)(AuthSession);
+	if (!req.url.startsWith("/") || req.url.startsWith("/auth/")) return next(req);
+	return next(withBearer(req, session.accessToken())).pipe((0,__vite_ssr_import_7__.catchError)((err) => {
+		if (err instanceof __vite_ssr_import_4__.HttpErrorResponse && err.status === 401) {
+			return new __vite_ssr_import_7__.Observable((sub) => {
+				session.refresh().then((t) => (sub.next(t), sub.complete()), (e) => sub.error(e));
+			}).pipe((0,__vite_ssr_import_7__.switchMap)((token) => next(withBearer(req, token))));
+		};
+		return (0,__vite_ssr_import_7__.throwError)(() => err);
+	}));
+};
+// projects/platform/src/app/27-security/xsrf-auth.spec.ts
+describe("27 security: XSRF", () => {
+	afterEach(() => {
+		document.cookie = "MY-XSRF=; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+	});
+	it("copies the cookie into the header on same-origin mutating requests only", () => {
+		document.cookie = "MY-XSRF=tok123";
+		__vite_ssr_import_3__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_1__.provideHttpClient)((0,__vite_ssr_import_1__.withXsrfConfiguration)({
+			cookieName: "MY-XSRF",
+			headerName: "X-MY-XSRF"
+		})), (0,__vite_ssr_import_2__.provideHttpClientTesting)()] });
+		const http = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_1__.HttpClient));
+		const ctl = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_2__.HttpTestingController));
+		http.post("/cart/items", {}).subscribe();
+		http.get("/products").subscribe();
+		http.post("https://other.example/api", {}).subscribe();
+		expect(ctl.expectOne("/cart/items").request.headers.get("X-MY-XSRF")).toBe("tok123");
+		expect(ctl.expectOne("/products").request.headers.has("X-MY-XSRF")).toBe(false);
+		expect(ctl.expectOne("https://other.example/api").request.headers.has("X-MY-XSRF")).toBe(false);
+		ctl.verify();
+	});
+});
+describe("27 security: token handling", () => {
+	beforeEach(() => {
+		sessionStorage.clear();
+		__vite_ssr_import_3__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_1__.provideHttpClient)((0,__vite_ssr_import_1__.withInterceptors)([authInterceptor])), (0,__vite_ssr_import_2__.provideHttpClientTesting)()] });
+	});
+	it("adds Bearer to own-API calls but never to other origins", () => {
+		__vite_ssr_import_3__.TestBed.inject(AuthSession).setTokens({
+			accessToken: "A1",
+			refreshToken: "R1",
+			expiresIn: 30
+		});
+		const http = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_1__.HttpClient));
+		const ctl = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_2__.HttpTestingController));
+		http.get("/products").subscribe();
+		http.get("https://cdn.example/x.json").subscribe();
+		expect(ctl.expectOne("/products").request.headers.get("Authorization")).toBe("Bearer A1");
+		expect(ctl.expectOne("https://cdn.example/x.json").request.headers.has("Authorization")).toBe(false);
+	});
+	it("on 401 refreshes once (rotating the refresh token) and retries", async () => {
+		const session = __vite_ssr_import_3__.TestBed.inject(AuthSession);
+		session.setTokens({
+			accessToken: "old",
+			refreshToken: "R1",
+			expiresIn: 30
+		});
+		const http = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_1__.HttpClient));
+		const ctl = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_2__.HttpTestingController));
+		let result;
+		http.get("/auth-needed").subscribe((r) => result = r);
+		ctl.expectOne("/auth-needed").flush({}, {
+			status: 401,
+			statusText: "Unauthorized"
+		});
+		const refresh = ctl.expectOne("/auth/refresh");
+		expect(refresh.request.body).toEqual({ refreshToken: "R1" });
+		refresh.flush({
+			accessToken: "new",
+			refreshToken: "R2",
+			expiresIn: 30
+		});
+		const retry = await vi.waitFor(() => ctl.expectOne("/auth-needed"));
+		expect(retry.request.headers.get("Authorization")).toBe("Bearer new");
+		retry.flush({ ok: true });
+		expect(result).toEqual({ ok: true });
+		expect(sessionStorage.getItem("refreshToken")).toBe("R2");
+	});
+});
+//# debugId=84547f31-f9a3-5a75-bb15-551794c8dcaa
+//# sourceMappingURL=spec-app-27-security-xsrf-auth.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3BsYXRmb3JtL3NyYy9hcHAvMjctc2VjdXJpdHkveHNyZi1hdXRoLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiXSxbXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiJdLHt9LCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9odHRwLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2h0dHAtdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL3J4anMvZGlzdC9janMvaW5kZXguanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275fac","HttpClient"],"ignoreList":[],"sources":["xsrf-auth.spec.ts","auth-session.ts"],"sourcesContent":["import { HttpClient, provideHttpClient, withInterceptors, withXsrfConfiguration } from '@angular/common/http';\nimport { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';\nimport { TestBed } from '@angular/core/testing';\nimport { AuthSession, authInterceptor } from './auth-session';\n\ndescribe('27 security: XSRF', () => {\n  afterEach(() => {\n    document.cookie = 'MY-XSRF=; expires=Thu, 01 Jan 1970 00:00:00 GMT';\n  });\n\n  it('copies the cookie into the header on same-origin mutating requests only', () => {\n    document.cookie = 'MY-XSRF=tok123';\n    TestBed.configureTestingModule({\n      providers: [\n        provideHttpClient(withXsrfConfiguration({ cookieName: 'MY-XSRF', headerName: 'X-MY-XSRF' })),\n        provideHttpClientTesting(),\n      ],\n    });\n    const http = TestBed.inject(HttpClient);\n    const ctl = TestBed.inject(HttpTestingController);\n    http.post('/cart/items', {}).subscribe();\n    http.get('/products').subscribe();\n    http.post('https://other.example/api', {}).subscribe();\n    expect(ctl.expectOne('/cart/items').request.headers.get('X-MY-XSRF')).toBe('tok123');\n    expect(ctl.expectOne('/products').request.headers.has('X-MY-XSRF')).toBe(false);\n    expect(ctl.expectOne('https://other.example/api').request.headers.has('X-MY-XSRF')).toBe(false);\n    ctl.verify();\n  });\n});\n\ndescribe('27 security: token handling', () => {\n  beforeEach(() => {\n    sessionStorage.clear();\n    TestBed.configureTestingModule({\n      providers: [provideHttpClient(withInterceptors([authInterceptor])), provideHttpClientTesting()],\n    });\n  });\n\n  it('adds Bearer to own-API calls but never to other origins', () => {\n    TestBed.inject(AuthSession).setTokens({ accessToken: 'A1', refreshToken: 'R1', expiresIn: 30 });\n    const http = TestBed.inject(HttpClient);\n    const ctl = TestBed.inject(HttpTestingController);\n    http.get('/products').subscribe();\n    http.get('https://cdn.example/x.json').subscribe();\n    expect(ctl.expectOne('/products').request.headers.get('Authorization')).toBe('Bearer A1');\n    expect(ctl.expectOne('https://cdn.example/x.json').request.headers.has('Authorization')).toBe(false);\n  });\n\n  it('on 401 refreshes once (rotating the refresh token) and retries', async () => {\n    const session = TestBed.inject(AuthSession);\n    session.setTokens({ accessToken: 'old', refreshToken: 'R1', expiresIn: 30 });\n    const http = TestBed.inject(HttpClient);\n    const ctl = TestBed.inject(HttpTestingController);\n    let result: unknown;\n    http.get('/auth-needed').subscribe((r) => (result = r));\n\n    ctl.expectOne('/auth-needed').flush({}, { status: 401, statusText: 'Unauthorized' });\n    const refresh = ctl.expectOne('/auth/refresh');\n    expect(refresh.request.body).toEqual({ refreshToken: 'R1' });\n    refresh.flush({ accessToken: 'new', refreshToken: 'R2', expiresIn: 30 });\n    const retry = await vi.waitFor(() => ctl.expectOne('/auth-needed'));\n    expect(retry.request.headers.get('Authorization')).toBe('Bearer new');\n    retry.flush({ ok: true });\n    expect(result).toEqual({ ok: true });\n    expect(sessionStorage.getItem('refreshToken')).toBe('R2');\n  });\n});\n","import { HttpErrorResponse, HttpEvent, HttpInterceptorFn, HttpRequest } from '@angular/common/http';\nimport { Injectable, inject, signal } from '@angular/core';\nimport { HttpClient } from '@angular/common/http';\nimport { Observable, catchError, firstValueFrom, switchMap, throwError } from 'rxjs';\n\nexport interface TokenPair {\n  accessToken: string;\n  refreshToken: string;\n  expiresIn: number;\n}\n\n/**\n * Where do shoplab-api's tokens live? Trade-offs (see the doc, section \"JWT storage\"):\n *  - localStorage: survives reloads but any XSS can read it.\n *  - memory (a signal/field): XSS can still *use* the app, but cannot exfiltrate a long-lived token\n *    after the tab closes; lost on reload, so you need a refresh step.\n *  - HttpOnly cookie (set by the server): JS cannot read it at all; needs CSRF protection.\n * This demo keeps the short-lived ACCESS token in memory and the REFRESH token in sessionStorage\n * (a compromise shoplab-api's JSON-body refresh flow forces; a cookie-based refresh would be better).\n */\n@Injectable({ providedIn: 'root' })\nexport class AuthSession {\n  private readonly http = inject(HttpClient);\n  private readonly _accessToken = signal<string | null>(null);\n  readonly accessToken = this._accessToken.asReadonly();\n  private refreshing: Promise<string> | null = null;\n\n  setTokens(pair: TokenPair): void {\n    this._accessToken.set(pair.accessToken);\n    sessionStorage.setItem('refreshToken', pair.refreshToken);\n  }\n\n  clear(): void {\n    this._accessToken.set(null);\n    sessionStorage.removeItem('refreshToken');\n  }\n\n  /** POST /auth/refresh rotates the refresh token: the old one stops working. Share one in-flight call. */\n  refresh(): Promise<string> {\n    this.refreshing ??= firstValueFrom(\n      this.http.post<TokenPair>('/auth/refresh', { refreshToken: sessionStorage.getItem('refreshToken') }),\n    )\n      .then((pair) => {\n        this.setTokens(pair);\n        return pair.accessToken;\n      })\n      .catch((err) => {\n        this.clear();\n        throw err;\n      })\n      .finally(() => (this.refreshing = null));\n    return this.refreshing;\n  }\n}\n\nfunction withBearer(req: HttpRequest<unknown>, token: string | null): HttpRequest<unknown> {\n  return token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req;\n}\n\n/**\n * Attach the access token ONLY to your own API (never leak it to third-party origins), and on a\n * 401 refresh once and retry once.\n */\nexport const authInterceptor: HttpInterceptorFn = (req, next) => {\n  const session = inject(AuthSession);\n  if (!req.url.startsWith('/') || req.url.startsWith('/auth/')) return next(req);\n\n  return next(withBearer(req, session.accessToken())).pipe(\n    catchError((err: unknown): Observable<HttpEvent<unknown>> => {\n      if (err instanceof HttpErrorResponse && err.status === 401) {\n        return new Observable<string>((sub) => {\n          session.refresh().then(\n            (t) => (sub.next(t), sub.complete()),\n            (e) => sub.error(e),\n          );\n        }).pipe(switchMap((token) => next(withBearer(req, token))));\n      }\n      return throwError(() => err);\n    }),\n  );\n};\n"],"file":"/projects/platform/src/app/27-security/xsrf-auth.spec.ts"}

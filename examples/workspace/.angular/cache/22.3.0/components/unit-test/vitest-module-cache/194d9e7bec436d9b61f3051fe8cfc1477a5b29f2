@@ -1,0 +1,39 @@
+__vite_ssr_exportName__("LifecycleLog", () => { try { return LifecycleLog } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// projects/components/src/app/08-lifecycle-hooks/lifecycle-log.ts
+
+
+var LifecycleLog = class _LifecycleLog {
+  entries = [];
+  add(who, what) {
+    this.entries.push(`${who}.${what}`);
+  }
+  /** Insert a marker so the log can be split into phases. */
+  phase(name) {
+    this.entries.push(`--- ${name} ---`);
+  }
+  snapshot() {
+    return [...this.entries];
+  }
+  clear() {
+    this.entries = [];
+  }
+  static \u0275fac = function LifecycleLog_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LifecycleLog)();
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_1__.\u0275\u0275defineInjectable({ token: _LifecycleLog, factory: _LifecycleLog.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_1__.\u0275setClassMetadata(LifecycleLog, [{
+    type: __vite_ssr_import_0__.Injectable,
+    args: [{ providedIn: "root" }]
+  }], null, null);
+})();
+
+
+//# debugId=e36fdb32-3dc7-5ec4-a859-2c0e1f867bdd
+//# sourceMappingURL=chunk-4BE72QJS.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLTRCRTcyUUpTLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyJdLFtdLFsiNyJdLHt9LCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;;;;;AAYM,IAAO,eAAP,MAAO,cAAY;EACf,UAAoB;EAE5B,IAAI,KAAa,MAAmB;AAClC,SAAK,QAAQ,KAAK,GAAG,GAAG,IAAI,IAAI,EAAE;EACpC;;EAGA,MAAM,MAAmB;AACvB,SAAK,QAAQ,KAAK,OAAO,IAAI,MAAM;EACrC;EAEA,WAAoB;AAClB,WAAO,CAAC,GAAG,KAAK,OAAO;EACzB;EAEA,QAAa;AACX,SAAK,UAAU;EACjB;;qCAlBW,eAAY;EAAA;kGAAZ,eAAY,SAAZ,cAAY,uBADC,OAAM;;;kGACnB,cAAY;UADxB;WAAW,EAAE,YAAY,OAAM,CAAE","names":[],"ignoreList":[],"sources":["projects/components/src/app/08-lifecycle-hooks/lifecycle-log.ts"],"sourcesContent":["import { Injectable } from '@angular/core';\n\n/**\n * Records lifecycle events in the order they really happen.\n * Both the demo page and the unit tests read from it, and the\n * visual `visuals/component-lifecycle.html` replays the order the tests recorded.\n *\n * Deliberately a PLAIN array, not a signal: `ngDoCheck` and the `...Checked` hooks\n * run on every change detection pass. If logging wrote a signal that a template\n * reads, every log entry would schedule another pass, which logs again: an endless loop.\n */\n@Injectable({ providedIn: 'root' })\nexport class LifecycleLog {\n  private entries: string[] = [];\n\n  add(who: string, what: string): void {\n    this.entries.push(`${who}.${what}`);\n  }\n\n  /** Insert a marker so the log can be split into phases. */\n  phase(name: string): void {\n    this.entries.push(`--- ${name} ---`);\n  }\n\n  snapshot(): string[] {\n    return [...this.entries];\n  }\n\n  clear(): void {\n    this.entries = [];\n  }\n}\n"],"file":"/chunk-4BE72QJS.js"}

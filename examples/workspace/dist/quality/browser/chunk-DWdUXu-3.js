@@ -1,0 +1,1 @@
+var t=[{path:``,loadComponent:()=>import(`./chunk-BRqfwb88.js`).then(o=>o.A11yDemo)}];export{t as A11Y_ROUTES};

@@ -1,0 +1,382 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/localize/fesm2022/init.mjs");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/localize/fesm2022/localize.mjs", {"importedNames":["clearTranslations","loadTranslations"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["LOCALE_ID"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["CurrencyPipe","DatePipe","DecimalPipe"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","LOCALE_ID","computed","inject","input"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["registerLocaleData"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/common/locales/ar.js", {"importedNames":["default"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/common/locales/de.js", {"importedNames":["default"]});
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/common/locales/fr.js", {"importedNames":["default"]});
+
+// projects/platform/src/app/26-i18n/cart-summary.spec.ts
+
+
+
+
+// projects/platform/src/app/26-i18n/cart-summary.ts
+
+
+
+var _c0 = (a0) => [
+	a0,
+	"EUR",
+	"symbol",
+	"1.2-2",
+	"de"
+];
+var CartSummary = class _CartSummary {
+	count = (0,__vite_ssr_import_6__.input)(0, ...ngDevMode ? [{ debugName: "count" }] : 
+	/* istanbul ignore next */
+	[]);
+	gender = (0,__vite_ssr_import_6__.input)("other", ...ngDevMode ? [{ debugName: "gender" }] : 
+	/* istanbul ignore next */
+	[]);
+	customer = (0,__vite_ssr_import_6__.input)("guest", ...ngDevMode ? [{ debugName: "customer" }] : 
+	/* istanbul ignore next */
+	[]);
+	total = (0,__vite_ssr_import_6__.input)(1234.5, ...ngDevMode ? [{ debugName: "total" }] : 
+	/* istanbul ignore next */
+	[]);
+	localeId = (0,__vite_ssr_import_6__.inject)((0,__vite_ssr_import_6__.LOCALE_ID));
+	orderDate = new Date(2026, 10, 22);
+	// $localize is a tagged template; :meaning|description@@id: goes at the start.
+	shippingMessage = (0,__vite_ssr_import_6__.computed)(() => $localize`:@@freeShipping:Free shipping on orders over ${50}:threshold: EUR`, ...ngDevMode ? [{ debugName: "shippingMessage" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function CartSummary_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _CartSummary)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_7__.ɵɵdefineComponent({
+		type: _CartSummary,
+		selectors: [["app-cart-summary"]],
+		inputs: {
+			count: [1, "count"],
+			gender: [1, "gender"],
+			customer: [1, "customer"],
+			total: [1, "total"]
+		},
+		decls: 24,
+		vars: 27,
+		consts: () => {
+			let i18n_0;
+			if (false) {
+				const MSG_EXTERNAL_checkoutTitle$$PROJECTS_PLATFORM_SRC_APP_26_I18N_CART_SUMMARY_TS_0 = goog.getMsg("Go to checkout");
+				i18n_0 = MSG_EXTERNAL_checkoutTitle$$PROJECTS_PLATFORM_SRC_APP_26_I18N_CART_SUMMARY_TS_0;
+			} else {
+				i18n_0 = $localize`:@@checkoutTitle:Go to checkout`;
+			};
+			let i18n_1;
+			if (false) {
+				const MSG_EXTERNAL_cartTitle$$PROJECTS_PLATFORM_SRC_APP_26_I18N_CART_SUMMARY_TS_1 = goog.getMsg("Your cart");
+				i18n_1 = MSG_EXTERNAL_cartTitle$$PROJECTS_PLATFORM_SRC_APP_26_I18N_CART_SUMMARY_TS_1;
+			} else {
+				i18n_1 = $localize`:cart header|Title of the cart summary box@@cartTitle:Your cart`;
+			};
+			let i18n_2;
+			if (false) {
+				const MSG_EXTERNAL_7620658335128681104$$PROJECTS_PLATFORM_SRC_APP_26_I18N_CART_SUMMARY_TS_2 = goog.getMsg("{VAR_PLURAL, plural, =0 {Your cart is empty} =1 {One item in your cart} other {{INTERPOLATION} items in your cart}}");
+				i18n_2 = MSG_EXTERNAL_7620658335128681104$$PROJECTS_PLATFORM_SRC_APP_26_I18N_CART_SUMMARY_TS_2;
+			} else {
+				i18n_2 = $localize`{VAR_PLURAL, plural, =0 {Your cart is empty} =1 {One item in your cart} other {{INTERPOLATION} items in your cart}}`;
+			};
+			i18n_2 = __vite_ssr_import_7__.ɵɵi18nPostprocess(i18n_2, {
+				"INTERPOLATION": "�1�",
+				"VAR_PLURAL": "�0�"
+			});
+			let i18n_3;
+			if (false) {
+				const MSG_EXTERNAL_cartItemCount$$PROJECTS_PLATFORM_SRC_APP_26_I18N_CART_SUMMARY_TS_3 = goog.getMsg(" {$icu} ", { "icu": i18n_2 }, { original_code: { "icu": "{count(), plural, =0 {Your cart is empty} =1 {One item in your cart} other {{{ count() }} items in your cart}}" } });
+				i18n_3 = MSG_EXTERNAL_cartItemCount$$PROJECTS_PLATFORM_SRC_APP_26_I18N_CART_SUMMARY_TS_3;
+			} else {
+				i18n_3 = $localize`:@@cartItemCount: ${i18n_2}:ICU@@1724857572269670546: `;
+			};
+			let i18n_4;
+			if (false) {
+				const MSG_EXTERNAL_1367910358733274381$$PROJECTS_PLATFORM_SRC_APP_26_I18N_CART_SUMMARY_TS_4 = goog.getMsg("{VAR_SELECT, select, female {She} male {He} other {They}}");
+				i18n_4 = MSG_EXTERNAL_1367910358733274381$$PROJECTS_PLATFORM_SRC_APP_26_I18N_CART_SUMMARY_TS_4;
+			} else {
+				i18n_4 = $localize`{VAR_SELECT, select, female {She} male {He} other {They}}`;
+			};
+			i18n_4 = __vite_ssr_import_7__.ɵɵi18nPostprocess(i18n_4, { "VAR_SELECT": "�0�" });
+			let i18n_5;
+			if (false) {
+				const MSG_EXTERNAL_cartGreeting$$PROJECTS_PLATFORM_SRC_APP_26_I18N_CART_SUMMARY_TS_5 = goog.getMsg(" {$icu} added items as {$interpolation}. ", {
+					"icu": i18n_4,
+					"interpolation": "�1�"
+				}, { original_code: {
+					"icu": "{gender(), select, female {She} male {He} other {They}}",
+					"interpolation": "{{ customer() }}"
+				} });
+				i18n_5 = MSG_EXTERNAL_cartGreeting$$PROJECTS_PLATFORM_SRC_APP_26_I18N_CART_SUMMARY_TS_5;
+			} else {
+				i18n_5 = $localize`:@@cartGreeting: ${i18n_4}:ICU@@1386465146628654560: added items as ${"�1�"}:INTERPOLATION:. `;
+			};
+			let i18n_6;
+			if (false) {
+				const MSG_EXTERNAL_checkoutButton$$PROJECTS_PLATFORM_SRC_APP_26_I18N_CART_SUMMARY_TS_6 = goog.getMsg("Checkout");
+				i18n_6 = MSG_EXTERNAL_checkoutButton$$PROJECTS_PLATFORM_SRC_APP_26_I18N_CART_SUMMARY_TS_6;
+			} else {
+				i18n_6 = $localize`:@@checkoutButton:Checkout`;
+			};
+			return [
+				i18n_1,
+				i18n_3,
+				i18n_5,
+				i18n_6,
+				[1, "count"],
+				[1, "greeting"],
+				[
+					"type",
+					"button",
+					"title",
+					i18n_0,
+					1,
+					"checkout"
+				],
+				[1, "total"],
+				[1, "total-de"],
+				[1, "weight"],
+				[1, "date"],
+				[1, "ts-message"],
+				[1, "locale"]
+			];
+		},
+		template: function CartSummary_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_7__.ɵɵdomElementStart(0, "h3");
+				__vite_ssr_import_7__.ɵɵi18n(1, 0);
+				__vite_ssr_import_7__.ɵɵdomElementEnd();
+				__vite_ssr_import_7__.ɵɵdomElementStart(2, "p", 4);
+				__vite_ssr_import_7__.ɵɵi18n(3, 1);
+				__vite_ssr_import_7__.ɵɵdomElementEnd();
+				__vite_ssr_import_7__.ɵɵdomElementStart(4, "p", 5);
+				__vite_ssr_import_7__.ɵɵi18n(5, 2);
+				__vite_ssr_import_7__.ɵɵdomElementEnd();
+				__vite_ssr_import_7__.ɵɵdomElementStart(6, "button", 6);
+				__vite_ssr_import_7__.ɵɵi18n(7, 3);
+				__vite_ssr_import_7__.ɵɵdomElementEnd();
+				__vite_ssr_import_7__.ɵɵdomElementStart(8, "p", 7);
+				__vite_ssr_import_7__.ɵɵtext(9);
+				__vite_ssr_import_7__.ɵɵpipe(10, "currency");
+				__vite_ssr_import_7__.ɵɵdomElementEnd();
+				__vite_ssr_import_7__.ɵɵdomElementStart(11, "p", 8);
+				__vite_ssr_import_7__.ɵɵtext(12);
+				__vite_ssr_import_7__.ɵɵpipe(13, "currency");
+				__vite_ssr_import_7__.ɵɵdomElementEnd();
+				__vite_ssr_import_7__.ɵɵdomElementStart(14, "p", 9);
+				__vite_ssr_import_7__.ɵɵtext(15);
+				__vite_ssr_import_7__.ɵɵpipe(16, "number");
+				__vite_ssr_import_7__.ɵɵdomElementEnd();
+				__vite_ssr_import_7__.ɵɵdomElementStart(17, "p", 10);
+				__vite_ssr_import_7__.ɵɵtext(18);
+				__vite_ssr_import_7__.ɵɵpipe(19, "date");
+				__vite_ssr_import_7__.ɵɵdomElementEnd();
+				__vite_ssr_import_7__.ɵɵdomElementStart(20, "p", 11);
+				__vite_ssr_import_7__.ɵɵtext(21);
+				__vite_ssr_import_7__.ɵɵdomElementEnd();
+				__vite_ssr_import_7__.ɵɵdomElementStart(22, "p", 12);
+				__vite_ssr_import_7__.ɵɵtext(23);
+				__vite_ssr_import_7__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_7__.ɵɵadvance(3);
+				__vite_ssr_import_7__.ɵɵi18nExp(ctx.count())(ctx.count());
+				__vite_ssr_import_7__.ɵɵi18nApply(3);
+				__vite_ssr_import_7__.ɵɵadvance(2);
+				__vite_ssr_import_7__.ɵɵi18nExp(ctx.gender())(ctx.customer());
+				__vite_ssr_import_7__.ɵɵi18nApply(5);
+				__vite_ssr_import_7__.ɵɵadvance(4);
+				__vite_ssr_import_7__.ɵɵtextInterpolate(__vite_ssr_import_7__.ɵɵpipeBind2(10, 10, ctx.total(), "EUR"));
+				__vite_ssr_import_7__.ɵɵadvance(3);
+				__vite_ssr_import_7__.ɵɵtextInterpolate(__vite_ssr_import_7__.ɵɵpipeBindV(13, 13, __vite_ssr_import_7__.ɵɵpureFunction1(25, _c0, ctx.total())));
+				__vite_ssr_import_7__.ɵɵadvance(3);
+				__vite_ssr_import_7__.ɵɵtextInterpolate(__vite_ssr_import_7__.ɵɵpipeBind2(16, 19, 1234567.891, "1.0-2"));
+				__vite_ssr_import_7__.ɵɵadvance(3);
+				__vite_ssr_import_7__.ɵɵtextInterpolate(__vite_ssr_import_7__.ɵɵpipeBind2(19, 22, ctx.orderDate, "longDate"));
+				__vite_ssr_import_7__.ɵɵadvance(3);
+				__vite_ssr_import_7__.ɵɵtextInterpolate(ctx.shippingMessage());
+				__vite_ssr_import_7__.ɵɵadvance(2);
+				__vite_ssr_import_7__.ɵɵtextInterpolate1("LOCALE_ID = ", ctx.localeId);
+			}
+		},
+		dependencies: [
+			__vite_ssr_import_5__.CurrencyPipe,
+			__vite_ssr_import_5__.DatePipe,
+			__vite_ssr_import_5__.DecimalPipe
+		],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassMetadata(CartSummary, [{
+		type: __vite_ssr_import_6__.Component,
+		args: [{
+			selector: "app-cart-summary",
+			imports: [
+				__vite_ssr_import_5__.CurrencyPipe,
+				__vite_ssr_import_5__.DatePipe,
+				__vite_ssr_import_5__.DecimalPipe
+			],
+			template: `
+    <h3 i18n="cart header|Title of the cart summary box@@cartTitle">Your cart</h3>
+
+    <p class="count" i18n="@@cartItemCount">
+      {count(), plural, =0 {Your cart is empty} =1 {One item in your cart} other {{{ count() }} items in your cart}}
+    </p>
+
+    <p class="greeting" i18n="@@cartGreeting">
+      {gender(), select, female {She} male {He} other {They}} added items as {{ customer() }}.
+    </p>
+
+    <button type="button" class="checkout" i18n-title="@@checkoutTitle" title="Go to checkout"
+            i18n="@@checkoutButton">Checkout</button>
+
+    <!-- Pipes use LOCALE_ID by default; a 4th/2nd argument overrides it per call. -->
+    <p class="total">{{ total() | currency: 'EUR' }}</p>
+    <p class="total-de">{{ total() | currency: 'EUR' : 'symbol' : '1.2-2' : 'de' }}</p>
+    <p class="weight">{{ 1234567.891 | number: '1.0-2' }}</p>
+    <p class="date">{{ orderDate | date: 'longDate' }}</p>
+
+    <p class="ts-message">{{ shippingMessage() }}</p>
+    <p class="locale">LOCALE_ID = {{ localeId }}</p>
+  `
+		}]
+	}], null, {
+		count: [{
+			type: __vite_ssr_import_7__.Input,
+			args: [{
+				isSignal: true,
+				alias: "count",
+				required: false
+			}]
+		}],
+		gender: [{
+			type: __vite_ssr_import_7__.Input,
+			args: [{
+				isSignal: true,
+				alias: "gender",
+				required: false
+			}]
+		}],
+		customer: [{
+			type: __vite_ssr_import_7__.Input,
+			args: [{
+				isSignal: true,
+				alias: "customer",
+				required: false
+			}]
+		}],
+		total: [{
+			type: __vite_ssr_import_7__.Input,
+			args: [{
+				isSignal: true,
+				alias: "total",
+				required: false
+			}]
+		}]
+	});
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassDebugInfo(CartSummary, {
+		className: "CartSummary",
+		filePath: "projects/platform/src/app/26-i18n/cart-summary.ts",
+		lineNumber: 39
+	});
+})();
+// projects/platform/src/app/26-i18n/locale-utils.ts
+
+
+
+
+function registerShopLabLocales() {
+	(0,__vite_ssr_import_8__.registerLocaleData)((0,__vite_ssr_import_10__.default));
+	(0,__vite_ssr_import_8__.registerLocaleData)((0,__vite_ssr_import_11__.default));
+	(0,__vite_ssr_import_8__.registerLocaleData)((0,__vite_ssr_import_9__.default));
+}
+var RTL_LANGS = /* @__PURE__ */ new Set([
+	"ar",
+	"he",
+	"fa",
+	"ur",
+	"ps",
+	"yi",
+	"dv",
+	"ckb",
+	"sd",
+	"ug"
+]);
+function directionFor(locale) {
+	try {
+		const loc = new Intl.Locale(locale);
+		const info = loc.getTextInfo?.() ?? loc.textInfo;
+		if (info?.direction === "rtl" || info?.direction === "ltr") return info.direction;
+		return RTL_LANGS.has(loc.language) ? "rtl" : "ltr";
+	} catch {
+		return "ltr";
+	}
+}
+// projects/platform/src/app/26-i18n/cart-summary.spec.ts
+describe("26 i18n: CartSummary (source locale en-US)", () => {
+	beforeAll(() => registerShopLabLocales());
+	function render(inputs, locale) {
+		__vite_ssr_import_4__.TestBed.resetTestingModule();
+		__vite_ssr_import_4__.TestBed.configureTestingModule({ providers: locale ? [{
+			provide: __vite_ssr_import_3__.LOCALE_ID,
+			useValue: locale
+		}] : [] });
+		const fixture = __vite_ssr_import_4__.TestBed.createComponent(CartSummary);
+		for (const [k, v] of Object.entries(inputs)) fixture.componentRef.setInput(k, v);
+		fixture.detectChanges();
+		return fixture.nativeElement;
+	}
+	const text = (el, sel) => el.querySelector(sel).textContent.trim().replace(/\s+/g, " ").replace(/ /g, " ");
+	it("ICU plural: =0, =1 and other with interpolation", () => {
+		expect(text(render({ count: 0 }), ".count")).toBe("Your cart is empty");
+		expect(text(render({ count: 1 }), ".count")).toBe("One item in your cart");
+		expect(text(render({ count: 5 }), ".count")).toBe("5 items in your cart");
+	});
+	it("ICU select", () => {
+		expect(text(render({
+			gender: "female",
+			customer: "Ada"
+		}), ".greeting")).toBe("She added items as Ada.");
+		expect(text(render({ gender: "other" }), ".greeting")).toContain("They");
+	});
+	it("$localize in TypeScript renders the source text with substitutions", () => {
+		expect(text(render({}), ".ts-message")).toBe("Free shipping on orders over 50 EUR");
+	});
+	it("pipes follow LOCALE_ID; an explicit locale argument overrides it", () => {
+		const en = render({ total: 1234.5 });
+		expect(text(en, ".total")).toBe("€1,234.50");
+		expect(text(en, ".total-de")).toBe("1.234,50 €");
+		const de = render({ total: 1234.5 }, "de");
+		expect(text(de, ".total")).toBe("1.234,50 €");
+		expect(text(de, ".locale")).toBe("LOCALE_ID = de");
+	});
+});
+describe("26 i18n: runtime translations via loadTranslations (dev/test trick)", () => {
+	afterEach(() => (0,__vite_ssr_import_2__.clearTranslations)());
+	it("translates $localize calls by message id", () => {
+		(0,__vite_ssr_import_2__.loadTranslations)({ freeShipping: "Kostenloser Versand ab {$threshold} EUR" });
+		__vite_ssr_import_4__.TestBed.resetTestingModule();
+		const fixture = __vite_ssr_import_4__.TestBed.createComponent(CartSummary);
+		fixture.detectChanges();
+		const t = fixture.nativeElement.querySelector(".ts-message").textContent;
+		expect(t).toBe("Kostenloser Versand ab 50 EUR");
+	});
+});
+describe("26 i18n: direction", () => {
+	it("detects RTL languages", () => {
+		expect(directionFor("ar")).toBe("rtl");
+		expect(directionFor("he-IL")).toBe("rtl");
+		expect(directionFor("de")).toBe("ltr");
+	});
+});
+//# debugId=c0c5f344-91ae-5962-952b-a92045b9da23
+//# sourceMappingURL=spec-app-26-i18n-cart-summary.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3BsYXRmb3JtL3NyYy9hcHAvMjYtaTE4bi9jYXJ0LXN1bW1hcnkuc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiIsIjEzIiwiMTQiLCIxNSJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCIsIjE1Il0se30sIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvbG9jYWxpemUvZmVzbTIwMjIvaW5pdC5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2xvY2FsaXplL2Zlc20yMDIyL2xvY2FsaXplLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2NvbW1vbi5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9sb2NhbGVzL2FyLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vbG9jYWxlcy9kZS5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2xvY2FsZXMvZnIuanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;AACA;AACA;ACHA;AACA;;ACDA;AACA;AACA;AACA;;;;;;;;;;;;;;;;;;ADmCM,IAAO,cAAP,MAAO,aAAW;CACb,QAAQ,gCAAM;;;CACd,SAAS,gCAAmC;;;CAC5C,WAAW,gCAAM;;;CACjB,QAAQ,gCAAM;;;CAEJ,WAAW,oCAAO,gCAAS;CAC3B,YAAY,IAAI,KAAK,MAAM,IAAI,EAAE;;CAG3C,kBAAkB,yCACnB,yDAAyD,GAAE;;;;mCAXxD,cAAW;CAAA;;QAAX;EAAW;EAAA;GAAA;GAAA;GAAA;GAAA;EAAA;EAAA;EAAA;EAAA;GAAA;GAAA;;;;aAbuD;;;;;;;aAVX;;;;;;;aAG9D;;;;;;;;;;;aADsC,8BACtC,OAA8G;;;;;;;aAI9G;;;;;;;;;;;;;;aADwC,6BACxC,OAAuD,4CAAgB,MAAgB;;;;;;;aAIzD;;;;;;;;;;;;;;;;;;;;;;;;;;;IAXhC,sBAAAA,kBAAA;IAAA,sBAAAC,OAAA;IAAyE,sBAAAC,gBAAA;IAEzE,sBAAAF,kBAAA;IAAA,sBAAAC,OAAA;IAEA,sBAAAC,gBAAA;IAEA,sBAAAF,kBAAA;IAAA,sBAAAC,OAAA;IAEA,sBAAAC,gBAAA;IAEA,sBAAAF,kBAAA;IAAA,sBAAAC,OAAA;IACwC,sBAAAC,gBAAA;IAGxC,sBAAAF,kBAAA;IAAiB,sBAAAG,OAAA;;IAA+B,sBAAAD,gBAAA;IAChD,sBAAAF,kBAAA;IAAoB,sBAAAG,OAAA;;IAA2D,sBAAAD,gBAAA;IAC/E,sBAAAF,kBAAA;IAAkB,sBAAAG,OAAA;;IAAmC,sBAAAD,gBAAA;IACrD,sBAAAF,kBAAA;IAAgB,sBAAAG,OAAA;;IAAkC,sBAAAD,gBAAA;IAElD,sBAAAF,kBAAA;IAAsB,sBAAAG,OAAA;IAAuB,sBAAAD,gBAAA;IAC7C,sBAAAF,kBAAA;IAAkB,sBAAAG,OAAA;IAA0B,sBAAAD,gBAAA;;;IAjBzC,sBAAAE,UAAA;IAAA,sBAAAC,UAAA,aAAO;;IAIP,sBAAAD,UAAA;IAAA,sBAAAC,UAAA,cAAQ;;IAOM,sBAAAD,UAAA;IAAA,sBAAAE,kBAAA,sBAAAC,YAAA;IACG,sBAAAH,UAAA;IAAA,sBAAAE,kBAAA,sBAAAE,YAAA,8BAAAC,gBAAA;IACF,sBAAAL,UAAA;IAAA,sBAAAE,kBAAA,sBAAAC,YAAA;IACF,sBAAAH,UAAA;IAAA,sBAAAE,kBAAA,sBAAAC,YAAA;IAEM,sBAAAH,UAAA;IAAA,sBAAAE,kBAAA;IACJ,sBAAAF,UAAA;IAAA,sBAAAM,mBAAA;;;;GAtBV;GAAc;GAAU;EAAW;EAAA;CAAA;;;4FAyBlC,aAAW;QA3BvB;SAAU;GACT,UAAU;GACV,SAAS;IAAC;IAAc;IAAU;GAAW;GAC7C,UAAU;;;;;;;;;;;;;;;;;;;;;;;GAuBX;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;6FACY,aAAW;EAAA;EAAA;EAAA;CAAA;AAAA;;;;;;ACzBjB,SAAS,yBAA+B;CAC7C,gDAAmB,+BAAQ;CAC3B,gDAAmB,+BAAQ;CAC3B,gDAAmB,8BAAQ;AAC7B;AAEA,IAAM,4BAAY,IAAI,IAAI;CAAC;CAAM;CAAM;CAAM;CAAM;CAAM;CAAM;CAAM;CAAO;CAAM;AAAI,CAAC;AAOhF,SAAS,aAAa,QAA+B;CAC1D,IAAI;EACF,MAAM,MAAM,IAAI,KAAK,OAAO,MAAM;EAIlC,MAAM,OAAO,IAAI,cAAc,KAAK,IAAI;EACxC,IAAI,MAAM,cAAc,SAAS,MAAM,cAAc,OAAO,OAAO,KAAK;EACxE,OAAO,UAAU,IAAI,IAAI,QAAQ,IAAI,QAAQ;CAC/C,QAAQ;EACN,OAAO;CACT;AACF;;AF/BA,SAAS,oDAAoD;CAC3D,gBAAgB,uBAAuB,CAAC;CAExC,SAAS,OAAO,QAAiC,QAAiB;EAChE,8BAAQ,mBAAmB;EAC3B,8BAAQ,uBAAuB,EAC7B,WAAW,SAAS,CAAC;GAAE,SAASC;GAAW,UAAU;EAAO,CAAC,IAAI,CAAC,EACpE,CAAC;EACD,MAAM,UAAU,8BAAQ,gBAAgB,WAAW;EACnD,WAAW,CAAC,GAAG,MAAM,OAAO,QAAQ,MAAM,GAAG,QAAQ,aAAa,SAAS,GAAG,CAAC;EAC/E,QAAQ,cAAc;EACtB,OAAO,QAAQ;CACjB;CACA,MAAM,QAAQ,IAAiB,QAC7B,GAAG,cAAc,GAAG,EAAG,YAAa,KAAK,EAAE,QAAQ,QAAQ,GAAG,EAAE,QAAQ,MAAM,GAAG;CAEnF,GAAG,yDAAyD;EAC1D,OAAO,KAAK,OAAO,EAAE,OAAO,EAAE,CAAC,GAAG,QAAQ,CAAC,EAAE,KAAK,oBAAoB;EACtE,OAAO,KAAK,OAAO,EAAE,OAAO,EAAE,CAAC,GAAG,QAAQ,CAAC,EAAE,KAAK,uBAAuB;EACzE,OAAO,KAAK,OAAO,EAAE,OAAO,EAAE,CAAC,GAAG,QAAQ,CAAC,EAAE,KAAK,sBAAsB;CAC1E,CAAC;CAED,GAAG,oBAAoB;EACrB,OAAO,KAAK,OAAO;GAAE,QAAQ;GAAU,UAAU;EAAM,CAAC,GAAG,WAAW,CAAC,EAAE,KAAK,yBAAyB;EACvG,OAAO,KAAK,OAAO,EAAE,QAAQ,QAAQ,CAAC,GAAG,WAAW,CAAC,EAAE,UAAU,MAAM;CACzE,CAAC;CAED,GAAG,4EAA4E;EAC7E,OAAO,KAAK,OAAO,CAAC,CAAC,GAAG,aAAa,CAAC,EAAE,KAAK,qCAAqC;CACpF,CAAC;CAED,GAAG,0EAA0E;EAC3E,MAAM,KAAK,OAAO,EAAE,OAAO,OAAO,CAAC;EACnC,OAAO,KAAK,IAAI,QAAQ,CAAC,EAAE,KAAK,WAAW;EAC3C,OAAO,KAAK,IAAI,WAAW,CAAC,EAAE,KAAK,YAAY;EAC/C,MAAM,KAAK,OAAO,EAAE,OAAO,OAAO,GAAG,IAAI;EACzC,OAAO,KAAK,IAAI,QAAQ,CAAC,EAAE,KAAK,YAAY;EAC5C,OAAO,KAAK,IAAI,SAAS,CAAC,EAAE,KAAK,gBAAgB;CACnD,CAAC;AACH,CAAC;AAED,SAAS,6EAA6E;CACpF,gBAAgB,6CAAmB;CAEnC,GAAG,kDAAkD;EACnD,2CAAiB,EAAE,cAAc,0CAA0C,CAAC;EAC5E,8BAAQ,mBAAmB;EAC3B,MAAM,UAAU,8BAAQ,gBAAgB,WAAW;EACnD,QAAQ,cAAc;EACtB,MAAM,IAAK,QAAQ,cAA8B,cAAc,aAAa,EAAG;EAC/E,OAAO,CAAC,EAAE,KAAK,+BAA+B;CAChD,CAAC;AACH,CAAC;AAED,SAAS,4BAA4B;CACnC,GAAG,+BAA+B;EAChC,OAAO,aAAa,IAAI,CAAC,EAAE,KAAK,KAAK;EACrC,OAAO,aAAa,OAAO,CAAC,EAAE,KAAK,KAAK;EACxC,OAAO,aAAa,IAAI,CAAC,EAAE,KAAK,KAAK;CACvC,CAAC;AACH,CAAC","names":["\\u0275\\u0275domElementStart","\\u0275\\u0275i18n","\\u0275\\u0275domElementEnd","\\u0275\\u0275text","\\u0275\\u0275advance","\\u0275\\u0275i18nExp","\\u0275\\u0275textInterpolate","\\u0275\\u0275pipeBind2","\\u0275\\u0275pipeBindV","\\u0275\\u0275pureFunction1","\\u0275\\u0275textInterpolate1","LOCALE_ID"],"ignoreList":[],"sources":["cart-summary.spec.ts","cart-summary.ts","locale-utils.ts"],"sourcesContent":["import '@angular/localize/init';\nimport { clearTranslations, loadTranslations } from '@angular/localize';\nimport { LOCALE_ID } from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport { CartSummary } from './cart-summary';\nimport { directionFor, registerShopLabLocales } from './locale-utils';\n\ndescribe('26 i18n: CartSummary (source locale en-US)', () => {\n  beforeAll(() => registerShopLabLocales());\n\n  function render(inputs: Record<string, unknown>, locale?: string) {\n    TestBed.resetTestingModule();\n    TestBed.configureTestingModule({\n      providers: locale ? [{ provide: LOCALE_ID, useValue: locale }] : [],\n    });\n    const fixture = TestBed.createComponent(CartSummary);\n    for (const [k, v] of Object.entries(inputs)) fixture.componentRef.setInput(k, v);\n    fixture.detectChanges();\n    return fixture.nativeElement as HTMLElement;\n  }\n  const text = (el: HTMLElement, sel: string) =>\n    el.querySelector(sel)!.textContent!.trim().replace(/\\s+/g, ' ').replace(/ /g, ' ');\n\n  it('ICU plural: =0, =1 and other with interpolation', () => {\n    expect(text(render({ count: 0 }), '.count')).toBe('Your cart is empty');\n    expect(text(render({ count: 1 }), '.count')).toBe('One item in your cart');\n    expect(text(render({ count: 5 }), '.count')).toBe('5 items in your cart');\n  });\n\n  it('ICU select', () => {\n    expect(text(render({ gender: 'female', customer: 'Ada' }), '.greeting')).toBe('She added items as Ada.');\n    expect(text(render({ gender: 'other' }), '.greeting')).toContain('They');\n  });\n\n  it('$localize in TypeScript renders the source text with substitutions', () => {\n    expect(text(render({}), '.ts-message')).toBe('Free shipping on orders over 50 EUR');\n  });\n\n  it('pipes follow LOCALE_ID; an explicit locale argument overrides it', () => {\n    const en = render({ total: 1234.5 });\n    expect(text(en, '.total')).toBe('€1,234.50');\n    expect(text(en, '.total-de')).toBe('1.234,50 €');\n    const de = render({ total: 1234.5 }, 'de');\n    expect(text(de, '.total')).toBe('1.234,50 €');\n    expect(text(de, '.locale')).toBe('LOCALE_ID = de');\n  });\n});\n\ndescribe('26 i18n: runtime translations via loadTranslations (dev/test trick)', () => {\n  afterEach(() => clearTranslations());\n\n  it('translates $localize calls by message id', () => {\n    loadTranslations({ freeShipping: 'Kostenloser Versand ab {$threshold} EUR' });\n    TestBed.resetTestingModule();\n    const fixture = TestBed.createComponent(CartSummary);\n    fixture.detectChanges();\n    const t = (fixture.nativeElement as HTMLElement).querySelector('.ts-message')!.textContent!;\n    expect(t).toBe('Kostenloser Versand ab 50 EUR');\n  });\n});\n\ndescribe('26 i18n: direction', () => {\n  it('detects RTL languages', () => {\n    expect(directionFor('ar')).toBe('rtl');\n    expect(directionFor('he-IL')).toBe('rtl');\n    expect(directionFor('de')).toBe('ltr');\n  });\n});\n","import { CurrencyPipe, DatePipe, DecimalPipe } from '@angular/common';\nimport { Component, LOCALE_ID, computed, inject, input } from '@angular/core';\n\n/**\n * Built-in i18n (@angular/localize):\n *  - `i18n` marks element text for translation; `i18n-<attr>` marks an attribute.\n *  - \"meaning|description@@customId\" metadata helps translators and keeps IDs stable.\n *  - ICU expressions handle plural and select.\n *  - `$localize` marks strings in TypeScript.\n * Without loaded translations, the source text (English) is rendered.\n */\n@Component({\n  selector: 'app-cart-summary',\n  imports: [CurrencyPipe, DatePipe, DecimalPipe],\n  template: `\n    <h3 i18n=\"cart header|Title of the cart summary box@@cartTitle\">Your cart</h3>\n\n    <p class=\"count\" i18n=\"@@cartItemCount\">\n      {count(), plural, =0 {Your cart is empty} =1 {One item in your cart} other {{{ count() }} items in your cart}}\n    </p>\n\n    <p class=\"greeting\" i18n=\"@@cartGreeting\">\n      {gender(), select, female {She} male {He} other {They}} added items as {{ customer() }}.\n    </p>\n\n    <button type=\"button\" class=\"checkout\" i18n-title=\"@@checkoutTitle\" title=\"Go to checkout\"\n            i18n=\"@@checkoutButton\">Checkout</button>\n\n    <!-- Pipes use LOCALE_ID by default; a 4th/2nd argument overrides it per call. -->\n    <p class=\"total\">{{ total() | currency: 'EUR' }}</p>\n    <p class=\"total-de\">{{ total() | currency: 'EUR' : 'symbol' : '1.2-2' : 'de' }}</p>\n    <p class=\"weight\">{{ 1234567.891 | number: '1.0-2' }}</p>\n    <p class=\"date\">{{ orderDate | date: 'longDate' }}</p>\n\n    <p class=\"ts-message\">{{ shippingMessage() }}</p>\n    <p class=\"locale\">LOCALE_ID = {{ localeId }}</p>\n  `,\n})\nexport class CartSummary {\n  readonly count = input(0);\n  readonly gender = input<'female' | 'male' | 'other'>('other');\n  readonly customer = input('guest');\n  readonly total = input(1234.5);\n\n  protected readonly localeId = inject(LOCALE_ID);\n  protected readonly orderDate = new Date(2026, 10, 22);\n\n  // $localize is a tagged template; :meaning|description@@id: goes at the start.\n  readonly shippingMessage = computed(\n    () => $localize`:@@freeShipping:Free shipping on orders over ${50}:threshold: EUR`,\n  );\n}\n","import { registerLocaleData } from '@angular/common';\nimport localeAr from '@angular/common/locales/ar';\nimport localeDe from '@angular/common/locales/de';\nimport localeFr from '@angular/common/locales/fr';\n\n/**\n * Locale DATA (number/date/currency rules) is separate from TRANSLATIONS.\n * - 'en-US' data ships with @angular/core.\n * - Any other locale used by a pipe must be registered first, or the pipe throws\n *   NG0701 \"Missing locale data for the locale ...\".\n * In a localized build (`\"localize\": true` in angular.json) the CLI registers the\n * build's locale data for you; this function is for the explicit-locale cases.\n */\nexport function registerShopLabLocales(): void {\n  registerLocaleData(localeDe);\n  registerLocaleData(localeFr);\n  registerLocaleData(localeAr);\n}\n\nconst RTL_LANGS = new Set(['ar', 'he', 'fa', 'ur', 'ps', 'yi', 'dv', 'ckb', 'sd', 'ug']);\n\n/**\n * Text direction for a locale. `getLocaleDirection()` from @angular/common is deprecated\n * (18.0) in favour of `Intl`; `Intl.Locale#getTextInfo()` isn't in every engine yet,\n * so fall back to a small list.\n */\nexport function directionFor(locale: string): 'ltr' | 'rtl' {\n  try {\n    const loc = new Intl.Locale(locale) as Intl.Locale & {\n      getTextInfo?: () => { direction?: string };\n      textInfo?: { direction?: string };\n    };\n    const info = loc.getTextInfo?.() ?? loc.textInfo;\n    if (info?.direction === 'rtl' || info?.direction === 'ltr') return info.direction;\n    return RTL_LANGS.has(loc.language) ? 'rtl' : 'ltr';\n  } catch {\n    return 'ltr';\n  }\n}\n"],"file":"/projects/platform/src/app/26-i18n/cart-summary.spec.ts"}

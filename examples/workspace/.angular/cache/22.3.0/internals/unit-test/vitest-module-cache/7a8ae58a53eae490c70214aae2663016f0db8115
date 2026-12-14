@@ -1,0 +1,226 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+
+// projects/internals/src/app/05-signals-graph/toy-graph.ts
+var active = null;
+var newNode = () => ({
+	version: 0,
+	dirty: false,
+	producers: /* @__PURE__ */ new Map(),
+	consumers: /* @__PURE__ */ new Set()
+});
+function track(p) {
+	if (active) {
+		active.producers.set(p, p.version);
+		p.consumers.add(active);
+	}
+}
+function markDirty(n) {
+	for (const c of n.consumers) if (!c.dirty) {
+		c.dirty = true;
+		markDirty(c);
+		c.onDirty?.();
+	}
+}
+function changedUpstream(n) {
+	for (const [p, seen] of n.producers) {
+		if (p.version !== seen) return true;
+		refresh(p);
+		if (p.version !== seen) return true;
+	};
+	return false;
+}
+function refresh(n) {
+	if (!n.recompute || !n.dirty) return;
+	if (n.version === 0 || changedUpstream(n)) n.recompute();
+	n.dirty = false;
+}
+function rerun(n, body) {
+	for (const p of n.producers.keys()) p.consumers.delete(n);
+	n.producers = /* @__PURE__ */ new Map();
+	const prev = active;
+	active = n;
+	try {
+		body();
+	} finally {
+		active = prev;
+	}
+}
+function signal(initial) {
+	const n = newNode();
+	let value = initial;
+	const read = () => {
+		track(n);
+		return value;
+	};
+	read.set = (v) => {
+		if (!Object.is(v, value)) {
+			value = v;
+			n.version++;
+			markDirty(n);
+		}
+	};
+	return read;
+}
+function computed(fn, stats = { runs: 0 }) {
+	const n = newNode();
+	let value;
+	n.dirty = true;
+	n.recompute = () => rerun(n, () => {
+		stats.runs++;
+		const v = fn();
+		if (n.version === 0 || !Object.is(v, value)) {
+			value = v;
+			n.version++;
+		}
+	});
+	return Object.assign(() => {
+		refresh(n);
+		track(n);
+		return value;
+	}, { stats });
+}
+var queue = /* @__PURE__ */ new Set();
+function effect(fn) {
+	const n = newNode();
+	n.recompute = () => rerun(n, fn);
+	const run = () => {
+		n.dirty = false;
+		if (n.version === 0 || changedUpstream(n)) {
+			n.version++;
+			n.recompute();
+		}
+	};
+	n.onDirty = () => queue.add(run);
+	queue.add(run);
+}
+function flushEffects() {
+	for (const run of [...queue]) {
+		queue.delete(run);
+		run();
+	}
+}
+function untracked(fn) {
+	const prev = active;
+	active = null;
+	try {
+		return fn();
+	} finally {
+		active = prev;
+	}
+}
+// projects/internals/src/app/05-signals-graph/toy-graph.spec.ts
+describe("toy reactive graph", () => {
+	it("computed is lazy: nothing runs until someone reads it", () => {
+		const a = signal(1);
+		const double = computed(() => a() * 2);
+		expect(double.stats.runs).toBe(0);
+		expect(double()).toBe(2);
+		expect(double.stats.runs).toBe(1);
+	});
+	it("computed is memoized: repeated reads and unrelated sets do not recompute", () => {
+		const a = signal(1);
+		const b = signal(10);
+		const double = computed(() => a() * 2);
+		double();
+		double();
+		b.set(11);
+		expect(double()).toBe(2);
+		expect(double.stats.runs).toBe(1);
+		a.set(2);
+		expect(double.stats.runs).toBe(1);
+		expect(double()).toBe(4);
+		expect(double.stats.runs).toBe(2);
+	});
+	it("equal results cut off propagation (version does not bump)", () => {
+		const n = signal(1);
+		const isEven = computed(() => n() % 2 === 0);
+		const seen = [];
+		effect(() => {
+			seen.push(isEven());
+		});
+		flushEffects();
+		n.set(3);
+		flushEffects();
+		n.set(4);
+		flushEffects();
+		expect(seen).toEqual([false, true]);
+	});
+	it("diamond is glitch-free: the join node computes once and never sees a mixed state", () => {
+		const a = signal(1);
+		const b = computed(() => a() + 1);
+		const c = computed(() => a() * 10);
+		const seen = [];
+		const d = computed(() => {
+			const s = `${b()}/${c()}`;
+			seen.push(s);
+			return s;
+		});
+		effect(() => {
+			d();
+		});
+		flushEffects();
+		a.set(2);
+		flushEffects();
+		expect(seen).toEqual(["2/10", "3/20"]);
+		expect(d.stats.runs).toBe(2);
+	});
+	it("effects batch: several sets before a flush produce one run", () => {
+		const a = signal(0);
+		let runs = 0;
+		effect(() => {
+			a();
+			runs++;
+		});
+		flushEffects();
+		a.set(1);
+		a.set(2);
+		a.set(3);
+		flushEffects();
+		expect(runs).toBe(2);
+	});
+	it("dependencies are dynamic: a branch not taken is not tracked", () => {
+		const useA = signal(true);
+		const a = signal("A");
+		const b = signal("B");
+		let runs = 0;
+		effect(() => {
+			runs++;
+			useA() ? a() : b();
+		});
+		flushEffects();
+		b.set("B2");
+		flushEffects();
+		expect(runs).toBe(1);
+		useA.set(false);
+		flushEffects();
+		expect(runs).toBe(2);
+		a.set("A2");
+		flushEffects();
+		expect(runs).toBe(2);
+		b.set("B3");
+		flushEffects();
+		expect(runs).toBe(3);
+	});
+	it("untracked reads create no dependency", () => {
+		const a = signal(1);
+		const b = signal(1);
+		let runs = 0;
+		effect(() => {
+			runs++;
+			a();
+			untracked(() => b());
+		});
+		flushEffects();
+		b.set(2);
+		flushEffects();
+		expect(runs).toBe(1);
+		a.set(2);
+		flushEffects();
+		expect(runs).toBe(2);
+	});
+});
+//# debugId=f9bc054a-3eaf-5757-8a26-403cb0b71a8b
+//# sourceMappingURL=spec-app-05-signals-graph-toy-graph.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2ludGVybmFscy9zcmMvYXBwLzA1LXNpZ25hbHMtZ3JhcGgvdG95LWdyYXBoLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3Il0sW10sWyI3Il0se30sIi9jaHVuay1DR1pCVjZCRC5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["toy-graph.ts","toy-graph.spec.ts"],"sourcesContent":["/** A ~55-line toy of Angular's reactive graph: version counters + dirty flags + pull-based recompute. */\ninterface Node {\n  version: number;                 // bumps only when the VALUE changed\n  dirty: boolean;                  // \"something upstream may have changed\"\n  producers: Map<Node, number>;    // producer -> version we last saw\n  consumers: Set<Node>;            // (the real graph keeps these only for *live* consumers)\n  recompute?: () => void;          // computed/effect only\n  onDirty?: () => void;\n}\nlet active: Node | null = null;\nconst newNode = (): Node => ({ version: 0, dirty: false, producers: new Map(), consumers: new Set() });\n\nfunction track(p: Node): void { if (active) { active.producers.set(p, p.version); p.consumers.add(active); } }\nfunction markDirty(n: Node): void {            // push phase: ONLY flags, never recomputes\n  for (const c of n.consumers) if (!c.dirty) { c.dirty = true; markDirty(c); c.onDirty?.(); }\n}\nfunction changedUpstream(n: Node): boolean {   // pull phase: version compare (like consumerPollProducersForChange)\n  for (const [p, seen] of n.producers) {\n    if (p.version !== seen) return true;\n    refresh(p);                                // a computed producer may bump its version here\n    if (p.version !== seen) return true;\n  }\n  return false;\n}\nfunction refresh(n: Node): void {              // like producerUpdateValueVersion\n  if (!n.recompute || !n.dirty) return;\n  if (n.version === 0 || changedUpstream(n)) n.recompute();\n  n.dirty = false;\n}\nfunction rerun(n: Node, body: () => void): void {\n  for (const p of n.producers.keys()) p.consumers.delete(n); // dependencies are re-discovered each run\n  n.producers = new Map();\n  const prev = active; active = n;\n  try { body(); } finally { active = prev; }\n}\n\nexport function signal<T>(initial: T) {\n  const n = newNode(); let value = initial;\n  const read = () => { track(n); return value; };\n  read.set = (v: T) => { if (!Object.is(v, value)) { value = v; n.version++; markDirty(n); } };\n  return read;\n}\nexport function computed<T>(fn: () => T, stats = { runs: 0 }) {\n  const n = newNode(); let value!: T; n.dirty = true;\n  n.recompute = () => rerun(n, () => {\n    stats.runs++; const v = fn();\n    if (n.version === 0 || !Object.is(v, value)) { value = v; n.version++; } // equal result => version stays\n  });\n  return Object.assign(() => { refresh(n); track(n); return value; }, { stats });\n}\nconst queue = new Set<() => void>();\nexport function effect(fn: () => void) {\n  const n = newNode(); n.recompute = () => rerun(n, fn);\n  const run = () => { n.dirty = false; if (n.version === 0 || changedUpstream(n)) { n.version++; n.recompute!(); } };\n  n.onDirty = () => queue.add(run);\n  queue.add(run);\n}\nexport function flushEffects(): void { for (const run of [...queue]) { queue.delete(run); run(); } }\nexport function untracked<T>(fn: () => T): T {\n  const prev = active; active = null;\n  try { return fn(); } finally { active = prev; }\n}\n","import { computed, effect, flushEffects, signal, untracked } from './toy-graph';\n\ndescribe('toy reactive graph', () => {\n  it('computed is lazy: nothing runs until someone reads it', () => {\n    const a = signal(1);\n    const double = computed(() => a() * 2);\n    expect(double.stats.runs).toBe(0);\n    expect(double()).toBe(2);\n    expect(double.stats.runs).toBe(1);\n  });\n\n  it('computed is memoized: repeated reads and unrelated sets do not recompute', () => {\n    const a = signal(1);\n    const b = signal(10);\n    const double = computed(() => a() * 2);\n    double(); double(); b.set(11);\n    expect(double()).toBe(2);\n    expect(double.stats.runs).toBe(1);\n    a.set(2);                         // dirty now, but still not recomputed until read\n    expect(double.stats.runs).toBe(1);\n    expect(double()).toBe(4);\n    expect(double.stats.runs).toBe(2);\n  });\n\n  it('equal results cut off propagation (version does not bump)', () => {\n    const n = signal(1);\n    const isEven = computed(() => n() % 2 === 0);\n    const seen: boolean[] = [];\n    effect(() => { seen.push(isEven()); });\n    flushEffects();\n    n.set(3);                          // still odd -> isEven recomputes to the same value\n    flushEffects();\n    n.set(4);\n    flushEffects();\n    expect(seen).toEqual([false, true]);\n  });\n\n  it('diamond is glitch-free: the join node computes once and never sees a mixed state', () => {\n    const a = signal(1);\n    const b = computed(() => a() + 1);\n    const c = computed(() => a() * 10);\n    const seen: string[] = [];\n    const d = computed(() => { const s = `${b()}/${c()}`; seen.push(s); return s; });\n    effect(() => { d(); });\n    flushEffects();\n    a.set(2);\n    flushEffects();\n    expect(seen).toEqual(['2/10', '3/20']);\n    expect(d.stats.runs).toBe(2);\n  });\n\n  it('effects batch: several sets before a flush produce one run', () => {\n    const a = signal(0);\n    let runs = 0;\n    effect(() => { a(); runs++; });\n    flushEffects();\n    a.set(1); a.set(2); a.set(3);\n    flushEffects();\n    expect(runs).toBe(2);\n  });\n\n  it('dependencies are dynamic: a branch not taken is not tracked', () => {\n    const useA = signal(true);\n    const a = signal('A');\n    const b = signal('B');\n    let runs = 0;\n    effect(() => { runs++; useA() ? a() : b(); });\n    flushEffects();\n    b.set('B2');                       // not read in the current branch\n    flushEffects();\n    expect(runs).toBe(1);\n    useA.set(false);\n    flushEffects();\n    expect(runs).toBe(2);\n    a.set('A2');                       // dropped dependency\n    flushEffects();\n    expect(runs).toBe(2);\n    b.set('B3');\n    flushEffects();\n    expect(runs).toBe(3);\n  });\n\n  it('untracked reads create no dependency', () => {\n    const a = signal(1);\n    const b = signal(1);\n    let runs = 0;\n    effect(() => { runs++; a(); untracked(() => b()); });\n    flushEffects();\n    b.set(2);\n    flushEffects();\n    expect(runs).toBe(1);\n    a.set(2);\n    flushEffects();\n    expect(runs).toBe(2);\n  });\n});\n"],"file":"/projects/internals/src/app/05-signals-graph/toy-graph.spec.ts"}

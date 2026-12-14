@@ -1,0 +1,88 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-BRNVSCA7.js", {"importedNames":["TemplateCheckout"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-6XMQGPQT.js", {"importedNames":["settle","typeInto"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-4LNB2WEF.js", {"importedNames":["API_URL","demoCheckout"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["provideHttpClient"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http-testing.mjs", {"importedNames":["HttpTestingController","provideHttpClientTesting"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+
+
+
+
+// projects/forms/src/app/14-forms-template-and-reactive/template-checkout.spec.ts
+
+
+
+describe("Template-driven checkout", () => {
+	beforeEach(() => __vite_ssr_import_6__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_4__.provideHttpClient)(), (0,__vite_ssr_import_5__.provideHttpClientTesting)()] }));
+	const fillAll = (el, card = "4242424242424242") => {
+		const d = (0,__vite_ssr_import_2__.demoCheckout)(card);
+		(0,__vite_ssr_import_1__.typeInto)(el, "input[name=fullName]", d.shippingAddress.fullName);
+		(0,__vite_ssr_import_1__.typeInto)(el, "input[name=line1]", d.shippingAddress.line1);
+		(0,__vite_ssr_import_1__.typeInto)(el, "input[name=city]", d.shippingAddress.city);
+		(0,__vite_ssr_import_1__.typeInto)(el, "input[name=postalCode]", d.shippingAddress.postalCode);
+		(0,__vite_ssr_import_1__.typeInto)(el, "input[name=country]", d.shippingAddress.country);
+		(0,__vite_ssr_import_1__.typeInto)(el, "input[name=cardNumber]", d.payment.cardNumber);
+		(0,__vite_ssr_import_1__.typeInto)(el, "input[name=expiry]", d.payment.expiry);
+		(0,__vite_ssr_import_1__.typeInto)(el, "input[name=cvc]", d.payment.cvc);
+	};
+	it("validation attributes become validators: empty submit shows errors, sends nothing", async () => {
+		const fixture = __vite_ssr_import_6__.TestBed.createComponent((0,__vite_ssr_import_0__.TemplateCheckout));
+		const http = __vite_ssr_import_6__.TestBed.inject((0,__vite_ssr_import_5__.HttpTestingController));
+		await (0,__vite_ssr_import_1__.settle)(fixture);
+		const el = fixture.nativeElement;
+		el.querySelector("form").dispatchEvent(new Event("submit"));
+		await (0,__vite_ssr_import_1__.settle)(fixture);
+		http.expectNone(`${__vite_ssr_import_2__.API_URL}/orders`);
+		expect(el.querySelector("[data-testid=fullName-error]")?.textContent).toContain("required");
+		expect(el.querySelector("[data-testid=card-error]")?.textContent).toContain("16 digits");
+	});
+	it("minlength and pattern errors are reported by name", async () => {
+		const fixture = __vite_ssr_import_6__.TestBed.createComponent((0,__vite_ssr_import_0__.TemplateCheckout));
+		await (0,__vite_ssr_import_1__.settle)(fixture);
+		const el = fixture.nativeElement;
+		(0,__vite_ssr_import_1__.typeInto)(el, "input[name=fullName]", "A");
+		(0,__vite_ssr_import_1__.typeInto)(el, "input[name=cardNumber]", "1234");
+		await (0,__vite_ssr_import_1__.settle)(fixture);
+		expect(el.querySelector("[data-testid=fullName-error]")?.textContent).toContain("2 characters");
+		expect(el.querySelector("[data-testid=card-error]")?.textContent).toContain("16 digits");
+	});
+	it("ngModelGroup gives f.value the nested API shape; valid order is POSTed", async () => {
+		const fixture = __vite_ssr_import_6__.TestBed.createComponent((0,__vite_ssr_import_0__.TemplateCheckout));
+		const http = __vite_ssr_import_6__.TestBed.inject((0,__vite_ssr_import_5__.HttpTestingController));
+		await (0,__vite_ssr_import_1__.settle)(fixture);
+		const el = fixture.nativeElement;
+		fillAll(el);
+		await (0,__vite_ssr_import_1__.settle)(fixture);
+		el.querySelector("form").dispatchEvent(new Event("submit"));
+		const req = http.expectOne(`${__vite_ssr_import_2__.API_URL}/orders`);
+		expect(req.request.body).toEqual((0,__vite_ssr_import_2__.demoCheckout)());
+		req.flush({
+			id: 3,
+			status: "paid",
+			total: 1
+		});
+		await (0,__vite_ssr_import_1__.settle)(fixture, 5);
+		expect(el.querySelector("[data-testid=status]")?.textContent).toContain("Order #3 placed");
+	});
+	it("maps server 402 onto the card control", async () => {
+		const fixture = __vite_ssr_import_6__.TestBed.createComponent((0,__vite_ssr_import_0__.TemplateCheckout));
+		const http = __vite_ssr_import_6__.TestBed.inject((0,__vite_ssr_import_5__.HttpTestingController));
+		await (0,__vite_ssr_import_1__.settle)(fixture);
+		const el = fixture.nativeElement;
+		fillAll(el, "4000000000000002");
+		await (0,__vite_ssr_import_1__.settle)(fixture);
+		el.querySelector("form").dispatchEvent(new Event("submit"));
+		http.expectOne(`${__vite_ssr_import_2__.API_URL}/orders`).flush({ message: "declined" }, {
+			status: 402,
+			statusText: "Payment Required"
+		});
+		await (0,__vite_ssr_import_1__.settle)(fixture, 5);
+		expect(el.querySelector("[data-testid=card-error]")?.textContent).toContain("declined");
+	});
+});
+//# debugId=88873c74-4ae4-5504-9c89-e9859d5e919c
+//# sourceMappingURL=spec-app-14-forms-template-and-reactive-template-checkout.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2Zvcm1zL3NyYy9hcHAvMTQtZm9ybXMtdGVtcGxhdGUtYW5kLXJlYWN0aXZlL3RlbXBsYXRlLWNoZWNrb3V0LnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiLCIxMyJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiXSx7fSwiL2NodW5rLUJSTlZTQ0E3LmpzIiwiL2NodW5rLTZYTVFHUFFULmpzIiwiL2NodW5rLTRMTkIyV0VGLmpzIiwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvaHR0cC5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9odHRwLXRlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["template-checkout.spec.ts"],"sourcesContent":["import { provideHttpClient } from '@angular/common/http';\nimport { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';\nimport { TestBed } from '@angular/core/testing';\nimport { API_URL } from '../shared/checkout-api';\nimport { demoCheckout } from '../shared/checkout.model';\nimport { settle, typeInto } from '../testing';\nimport { TemplateCheckout } from './template-checkout';\n\ndescribe('Template-driven checkout', () => {\n  beforeEach(() =>\n    TestBed.configureTestingModule({\n      providers: [provideHttpClient(), provideHttpClientTesting()],\n    }),\n  );\n\n  const fillAll = (el: HTMLElement, card = '4242424242424242') => {\n    const d = demoCheckout(card);\n    typeInto(el, 'input[name=fullName]', d.shippingAddress.fullName);\n    typeInto(el, 'input[name=line1]', d.shippingAddress.line1);\n    typeInto(el, 'input[name=city]', d.shippingAddress.city);\n    typeInto(el, 'input[name=postalCode]', d.shippingAddress.postalCode);\n    typeInto(el, 'input[name=country]', d.shippingAddress.country);\n    typeInto(el, 'input[name=cardNumber]', d.payment.cardNumber);\n    typeInto(el, 'input[name=expiry]', d.payment.expiry);\n    typeInto(el, 'input[name=cvc]', d.payment.cvc);\n  };\n\n  it('validation attributes become validators: empty submit shows errors, sends nothing', async () => {\n    const fixture = TestBed.createComponent(TemplateCheckout);\n    const http = TestBed.inject(HttpTestingController);\n    await settle(fixture);\n    const el = fixture.nativeElement as HTMLElement;\n    el.querySelector('form')!.dispatchEvent(new Event('submit'));\n    await settle(fixture);\n    http.expectNone(`${API_URL}/orders`);\n    expect(el.querySelector('[data-testid=fullName-error]')?.textContent).toContain('required');\n    expect(el.querySelector('[data-testid=card-error]')?.textContent).toContain('16 digits');\n  });\n\n  it('minlength and pattern errors are reported by name', async () => {\n    const fixture = TestBed.createComponent(TemplateCheckout);\n    await settle(fixture);\n    const el = fixture.nativeElement as HTMLElement;\n    typeInto(el, 'input[name=fullName]', 'A');\n    typeInto(el, 'input[name=cardNumber]', '1234');\n    await settle(fixture);\n    expect(el.querySelector('[data-testid=fullName-error]')?.textContent).toContain('2 characters');\n    expect(el.querySelector('[data-testid=card-error]')?.textContent).toContain('16 digits');\n  });\n\n  it('ngModelGroup gives f.value the nested API shape; valid order is POSTed', async () => {\n    const fixture = TestBed.createComponent(TemplateCheckout);\n    const http = TestBed.inject(HttpTestingController);\n    await settle(fixture);\n    const el = fixture.nativeElement as HTMLElement;\n    fillAll(el);\n    await settle(fixture);\n    el.querySelector('form')!.dispatchEvent(new Event('submit'));\n    const req = http.expectOne(`${API_URL}/orders`);\n    expect(req.request.body).toEqual(demoCheckout());\n    req.flush({ id: 3, status: 'paid', total: 1 });\n    await settle(fixture, 5);\n    expect(el.querySelector('[data-testid=status]')?.textContent).toContain('Order #3 placed');\n  });\n\n  it('maps server 402 onto the card control', async () => {\n    const fixture = TestBed.createComponent(TemplateCheckout);\n    const http = TestBed.inject(HttpTestingController);\n    await settle(fixture);\n    const el = fixture.nativeElement as HTMLElement;\n    fillAll(el, '4000000000000002');\n    await settle(fixture);\n    el.querySelector('form')!.dispatchEvent(new Event('submit'));\n    http\n      .expectOne(`${API_URL}/orders`)\n      .flush({ message: 'declined' }, { status: 402, statusText: 'Payment Required' });\n    await settle(fixture, 5);\n    expect(el.querySelector('[data-testid=card-error]')?.textContent).toContain('declined');\n  });\n});\n"],"file":"/projects/forms/src/app/14-forms-template-and-reactive/template-checkout.spec.ts"}

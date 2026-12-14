@@ -1,0 +1,969 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ErrorHandler"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["Router","provideRouter","withComponentInputBinding","withErrorBoundaries","RouterOutlet"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","computed","input"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","inject","resource","signal"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink"]});
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","inject","isDevMode"]});
+const __vite_ssr_import_12__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_13__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_14__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","input"]});
+const __vite_ssr_import_15__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink"]});
+const __vite_ssr_import_16__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_17__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/platform/src/app/29-error-handling/error-handling.spec.ts
+
+
+
+
+// projects/platform/src/app/29-error-handling/boundary-demo.ts
+
+// projects/platform/src/app/29-error-handling/price-tag.ts
+
+
+var PriceError = class extends Error {
+	name = "PriceError";
+};
+var PriceTag = class _PriceTag {
+	price = __vite_ssr_import_6__.input.required(...ngDevMode ? [{ debugName: "price" }] : 
+	/* istanbul ignore next */
+	[]);
+	crash = (0,__vite_ssr_import_6__.input)(false, ...ngDevMode ? [{ debugName: "crash" }] : 
+	/* istanbul ignore next */
+	[]);
+	formatted = (0,__vite_ssr_import_6__.computed)(() => {
+		if (this.crash()) throw new TypeError("Widget exploded");
+		const p = this.price();
+		if (p < 0) throw new PriceError(`Invalid price: ${p}`);
+		return `$${p.toFixed(2)}`;
+	}, ...ngDevMode ? [{ debugName: "formatted" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function PriceTag_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _PriceTag)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_7__.ɵɵdefineComponent({
+		type: _PriceTag,
+		selectors: [["app-price-tag"]],
+		inputs: {
+			price: [1, "price"],
+			crash: [1, "crash"]
+		},
+		decls: 2,
+		vars: 1,
+		consts: [[1, "price"]],
+		template: function PriceTag_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_7__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_7__.ɵɵtext(1);
+				__vite_ssr_import_7__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_7__.ɵɵadvance();
+				__vite_ssr_import_7__.ɵɵtextInterpolate(ctx.formatted());
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassMetadata(PriceTag, [{
+		type: __vite_ssr_import_6__.Component,
+		args: [{
+			selector: "app-price-tag",
+			template: `<span class="price">{{ formatted() }}</span>`
+		}]
+	}], null, {
+		price: [{
+			type: __vite_ssr_import_7__.Input,
+			args: [{
+				isSignal: true,
+				alias: "price",
+				required: true
+			}]
+		}],
+		crash: [{
+			type: __vite_ssr_import_7__.Input,
+			args: [{
+				isSignal: true,
+				alias: "crash",
+				required: false
+			}]
+		}]
+	});
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassDebugInfo(PriceTag, {
+		className: "PriceTag",
+		filePath: "projects/platform/src/app/29-error-handling/price-tag.ts",
+		lineNumber: 16
+	});
+})();
+// projects/platform/src/app/29-error-handling/boundary-demo.ts
+
+function BoundaryDemo_Primary_9_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_8__.ɵɵelement(0, "app-price-tag", 2);
+	};
+	if (rf & 2) {
+		const ctx_r0 = __vite_ssr_import_8__.ɵɵnextContext();
+		__vite_ssr_import_8__.ɵɵproperty("price", ctx_r0.price())("crash", ctx_r0.crash());
+	}
+}
+function BoundaryDemo_Error_10_Template(rf, ctx) {
+	if (rf & 1) {
+		const _r2 = __vite_ssr_import_8__.ɵɵgetCurrentView();
+		__vite_ssr_import_8__.ɵɵelementStart(0, "p", 4);
+		__vite_ssr_import_8__.ɵɵtext(1);
+		__vite_ssr_import_8__.ɵɵelementEnd();
+		__vite_ssr_import_8__.ɵɵelementStart(2, "button", 5);
+		__vite_ssr_import_8__.ɵɵlistener("click", function BoundaryDemo_Error_10_Template_button_click_2_listener() {
+			const ctx_r2 = __vite_ssr_import_8__.ɵɵrestoreView(_r2);
+			const ctx_r0 = __vite_ssr_import_8__.ɵɵnextContext();
+			return __vite_ssr_import_8__.ɵɵresetView(ctx_r0.fixAndReset(ctx_r2.$reset));
+		});
+		__vite_ssr_import_8__.ɵɵtext(3, "Use $0 and retry");
+		__vite_ssr_import_8__.ɵɵelementEnd();
+	};
+	if (rf & 2) {
+		__vite_ssr_import_8__.ɵɵadvance();
+		__vite_ssr_import_8__.ɵɵtextInterpolate1("Price unavailable (", ctx.$error.message, ")");
+	}
+}
+function BoundaryDemo_Error_11_Template(rf, ctx) {
+	if (rf & 1) {
+		const _r4 = __vite_ssr_import_8__.ɵɵgetCurrentView();
+		__vite_ssr_import_8__.ɵɵelementStart(0, "p", 6);
+		__vite_ssr_import_8__.ɵɵtext(1);
+		__vite_ssr_import_8__.ɵɵelementEnd();
+		__vite_ssr_import_8__.ɵɵelementStart(2, "button", 5);
+		__vite_ssr_import_8__.ɵɵlistener("click", function BoundaryDemo_Error_11_Template_button_click_2_listener() {
+			const ctx_r4 = __vite_ssr_import_8__.ɵɵrestoreView(_r4);
+			const ctx_r0 = __vite_ssr_import_8__.ɵɵnextContext();
+			ctx_r0.crash.set(false);
+			return __vite_ssr_import_8__.ɵɵresetView(ctx_r4.$reset());
+		});
+		__vite_ssr_import_8__.ɵɵtext(3, "Retry");
+		__vite_ssr_import_8__.ɵɵelementEnd();
+	};
+	if (rf & 2) {
+		__vite_ssr_import_8__.ɵɵadvance();
+		__vite_ssr_import_8__.ɵɵtextInterpolate1("This widget failed: ", ctx.$error.message);
+	}
+}
+var BoundaryDemo = class _BoundaryDemo {
+	price = (0,__vite_ssr_import_5__.signal)(19.99, ...ngDevMode ? [{ debugName: "price" }] : 
+	/* istanbul ignore next */
+	[]);
+	crash = (0,__vite_ssr_import_5__.signal)(false, ...ngDevMode ? [{ debugName: "crash" }] : 
+	/* istanbul ignore next */
+	[]);
+	setPrice(event) {
+		this.price.set(Number(event.target.value));
+	}
+	fixAndReset(reset) {
+		this.price.set(0);
+		reset();
+	}
+	static ɵfac = function BoundaryDemo_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _BoundaryDemo)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineComponent({
+		type: _BoundaryDemo,
+		selectors: [["app-boundary-demo"]],
+		decls: 14,
+		vars: 2,
+		consts: [
+			[
+				"type",
+				"number",
+				3,
+				"input",
+				"value"
+			],
+			[
+				"type",
+				"button",
+				3,
+				"click"
+			],
+			[
+				3,
+				"price",
+				"crash"
+			],
+			[1, "after"],
+			[
+				"role",
+				"alert",
+				1,
+				"fallback",
+				"price-error"
+			],
+			[
+				"type",
+				"button",
+				1,
+				"retry",
+				3,
+				"click"
+			],
+			[
+				"role",
+				"alert",
+				1,
+				"fallback",
+				"generic-error"
+			]
+		],
+		template: function BoundaryDemo_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_8__.ɵɵelementStart(0, "section")(1, "h3");
+				__vite_ssr_import_8__.ɵɵtext(2, "@boundary around a fragile widget");
+				__vite_ssr_import_8__.ɵɵelementEnd();
+				__vite_ssr_import_8__.ɵɵelementStart(3, "label");
+				__vite_ssr_import_8__.ɵɵtext(4, "Price ");
+				__vite_ssr_import_8__.ɵɵelementStart(5, "input", 0);
+				__vite_ssr_import_8__.ɵɵlistener("input", function BoundaryDemo_Template_input_input_5_listener($event) {
+					return ctx.setPrice($event);
+				});
+				__vite_ssr_import_8__.ɵɵelementEnd()();
+				__vite_ssr_import_8__.ɵɵelementStart(6, "button", 1);
+				__vite_ssr_import_8__.ɵɵlistener("click", function BoundaryDemo_Template_button_click_6_listener() {
+					return ctx.crash.set(true);
+				});
+				__vite_ssr_import_8__.ɵɵtext(7, "Crash widget");
+				__vite_ssr_import_8__.ɵɵelementEnd();
+				__vite_ssr_import_8__.ɵɵboundaryCreate(8);
+				__vite_ssr_import_8__.ɵɵconditionalBranchCreate(9, BoundaryDemo_Primary_9_Template, 1, 2, "app-price-tag", 2)(10, BoundaryDemo_Error_10_Template, 4, 1)(11, BoundaryDemo_Error_11_Template, 4, 1);
+				__vite_ssr_import_8__.ɵɵelementStart(12, "p", 3);
+				__vite_ssr_import_8__.ɵɵtext(13, "Content after the boundary still renders.");
+				__vite_ssr_import_8__.ɵɵelementEnd()();
+			};
+			if (rf & 2) {
+				const bnd_r6 = __vite_ssr_import_8__.ɵɵgetBoundary(8);
+				__vite_ssr_import_8__.ɵɵadvance(5);
+				__vite_ssr_import_8__.ɵɵproperty("value", ctx.price());
+				__vite_ssr_import_8__.ɵɵadvance(3);
+				__vite_ssr_import_8__.ɵɵboundaryUpdate(8, bnd_r6.error === null ? 9 : bnd_r6.error.name === "PriceError" ? 10 : 11, 9);
+			}
+		},
+		dependencies: [PriceTag],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(BoundaryDemo, [{
+		type: __vite_ssr_import_5__.Component,
+		args: [{
+			selector: "app-boundary-demo",
+			imports: [PriceTag],
+			template: `
+    <section>
+      <h3>&#64;boundary around a fragile widget</h3>
+      <label>Price <input type="number" [value]="price()" (input)="setPrice($event)" /></label>
+      <button type="button" (click)="crash.set(true)">Crash widget</button>
+
+      @boundary {
+        <app-price-tag [price]="price()" [crash]="crash()" />
+      } @error (let err = $error; when err.name === 'PriceError') {
+        <p class="fallback price-error" role="alert">Price unavailable ({{ err.message }})</p>
+        <button type="button" class="retry" (click)="fixAndReset($reset)">Use $0 and retry</button>
+      } @error {
+        <p class="fallback generic-error" role="alert">This widget failed: {{ $error.message }}</p>
+        <button type="button" class="retry" (click)="crash.set(false); $reset()">Retry</button>
+      }
+
+      <p class="after">Content after the boundary still renders.</p>
+    </section>
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassDebugInfo(BoundaryDemo, {
+		className: "BoundaryDemo",
+		filePath: "projects/platform/src/app/29-error-handling/boundary-demo.ts",
+		lineNumber: 34
+	});
+})();
+// projects/platform/src/app/29-error-handling/error-handling-page.ts
+
+
+// projects/platform/src/app/29-error-handling/monitoring.ts
+
+
+var MonitoringService = class _MonitoringService {
+	captured = [];
+	capture(error, source, details) {
+		const err = toError(error);
+		this.captured.push({
+			message: err.message,
+			name: err.name,
+			source,
+			component: details?.declarationType?.name,
+			boundaryComponent: details?.boundary?.type?.name
+		});
+	}
+	static ɵfac = function MonitoringService_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _MonitoringService)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_12__.ɵɵdefineInjectable({
+		token: _MonitoringService,
+		factory: _MonitoringService.ɵfac,
+		providedIn: "root"
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_12__.ɵsetClassMetadata(MonitoringService, [{
+		type: __vite_ssr_import_11__.Injectable,
+		args: [{ providedIn: "root" }]
+	}], null, null);
+})();
+var ShopErrorHandler = class _ShopErrorHandler {
+	monitoring = (0,__vite_ssr_import_11__.inject)(MonitoringService);
+	handleError(error) {
+		this.monitoring.capture(error, "global");
+		if ((0,__vite_ssr_import_11__.isDevMode)()) console.error("[ShopErrorHandler]", error);
+	}
+	onViewError(error, details) {
+		this.monitoring.capture(error, "view", details);
+	}
+	static ɵfac = function ShopErrorHandler_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _ShopErrorHandler)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_12__.ɵɵdefineInjectable({
+		token: _ShopErrorHandler,
+		factory: _ShopErrorHandler.ɵfac
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_12__.ɵsetClassMetadata(ShopErrorHandler, [{ type: __vite_ssr_import_11__.Injectable }], null, null);
+})();
+function toError(value) {
+	return value instanceof Error ? value : new Error(String(value));
+}
+// projects/platform/src/app/29-error-handling/error-handling-page.ts
+
+function ErrorHandlingPage_Conditional_9_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_13__.ɵɵelementStart(0, "p");
+		__vite_ssr_import_13__.ɵɵtext(1, "Loading…");
+		__vite_ssr_import_13__.ɵɵelementEnd();
+	}
+}
+function ErrorHandlingPage_Conditional_10_Template(rf, ctx) {
+	if (rf & 1) {
+		const _r1 = __vite_ssr_import_13__.ɵɵgetCurrentView();
+		__vite_ssr_import_13__.ɵɵelementStart(0, "p", 1);
+		__vite_ssr_import_13__.ɵɵtext(1);
+		__vite_ssr_import_13__.ɵɵelementStart(2, "button", 5);
+		__vite_ssr_import_13__.ɵɵlistener("click", function ErrorHandlingPage_Conditional_10_Template_button_click_2_listener() {
+			__vite_ssr_import_13__.ɵɵrestoreView(_r1);
+			const ctx_r1 = __vite_ssr_import_13__.ɵɵnextContext();
+			return __vite_ssr_import_13__.ɵɵresetView(ctx_r1.product.reload());
+		});
+		__vite_ssr_import_13__.ɵɵtext(3, "Retry");
+		__vite_ssr_import_13__.ɵɵelementEnd()();
+	};
+	if (rf & 2) {
+		__vite_ssr_import_13__.ɵɵadvance();
+		__vite_ssr_import_13__.ɵɵtextInterpolate1(" ", ctx.message, " ");
+	}
+}
+function ErrorHandlingPage_Conditional_11_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_13__.ɵɵelementStart(0, "p", 2);
+		__vite_ssr_import_13__.ɵɵtext(1);
+		__vite_ssr_import_13__.ɵɵelementEnd();
+	};
+	if (rf & 2) {
+		const ctx_r1 = __vite_ssr_import_13__.ɵɵnextContext();
+		__vite_ssr_import_13__.ɵɵadvance();
+		__vite_ssr_import_13__.ɵɵtextInterpolate(ctx_r1.product.value());
+	}
+}
+function ErrorHandlingPage_For_31_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_13__.ɵɵelementStart(0, "li");
+		__vite_ssr_import_13__.ɵɵtext(1);
+		__vite_ssr_import_13__.ɵɵelementEnd();
+	};
+	if (rf & 2) {
+		const c_r3 = ctx.$implicit;
+		__vite_ssr_import_13__.ɵɵadvance();
+		__vite_ssr_import_13__.ɵɵtextInterpolate3("[", c_r3.source, "] ", c_r3.name, ": ", c_r3.message);
+	}
+}
+async function loadProductName(id) {
+	await Promise.resolve();
+	if (id === 0) throw new Error("Product 0 not found (404)");
+	return `Product #${id}`;
+}
+var ErrorHandlingPage = class _ErrorHandlingPage {
+	monitoring = (0,__vite_ssr_import_9__.inject)(MonitoringService);
+	productId = (0,__vite_ssr_import_9__.signal)(1, ...ngDevMode ? [{ debugName: "productId" }] : 
+	/* istanbul ignore next */
+	[]);
+	product = (0,__vite_ssr_import_9__.resource)((0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, ngDevMode ? { debugName: "product" } : 
+	/* istanbul ignore next */
+	{}), {
+		params: () => this.productId(),
+		loader: ({ params }) => loadProductName(params)
+	}));
+	captured = (0,__vite_ssr_import_9__.signal)(this.monitoring.captured.slice(), ...ngDevMode ? [{ debugName: "captured" }] : 
+	/* istanbul ignore next */
+	[]);
+	setId(event) {
+		this.productId.set(Number(event.target.value));
+	}
+	throwFromHandler() {
+		throw new Error("Bug in a click handler");
+	}
+	rejectPromise() {
+		void Promise.reject(new Error("Forgotten promise rejection"));
+	}
+	refresh() {
+		this.captured.set(this.monitoring.captured.slice());
+	}
+	static ɵfac = function ErrorHandlingPage_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _ErrorHandlingPage)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_13__.ɵɵdefineComponent({
+		type: _ErrorHandlingPage,
+		selectors: [["app-error-handling-page"]],
+		decls: 32,
+		vars: 2,
+		consts: [
+			[
+				"type",
+				"number",
+				3,
+				"input",
+				"value"
+			],
+			[
+				"role",
+				"alert",
+				1,
+				"resource-error"
+			],
+			[1, "resource-value"],
+			["routerLink", "broken/42"],
+			["routerLink", "broken-reviews"],
+			[
+				"type",
+				"button",
+				3,
+				"click"
+			],
+			[1, "captured"]
+		],
+		template: function ErrorHandlingPage_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_13__.ɵɵelementStart(0, "h2");
+				__vite_ssr_import_13__.ɵɵtext(1, "29 · Error handling");
+				__vite_ssr_import_13__.ɵɵelementEnd();
+				__vite_ssr_import_13__.ɵɵelement(2, "app-boundary-demo");
+				__vite_ssr_import_13__.ɵɵelementStart(3, "section")(4, "h3");
+				__vite_ssr_import_13__.ɵɵtext(5, "resource() error state (no ErrorHandler involved)");
+				__vite_ssr_import_13__.ɵɵelementEnd();
+				__vite_ssr_import_13__.ɵɵelementStart(6, "label");
+				__vite_ssr_import_13__.ɵɵtext(7, "Product id ");
+				__vite_ssr_import_13__.ɵɵelementStart(8, "input", 0);
+				__vite_ssr_import_13__.ɵɵlistener("input", function ErrorHandlingPage_Template_input_input_8_listener($event) {
+					return ctx.setId($event);
+				});
+				__vite_ssr_import_13__.ɵɵelementEnd()();
+				__vite_ssr_import_13__.ɵɵconditionalCreate(9, ErrorHandlingPage_Conditional_9_Template, 2, 0, "p")(10, ErrorHandlingPage_Conditional_10_Template, 4, 1, "p", 1)(11, ErrorHandlingPage_Conditional_11_Template, 2, 1, "p", 2);
+				__vite_ssr_import_13__.ɵɵelementEnd();
+				__vite_ssr_import_13__.ɵɵelementStart(12, "section")(13, "h3");
+				__vite_ssr_import_13__.ɵɵtext(14, "Route error boundaries");
+				__vite_ssr_import_13__.ɵɵelementEnd();
+				__vite_ssr_import_13__.ɵɵelementStart(15, "a", 3);
+				__vite_ssr_import_13__.ɵɵtext(16, "Open a product page that crashes (has errorComponent)");
+				__vite_ssr_import_13__.ɵɵelementEnd();
+				__vite_ssr_import_13__.ɵɵtext(17, " · ");
+				__vite_ssr_import_13__.ɵɵelementStart(18, "a", 4);
+				__vite_ssr_import_13__.ɵɵtext(19, "Open a page that crashes (uses defaultErrorComponent)");
+				__vite_ssr_import_13__.ɵɵelementEnd()();
+				__vite_ssr_import_13__.ɵɵelementStart(20, "section")(21, "h3");
+				__vite_ssr_import_13__.ɵɵtext(22, "Unhandled errors → ErrorHandler");
+				__vite_ssr_import_13__.ɵɵelementEnd();
+				__vite_ssr_import_13__.ɵɵelementStart(23, "button", 5);
+				__vite_ssr_import_13__.ɵɵlistener("click", function ErrorHandlingPage_Template_button_click_23_listener() {
+					return ctx.throwFromHandler();
+				});
+				__vite_ssr_import_13__.ɵɵtext(24, "Throw in a click handler");
+				__vite_ssr_import_13__.ɵɵelementEnd();
+				__vite_ssr_import_13__.ɵɵelementStart(25, "button", 5);
+				__vite_ssr_import_13__.ɵɵlistener("click", function ErrorHandlingPage_Template_button_click_25_listener() {
+					return ctx.rejectPromise();
+				});
+				__vite_ssr_import_13__.ɵɵtext(26, "Unhandled promise rejection");
+				__vite_ssr_import_13__.ɵɵelementEnd();
+				__vite_ssr_import_13__.ɵɵelementStart(27, "button", 5);
+				__vite_ssr_import_13__.ɵɵlistener("click", function ErrorHandlingPage_Template_button_click_27_listener() {
+					return ctx.refresh();
+				});
+				__vite_ssr_import_13__.ɵɵtext(28, "Refresh captured list");
+				__vite_ssr_import_13__.ɵɵelementEnd();
+				__vite_ssr_import_13__.ɵɵelementStart(29, "ol", 6);
+				__vite_ssr_import_13__.ɵɵrepeaterCreate(30, ErrorHandlingPage_For_31_Template, 2, 3, "li", null, __vite_ssr_import_13__.ɵɵrepeaterTrackByIndex);
+				__vite_ssr_import_13__.ɵɵelementEnd()();
+			};
+			if (rf & 2) {
+				let tmp_1_0;
+				__vite_ssr_import_13__.ɵɵadvance(8);
+				__vite_ssr_import_13__.ɵɵproperty("value", ctx.productId());
+				__vite_ssr_import_13__.ɵɵadvance();
+				__vite_ssr_import_13__.ɵɵconditional(ctx.product.isLoading() ? 9 : (tmp_1_0 = ctx.product.error()) ? 10 : ctx.product.hasValue() ? 11 : -1, tmp_1_0);
+				__vite_ssr_import_13__.ɵɵadvance(21);
+				__vite_ssr_import_13__.ɵɵrepeater(ctx.captured());
+			}
+		},
+		dependencies: [BoundaryDemo, __vite_ssr_import_10__.RouterLink],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_13__.ɵsetClassMetadata(ErrorHandlingPage, [{
+		type: __vite_ssr_import_9__.Component,
+		args: [{
+			selector: "app-error-handling-page",
+			imports: [BoundaryDemo, __vite_ssr_import_10__.RouterLink],
+			template: `
+    <h2>29 \xB7 Error handling</h2>
+
+    <app-boundary-demo />
+
+    <section>
+      <h3>resource() error state (no ErrorHandler involved)</h3>
+      <label>Product id <input type="number" [value]="productId()" (input)="setId($event)" /></label>
+      @if (product.isLoading()) {
+        <p>Loading\u2026</p>
+      } @else if (product.error(); as err) {
+        <p class="resource-error" role="alert">
+          {{ err.message }} <button type="button" (click)="product.reload()">Retry</button>
+        </p>
+      } @else if (product.hasValue()) {
+        <p class="resource-value">{{ product.value() }}</p>
+      }
+    </section>
+
+    <section>
+      <h3>Route error boundaries</h3>
+      <a routerLink="broken/42">Open a product page that crashes (has errorComponent)</a> \xB7
+      <a routerLink="broken-reviews">Open a page that crashes (uses defaultErrorComponent)</a>
+    </section>
+
+    <section>
+      <h3>Unhandled errors \u2192 ErrorHandler</h3>
+      <button type="button" (click)="throwFromHandler()">Throw in a click handler</button>
+      <button type="button" (click)="rejectPromise()">Unhandled promise rejection</button>
+      <button type="button" (click)="refresh()">Refresh captured list</button>
+      <ol class="captured">
+        @for (c of captured(); track $index) {
+          <li>[{{ c.source }}] {{ c.name }}: {{ c.message }}</li>
+        }
+      </ol>
+    </section>
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_13__.ɵsetClassDebugInfo(ErrorHandlingPage, {
+		className: "ErrorHandlingPage",
+		filePath: "projects/platform/src/app/29-error-handling/error-handling-page.ts",
+		lineNumber: 54
+	});
+})();
+// projects/platform/src/app/29-error-handling/route-errors.ts
+
+
+
+var BrokenProduct = class _BrokenProduct {
+	id = (0,__vite_ssr_import_14__.input)(...ngDevMode ? [void 0, { debugName: "id" }] : 
+	/* istanbul ignore next */
+	[]);
+	ngOnInit() {
+		throw new Error(`Product ${this.id() ?? "?"} failed to initialise`);
+	}
+	static ɵfac = function BrokenProduct_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _BrokenProduct)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_16__.ɵɵdefineComponent({
+		type: _BrokenProduct,
+		selectors: [["app-broken-product"]],
+		inputs: { id: [1, "id"] },
+		decls: 2,
+		vars: 0,
+		template: function BrokenProduct_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_16__.ɵɵdomElementStart(0, "p");
+				__vite_ssr_import_16__.ɵɵtext(1, "You should never see this.");
+				__vite_ssr_import_16__.ɵɵdomElementEnd();
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_16__.ɵsetClassMetadata(BrokenProduct, [{
+		type: __vite_ssr_import_14__.Component,
+		args: [{
+			selector: "app-broken-product",
+			template: `<p>You should never see this.</p>`
+		}]
+	}], null, { id: [{
+		type: __vite_ssr_import_16__.Input,
+		args: [{
+			isSignal: true,
+			alias: "id",
+			required: false
+		}]
+	}] });
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_16__.ɵsetClassDebugInfo(BrokenProduct, {
+		className: "BrokenProduct",
+		filePath: "projects/platform/src/app/29-error-handling/route-errors.ts",
+		lineNumber: 12
+	});
+})();
+var ProductErrorFallback = class _ProductErrorFallback {
+	error = (0,__vite_ssr_import_14__.input)(...ngDevMode ? [void 0, { debugName: "error" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function ProductErrorFallback_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _ProductErrorFallback)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_16__.ɵɵdefineComponent({
+		type: _ProductErrorFallback,
+		selectors: [["app-product-error"]],
+		inputs: { error: [1, "error"] },
+		decls: 7,
+		vars: 1,
+		consts: [
+			[
+				"role",
+				"alert",
+				1,
+				"route-error"
+			],
+			[1, "message"],
+			["routerLink", "/29-error-handling"]
+		],
+		template: function ProductErrorFallback_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_16__.ɵɵelementStart(0, "div", 0)(1, "h3");
+				__vite_ssr_import_16__.ɵɵtext(2, "We couldn't show this product.");
+				__vite_ssr_import_16__.ɵɵelementEnd();
+				__vite_ssr_import_16__.ɵɵelementStart(3, "p", 1);
+				__vite_ssr_import_16__.ɵɵtext(4);
+				__vite_ssr_import_16__.ɵɵelementEnd();
+				__vite_ssr_import_16__.ɵɵelementStart(5, "a", 2);
+				__vite_ssr_import_16__.ɵɵtext(6, "Back to the error-handling demo");
+				__vite_ssr_import_16__.ɵɵelementEnd()();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_16__.ɵɵadvance(4);
+				__vite_ssr_import_16__.ɵɵtextInterpolate(ctx.error()?.message);
+			}
+		},
+		dependencies: [__vite_ssr_import_15__.RouterLink],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_16__.ɵsetClassMetadata(ProductErrorFallback, [{
+		type: __vite_ssr_import_14__.Component,
+		args: [{
+			selector: "app-product-error",
+			imports: [__vite_ssr_import_15__.RouterLink],
+			template: `
+    <div class="route-error" role="alert">
+      <h3>We couldn't show this product.</h3>
+      <p class="message">{{ error()?.message }}</p>
+      <a routerLink="/29-error-handling">Back to the error-handling demo</a>
+    </div>
+  `
+		}]
+	}], null, { error: [{
+		type: __vite_ssr_import_16__.Input,
+		args: [{
+			isSignal: true,
+			alias: "error",
+			required: false
+		}]
+	}] });
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_16__.ɵsetClassDebugInfo(ProductErrorFallback, {
+		className: "ProductErrorFallback",
+		filePath: "projects/platform/src/app/29-error-handling/route-errors.ts",
+		lineNumber: 35
+	});
+})();
+var GlobalRouteError = class _GlobalRouteError {
+	error = (0,__vite_ssr_import_14__.input)(...ngDevMode ? [void 0, { debugName: "error" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function GlobalRouteError_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _GlobalRouteError)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_16__.ɵɵdefineComponent({
+		type: _GlobalRouteError,
+		selectors: [["app-global-error"]],
+		inputs: { error: [1, "error"] },
+		decls: 2,
+		vars: 1,
+		consts: [[
+			"role",
+			"alert",
+			1,
+			"global-route-error"
+		]],
+		template: function GlobalRouteError_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_16__.ɵɵdomElementStart(0, "p", 0);
+				__vite_ssr_import_16__.ɵɵtext(1);
+				__vite_ssr_import_16__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_16__.ɵɵadvance();
+				__vite_ssr_import_16__.ɵɵtextInterpolate1("Something went wrong: ", ctx.error()?.message);
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_16__.ɵsetClassMetadata(GlobalRouteError, [{
+		type: __vite_ssr_import_14__.Component,
+		args: [{
+			selector: "app-global-error",
+			template: `<p class="global-route-error" role="alert">Something went wrong: {{ error()?.message }}</p>`
+		}]
+	}], null, { error: [{
+		type: __vite_ssr_import_16__.Input,
+		args: [{
+			isSignal: true,
+			alias: "error",
+			required: false
+		}]
+	}] });
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_16__.ɵsetClassDebugInfo(GlobalRouteError, {
+		className: "GlobalRouteError",
+		filePath: "projects/platform/src/app/29-error-handling/route-errors.ts",
+		lineNumber: 44
+	});
+})();
+var BrokenReviews = class _BrokenReviews {
+	explode() {
+		throw new Error("Reviews template binding failed");
+	}
+	static ɵfac = function BrokenReviews_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _BrokenReviews)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_16__.ɵɵdefineComponent({
+		type: _BrokenReviews,
+		selectors: [["app-broken-reviews"]],
+		decls: 2,
+		vars: 1,
+		template: function BrokenReviews_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_16__.ɵɵdomElementStart(0, "p");
+				__vite_ssr_import_16__.ɵɵtext(1);
+				__vite_ssr_import_16__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_16__.ɵɵadvance();
+				__vite_ssr_import_16__.ɵɵtextInterpolate(ctx.explode());
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_16__.ɵsetClassMetadata(BrokenReviews, [{
+		type: __vite_ssr_import_14__.Component,
+		args: [{
+			selector: "app-broken-reviews",
+			template: `<p>{{ explode() }}</p>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_16__.ɵsetClassDebugInfo(BrokenReviews, {
+		className: "BrokenReviews",
+		filePath: "projects/platform/src/app/29-error-handling/route-errors.ts",
+		lineNumber: 53
+	});
+})();
+// projects/platform/src/app/29-error-handling/error-handling.spec.ts
+
+var Host = class _Host {
+	static ɵfac = function Host_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _Host)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_17__.ɵɵdefineComponent({
+		type: _Host,
+		selectors: [["app-host"]],
+		decls: 1,
+		vars: 0,
+		template: function Host_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_17__.ɵɵelement(0, "router-outlet");
+			}
+		},
+		dependencies: [__vite_ssr_import_3__.RouterOutlet],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_17__.ɵsetClassMetadata(Host, [{
+		type: __vite_ssr_import_4__.Component,
+		args: [{
+			selector: "app-host",
+			imports: [__vite_ssr_import_3__.RouterOutlet],
+			template: `<router-outlet />`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_17__.ɵsetClassDebugInfo(Host, {
+		className: "Host",
+		filePath: "projects/platform/src/app/29-error-handling/error-handling.spec.ts",
+		lineNumber: 11
+	});
+})();
+describe("29 error handling", () => {
+	let consoleError;
+	beforeEach(() => {
+		consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [{
+			provide: __vite_ssr_import_1__.ErrorHandler,
+			useClass: ShopErrorHandler
+		}, (0,__vite_ssr_import_3__.provideRouter)([])] });
+	});
+	afterEach(() => consoleError.mockRestore());
+	describe("template @boundary / @error", () => {
+		function mount() {
+			const f = __vite_ssr_import_2__.TestBed.createComponent(BoundaryDemo);
+			f.detectChanges();
+			return f;
+		}
+		const q = (f, sel) => f.nativeElement.querySelector(sel);
+		it("renders the primary block when nothing throws", () => {
+			const f = mount();
+			expect(q(f, ".price")?.textContent).toBe("$19.99");
+			expect(q(f, ".fallback")).toBeNull();
+		});
+		it("a generic error renders the unconditional @error block, and siblings keep working", async () => {
+			const f = mount();
+			q(f, "button").click();
+			await f.whenStable();
+			expect(q(f, ".generic-error")?.textContent).toContain("Widget exploded");
+			expect(q(f, ".after")?.textContent).toContain("still renders");
+			expect(q(f, ".price")).toBeNull();
+		});
+		it("@error (when ...) matches by error type, and $reset() re-renders the primary block", async () => {
+			const f = mount();
+			f.componentInstance.price.set(-5);
+			await f.whenStable();
+			expect(q(f, ".price-error")?.textContent).toContain("Invalid price: -5");
+			expect(q(f, ".generic-error")).toBeNull();
+			q(f, ".retry").click();
+			await f.whenStable();
+			expect(q(f, ".price")?.textContent).toBe("$0.00");
+		});
+		it("caught errors are reported to ErrorHandler.onViewError (not handleError)", async () => {
+			const f = mount();
+			f.componentInstance.crash.set(true);
+			await f.whenStable();
+			const mon = __vite_ssr_import_2__.TestBed.inject(MonitoringService);
+			const viewErrors = mon.captured.filter((c) => c.source === "view");
+			expect(viewErrors.length).toBeGreaterThan(0);
+			expect(viewErrors[0].message).toBe("Widget exploded");
+			expect(viewErrors[0].boundaryComponent).toContain("BoundaryDemo");
+			expect(mon.captured.some((c) => c.source === "global")).toBe(false);
+		});
+	});
+	describe("ErrorHandler", () => {
+		it("receives errors thrown in event listeners", async () => {
+			const f = __vite_ssr_import_2__.TestBed.createComponent(ErrorHandlingPage);
+			await f.whenStable();
+			const btn = f.nativeElement.querySelector(".captured").parentElement.querySelector("button");
+			btn.click();
+			const mon = __vite_ssr_import_2__.TestBed.inject(MonitoringService);
+			expect(mon.captured.map((c) => c.message)).toContain("Bug in a click handler");
+		});
+	});
+	describe("resource() error state", () => {
+		it("loader rejection becomes error(), not an ErrorHandler call; reload() retries", async () => {
+			const f = __vite_ssr_import_2__.TestBed.createComponent(ErrorHandlingPage);
+			await f.whenStable();
+			const page = f.componentInstance;
+			expect(page.product.value()).toBe("Product #1");
+			page.productId.set(0);
+			await f.whenStable();
+			expect(page.product.status()).toBe("error");
+			expect(page.product.error()?.message).toContain("Product 0 not found");
+			expect(f.nativeElement.querySelector(".resource-error")?.textContent).toContain("not found");
+			expect(__vite_ssr_import_2__.TestBed.inject(MonitoringService).captured).toEqual([]);
+			page.productId.set(3);
+			await f.whenStable();
+			expect(page.product.value()).toBe("Product #3");
+		});
+		it("loadProductName rejects for id 0", async () => {
+			await expect(loadProductName(0)).rejects.toThrow("404");
+		});
+	});
+	describe("router error boundaries (withErrorBoundaries, developer preview 22.3)", () => {
+		async function navigate(url) {
+			const onError = vi.fn();
+			__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_3__.provideRouter)([{
+				path: "broken/:id",
+				component: BrokenProduct,
+				errorComponent: ProductErrorFallback
+			}, {
+				path: "reviews",
+				component: BrokenReviews
+			}], (0,__vite_ssr_import_3__.withComponentInputBinding)(), (0,__vite_ssr_import_3__.withErrorBoundaries)({
+				defaultErrorComponent: GlobalRouteError,
+				onError
+			}))] });
+			const f = __vite_ssr_import_2__.TestBed.createComponent(Host);
+			await __vite_ssr_import_2__.TestBed.inject((0,__vite_ssr_import_3__.Router)).navigateByUrl(url);
+			await f.whenStable();
+			return {
+				el: f.nativeElement,
+				onError
+			};
+		}
+		it("route errorComponent renders in place of the crashed component and receives `error`", async () => {
+			const { el, onError } = await navigate("/broken/42");
+			expect(el.querySelector(".route-error .message")?.textContent).toBe("Product 42 failed to initialise");
+			expect(onError).toHaveBeenCalled();
+		});
+		it("without errorComponent the defaultErrorComponent is used", async () => {
+			const { el } = await navigate("/reviews");
+			expect(el.querySelector(".global-route-error")?.textContent).toContain("Reviews template binding failed");
+		});
+	});
+});
+//# debugId=0a827fe0-e6eb-5c94-83d1-89b3053b83fe
+//# sourceMappingURL=spec-app-29-error-handling-error-handling.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3BsYXRmb3JtL3NyYy9hcHAvMjktZXJyb3ItaGFuZGxpbmcvZXJyb3ItaGFuZGxpbmcuc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIl0sW10sWyI3IiwiOCIsIjkiLCIxMCJdLHt9LCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL3JvdXRlci9mZXNtMjAyMi9yb3V0ZXIubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275\\u0275domElementStart","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate","\\u0275\\u0275element","\\u0275\\u0275property","\\u0275\\u0275elementStart","\\u0275\\u0275elementEnd","\\u0275\\u0275listener","\\u0275\\u0275restoreView","\\u0275\\u0275nextContext","\\u0275\\u0275resetView","\\u0275\\u0275textInterpolate1","\\u0275\\u0275boundaryCreate","\\u0275\\u0275conditionalBranchCreate","\\u0275\\u0275boundaryUpdate","Component","\\u0275fac","\\u0275\\u0275textInterpolate3","inject","signal","\\u0275\\u0275conditionalCreate","\\u0275\\u0275repeaterCreate","\\u0275\\u0275repeaterTrackByIndex","\\u0275\\u0275conditional","\\u0275\\u0275repeater","input","RouterLink","ErrorHandler"],"ignoreList":[],"sources":["error-handling.spec.ts","boundary-demo.ts","price-tag.ts","error-handling-page.ts","monitoring.ts","route-errors.ts"],"sourcesContent":["import { ErrorHandler } from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport { Router, provideRouter, withComponentInputBinding, withErrorBoundaries, RouterOutlet } from '@angular/router';\nimport { Component } from '@angular/core';\nimport { BoundaryDemo } from './boundary-demo';\nimport { ErrorHandlingPage, loadProductName } from './error-handling-page';\nimport { MonitoringService, ShopErrorHandler } from './monitoring';\nimport { BrokenProduct, BrokenReviews, GlobalRouteError, ProductErrorFallback } from './route-errors';\n\n@Component({ selector: 'app-host', imports: [RouterOutlet], template: `<router-outlet />` })\nclass Host {}\n\ndescribe('29 error handling', () => {\n  let consoleError: ReturnType<typeof vi.spyOn>;\n  beforeEach(() => {\n    consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});\n    TestBed.configureTestingModule({\n      providers: [{ provide: ErrorHandler, useClass: ShopErrorHandler }, provideRouter([])],\n    });\n  });\n  afterEach(() => consoleError.mockRestore());\n\n  describe('template @boundary / @error', () => {\n    function mount() {\n      const f = TestBed.createComponent(BoundaryDemo);\n      f.detectChanges();\n      return f;\n    }\n    const q = (f: { nativeElement: unknown }, sel: string) => (f.nativeElement as HTMLElement).querySelector(sel);\n\n    it('renders the primary block when nothing throws', () => {\n      const f = mount();\n      expect(q(f, '.price')?.textContent).toBe('$19.99');\n      expect(q(f, '.fallback')).toBeNull();\n    });\n\n    it('a generic error renders the unconditional @error block, and siblings keep working', async () => {\n      const f = mount();\n      (q(f, 'button') as HTMLButtonElement).click(); // \"Crash widget\"\n      await f.whenStable();\n      expect(q(f, '.generic-error')?.textContent).toContain('Widget exploded');\n      expect(q(f, '.after')?.textContent).toContain('still renders');\n      expect(q(f, '.price')).toBeNull();\n    });\n\n    it('@error (when ...) matches by error type, and $reset() re-renders the primary block', async () => {\n      const f = mount();\n      f.componentInstance.price.set(-5);\n      await f.whenStable();\n      expect(q(f, '.price-error')?.textContent).toContain('Invalid price: -5');\n      expect(q(f, '.generic-error')).toBeNull();\n      (q(f, '.retry') as HTMLButtonElement).click(); // price -> 0, reset\n      await f.whenStable();\n      expect(q(f, '.price')?.textContent).toBe('$0.00');\n    });\n\n    it('caught errors are reported to ErrorHandler.onViewError (not handleError)', async () => {\n      const f = mount();\n      f.componentInstance.crash.set(true);\n      await f.whenStable();\n      const mon = TestBed.inject(MonitoringService);\n      const viewErrors = mon.captured.filter((c) => c.source === 'view');\n      expect(viewErrors.length).toBeGreaterThan(0);\n      expect(viewErrors[0].message).toBe('Widget exploded');\n      expect(viewErrors[0].boundaryComponent).toContain('BoundaryDemo');\n      expect(mon.captured.some((c) => c.source === 'global')).toBe(false);\n    });\n  });\n\n  describe('ErrorHandler', () => {\n    it('receives errors thrown in event listeners', async () => {\n      const f = TestBed.createComponent(ErrorHandlingPage);\n      await f.whenStable();\n      const btn = (f.nativeElement as HTMLElement).querySelector('.captured')!.parentElement!.querySelector('button')!;\n      btn.click();\n      const mon = TestBed.inject(MonitoringService);\n      expect(mon.captured.map((c) => c.message)).toContain('Bug in a click handler');\n    });\n  });\n\n  describe('resource() error state', () => {\n    it('loader rejection becomes error(), not an ErrorHandler call; reload() retries', async () => {\n      const f = TestBed.createComponent(ErrorHandlingPage);\n      await f.whenStable();\n      const page = f.componentInstance;\n      expect(page.product.value()).toBe('Product #1');\n      page.productId.set(0);\n      await f.whenStable();\n      expect(page.product.status()).toBe('error');\n      expect(page.product.error()?.message).toContain('Product 0 not found');\n      expect((f.nativeElement as HTMLElement).querySelector('.resource-error')?.textContent).toContain('not found');\n      expect(TestBed.inject(MonitoringService).captured).toEqual([]);\n      page.productId.set(3);\n      await f.whenStable();\n      expect(page.product.value()).toBe('Product #3');\n    });\n\n    it('loadProductName rejects for id 0', async () => {\n      await expect(loadProductName(0)).rejects.toThrow('404');\n    });\n  });\n\n  describe('router error boundaries (withErrorBoundaries, developer preview 22.3)', () => {\n    async function navigate(url: string) {\n      const onError = vi.fn();\n      TestBed.configureTestingModule({\n        providers: [\n          provideRouter(\n            [\n              { path: 'broken/:id', component: BrokenProduct, errorComponent: ProductErrorFallback },\n              { path: 'reviews', component: BrokenReviews },\n            ],\n            withComponentInputBinding(),\n            withErrorBoundaries({ defaultErrorComponent: GlobalRouteError, onError }),\n          ),\n        ],\n      });\n      const f = TestBed.createComponent(Host);\n      await TestBed.inject(Router).navigateByUrl(url);\n      await f.whenStable();\n      return { el: f.nativeElement as HTMLElement, onError };\n    }\n\n    it('route errorComponent renders in place of the crashed component and receives `error`', async () => {\n      const { el, onError } = await navigate('/broken/42');\n      expect(el.querySelector('.route-error .message')?.textContent).toBe('Product 42 failed to initialise');\n      expect(onError).toHaveBeenCalled();\n    });\n\n    it('without errorComponent the defaultErrorComponent is used', async () => {\n      const { el } = await navigate('/reviews');\n      expect(el.querySelector('.global-route-error')?.textContent).toContain('Reviews template binding failed');\n    });\n  });\n});\n","import { Component, signal } from '@angular/core';\nimport { PriceTag } from './price-tag';\n\n/**\n * Template error boundary (`@boundary`, developer preview since 22.2).\n * - The primary block renders normally.\n * - If anything inside throws during rendering/change detection, Angular removes the primary\n *   view and renders the first matching `@error` block instead.\n * - `$error` is the caught error, `$reset()` re-renders the primary block.\n */\n@Component({\n  selector: 'app-boundary-demo',\n  imports: [PriceTag],\n  template: `\n    <section>\n      <h3>&#64;boundary around a fragile widget</h3>\n      <label>Price <input type=\"number\" [value]=\"price()\" (input)=\"setPrice($event)\" /></label>\n      <button type=\"button\" (click)=\"crash.set(true)\">Crash widget</button>\n\n      @boundary {\n        <app-price-tag [price]=\"price()\" [crash]=\"crash()\" />\n      } @error (let err = $error; when err.name === 'PriceError') {\n        <p class=\"fallback price-error\" role=\"alert\">Price unavailable ({{ err.message }})</p>\n        <button type=\"button\" class=\"retry\" (click)=\"fixAndReset($reset)\">Use $0 and retry</button>\n      } @error {\n        <p class=\"fallback generic-error\" role=\"alert\">This widget failed: {{ $error.message }}</p>\n        <button type=\"button\" class=\"retry\" (click)=\"crash.set(false); $reset()\">Retry</button>\n      }\n\n      <p class=\"after\">Content after the boundary still renders.</p>\n    </section>\n  `,\n})\nexport class BoundaryDemo {\n  readonly price = signal(19.99);\n  readonly crash = signal(false);\n\n  setPrice(event: Event): void {\n    this.price.set(Number((event.target as HTMLInputElement).value));\n  }\n\n  fixAndReset(reset: () => void): void {\n    this.price.set(0);\n    reset();\n  }\n}\n","import { Component, computed, input } from '@angular/core';\n\n/** A domain error with its own name, so `@error (when ...)` can tell it apart. */\nexport class PriceError extends Error {\n  override name = 'PriceError';\n}\n\n/**\n * A deliberately fragile widget: it throws while rendering when the price is invalid.\n * Think \"third-party widget\" or \"component fed by a buggy API\".\n */\n@Component({\n  selector: 'app-price-tag',\n  template: `<span class=\"price\">{{ formatted() }}</span>`,\n})\nexport class PriceTag {\n  readonly price = input.required<number>();\n  readonly crash = input(false);\n\n  protected readonly formatted = computed(() => {\n    if (this.crash()) throw new TypeError('Widget exploded');\n    const p = this.price();\n    if (p < 0) throw new PriceError(`Invalid price: ${p}`);\n    return `$${p.toFixed(2)}`;\n  });\n}\n","import { Component, inject, resource, signal } from '@angular/core';\nimport { RouterLink } from '@angular/router';\nimport { BoundaryDemo } from './boundary-demo';\nimport { MonitoringService } from './monitoring';\n\n/** Fake product loader: fails for id 0, like a 404 from shoplab-api's GET /products/:id. */\nexport async function loadProductName(id: number): Promise<string> {\n  await Promise.resolve();\n  if (id === 0) throw new Error('Product 0 not found (404)');\n  return `Product #${id}`;\n}\n\n@Component({\n  selector: 'app-error-handling-page',\n  imports: [BoundaryDemo, RouterLink],\n  template: `\n    <h2>29 · Error handling</h2>\n\n    <app-boundary-demo />\n\n    <section>\n      <h3>resource() error state (no ErrorHandler involved)</h3>\n      <label>Product id <input type=\"number\" [value]=\"productId()\" (input)=\"setId($event)\" /></label>\n      @if (product.isLoading()) {\n        <p>Loading…</p>\n      } @else if (product.error(); as err) {\n        <p class=\"resource-error\" role=\"alert\">\n          {{ err.message }} <button type=\"button\" (click)=\"product.reload()\">Retry</button>\n        </p>\n      } @else if (product.hasValue()) {\n        <p class=\"resource-value\">{{ product.value() }}</p>\n      }\n    </section>\n\n    <section>\n      <h3>Route error boundaries</h3>\n      <a routerLink=\"broken/42\">Open a product page that crashes (has errorComponent)</a> ·\n      <a routerLink=\"broken-reviews\">Open a page that crashes (uses defaultErrorComponent)</a>\n    </section>\n\n    <section>\n      <h3>Unhandled errors → ErrorHandler</h3>\n      <button type=\"button\" (click)=\"throwFromHandler()\">Throw in a click handler</button>\n      <button type=\"button\" (click)=\"rejectPromise()\">Unhandled promise rejection</button>\n      <button type=\"button\" (click)=\"refresh()\">Refresh captured list</button>\n      <ol class=\"captured\">\n        @for (c of captured(); track $index) {\n          <li>[{{ c.source }}] {{ c.name }}: {{ c.message }}</li>\n        }\n      </ol>\n    </section>\n  `,\n})\nexport class ErrorHandlingPage {\n  private readonly monitoring = inject(MonitoringService);\n\n  readonly productId = signal(1);\n  readonly product = resource({\n    params: () => this.productId(),\n    loader: ({ params }) => loadProductName(params),\n  });\n  readonly captured = signal(this.monitoring.captured.slice());\n\n  setId(event: Event): void {\n    this.productId.set(Number((event.target as HTMLInputElement).value));\n  }\n\n  throwFromHandler(): void {\n    throw new Error('Bug in a click handler');\n  }\n\n  rejectPromise(): void {\n    // Nobody awaits this: provideBrowserGlobalErrorListeners() forwards the\n    // window 'unhandledrejection' event to ErrorHandler.\n    void Promise.reject(new Error('Forgotten promise rejection'));\n  }\n\n  refresh(): void {\n    this.captured.set(this.monitoring.captured.slice());\n  }\n}\n","import { ErrorDetails, ErrorHandler, Injectable, inject, isDevMode } from '@angular/core';\n\n/** One captured error, roughly what a Sentry/Datadog SDK would send. */\nexport interface CapturedError {\n  message: string;\n  name: string;\n  source: 'global' | 'view' | 'route';\n  component?: string;\n  boundaryComponent?: string;\n}\n\n/**\n * A stand-in for a real monitoring SDK (Sentry, Datadog, Bugsnag...).\n * In a real app, `capture()` would call `Sentry.captureException(error, { extra })`.\n * Here it just records, so tests can assert on it and the demo page can list it.\n */\n@Injectable({ providedIn: 'root' })\nexport class MonitoringService {\n  readonly captured: CapturedError[] = [];\n\n  capture(error: unknown, source: CapturedError['source'], details?: ErrorDetails): void {\n    const err = toError(error);\n    this.captured.push({\n      message: err.message,\n      name: err.name,\n      source,\n      component: details?.declarationType?.name,\n      boundaryComponent: details?.boundary?.type?.name,\n    });\n  }\n}\n\n/**\n * The app-wide ErrorHandler. Angular calls:\n *  - handleError(error) for unhandled errors (event listeners, effects, global listeners, ...)\n *  - onViewError(error, details) for errors caught by an `@boundary` block (developer preview, 22.2)\n */\n@Injectable()\nexport class ShopErrorHandler implements ErrorHandler {\n  private readonly monitoring = inject(MonitoringService);\n\n  handleError(error: unknown): void {\n    this.monitoring.capture(error, 'global');\n    // Keep the console output in dev; the default ErrorHandler does exactly this.\n    if (isDevMode()) console.error('[ShopErrorHandler]', error);\n  }\n\n  onViewError(error: Error, details: ErrorDetails): void {\n    // Caught by a boundary: the UI already shows a fallback, so this is \"report only\".\n    this.monitoring.capture(error, 'view', details);\n  }\n}\n\nexport function toError(value: unknown): Error {\n  return value instanceof Error ? value : new Error(String(value));\n}\n","import { Component, OnInit, input } from '@angular/core';\nimport { RouterLink } from '@angular/router';\n\n/**\n * A routed page that fails while initialising (e.g. a bug in ngOnInit, a DI error,\n * a throwing template expression). With `withErrorBoundaries()` the RouterOutlet catches it.\n */\n@Component({\n  selector: 'app-broken-product',\n  template: `<p>You should never see this.</p>`,\n})\nexport class BrokenProduct implements OnInit {\n  readonly id = input<string>();\n\n  ngOnInit(): void {\n    throw new Error(`Product ${this.id() ?? '?'} failed to initialise`);\n  }\n}\n\n/**\n * Route-level fallback (`Route.errorComponent`, developer preview 22.3).\n * The router passes the caught error through an input named `error`.\n */\n@Component({\n  selector: 'app-product-error',\n  imports: [RouterLink],\n  template: `\n    <div class=\"route-error\" role=\"alert\">\n      <h3>We couldn't show this product.</h3>\n      <p class=\"message\">{{ error()?.message }}</p>\n      <a routerLink=\"/29-error-handling\">Back to the error-handling demo</a>\n    </div>\n  `,\n})\nexport class ProductErrorFallback {\n  readonly error = input<Error>();\n}\n\n/** App-wide fallback for routes that don't declare their own `errorComponent`. */\n@Component({\n  selector: 'app-global-error',\n  template: `<p class=\"global-route-error\" role=\"alert\">Something went wrong: {{ error()?.message }}</p>`,\n})\nexport class GlobalRouteError {\n  readonly error = input<Error>();\n}\n\n/** A second broken page with NO errorComponent: falls back to `defaultErrorComponent`. */\n@Component({\n  selector: 'app-broken-reviews',\n  template: `<p>{{ explode() }}</p>`,\n})\nexport class BrokenReviews {\n  explode(): string {\n    throw new Error('Reviews template binding failed');\n  }\n}\n"],"file":"/projects/platform/src/app/29-error-handling/error-handling.spec.ts"}

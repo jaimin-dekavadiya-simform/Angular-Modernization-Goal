@@ -1,0 +1,595 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/platform-browser/fesm2022/animations.mjs", {"importedNames":["provideNoopAnimations"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/animations/fesm2022/animations.mjs", {"importedNames":["animate","state","style","transition","trigger"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","ViewEncapsulation"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","input"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/quality/src/app/24-styling/styling-demo.spec.ts
+
+
+// projects/quality/src/app/24-styling/legacy-animated-list.ts
+
+
+
+var LegacyAnimatedList = class _LegacyAnimatedList {
+	open = (0,__vite_ssr_import_4__.signal)(true, ...ngDevMode ? [{ debugName: "open" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function LegacyAnimatedList_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _LegacyAnimatedList)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_5__.ɵɵdefineComponent({
+		type: _LegacyAnimatedList,
+		selectors: [["app-legacy-animated-list"]],
+		decls: 4,
+		vars: 1,
+		consts: [[
+			"type",
+			"button",
+			3,
+			"click"
+		], [1, "panel"]],
+		template: function LegacyAnimatedList_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_5__.ɵɵdomElementStart(0, "button", 0);
+				__vite_ssr_import_5__.ɵɵdomListener("click", function LegacyAnimatedList_Template_button_click_0_listener() {
+					return ctx.open.set(!ctx.open());
+				});
+				__vite_ssr_import_5__.ɵɵtext(1, "Toggle legacy panel");
+				__vite_ssr_import_5__.ɵɵdomElementEnd();
+				__vite_ssr_import_5__.ɵɵdomElementStart(2, "div", 1);
+				__vite_ssr_import_5__.ɵɵtext(3, "Legacy panel");
+				__vite_ssr_import_5__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_5__.ɵɵadvance(2);
+				__vite_ssr_import_5__.ɵɵproperty("@openClose", ctx.open() ? "open" : "closed");
+			}
+		},
+		styles: ["\n.panel[_ngcontent-%COMP%] {\n  overflow: hidden;\n}"],
+		data: { animation: [(0,__vite_ssr_import_3__.trigger)("openClose", [
+			(0,__vite_ssr_import_3__.state)("open", (0,__vite_ssr_import_3__.style)({
+				height: "3rem",
+				opacity: 1
+			})),
+			(0,__vite_ssr_import_3__.state)("closed", (0,__vite_ssr_import_3__.style)({
+				height: "0",
+				opacity: 0
+			})),
+			(0,__vite_ssr_import_3__.transition)("open <=> closed", [(0,__vite_ssr_import_3__.animate)("200ms ease-in-out")])
+		])] }
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassMetadata(LegacyAnimatedList, [{
+		type: __vite_ssr_import_4__.Component,
+		args: [{
+			selector: "app-legacy-animated-list",
+			template: `
+    <button type="button" (click)="open.set(!open())">Toggle legacy panel</button>
+    <div class="panel" [@openClose]="open() ? 'open' : 'closed'">Legacy panel</div>
+  `,
+			animations: [(0,__vite_ssr_import_3__.trigger)("openClose", [
+				(0,__vite_ssr_import_3__.state)("open", (0,__vite_ssr_import_3__.style)({
+					height: "3rem",
+					opacity: 1
+				})),
+				(0,__vite_ssr_import_3__.state)("closed", (0,__vite_ssr_import_3__.style)({
+					height: "0",
+					opacity: 0
+				})),
+				(0,__vite_ssr_import_3__.transition)("open <=> closed", [(0,__vite_ssr_import_3__.animate)("200ms ease-in-out")])
+			])],
+			styles: ["/* angular:styles/component:css;c59695dae71ecc5a;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\quality\\src\\app\\24-styling\\legacy-animated-list.ts */\n.panel {\n  overflow: hidden;\n}\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.ɵsetClassDebugInfo(LegacyAnimatedList, {
+		className: "LegacyAnimatedList",
+		filePath: "projects/quality/src/app/24-styling/legacy-animated-list.ts",
+		lineNumber: 28
+	});
+})();
+// projects/quality/src/app/24-styling/styling-demo.ts
+
+// projects/quality/src/app/24-styling/encapsulation-demo.ts
+
+
+var _c0 = ["*"];
+var _c1 = "/* angular:styles/component:css;63ad75a644db634e;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\quality\\src\\app\\24-styling\\encapsulation-demo.ts */\n.badge {\n  display: inline-block;\n  padding: 2px 8px;\n  border-radius: 4px;\n  background: var(--%NS%badge-bg, #c3002f);\n  color: #fff;\n}\n";
+var TEMPLATE = `<span class="badge"><ng-content /></span>`;
+var BadgeEmulated = class _BadgeEmulated {
+	static ɵfac = function BadgeEmulated_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _BadgeEmulated)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineComponent({
+		type: _BadgeEmulated,
+		selectors: [["app-badge-emulated"]],
+		ngContentSelectors: _c0,
+		decls: 2,
+		vars: 0,
+		consts: [[1, "badge"]],
+		template: function BadgeEmulated_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_8__.ɵɵprojectionDef();
+				__vite_ssr_import_8__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_8__.ɵɵprojection(1);
+				__vite_ssr_import_8__.ɵɵdomElementEnd();
+			}
+		},
+		styles: ["\n.badge[_ngcontent-%COMP%] {\n  display: inline-block;\n  padding: 2px 8px;\n  border-radius: 4px;\n  background: var(--%NS%badge-bg, #c3002f);\n  color: #fff;\n}"]
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(BadgeEmulated, [{
+		type: __vite_ssr_import_7__.Component,
+		args: [{
+			selector: "app-badge-emulated",
+			template: TEMPLATE,
+			encapsulation: __vite_ssr_import_7__.ViewEncapsulation.Emulated,
+			styles: ["/* angular:styles/component:css;63ad75a644db634e;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\quality\\src\\app\\24-styling\\encapsulation-demo.ts */\n.badge {\n  display: inline-block;\n  padding: 2px 8px;\n  border-radius: 4px;\n  background: var(--badge-bg, #c3002f);\n  color: #fff;\n}\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassDebugInfo(BadgeEmulated, {
+		className: "BadgeEmulated",
+		filePath: "projects/quality/src/app/24-styling/encapsulation-demo.ts",
+		lineNumber: 17
+	});
+})();
+var BadgeShadow = class _BadgeShadow {
+	static ɵfac = function BadgeShadow_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _BadgeShadow)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineComponent({
+		type: _BadgeShadow,
+		selectors: [["app-badge-shadow"]],
+		ngContentSelectors: _c0,
+		decls: 2,
+		vars: 0,
+		consts: [[1, "badge"]],
+		template: function BadgeShadow_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_8__.ɵɵprojectionDef();
+				__vite_ssr_import_8__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_8__.ɵɵprojection(1);
+				__vite_ssr_import_8__.ɵɵdomElementEnd();
+			}
+		},
+		styles: [_c1],
+		encapsulation: 3
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(BadgeShadow, [{
+		type: __vite_ssr_import_7__.Component,
+		args: [{
+			selector: "app-badge-shadow",
+			template: TEMPLATE,
+			encapsulation: __vite_ssr_import_7__.ViewEncapsulation.ShadowDom,
+			styles: ["/* angular:styles/component:css;63ad75a644db634e;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\quality\\src\\app\\24-styling\\encapsulation-demo.ts */\n.badge {\n  display: inline-block;\n  padding: 2px 8px;\n  border-radius: 4px;\n  background: var(--badge-bg, #c3002f);\n  color: #fff;\n}\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassDebugInfo(BadgeShadow, {
+		className: "BadgeShadow",
+		filePath: "projects/quality/src/app/24-styling/encapsulation-demo.ts",
+		lineNumber: 26
+	});
+})();
+var BadgeGlobal = class _BadgeGlobal {
+	static ɵfac = function BadgeGlobal_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _BadgeGlobal)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineComponent({
+		type: _BadgeGlobal,
+		selectors: [["app-badge-global"]],
+		ngContentSelectors: _c0,
+		decls: 2,
+		vars: 0,
+		consts: [[1, "badge"]],
+		template: function BadgeGlobal_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_8__.ɵɵprojectionDef();
+				__vite_ssr_import_8__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_8__.ɵɵprojection(1);
+				__vite_ssr_import_8__.ɵɵdomElementEnd();
+			}
+		},
+		styles: [_c1],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(BadgeGlobal, [{
+		type: __vite_ssr_import_7__.Component,
+		args: [{
+			selector: "app-badge-global",
+			template: TEMPLATE,
+			encapsulation: __vite_ssr_import_7__.ViewEncapsulation.None,
+			styles: ["/* angular:styles/component:css;63ad75a644db634e;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\quality\\src\\app\\24-styling\\encapsulation-demo.ts */\n.badge {\n  display: inline-block;\n  padding: 2px 8px;\n  border-radius: 4px;\n  background: var(--badge-bg, #c3002f);\n  color: #fff;\n}\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassDebugInfo(BadgeGlobal, {
+		className: "BadgeGlobal",
+		filePath: "projects/quality/src/app/24-styling/encapsulation-demo.ts",
+		lineNumber: 35
+	});
+})();
+// projects/quality/src/app/24-styling/theme-card.ts
+
+
+var _c02 = ["*"];
+var ThemeCard = class _ThemeCard {
+	heading = __vite_ssr_import_9__.input.required(...ngDevMode ? [{ debugName: "heading" }] : 
+	/* istanbul ignore next */
+	[]);
+	featured = (0,__vite_ssr_import_9__.input)(false, ...ngDevMode ? [{ debugName: "featured" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function ThemeCard_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _ThemeCard)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_10__.ɵɵdefineComponent({
+		type: _ThemeCard,
+		selectors: [["app-theme-card"]],
+		hostVars: 2,
+		hostBindings: function ThemeCard_HostBindings(rf, ctx) {
+			if (rf & 2) {
+				__vite_ssr_import_10__.ɵɵclassProp("featured", ctx.featured());
+			}
+		},
+		inputs: {
+			heading: [1, "heading"],
+			featured: [1, "featured"]
+		},
+		ngContentSelectors: _c02,
+		decls: 3,
+		vars: 1,
+		template: function ThemeCard_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_10__.ɵɵprojectionDef();
+				__vite_ssr_import_10__.ɵɵdomElementStart(0, "h3");
+				__vite_ssr_import_10__.ɵɵtext(1);
+				__vite_ssr_import_10__.ɵɵdomElementEnd();
+				__vite_ssr_import_10__.ɵɵprojection(2);
+			};
+			if (rf & 2) {
+				__vite_ssr_import_10__.ɵɵadvance();
+				__vite_ssr_import_10__.ɵɵtextInterpolate(ctx.heading());
+			}
+		},
+		styles: ["\n[_nghost-%COMP%] {\n  display: block;\n  padding: 1rem;\n  border: 2px solid var(--%NS%card-border, #d9dde3);\n  border-radius: 8px;\n  background: var(--%NS%card-bg, #f5f6f8);\n  color: var(--%NS%card-fg, #1b1f24);\n}\n.featured[_nghost-%COMP%] {\n  border-color: var(--%NS%accent, #c3002f);\n}\n[data-theme=\"dark\"][_nghost-%COMP%]   h3[_ngcontent-%COMP%], [data-theme=\"dark\"]   [_nghost-%COMP%]   h3[_ngcontent-%COMP%] {\n  letter-spacing: 0.05em;\n}\nh3[_ngcontent-%COMP%] {\n  margin: 0 0 0.5rem;\n}"]
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_10__.ɵsetClassMetadata(ThemeCard, [{
+		type: __vite_ssr_import_9__.Component,
+		args: [{
+			selector: "app-theme-card",
+			template: `
+    <h3>{{ heading() }}</h3>
+    <ng-content />
+  `,
+			host: { "[class.featured]": "featured()" },
+			styles: ["/* angular:styles/component:css;dea92e4e1644e520;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\quality\\src\\app\\24-styling\\theme-card.ts */\n:host {\n  display: block;\n  padding: 1rem;\n  border: 2px solid var(--card-border, #d9dde3);\n  border-radius: 8px;\n  background: var(--card-bg, #f5f6f8);\n  color: var(--card-fg, #1b1f24);\n}\n:host(.featured) {\n  border-color: var(--accent, #c3002f);\n}\n:host-context([data-theme=\"dark\"]) h3 {\n  letter-spacing: 0.05em;\n}\nh3 {\n  margin: 0 0 0.5rem;\n}\n"]
+		}]
+	}], null, {
+		heading: [{
+			type: __vite_ssr_import_10__.Input,
+			args: [{
+				isSignal: true,
+				alias: "heading",
+				required: true
+			}]
+		}],
+		featured: [{
+			type: __vite_ssr_import_10__.Input,
+			args: [{
+				isSignal: true,
+				alias: "featured",
+				required: false
+			}]
+		}]
+	});
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_10__.ɵsetClassDebugInfo(ThemeCard, {
+		className: "ThemeCard",
+		filePath: "projects/quality/src/app/24-styling/theme-card.ts",
+		lineNumber: 35
+	});
+})();
+// projects/quality/src/app/24-styling/styling-demo.ts
+
+function StylingDemo_For_34_Template(rf, ctx) {
+	if (rf & 1) {
+		const _r1 = __vite_ssr_import_11__.ɵɵgetCurrentView();
+		__vite_ssr_import_11__.ɵɵelementStart(0, "li");
+		__vite_ssr_import_11__.ɵɵanimateLeave("toast-leave");
+		__vite_ssr_import_11__.ɵɵanimateEnter("toast-enter");
+		__vite_ssr_import_11__.ɵɵtext(1);
+		__vite_ssr_import_11__.ɵɵelementStart(2, "button", 0);
+		__vite_ssr_import_11__.ɵɵlistener("click", function StylingDemo_For_34_Template_button_click_2_listener() {
+			const t_r2 = __vite_ssr_import_11__.ɵɵrestoreView(_r1).$implicit;
+			const ctx_r2 = __vite_ssr_import_11__.ɵɵnextContext();
+			return __vite_ssr_import_11__.ɵɵresetView(ctx_r2.removeToast(t_r2));
+		});
+		__vite_ssr_import_11__.ɵɵtext(3, " x ");
+		__vite_ssr_import_11__.ɵɵelementEnd()();
+	};
+	if (rf & 2) {
+		const t_r2 = ctx.$implicit;
+		__vite_ssr_import_11__.ɵɵadvance();
+		__vite_ssr_import_11__.ɵɵtextInterpolate1(" ", t_r2, " ");
+		__vite_ssr_import_11__.ɵɵadvance();
+		__vite_ssr_import_11__.ɵɵattribute("aria-label", "Dismiss " + t_r2);
+	}
+}
+var StylingDemo = class _StylingDemo {
+	theme = (0,__vite_ssr_import_6__.signal)("light", ...ngDevMode ? [{ debugName: "theme" }] : 
+	/* istanbul ignore next */
+	[]);
+	toasts = (0,__vite_ssr_import_6__.signal)([], ...ngDevMode ? [{ debugName: "toasts" }] : 
+	/* istanbul ignore next */
+	[]);
+	nextId = 1;
+	toggleTheme() {
+		this.theme.update((t) => t === "light" ? "dark" : "light");
+	}
+	addToast() {
+		this.toasts.update((list) => [...list, `Toast #${this.nextId++}`]);
+	}
+	removeToast(toast) {
+		this.toasts.update((list) => list.filter((t) => t !== toast));
+	}
+	static ɵfac = function StylingDemo_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _StylingDemo)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_11__.ɵɵdefineComponent({
+		type: _StylingDemo,
+		selectors: [["app-styling-demo"]],
+		hostVars: 1,
+		hostBindings: function StylingDemo_HostBindings(rf, ctx) {
+			if (rf & 2) {
+				__vite_ssr_import_11__.ɵɵattribute("data-theme", ctx.theme());
+			}
+		},
+		decls: 35,
+		vars: 2,
+		consts: [
+			[
+				"type",
+				"button",
+				3,
+				"click"
+			],
+			["aria-labelledby", "enc-h"],
+			["id", "enc-h"],
+			[1, "global-probe"],
+			["data-testid", "emulated"],
+			["data-testid", "shadow"],
+			["data-testid", "none"],
+			["aria-labelledby", "theme-h"],
+			["id", "theme-h"],
+			["heading", "Normal card"],
+			[
+				"heading",
+				"Featured card",
+				3,
+				"featured"
+			],
+			["aria-labelledby", "anim-h"],
+			["id", "anim-h"],
+			[
+				"aria-live",
+				"polite",
+				1,
+				"toasts"
+			]
+		],
+		template: function StylingDemo_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_11__.ɵɵelementStart(0, "h2");
+				__vite_ssr_import_11__.ɵɵtext(1, "24 · Styling & animations demo");
+				__vite_ssr_import_11__.ɵɵelementEnd();
+				__vite_ssr_import_11__.ɵɵelementStart(2, "button", 0);
+				__vite_ssr_import_11__.ɵɵlistener("click", function StylingDemo_Template_button_click_2_listener() {
+					return ctx.toggleTheme();
+				});
+				__vite_ssr_import_11__.ɵɵtext(3, " Dark theme\n");
+				__vite_ssr_import_11__.ɵɵelementEnd();
+				__vite_ssr_import_11__.ɵɵelementStart(4, "section", 1)(5, "h3", 2);
+				__vite_ssr_import_11__.ɵɵtext(6, "View encapsulation");
+				__vite_ssr_import_11__.ɵɵelementEnd();
+				__vite_ssr_import_11__.ɵɵelementStart(7, "div", 3)(8, "p");
+				__vite_ssr_import_11__.ɵɵtext(9, "Emulated: ");
+				__vite_ssr_import_11__.ɵɵelementStart(10, "app-badge-emulated", 4);
+				__vite_ssr_import_11__.ɵɵtext(11, "scoped");
+				__vite_ssr_import_11__.ɵɵelementEnd()();
+				__vite_ssr_import_11__.ɵɵelementStart(12, "p");
+				__vite_ssr_import_11__.ɵɵtext(13, "ShadowDom: ");
+				__vite_ssr_import_11__.ɵɵelementStart(14, "app-badge-shadow", 5);
+				__vite_ssr_import_11__.ɵɵtext(15, "shadow");
+				__vite_ssr_import_11__.ɵɵelementEnd()();
+				__vite_ssr_import_11__.ɵɵelementStart(16, "p");
+				__vite_ssr_import_11__.ɵɵtext(17, "None: ");
+				__vite_ssr_import_11__.ɵɵelementStart(18, "app-badge-global", 6);
+				__vite_ssr_import_11__.ɵɵtext(19, "global");
+				__vite_ssr_import_11__.ɵɵelementEnd()()()();
+				__vite_ssr_import_11__.ɵɵelementStart(20, "section", 7)(21, "h3", 8);
+				__vite_ssr_import_11__.ɵɵtext(22, "Theming with CSS custom properties");
+				__vite_ssr_import_11__.ɵɵelementEnd();
+				__vite_ssr_import_11__.ɵɵelementStart(23, "app-theme-card", 9);
+				__vite_ssr_import_11__.ɵɵtext(24, "Inherits tokens from the page.");
+				__vite_ssr_import_11__.ɵɵelementEnd();
+				__vite_ssr_import_11__.ɵɵelementStart(25, "app-theme-card", 10);
+				__vite_ssr_import_11__.ɵɵtext(26, ":host(.featured) border.");
+				__vite_ssr_import_11__.ɵɵelementEnd()();
+				__vite_ssr_import_11__.ɵɵelementStart(27, "section", 11)(28, "h3", 12);
+				__vite_ssr_import_11__.ɵɵtext(29, "Native animate.enter / animate.leave");
+				__vite_ssr_import_11__.ɵɵelementEnd();
+				__vite_ssr_import_11__.ɵɵelementStart(30, "button", 0);
+				__vite_ssr_import_11__.ɵɵlistener("click", function StylingDemo_Template_button_click_30_listener() {
+					return ctx.addToast();
+				});
+				__vite_ssr_import_11__.ɵɵtext(31, "Add toast");
+				__vite_ssr_import_11__.ɵɵelementEnd();
+				__vite_ssr_import_11__.ɵɵelementStart(32, "ul", 13);
+				__vite_ssr_import_11__.ɵɵrepeaterCreate(33, StylingDemo_For_34_Template, 4, 2, "li", null, __vite_ssr_import_11__.ɵɵrepeaterTrackByIdentity);
+				__vite_ssr_import_11__.ɵɵelementEnd()();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_11__.ɵɵadvance(2);
+				__vite_ssr_import_11__.ɵɵattribute("aria-pressed", ctx.theme() === "dark");
+				__vite_ssr_import_11__.ɵɵadvance(23);
+				__vite_ssr_import_11__.ɵɵproperty("featured", true);
+				__vite_ssr_import_11__.ɵɵadvance(8);
+				__vite_ssr_import_11__.ɵɵrepeater(ctx.toasts());
+			}
+		},
+		dependencies: [
+			BadgeEmulated,
+			BadgeShadow,
+			BadgeGlobal,
+			ThemeCard
+		],
+		styles: ["\n[_nghost-%COMP%] {\n  display: block;\n  --%NS%card-bg: #f5f6f8;\n  --%NS%card-fg: #1b1f24;\n  --%NS%card-border: #d9dde3;\n  --%NS%accent: #c3002f;\n  --%NS%badge-bg: #2f6fde;\n  padding: 1rem;\n  background: var(--%NS%card-bg);\n  color: var(--%NS%card-fg);\n}\n[data-theme=\"dark\"][_nghost-%COMP%] {\n  --%NS%card-bg: #1a1d23;\n  --%NS%card-fg: #e6e8eb;\n  --%NS%card-border: #2b3038;\n  --%NS%accent: #ff4d6d;\n  --%NS%badge-bg: #6ea0ff;\n}\nsection[_ngcontent-%COMP%] {\n  margin-block: 1rem;\n}\n.toasts[_ngcontent-%COMP%] {\n  list-style: none;\n  padding: 0;\n}\n.toast-enter[_ngcontent-%COMP%] {\n  animation: _ngcontent-%COMP%_toast-in 250ms ease-out;\n}\n.toast-leave[_ngcontent-%COMP%] {\n  animation: _ngcontent-%COMP%_toast-out 200ms ease-in forwards;\n}\n@keyframes _ngcontent-%COMP%_toast-in {\n  from {\n    opacity: 0;\n    transform: translateY(-8px);\n  }\n}\n@keyframes _ngcontent-%COMP%_toast-out {\n  to {\n    opacity: 0;\n    transform: translateX(16px);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .toast-enter[_ngcontent-%COMP%], \n   .toast-leave[_ngcontent-%COMP%] {\n    animation-duration: 1ms;\n  }\n}"]
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.ɵsetClassMetadata(StylingDemo, [{
+		type: __vite_ssr_import_6__.Component,
+		args: [{
+			selector: "app-styling-demo",
+			imports: [
+				BadgeEmulated,
+				BadgeShadow,
+				BadgeGlobal,
+				ThemeCard
+			],
+			host: { "[attr.data-theme]": "theme()" },
+			template: `<h2>24 \xB7 Styling &amp; animations demo</h2>
+
+<button type="button" (click)="toggleTheme()" [attr.aria-pressed]="theme() === 'dark'">
+  Dark theme
+</button>
+
+<section aria-labelledby="enc-h">
+  <h3 id="enc-h">View encapsulation</h3>
+  <!-- styles.css has a global \`.global-probe .badge\` rule: it outlines Emulated + None badges, not ShadowDom. -->
+  <div class="global-probe">
+    <p>Emulated: <app-badge-emulated data-testid="emulated">scoped</app-badge-emulated></p>
+    <p>ShadowDom: <app-badge-shadow data-testid="shadow">shadow</app-badge-shadow></p>
+    <p>None: <app-badge-global data-testid="none">global</app-badge-global></p>
+  </div>
+</section>
+
+<section aria-labelledby="theme-h">
+  <h3 id="theme-h">Theming with CSS custom properties</h3>
+  <app-theme-card heading="Normal card">Inherits tokens from the page.</app-theme-card>
+  <app-theme-card heading="Featured card" [featured]="true">:host(.featured) border.</app-theme-card>
+</section>
+
+<section aria-labelledby="anim-h">
+  <h3 id="anim-h">Native animate.enter / animate.leave</h3>
+  <button type="button" (click)="addToast()">Add toast</button>
+  <ul class="toasts" aria-live="polite">
+    @for (t of toasts(); track t) {
+      <li animate.enter="toast-enter" animate.leave="toast-leave">
+        {{ t }}
+        <button type="button" (click)="removeToast(t)" [attr.aria-label]="'Dismiss ' + t">
+          x
+        </button>
+      </li>
+    }
+  </ul>
+</section>
+`,
+			styles: ["/* projects/quality/src/app/24-styling/styling-demo.css */\n:host {\n  display: block;\n  --card-bg: #f5f6f8;\n  --card-fg: #1b1f24;\n  --card-border: #d9dde3;\n  --accent: #c3002f;\n  --badge-bg: #2f6fde;\n  padding: 1rem;\n  background: var(--card-bg);\n  color: var(--card-fg);\n}\n:host([data-theme=\"dark\"]) {\n  --card-bg: #1a1d23;\n  --card-fg: #e6e8eb;\n  --card-border: #2b3038;\n  --accent: #ff4d6d;\n  --badge-bg: #6ea0ff;\n}\nsection {\n  margin-block: 1rem;\n}\n.toasts {\n  list-style: none;\n  padding: 0;\n}\n.toast-enter {\n  animation: toast-in 250ms ease-out;\n}\n.toast-leave {\n  animation: toast-out 200ms ease-in forwards;\n}\n@keyframes toast-in {\n  from {\n    opacity: 0;\n    transform: translateY(-8px);\n  }\n}\n@keyframes toast-out {\n  to {\n    opacity: 0;\n    transform: translateX(16px);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .toast-enter,\n  .toast-leave {\n    animation-duration: 1ms;\n  }\n}\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.ɵsetClassDebugInfo(StylingDemo, {
+		className: "StylingDemo",
+		filePath: "projects/quality/src/app/24-styling/styling-demo.ts",
+		lineNumber: 14
+	});
+})();
+// projects/quality/src/app/24-styling/styling-demo.spec.ts
+describe("StylingDemo (encapsulation, theming, animate.*)", () => {
+	let fixture;
+	let root;
+	const part = (id) => root.querySelector(`[data-testid="${id}"]`);
+	beforeEach(async () => {
+		fixture = __vite_ssr_import_1__.TestBed.createComponent(StylingDemo);
+		await fixture.whenStable();
+		root = fixture.nativeElement;
+	});
+	it("Emulated: elements in the template get an _ngcontent-* attribute", () => {
+		const span = part("emulated").querySelector(".badge");
+		expect(span.getAttributeNames().some((a) => a.startsWith("_ngcontent-"))).toBe(true);
+		expect(part("emulated").getAttributeNames().some((a) => a.startsWith("_nghost-"))).toBe(true);
+	});
+	it("ShadowDom: the template lives in a shadow root, not in the light DOM", () => {
+		const host = part("shadow");
+		expect(host.shadowRoot).not.toBeNull();
+		expect(host.shadowRoot.querySelector(".badge")).not.toBeNull();
+		expect(host.querySelector(".badge")).toBeNull();
+	});
+	it("None: no scoping attributes, and the CSS is a plain global rule in <head>", () => {
+		const span = part("none").querySelector(".badge");
+		expect(span.getAttributeNames().some((a) => a.startsWith("_ngcontent-"))).toBe(false);
+		const css = [...document.head.querySelectorAll("style")].map((s) => s.textContent).join("\n");
+		expect(css).toMatch(/(^|\s)\.badge\s*\{/);
+	});
+	it("theme toggle flips the data-theme attribute that the CSS custom properties key off", async () => {
+		expect(root.getAttribute("data-theme")).toBe("light");
+		root.querySelector("button").click();
+		await fixture.whenStable();
+		expect(root.getAttribute("data-theme")).toBe("dark");
+		expect(root.querySelector("button").getAttribute("aria-pressed")).toBe("true");
+	});
+	it("adds a toast to the list (animate.enter is a template binding)", async () => {
+		const add = [...root.querySelectorAll("button")].find((b) => b.textContent?.includes("Add toast"));
+		add.click();
+		await fixture.whenStable();
+		expect(root.querySelectorAll(".toasts li")).toHaveLength(1);
+	});
+});
+describe("LegacyAnimatedList (@angular/animations, deprecated)", () => {
+	it("needs an animations provider; with the noop one it renders and toggles state", async () => {
+		__vite_ssr_import_1__.TestBed.configureTestingModule({
+			imports: [LegacyAnimatedList],
+			providers: [(0,__vite_ssr_import_2__.provideNoopAnimations)()]
+		});
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(LegacyAnimatedList);
+		await fixture.whenStable();
+		expect(fixture.nativeElement.querySelector(".panel")).not.toBeNull();
+		fixture.componentInstance.open.set(false);
+		await fixture.whenStable();
+		expect(fixture.nativeElement.querySelector(".panel").textContent).toContain("Legacy panel");
+	});
+	it("throws a clear error without any animations provider", () => {
+		__vite_ssr_import_1__.TestBed.configureTestingModule({ imports: [LegacyAnimatedList] });
+		expect(() => __vite_ssr_import_1__.TestBed.createComponent(LegacyAnimatedList).detectChanges()).toThrow(/animation/i);
+	});
+});
+//# debugId=5214a6a7-4765-5486-82a3-0e1033b72b39
+//# sourceMappingURL=spec-app-24-styling-styling-demo.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3F1YWxpdHkvc3JjL2FwcC8yNC1zdHlsaW5nL3N0eWxpbmctZGVtby5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSJdLHt9LCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL3BsYXRmb3JtLWJyb3dzZXIvZmVzbTIwMjIvYW5pbWF0aW9ucy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2FuaW1hdGlvbnMvZmVzbTIwMjIvYW5pbWF0aW9ucy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275\\u0275domElementStart","\\u0275\\u0275domListener","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","\\u0275\\u0275advance","\\u0275\\u0275property","Component","\\u0275\\u0275classProp","\\u0275\\u0275projection","\\u0275\\u0275textInterpolate","\\u0275\\u0275elementStart","\\u0275\\u0275animateLeave","\\u0275\\u0275animateEnter","\\u0275\\u0275listener","\\u0275\\u0275restoreView","\\u0275\\u0275nextContext","\\u0275\\u0275resetView","\\u0275\\u0275elementEnd","\\u0275\\u0275textInterpolate1","signal","\\u0275\\u0275repeaterCreate","\\u0275\\u0275repeaterTrackByIdentity","\\u0275\\u0275repeater"],"ignoreList":[],"sources":["styling-demo.spec.ts","legacy-animated-list.ts","styling-demo.ts","encapsulation-demo.ts","theme-card.ts","styling-demo.html"],"sourcesContent":["import { ComponentFixture, TestBed } from '@angular/core/testing';\nimport { provideNoopAnimations } from '@angular/platform-browser/animations';\nimport { LegacyAnimatedList } from './legacy-animated-list';\nimport { StylingDemo } from './styling-demo';\n\ndescribe('StylingDemo (encapsulation, theming, animate.*)', () => {\n  let fixture: ComponentFixture<StylingDemo>;\n  let root: HTMLElement;\n  const part = (id: string) => root.querySelector(`[data-testid=\"${id}\"]`) as HTMLElement;\n\n  beforeEach(async () => {\n    fixture = TestBed.createComponent(StylingDemo);\n    await fixture.whenStable();\n    root = fixture.nativeElement;\n  });\n\n  it('Emulated: elements in the template get an _ngcontent-* attribute', () => {\n    const span = part('emulated').querySelector('.badge')!;\n    expect(span.getAttributeNames().some((a) => a.startsWith('_ngcontent-'))).toBe(true);\n    expect(part('emulated').getAttributeNames().some((a) => a.startsWith('_nghost-'))).toBe(true);\n  });\n\n  it('ShadowDom: the template lives in a shadow root, not in the light DOM', () => {\n    const host = part('shadow');\n    expect(host.shadowRoot).not.toBeNull();\n    expect(host.shadowRoot!.querySelector('.badge')).not.toBeNull();\n    expect(host.querySelector('.badge')).toBeNull();\n  });\n\n  it('None: no scoping attributes, and the CSS is a plain global rule in <head>', () => {\n    const span = part('none').querySelector('.badge')!;\n    expect(span.getAttributeNames().some((a) => a.startsWith('_ngcontent-'))).toBe(false);\n    const css = [...document.head.querySelectorAll('style')].map((s) => s.textContent).join('\\n');\n    expect(css).toMatch(/(^|\\s)\\.badge\\s*\\{/); // unscoped selector\n  });\n\n  it('theme toggle flips the data-theme attribute that the CSS custom properties key off', async () => {\n    expect(root.getAttribute('data-theme')).toBe('light');\n    root.querySelector('button')!.click();\n    await fixture.whenStable();\n    expect(root.getAttribute('data-theme')).toBe('dark');\n    expect(root.querySelector('button')!.getAttribute('aria-pressed')).toBe('true');\n  });\n\n  it('adds a toast to the list (animate.enter is a template binding)', async () => {\n    const add = [...root.querySelectorAll('button')].find((b) => b.textContent?.includes('Add toast'));\n    add!.click();\n    await fixture.whenStable();\n    expect(root.querySelectorAll('.toasts li')).toHaveLength(1);\n  });\n});\n\ndescribe('LegacyAnimatedList (@angular/animations, deprecated)', () => {\n  it('needs an animations provider; with the noop one it renders and toggles state', async () => {\n    TestBed.configureTestingModule({\n      imports: [LegacyAnimatedList],\n      providers: [provideNoopAnimations()],\n    });\n    const fixture = TestBed.createComponent(LegacyAnimatedList);\n    await fixture.whenStable();\n    expect(fixture.nativeElement.querySelector('.panel')).not.toBeNull();\n    fixture.componentInstance.open.set(false);\n    await fixture.whenStable();\n    expect(fixture.nativeElement.querySelector('.panel').textContent).toContain('Legacy panel');\n  });\n\n  it('throws a clear error without any animations provider', () => {\n    TestBed.configureTestingModule({ imports: [LegacyAnimatedList] });\n    expect(() => TestBed.createComponent(LegacyAnimatedList).detectChanges()).toThrow(/animation/i);\n  });\n});\n","import { animate, state, style, transition, trigger } from '@angular/animations';\nimport { Component, signal } from '@angular/core';\n\n/**\n * LEGACY: @angular/animations. Every symbol imported above is `@deprecated 20.2`\n * (\"Use animate.enter or animate.leave instead. Intent to remove in v23\").\n * It needs provideAnimations()/provideNoopAnimations() (also deprecated) to run.\n */\n@Component({\n  selector: 'app-legacy-animated-list',\n  template: `\n    <button type=\"button\" (click)=\"open.set(!open())\">Toggle legacy panel</button>\n    <div class=\"panel\" [@openClose]=\"open() ? 'open' : 'closed'\">Legacy panel</div>\n  `,\n  animations: [\n    trigger('openClose', [\n      state('open', style({ height: '3rem', opacity: 1 })),\n      state('closed', style({ height: '0', opacity: 0 })),\n      transition('open <=> closed', [animate('200ms ease-in-out')]),\n    ]),\n  ],\n  styles: `\n    .panel {\n      overflow: hidden;\n    }\n  `,\n})\nexport class LegacyAnimatedList {\n  readonly open = signal(true);\n}\n","import { Component, signal } from '@angular/core';\nimport { BadgeEmulated, BadgeGlobal, BadgeShadow } from './encapsulation-demo';\nimport { ThemeCard } from './theme-card';\n\n/** Demonstrates encapsulation modes, theming via custom properties, and native animate.enter/leave. */\n@Component({\n  selector: 'app-styling-demo',\n  imports: [BadgeEmulated, BadgeShadow, BadgeGlobal, ThemeCard],\n  templateUrl: './styling-demo.html',\n  styleUrl: './styling-demo.css',\n  // The host element carries the theme attribute that the CSS custom properties key off.\n  host: { '[attr.data-theme]': 'theme()' },\n})\nexport class StylingDemo {\n  protected readonly theme = signal<'light' | 'dark'>('light');\n  protected readonly toasts = signal<string[]>([]);\n  private nextId = 1;\n\n  protected toggleTheme(): void {\n    this.theme.update((t) => (t === 'light' ? 'dark' : 'light'));\n  }\n\n  protected addToast(): void {\n    this.toasts.update((list) => [...list, `Toast #${this.nextId++}`]);\n  }\n\n  protected removeToast(toast: string): void {\n    this.toasts.update((list) => list.filter((t) => t !== toast));\n  }\n}\n","import { Component, ViewEncapsulation } from '@angular/core';\n\n/** Same template + same CSS rule in three components; only `encapsulation` differs. */\nconst SHARED_CSS = `\n  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px;\n           background: var(--badge-bg, #c3002f); color: #fff; }\n`;\nconst TEMPLATE = `<span class=\"badge\"><ng-content /></span>`;\n\n/** Default: styles are scoped with generated _ngcontent-xxx / _nghost-xxx attributes. */\n@Component({\n  selector: 'app-badge-emulated',\n  template: TEMPLATE,\n  styles: SHARED_CSS,\n  encapsulation: ViewEncapsulation.Emulated,\n})\nexport class BadgeEmulated {}\n\n/** Native Shadow DOM: the template lives in a shadow root; global CSS cannot reach in. */\n@Component({\n  selector: 'app-badge-shadow',\n  template: TEMPLATE,\n  styles: SHARED_CSS,\n  encapsulation: ViewEncapsulation.ShadowDom,\n})\nexport class BadgeShadow {}\n\n/** None: the CSS is appended to <head> as-is and acts as a global style. */\n@Component({\n  selector: 'app-badge-global',\n  template: TEMPLATE,\n  styles: SHARED_CSS,\n  encapsulation: ViewEncapsulation.None,\n})\nexport class BadgeGlobal {}\n","import { Component, input } from '@angular/core';\n\n/**\n * A card styled with :host, :host(.class) and :host-context().\n * Colours come from CSS custom properties so a parent (or <html>) can re-theme it.\n */\n@Component({\n  selector: 'app-theme-card',\n  template: `\n    <h3>{{ heading() }}</h3>\n    <ng-content />\n  `,\n  host: { '[class.featured]': 'featured()' },\n  styles: `\n    :host {\n      display: block;\n      padding: 1rem;\n      border: 2px solid var(--card-border, #d9dde3);\n      border-radius: 8px;\n      background: var(--card-bg, #f5f6f8);\n      color: var(--card-fg, #1b1f24);\n    }\n    :host(.featured) {\n      border-color: var(--accent, #c3002f);\n    }\n    /* Applies when ANY ancestor has data-theme=\"dark\" (fragile: depends on outside markup). */\n    :host-context([data-theme='dark']) h3 {\n      letter-spacing: 0.05em;\n    }\n    h3 {\n      margin: 0 0 0.5rem;\n    }\n  `,\n})\nexport class ThemeCard {\n  readonly heading = input.required<string>();\n  readonly featured = input(false);\n}\n","<h2>24 · Styling &amp; animations demo</h2>\n\n<button type=\"button\" (click)=\"toggleTheme()\" [attr.aria-pressed]=\"theme() === 'dark'\">\n  Dark theme\n</button>\n\n<section aria-labelledby=\"enc-h\">\n  <h3 id=\"enc-h\">View encapsulation</h3>\n  <!-- styles.css has a global `.global-probe .badge` rule: it outlines Emulated + None badges, not ShadowDom. -->\n  <div class=\"global-probe\">\n    <p>Emulated: <app-badge-emulated data-testid=\"emulated\">scoped</app-badge-emulated></p>\n    <p>ShadowDom: <app-badge-shadow data-testid=\"shadow\">shadow</app-badge-shadow></p>\n    <p>None: <app-badge-global data-testid=\"none\">global</app-badge-global></p>\n  </div>\n</section>\n\n<section aria-labelledby=\"theme-h\">\n  <h3 id=\"theme-h\">Theming with CSS custom properties</h3>\n  <app-theme-card heading=\"Normal card\">Inherits tokens from the page.</app-theme-card>\n  <app-theme-card heading=\"Featured card\" [featured]=\"true\">:host(.featured) border.</app-theme-card>\n</section>\n\n<section aria-labelledby=\"anim-h\">\n  <h3 id=\"anim-h\">Native animate.enter / animate.leave</h3>\n  <button type=\"button\" (click)=\"addToast()\">Add toast</button>\n  <ul class=\"toasts\" aria-live=\"polite\">\n    @for (t of toasts(); track t) {\n      <li animate.enter=\"toast-enter\" animate.leave=\"toast-leave\">\n        {{ t }}\n        <button type=\"button\" (click)=\"removeToast(t)\" [attr.aria-label]=\"'Dismiss ' + t\">\n          x\n        </button>\n      </li>\n    }\n  </ul>\n</section>\n"],"file":"/projects/quality/src/app/24-styling/styling-demo.spec.ts"}

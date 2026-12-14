@@ -1,0 +1,166 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-AU6A2A4Q.js", {"importedNames":["AnatomyPage"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-FBO4N3ER.js", {"importedNames":["ComponentsPage"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-R74UEGML.js", {"importedNames":["BindingPage"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/chunk-6NI2HJP6.js", {"importedNames":["ControlFlowPage"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/chunk-GLHD4LAO.js");
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/chunk-SHTMZ5XJ.js");
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink","RouterLinkActive","RouterOutlet"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+
+
+
+// projects/basics/src/app/app.spec.ts
+
+
+// projects/basics/src/app/app.ts
+
+
+
+var App = class _App {
+	title = (0,__vite_ssr_import_8__.signal)("basics", ...ngDevMode ? [{ debugName: "title" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function App_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _App)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_10__.ɵɵdefineComponent({
+		type: _App,
+		selectors: [["app-root"]],
+		decls: 14,
+		vars: 1,
+		consts: [
+			[
+				"routerLink",
+				"/anatomy",
+				"routerLinkActive",
+				"active"
+			],
+			[
+				"routerLink",
+				"/components",
+				"routerLinkActive",
+				"active"
+			],
+			[
+				"routerLink",
+				"/binding",
+				"routerLinkActive",
+				"active"
+			],
+			[
+				"routerLink",
+				"/control-flow",
+				"routerLinkActive",
+				"active"
+			]
+		],
+		template: function App_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_10__.ɵɵelementStart(0, "header")(1, "h1");
+				__vite_ssr_import_10__.ɵɵtext(2);
+				__vite_ssr_import_10__.ɵɵelementEnd();
+				__vite_ssr_import_10__.ɵɵelementStart(3, "nav")(4, "a", 0);
+				__vite_ssr_import_10__.ɵɵtext(5, "01 CLI & anatomy");
+				__vite_ssr_import_10__.ɵɵelementEnd();
+				__vite_ssr_import_10__.ɵɵelementStart(6, "a", 1);
+				__vite_ssr_import_10__.ɵɵtext(7, "02 Components");
+				__vite_ssr_import_10__.ɵɵelementEnd();
+				__vite_ssr_import_10__.ɵɵelementStart(8, "a", 2);
+				__vite_ssr_import_10__.ɵɵtext(9, "03 Data binding");
+				__vite_ssr_import_10__.ɵɵelementEnd();
+				__vite_ssr_import_10__.ɵɵelementStart(10, "a", 3);
+				__vite_ssr_import_10__.ɵɵtext(11, "04 Control flow");
+				__vite_ssr_import_10__.ɵɵelementEnd()()();
+				__vite_ssr_import_10__.ɵɵelementStart(12, "main");
+				__vite_ssr_import_10__.ɵɵelement(13, "router-outlet");
+				__vite_ssr_import_10__.ɵɵelementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_10__.ɵɵadvance(2);
+				__vite_ssr_import_10__.ɵɵtextInterpolate1("", ctx.title(), " · ShopLab catalog demo");
+			}
+		},
+		dependencies: [
+			__vite_ssr_import_9__.RouterOutlet,
+			__vite_ssr_import_9__.RouterLink,
+			__vite_ssr_import_9__.RouterLinkActive
+		],
+		styles: ["\nnav[_ngcontent-%COMP%] {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\na.active[_ngcontent-%COMP%] {\n  font-weight: bold;\n}"]
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_10__.ɵsetClassMetadata(App, [{
+		type: __vite_ssr_import_8__.Component,
+		args: [{
+			imports: [
+				__vite_ssr_import_9__.RouterOutlet,
+				__vite_ssr_import_9__.RouterLink,
+				__vite_ssr_import_9__.RouterLinkActive
+			],
+			selector: "app-root",
+			template: "<header>\n  <h1>{{ title() }} · ShopLab catalog demo</h1>\n  <nav>\n    <a routerLink=\"/anatomy\" routerLinkActive=\"active\">01 CLI &amp; anatomy</a>\n    <a routerLink=\"/components\" routerLinkActive=\"active\">02 Components</a>\n    <a routerLink=\"/binding\" routerLinkActive=\"active\">03 Data binding</a>\n    <a routerLink=\"/control-flow\" routerLinkActive=\"active\">04 Control flow</a>\n  </nav>\n</header>\n<main>\n  <router-outlet />\n</main>\n",
+			styles: ["/* projects/basics/src/app/app.css */\nnav {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\na.active {\n  font-weight: bold;\n}\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_10__.ɵsetClassDebugInfo(App, {
+		className: "App",
+		filePath: "projects/basics/src/app/app.ts",
+		lineNumber: 10
+	});
+})();
+// projects/basics/src/app/app.routes.ts
+var routes = [
+	{
+		path: "anatomy",
+		component: __vite_ssr_import_0__.AnatomyPage,
+		title: "01 CLI & anatomy"
+	},
+	{
+		path: "components",
+		component: __vite_ssr_import_1__.ComponentsPage,
+		title: "02 Components"
+	},
+	{
+		path: "binding",
+		component: __vite_ssr_import_2__.BindingPage,
+		title: "03 Data binding"
+	},
+	{
+		path: "control-flow",
+		component: __vite_ssr_import_3__.ControlFlowPage,
+		title: "04 Control flow"
+	}
+];
+// projects/basics/src/app/app.spec.ts
+describe("App", () => {
+	beforeEach(async () => {
+		await __vite_ssr_import_6__.TestBed.configureTestingModule({
+			imports: [App],
+			providers: [(0,__vite_ssr_import_7__.provideRouter)(routes)]
+		}).compileComponents();
+	});
+	it("should create the app", () => {
+		const fixture = __vite_ssr_import_6__.TestBed.createComponent(App);
+		expect(fixture.componentInstance).toBeTruthy();
+	});
+	it("should render title and one nav link per doc route", async () => {
+		const fixture = __vite_ssr_import_6__.TestBed.createComponent(App);
+		await fixture.whenStable();
+		const compiled = fixture.nativeElement;
+		expect(compiled.querySelector("h1")?.textContent).toContain("basics");
+		expect(compiled.querySelectorAll("nav a").length).toBe(routes.length);
+	});
+});
+//# debugId=47533a62-0679-514e-9f4d-8e0e8b943bd7
+//# sourceMappingURL=spec-app-app.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2Jhc2ljcy9zcmMvYXBwL2FwcC5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCIsIjE1Il0sW10sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiLCIxMyIsIjE0IiwiMTUiXSx7fSwiL2NodW5rLUFVNkEyQTRRLmpzIiwiL2NodW5rLUZCTzROM0VSLmpzIiwiL2NodW5rLVI3NFVFR01MLmpzIiwiL2NodW5rLTZOSTJISlA2LmpzIiwiL2NodW5rLUdMSEQ0TEFPLmpzIiwiL2NodW5rLVNIVE1aNVhKLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9yb3V0ZXIvZmVzbTIwMjIvcm91dGVyLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;;;;AAAA;AACA;ACDA;AACA;;;;;;;;;;;;;;;AAQM,IAAO,MAAP,MAAO,KAAG;CACK,QAAQ,iCAAO;;;;mCADvB,MAAG;CAAA;;QAAH;EAAG;EAAA;EAAA;EAAA;GAAA;IAAA;IAAA;IAAA;IAAA;GAAA;GAAA;IAAA;IAAA;IAAA;IAAA;GAAA;GAAA;IAAA;IAAA;IAAA;IAAA;GAAA;GAAA;IAAA;IAAA;IAAA;IAAA;GAAA;EAAA;EAAA;GAAA;ICThB,uBAAAA,eAAA,aAAQ;IACF,uBAAAC,OAAA;IAAoC,uBAAAC,aAAA;IACxC,uBAAAF,eAAA,UAAK;IACgD,uBAAAC,OAAA;IAAoB,uBAAAC,aAAA;IACvE,uBAAAF,eAAA;IAAsD,uBAAAC,OAAA;IAAa,uBAAAC,aAAA;IACnE,uBAAAF,eAAA;IAAmD,uBAAAC,OAAA;IAAe,uBAAAC,aAAA;IAClE,uBAAAF,eAAA;IAAwD,uBAAAC,OAAA;IAAe,uBAAAC,aAAA,EAAI,EACvE;IAER,uBAAAF,eAAA;IACE,uBAAAG,UAAA;IACF,uBAAAD,aAAA;;;IAVM,uBAAAE,UAAA;IAAA,uBAAAC,mBAAA;;;;GDGM;GAAc;GAAY;EAAgB;EAAA;CAAA;;;6FAKzC,KAAG;QANf;;YACU;IAAC;IAAc;IAAY;GAAgB;GAAC,UAC3C;GAAU;GAAA;EAAA;;;;8FAIT,KAAG;EAAA;EAAA;EAAA;CAAA;AAAA;;AEHT,IAAM,SAAiB;CAC5B;EAAE,MAAM;EAAW,WAAW;EAAa,OAAO;CAAmB;CACrE;EAAE,MAAM;EAAc,WAAW;EAAgB,OAAO;CAAgB;CACxE;EAAE,MAAM;EAAW,WAAW;EAAa,OAAO;CAAkB;CACpE;EAAE,MAAM;EAAgB,WAAW;EAAiB,OAAO;CAAkB;AAC/E;;AHNA,SAAS,aAAa;CACpB,WAAW,YAAY;EACrB,MAAM,8BAAQ,uBAAuB;GACnC,SAAS,CAAC,GAAG;GACb,WAAW,CAAC,wCAAc,MAAM,CAAC;EACnC,CAAC,EAAE,kBAAkB;CACvB,CAAC;CAED,GAAG,+BAA+B;EAChC,MAAM,UAAU,8BAAQ,gBAAgB,GAAG;EAC3C,OAAO,QAAQ,iBAAiB,EAAE,WAAW;CAC/C,CAAC;CAED,GAAG,sDAAsD,YAAY;EACnE,MAAM,UAAU,8BAAQ,gBAAgB,GAAG;EAC3C,MAAM,QAAQ,WAAW;EACzB,MAAM,WAAW,QAAQ;EACzB,OAAO,SAAS,cAAc,IAAI,GAAG,WAAW,EAAE,UAAU,QAAQ;EACpE,OAAO,SAAS,iBAAiB,OAAO,EAAE,MAAM,EAAE,KAAK,OAAO,MAAM;CACtE,CAAC;AACH,CAAC","names":["\\u0275\\u0275elementStart","\\u0275\\u0275text","\\u0275\\u0275elementEnd","\\u0275\\u0275element","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate1"],"ignoreList":[],"sources":["app.spec.ts","app.ts","app.html","app.routes.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { provideRouter } from '@angular/router';\nimport { App } from './app';\nimport { routes } from './app.routes';\n\ndescribe('App', () => {\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      imports: [App],\n      providers: [provideRouter(routes)],\n    }).compileComponents();\n  });\n\n  it('should create the app', () => {\n    const fixture = TestBed.createComponent(App);\n    expect(fixture.componentInstance).toBeTruthy();\n  });\n\n  it('should render title and one nav link per doc route', async () => {\n    const fixture = TestBed.createComponent(App);\n    await fixture.whenStable();\n    const compiled = fixture.nativeElement as HTMLElement;\n    expect(compiled.querySelector('h1')?.textContent).toContain('basics');\n    expect(compiled.querySelectorAll('nav a').length).toBe(routes.length);\n  });\n});\n","import { Component, signal } from '@angular/core';\nimport { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';\n\n@Component({\n  imports: [RouterOutlet, RouterLink, RouterLinkActive],\n  selector: 'app-root',\n  styleUrl: './app.css',\n  templateUrl: './app.html',\n})\nexport class App {\n  protected readonly title = signal('basics');\n}\n","<header>\n  <h1>{{ title() }} · ShopLab catalog demo</h1>\n  <nav>\n    <a routerLink=\"/anatomy\" routerLinkActive=\"active\">01 CLI &amp; anatomy</a>\n    <a routerLink=\"/components\" routerLinkActive=\"active\">02 Components</a>\n    <a routerLink=\"/binding\" routerLinkActive=\"active\">03 Data binding</a>\n    <a routerLink=\"/control-flow\" routerLinkActive=\"active\">04 Control flow</a>\n  </nav>\n</header>\n<main>\n  <router-outlet />\n</main>\n","import { Routes } from '@angular/router';\nimport { AnatomyPage } from './01-cli-and-project-anatomy/anatomy-page';\nimport { ComponentsPage } from './02-components-and-templates/components-page';\nimport { BindingPage } from './03-data-binding/binding-page';\nimport { ControlFlowPage } from './04-control-flow/control-flow-page';\n\nexport const routes: Routes = [\n  { path: 'anatomy', component: AnatomyPage, title: '01 CLI & anatomy' },\n  { path: 'components', component: ComponentsPage, title: '02 Components' },\n  { path: 'binding', component: BindingPage, title: '03 Data binding' },\n  { path: 'control-flow', component: ControlFlowPage, title: '04 Control flow' },\n];\n"],"file":"/projects/basics/src/app/app.spec.ts"}

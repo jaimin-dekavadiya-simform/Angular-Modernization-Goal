@@ -1,0 +1,99 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-R74UEGML.js", {"importedNames":["BindingPage"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-GLHD4LAO.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-SHTMZ5XJ.js");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+
+
+
+// projects/basics/src/app/03-data-binding/binding-page.spec.ts
+
+describe("BindingPage (03 data binding)", () => {
+	async function render() {
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.BindingPage));
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		const q = (id) => el.querySelector(`[data-testid=${id}]`);
+		return {
+			fixture,
+			el,
+			q
+		};
+	}
+	it("interpolation evaluates expressions", async () => {
+		const { q } = await render();
+		expect(q("interp").textContent).toBe("Noise-cancelling Headphones costs 199 (398 for two)");
+	});
+	it("property vs attribute binding", async () => {
+		const { q } = await render();
+		expect(q("img").getAttribute("src")).toBe("assets/none.png");
+		expect(q("buy").getAttribute("aria-label")).toBe("Buy Noise-cancelling Headphones");
+		expect(q("buy").getAttribute("data-stock")).toBe("12");
+		expect(q("buy").disabled).toBe(false);
+	});
+	it("class and style bindings", async () => {
+		const { q } = await render();
+		expect(q("buy").classList.contains("low")).toBe(false);
+		expect(q("buy").style.width).toBe("120px");
+		expect(q("classes").classList.contains("great")).toBe(true);
+		expect(q("classes").style.fontWeight).toBe("bold");
+	});
+	it("click event binding updates state", async () => {
+		const { fixture, q } = await render();
+		q("buy").click();
+		await fixture.whenStable();
+		expect(q("buy").textContent).toContain("Buy (1)");
+	});
+	it("event binding with $event, key filter and template ref var", async () => {
+		const { fixture, q } = await render();
+		const input = q("search");
+		input.value = "abc";
+		input.dispatchEvent(new Event("input"));
+		input.dispatchEvent(new KeyboardEvent("keydown", { key: "a" }));
+		await fixture.whenStable();
+		expect(q("typed").textContent).toBe("typed: abc · submitted: ");
+		input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+		await fixture.whenStable();
+		expect(q("typed").textContent).toBe("typed: abc · submitted: abc");
+	});
+	it("two-way binding: ngModel and model()", async () => {
+		const { fixture, el, q } = await render();
+		const name = q("name");
+		name.value = "Ada";
+		name.dispatchEvent(new Event("input"));
+		await fixture.whenStable();
+		expect(q("hello").textContent).toBe("Hello Ada");
+		el.querySelector("button[aria-label=increase]").click();
+		await fixture.whenStable();
+		expect(el.querySelector("output").textContent).toBe("3");
+		expect(q("total").textContent).toBe("Total: 597");
+	});
+	it("safe navigation", async () => {
+		const { fixture, q } = await render();
+		expect(q("selected").textContent).toBe("Selected: nothing");
+		q("select").click();
+		await fixture.whenStable();
+		expect(q("selected").textContent).toBe("Selected: Noise-cancelling Headphones");
+	});
+	it("property vs attribute: the value ATTRIBUTE does not follow typing, the PROPERTY does", async () => {
+		const { q } = await render();
+		const input = q("search");
+		input.setAttribute("value", "initial");
+		input.value = "typed";
+		expect(input.getAttribute("value")).toBe("initial");
+		expect(input.value).toBe("typed");
+	});
+	it("ngClass/ngStyle (legacy) and [class]/[style] (modern) give the same DOM", async () => {
+		const { q } = await render();
+		for (const id of ["legacy", "modern"]) {
+			expect(q(id).classList.contains("low")).toBe(true);
+			expect(q(id).classList.contains("sale")).toBe(false);
+			expect(q(id).style.fontSize).toBe("18px");
+			expect(q(id).style.color).toBe("teal");
+		}
+	});
+});
+//# debugId=74249e91-3ea9-586f-93ed-5080fe77d3c8
+//# sourceMappingURL=spec-app-03-data-binding-binding-page.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2Jhc2ljcy9zcmMvYXBwLzAzLWRhdGEtYmluZGluZy9iaW5kaW5nLXBhZ2Uuc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIl0sW10sWyI3IiwiOCIsIjkiLCIxMCJdLHt9LCIvY2h1bmstUjc0VUVHTUwuanMiLCIvY2h1bmstR0xIRDRMQU8uanMiLCIvY2h1bmstU0hUTVo1WEouanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["binding-page.spec.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { BindingPage } from './binding-page';\n\ndescribe('BindingPage (03 data binding)', () => {\n  async function render() {\n    const fixture = TestBed.createComponent(BindingPage);\n    await fixture.whenStable();\n    const el = fixture.nativeElement as HTMLElement;\n    const q = <T extends Element = HTMLElement>(id: string) => el.querySelector<T>(`[data-testid=${id}]`)!;\n    return { fixture, el, q };\n  }\n\n  it('interpolation evaluates expressions', async () => {\n    const { q } = await render();\n    expect(q('interp').textContent).toBe('Noise-cancelling Headphones costs 199 (398 for two)');\n  });\n\n  it('property vs attribute binding', async () => {\n    const { q } = await render();\n    expect(q<HTMLImageElement>('img').getAttribute('src')).toBe('assets/none.png');\n    expect(q('buy').getAttribute('aria-label')).toBe('Buy Noise-cancelling Headphones'); // [attr.x]\n    expect(q('buy').getAttribute('data-stock')).toBe('12');\n    expect(q<HTMLButtonElement>('buy').disabled).toBe(false); // [disabled] sets the DOM property\n  });\n\n  it('class and style bindings', async () => {\n    const { q } = await render();\n    expect(q('buy').classList.contains('low')).toBe(false); // stock 12\n    expect(q('buy').style.width).toBe('120px');\n    expect(q('classes').classList.contains('great')).toBe(true);\n    expect(q('classes').style.fontWeight).toBe('bold');\n  });\n\n  it('click event binding updates state', async () => {\n    const { fixture, q } = await render();\n    q('buy').click();\n    await fixture.whenStable();\n    expect(q('buy').textContent).toContain('Buy (1)');\n  });\n\n  it('event binding with $event, key filter and template ref var', async () => {\n    const { fixture, q } = await render();\n    const input = q<HTMLInputElement>('search');\n    input.value = 'abc';\n    input.dispatchEvent(new Event('input'));\n    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'a' })); // filtered out\n    await fixture.whenStable();\n    expect(q('typed').textContent).toBe('typed: abc · submitted: ');\n    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));\n    await fixture.whenStable();\n    expect(q('typed').textContent).toBe('typed: abc · submitted: abc');\n  });\n\n  it('two-way binding: ngModel and model()', async () => {\n    const { fixture, el, q } = await render();\n    const name = q<HTMLInputElement>('name');\n    name.value = 'Ada';\n    name.dispatchEvent(new Event('input'));\n    await fixture.whenStable();\n    expect(q('hello').textContent).toBe('Hello Ada');\n\n    el.querySelector<HTMLButtonElement>('button[aria-label=increase]')!.click();\n    await fixture.whenStable();\n    expect(el.querySelector('output')!.textContent).toBe('3'); // child wrote the model\n    expect(q('total').textContent).toBe('Total: 597'); // parent signal + @let updated\n  });\n\n  it('safe navigation', async () => {\n    const { fixture, q } = await render();\n    expect(q('selected').textContent).toBe('Selected: nothing');\n    q('select').click();\n    await fixture.whenStable();\n    expect(q('selected').textContent).toBe('Selected: Noise-cancelling Headphones');\n  });\n\n  it('property vs attribute: the value ATTRIBUTE does not follow typing, the PROPERTY does', async () => {\n    const { q } = await render();\n    const input = q<HTMLInputElement>('search');\n    input.setAttribute('value', 'initial');\n    input.value = 'typed';\n    expect(input.getAttribute('value')).toBe('initial');\n    expect(input.value).toBe('typed');\n  });\n\n  it('ngClass/ngStyle (legacy) and [class]/[style] (modern) give the same DOM', async () => {\n    const { q } = await render();\n    for (const id of ['legacy', 'modern']) {\n      expect(q(id).classList.contains('low')).toBe(true);\n      expect(q(id).classList.contains('sale')).toBe(false);\n      expect(q(id).style.fontSize).toBe('18px');\n      expect(q(id).style.color).toBe('teal');\n    }\n  });\n});\n"],"file":"/projects/basics/src/app/03-data-binding/binding-page.spec.ts"}

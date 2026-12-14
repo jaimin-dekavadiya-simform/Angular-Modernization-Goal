@@ -1,0 +1,255 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","DestroyRef","inject","signal"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/rxjs-interop.mjs", {"importedNames":["outputFromObservable","rxResource","takeUntilDestroyed","toObservable","toSignal"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["BehaviorSubject","Subject","interval","of"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","InjectionToken","inject"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/rxjs-interop.mjs", {"importedNames":["toSignal"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["Observable","scan","share"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/rxjs/src/app/12-rxjs-advanced-and-interop/interop.spec.ts
+
+
+
+
+// projects/rxjs/src/app/12-rxjs-advanced-and-interop/stock-stream.ts
+
+
+
+
+var LIVE_SOCKET = new __vite_ssr_import_5__.InjectionToken("LIVE_SOCKET");
+function fromSocketEvent(socket, event) {
+	return new __vite_ssr_import_7__.Observable((subscriber) => {
+		const handler = (payload) => subscriber.next(payload);
+		socket.on(event, handler);
+		return () => socket.off(event, handler);
+	});
+}
+var FakeSocket = class {
+	handlers = /* @__PURE__ */ new Map();
+	on(event, cb) {
+		(this.handlers.get(event) ?? this.handlers.set(event, /* @__PURE__ */ new Set()).get(event)).add(cb);
+	}
+	off(event, cb) {
+		this.handlers.get(event)?.delete(cb);
+	}
+	emit(event, payload) {
+		this.handlers.get(event)?.forEach((cb) => cb(payload));
+	}
+	listenerCount(event) {
+		return this.handlers.get(event)?.size ?? 0;
+	}
+};
+var StockFeed = class _StockFeed {
+	socket = (0,__vite_ssr_import_5__.inject)(LIVE_SOCKET);
+	/** RxJS stays right here: an unbounded stream of events. `share()` = one listener for all subscribers. */
+	updates$ = fromSocketEvent(this.socket, "stock.updated").pipe((0,__vite_ssr_import_7__.share)());
+	/** Signals are right for the *state* derived from the stream: "latest stock per product". */
+	stockById = (0,__vite_ssr_import_6__.toSignal)(this.updates$.pipe((0,__vite_ssr_import_7__.scan)((acc, u) => (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, acc), { [u.productId]: u.stock }), {})), { initialValue: {} });
+	static ɵfac = function StockFeed_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _StockFeed)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineInjectable({
+		token: _StockFeed,
+		factory: _StockFeed.ɵfac,
+		providedIn: "root"
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(StockFeed, [{
+		type: __vite_ssr_import_5__.Injectable,
+		args: [{ providedIn: "root" }]
+	}], null, null);
+})();
+// projects/rxjs/src/app/12-rxjs-advanced-and-interop/interop.spec.ts
+
+describe("toSignal", () => {
+	it("without initialValue the signal is T | undefined until the first emission", () => {
+		__vite_ssr_import_2__.TestBed.runInInjectionContext(() => {
+			const s$ = new __vite_ssr_import_4__.Subject();
+			const sig = (0,__vite_ssr_import_3__.toSignal)(s$);
+			expect(sig()).toBeUndefined();
+			s$.next(5);
+			expect(sig()).toBe(5);
+		});
+	});
+	it("initialValue removes the undefined", () => {
+		__vite_ssr_import_2__.TestBed.runInInjectionContext(() => {
+			const sig = (0,__vite_ssr_import_3__.toSignal)(new __vite_ssr_import_4__.Subject(), { initialValue: 0 });
+			expect(sig()).toBe(0);
+		});
+	});
+	it("requireSync works with sync sources (BehaviorSubject, of) ...", () => {
+		__vite_ssr_import_2__.TestBed.runInInjectionContext(() => {
+			expect((0,__vite_ssr_import_3__.toSignal)(new __vite_ssr_import_4__.BehaviorSubject("x"), { requireSync: true })()).toBe("x");
+		});
+	});
+	it("... and throws if the source does not emit synchronously on subscribe", () => {
+		__vite_ssr_import_2__.TestBed.runInInjectionContext(() => {
+			expect(() => (0,__vite_ssr_import_3__.toSignal)(new __vite_ssr_import_4__.Subject(), { requireSync: true })).toThrow();
+		});
+	});
+	it("an error in the source is rethrown when the signal is READ", () => {
+		__vite_ssr_import_2__.TestBed.runInInjectionContext(() => {
+			const s$ = new __vite_ssr_import_4__.Subject();
+			const sig = (0,__vite_ssr_import_3__.toSignal)(s$, { initialValue: 0 });
+			s$.error(new Error("boom"));
+			expect(() => sig()).toThrow("boom");
+		});
+	});
+	it("unsubscribes automatically when the injection context is destroyed", () => {
+		const src = new __vite_ssr_import_4__.Subject();
+		__vite_ssr_import_2__.TestBed.runInInjectionContext(() => (0,__vite_ssr_import_3__.toSignal)(src));
+		expect(src.observed).toBe(true);
+		__vite_ssr_import_2__.TestBed.resetTestingModule();
+		expect(src.observed).toBe(false);
+	});
+});
+describe("toObservable", () => {
+	it("emits via an effect: updates are batched, only the settled value is seen", () => {
+		__vite_ssr_import_2__.TestBed.runInInjectionContext(() => {
+			const s = (0,__vite_ssr_import_1__.signal)(1, ...ngDevMode ? [{ debugName: "s" }] : 
+			/* istanbul ignore next */
+			[]);
+			const seen = [];
+			(0,__vite_ssr_import_3__.toObservable)(s).subscribe((v) => seen.push(v));
+			__vite_ssr_import_2__.TestBed.tick();
+			expect(seen).toEqual([1]);
+			s.set(2);
+			s.set(3);
+			__vite_ssr_import_2__.TestBed.tick();
+			expect(seen).toEqual([1, 3]);
+		});
+	});
+});
+describe("takeUntilDestroyed / DestroyRef", () => {
+	it("stops a subscription when the owner is destroyed (modern replacement of destroy$)", () => {
+		const src = new __vite_ssr_import_4__.Subject();
+		const seen = [];
+		__vite_ssr_import_2__.TestBed.runInInjectionContext(() => {
+			src.pipe((0,__vite_ssr_import_3__.takeUntilDestroyed)()).subscribe((v) => seen.push(v));
+		});
+		src.next(1);
+		__vite_ssr_import_2__.TestBed.resetTestingModule();
+		src.next(2);
+		expect(seen).toEqual([1]);
+		expect(src.observed).toBe(false);
+	});
+	it("outside an injection context, pass a DestroyRef explicitly", () => {
+		let ref;
+		__vite_ssr_import_2__.TestBed.runInInjectionContext(() => ref = (0,__vite_ssr_import_1__.inject)((0,__vite_ssr_import_1__.DestroyRef)));
+		const src = new __vite_ssr_import_4__.Subject();
+		src.pipe((0,__vite_ssr_import_3__.takeUntilDestroyed)(ref)).subscribe();
+		expect(src.observed).toBe(true);
+		__vite_ssr_import_2__.TestBed.resetTestingModule();
+		expect(src.observed).toBe(false);
+	});
+});
+describe("outputFromObservable", () => {
+	class Ticker {
+		tick$ = new __vite_ssr_import_4__.Subject();
+		tick = (0,__vite_ssr_import_3__.outputFromObservable)(this.tick$);
+		static ɵfac = function Ticker_Factory(__ngFactoryType__) {
+			return new (__ngFactoryType__ || Ticker)();
+		};
+		static ɵcmp = /* @__PURE__ */ __vite_ssr_import_9__.ɵɵdefineComponent({
+			type: Ticker,
+			selectors: [["app-ticker"]],
+			outputs: { tick: "tick" },
+			decls: 0,
+			vars: 0,
+			template: function Ticker_Template(rf, ctx) {},
+			encapsulation: 2
+		});
+	}
+	(() => {
+		(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.ɵsetClassMetadata(Ticker, [{
+			type: __vite_ssr_import_1__.Component,
+			args: [{
+				selector: "app-ticker",
+				template: ""
+			}]
+		}], null, { tick: [{
+			type: __vite_ssr_import_9__.Output,
+			args: ["tick"]
+		}] });
+	})();
+	(() => {
+		(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.ɵsetClassDebugInfo(Ticker, {
+			className: "Ticker",
+			filePath: "projects/rxjs/src/app/12-rxjs-advanced-and-interop/interop.spec.ts",
+			lineNumber: 98
+		});
+	})();
+	it("exposes an Observable as a component output", () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent(Ticker);
+		const got = [];
+		fixture.componentInstance.tick.subscribe((v) => got.push(v));
+		fixture.componentInstance.tick$.next(42);
+		expect(got).toEqual([42]);
+	});
+});
+describe("rxResource", () => {
+	it("turns an Observable-returning loader into a signal-based resource", async () => {
+		const term = (0,__vite_ssr_import_1__.signal)("shoe", ...ngDevMode ? [{ debugName: "term" }] : 
+		/* istanbul ignore next */
+		[]);
+		const res = __vite_ssr_import_2__.TestBed.runInInjectionContext(() => (0,__vite_ssr_import_3__.rxResource)({
+			params: () => term(),
+			stream: ({ params }) => (0,__vite_ssr_import_4__.of)(`results for ${params}`)
+		}));
+		__vite_ssr_import_2__.TestBed.tick();
+		await Promise.resolve();
+		await Promise.resolve();
+		__vite_ssr_import_2__.TestBed.tick();
+		expect(res.value()).toBe("results for shoe");
+	});
+});
+describe("StockFeed (RxJS stream -> signal state, ShopLab stock.updated)", () => {
+	it("folds socket events into a signal and removes its listener on destroy", () => {
+		const socket = new FakeSocket();
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [{
+			provide: LIVE_SOCKET,
+			useValue: socket
+		}] });
+		const feed = __vite_ssr_import_2__.TestBed.inject(StockFeed);
+		expect(feed.stockById()).toEqual({});
+		socket.emit("stock.updated", {
+			productId: 1,
+			stock: 10
+		});
+		socket.emit("stock.updated", {
+			productId: 2,
+			stock: 4
+		});
+		socket.emit("stock.updated", {
+			productId: 1,
+			stock: 9
+		});
+		expect(feed.stockById()).toEqual({
+			1: 9,
+			2: 4
+		});
+		expect(socket.listenerCount("stock.updated")).toBe(1);
+		__vite_ssr_import_2__.TestBed.resetTestingModule();
+		expect(socket.listenerCount("stock.updated")).toBe(0);
+	});
+});
+describe("legacy destroy$ pattern still works (for reading old code)", () => {
+	it("takeUntil(destroy$) + ngOnDestroy", () => {
+		const destroy$ = new __vite_ssr_import_4__.Subject();
+		const ticks = (0,__vite_ssr_import_4__.interval)(1e3);
+		let count = 0;
+		const sub = ticks.subscribe(() => count++);
+		destroy$.next();
+		sub.unsubscribe();
+		expect(count).toBe(0);
+	});
+});
+//# debugId=69eec9d5-90de-5e71-96e8-4c92a6803034
+//# sourceMappingURL=spec-app-12-rxjs-advanced-and-interop-interop.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3J4anMvc3JjL2FwcC8xMi1yeGpzLWFkdmFuY2VkLWFuZC1pbnRlcm9wL2ludGVyb3Auc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiXSxbXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiXSx7fSwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3J4anMtaW50ZXJvcC5tanMiLCIvbm9kZV9tb2R1bGVzL3J4anMvZGlzdC9janMvaW5kZXguanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;AACA;AACA;ACHA;AACA;AACA;;;;;;;;;;;;;;AAaO,IAAM,cAAc,IAAI,qCAA2B,aAAa;AAGjE,SAAU,gBAAmB,QAAoB,OAA6B;CAClF,OAAO,IAAI,kCAAe,eAAc;EACtC,MAAM,WAAW,YAAe,WAAW,KAAK,OAAO;EACvD,OAAO,GAAG,OAAO,OAAO;EACxB,aAAa,OAAO,IAAI,OAAO,OAAO;CACxC,CAAC;AACH;AAGM,IAAO,aAAP,MAAuC;CACnC,2BAAW,IAAI,IAAiC;CACxD,GAAG,OAAe,IAAoB;EACpC,CAAC,KAAK,SAAS,IAAI,KAAK,KAAK,KAAK,SAAS,IAAI,uBAAO,IAAI,IAAG,CAAE,EAAE,IAAI,KAAK,GAAI,IAAI,EAAE;CACtF;CACA,IAAI,OAAe,IAAoB;EACrC,KAAK,SAAS,IAAI,KAAK,GAAG,OAAO,EAAE;CACrC;CACA,KAAK,OAAe,SAAgB;EAClC,KAAK,SAAS,IAAI,KAAK,GAAG,SAAS,OAAO,GAAG,OAAO,CAAC;CACvD;CACA,cAAc,OAAa;EACzB,OAAO,KAAK,SAAS,IAAI,KAAK,GAAG,QAAQ;CAC3C;;AAII,IAAO,YAAP,MAAO,WAAS;CACH,SAAS,iCAAO,WAAW;;CAGnC,WAAW,gBAA6B,KAAK,QAAQ,eAAe,EAAE,KAAK,iCAAO;;CAGlF,YAAY,mCACnB,KAAK,SAAS,KAAK,gCAAM,KAAK,MAAO,qFAAK,MAAL,GAAW,EAAE,YAAY,EAAE,MAAK,IAAK,EAA4B,CAAC,GACvG,EAAE,cAAc,GAA4B,CAAE;;mCATrC,YAAS;CAAA;;SAAT;EAAS,SAAT,WAASA;EAAA,YADI;CAAM;;;4FACnB,WAAS;QADrB;SAAW,EAAE,YAAY,OAAM,CAAE;;;;;ADrClC,SAAS,kBAAiB;CACxB,GAAG,mFAAkF;EACnF,8BAAQ,4BAA2B;GACjC,MAAM,KAAK,IAAI,8BAAc;GAC7B,MAAM,MAAMC,mCAAS,EAAE;GACvB,OAAO,IAAG,CAAE,EAAE,cAAa;GAC3B,GAAG,KAAK,CAAC;GACT,OAAO,IAAG,CAAE,EAAE,KAAK,CAAC;EACtB,CAAC;CACH,CAAC;CAED,GAAG,4CAA2C;EAC5C,8BAAQ,4BAA2B;GACjC,MAAM,MAAMA,mCAAS,IAAI,8BAAc,GAAK,EAAE,cAAc,EAAC,CAAE;GAC/D,OAAO,IAAG,CAAE,EAAE,KAAK,CAAC;EACtB,CAAC;CACH,CAAC;CAED,GAAG,uEAAsE;EACvE,8BAAQ,4BAA2B;GACjC,OAAOA,mCAAS,IAAI,sCAAgB,GAAG,GAAG,EAAE,aAAa,KAAI,CAAE,EAAC,CAAE,EAAE,KAAK,GAAG;EAC9E,CAAC;CACH,CAAC;CAED,GAAG,+EAA8E;EAC/E,8BAAQ,4BAA2B;GACjC,aAAaA,mCAAS,IAAI,8BAAc,GAAK,EAAE,aAAa,KAAI,CAAE,CAAC,EAAE,QAAO;EAC9E,CAAC;CACH,CAAC;CAED,GAAG,oEAAmE;EACpE,8BAAQ,4BAA2B;GACjC,MAAM,KAAK,IAAI,8BAAc;GAC7B,MAAM,MAAMA,mCAAS,IAAI,EAAE,cAAc,EAAC,CAAE;GAC5C,GAAG,MAAM,IAAI,MAAM,MAAM,CAAC;GAC1B,aAAa,IAAG,CAAE,EAAE,QAAQ,MAAM;EACpC,CAAC;CACH,CAAC;CAED,GAAG,4EAA2E;EAC5E,MAAM,MAAM,IAAI,8BAAc;EAC9B,8BAAQ,4BAA4BA,mCAAS,GAAG,CAAC;EACjD,OAAO,IAAI,QAAQ,EAAE,KAAK,IAAI;EAC9B,8BAAQ,mBAAkB;EAC1B,OAAO,IAAI,QAAQ,EAAE,KAAK,KAAK;CACjC,CAAC;AACH,CAAC;AAED,SAAS,sBAAqB;CAC5B,GAAG,kFAAiF;EAClF,8BAAQ,4BAA2B;GACjC,MAAM,IAAI,iCAAO;;;GACjB,MAAM,OAAiB;GACvB,uCAAa,CAAC,EAAE,WAAW,MAAM,KAAK,KAAK,CAAC,CAAC;GAC7C,8BAAQ,KAAI;GACZ,OAAO,IAAI,EAAE,QAAQ,CAAC,CAAC,CAAC;GACxB,EAAE,IAAI,CAAC;GACP,EAAE,IAAI,CAAC;GACP,8BAAQ,KAAI;GACZ,OAAO,IAAI,EAAE,QAAQ,CAAC,GAAG,CAAC,CAAC;EAC7B,CAAC;CACH,CAAC;AACH,CAAC;AAED,SAAS,yCAAwC;CAC/C,GAAG,2FAA0F;EAC3F,MAAM,MAAM,IAAI,8BAAc;EAC9B,MAAM,OAAiB;EACvB,8BAAQ,4BAA2B;GACjC,IAAI,KAAK,8CAAoB,EAAE,WAAW,MAAM,KAAK,KAAK,CAAC,CAAC;EAC9D,CAAC;EACD,IAAI,KAAK,CAAC;EACV,8BAAQ,mBAAkB;EAC1B,IAAI,KAAK,CAAC;EACV,OAAO,IAAI,EAAE,QAAQ,CAAC,CAAC,CAAC;EACxB,OAAO,IAAI,QAAQ,EAAE,KAAK,KAAK;CACjC,CAAC;CAED,GAAG,oEAAmE;EACpE,IAAI;EACJ,8BAAQ,4BAA6B,MAAMC,oCAAO,iCAAU,CAAE;EAC9D,MAAM,MAAM,IAAI,8BAAc;EAC9B,IAAI,KAAK,6CAAmB,GAAG,CAAC,EAAE,UAAS;EAC3C,OAAO,IAAI,QAAQ,EAAE,KAAK,IAAI;EAC9B,8BAAQ,mBAAkB;EAC1B,OAAO,IAAI,QAAQ,EAAE,KAAK,KAAK;CACjC,CAAC;AACH,CAAC;AAED,SAAS,8BAA6B;CACpC,MACM,OAAM;EACD,QAAQ,IAAI,8BAAc;EAC1B,OAAO,+CAAqB,KAAK,KAAK;;oCAF3C,QAAM;EAAA;;SAAN;GAAM;GAAA;GAAA;GAAA;GAAA;GAAA;EAAA;;;6FAAN,QAAM;SADX;UAAU;IAAE,UAAU;IAAc,UAAU;GAAE,CAAE;;;;;;;8FAC7C,QAAM;GAAA;GAAA;GAAA;EAAA;CAAA;CAKZ,GAAG,qDAAoD;EACrD,MAAM,UAAU,8BAAQ,gBAAgB,MAAM;EAC9C,MAAM,MAAgB;EACtB,QAAQ,kBAAkB,KAAK,WAAW,MAAM,IAAI,KAAK,CAAC,CAAC;EAC3D,QAAQ,kBAAkB,MAAM,KAAK,EAAE;EACvC,OAAO,GAAG,EAAE,QAAQ,CAAC,EAAE,CAAC;CAC1B,CAAC;CACF;AAED,SAAS,oBAAmB;CAC1B,GAAG,qEAAqE,YAAW;EACjF,MAAM,OAAO,iCAAO;;;EACpB,MAAM,MAAM,8BAAQ,4BAClB,qCAAW;GAAE,cAAc,KAAI;GAAI,SAAS,EAAE,aAAa,6BAAG,eAAe,QAAQ;EAAC,CAAE,CAAC;EAE3F,8BAAQ,KAAI;EACZ,MAAM,QAAQ,QAAO;EACrB,MAAM,QAAQ,QAAO;EACrB,8BAAQ,KAAI;EACZ,OAAO,IAAI,MAAK,CAAE,EAAE,KAAK,kBAAkB;CAC7C,CAAC;AACH,CAAC;AAED,SAAS,wEAAuE;CAC9E,GAAG,+EAA8E;EAC/E,MAAM,SAAS,IAAI,WAAU;EAC7B,8BAAQ,uBAAuB,EAAE,WAAW,CAAC;GAAE,SAAS;GAAa,UAAU;EAAM,CAAE,EAAC,CAAE;EAC1F,MAAM,OAAO,8BAAQ,OAAO,SAAS;EACrC,OAAO,KAAK,UAAS,CAAE,EAAE,QAAQ,EAAE;EACnC,OAAO,KAAK,iBAAiB;GAAE,WAAW;GAAG,OAAO;EAAE,CAAE;EACxD,OAAO,KAAK,iBAAiB;GAAE,WAAW;GAAG,OAAO;EAAC,CAAE;EACvD,OAAO,KAAK,iBAAiB;GAAE,WAAW;GAAG,OAAO;EAAC,CAAE;EACvD,OAAO,KAAK,UAAS,CAAE,EAAE,QAAQ;GAAE,GAAG;GAAG,GAAG;EAAC,CAAE;EAC/C,OAAO,OAAO,cAAc,eAAe,CAAC,EAAE,KAAK,CAAC;EACpD,8BAAQ,mBAAkB;EAC1B,OAAO,OAAO,cAAc,eAAe,CAAC,EAAE,KAAK,CAAC;CACtD,CAAC;AACH,CAAC;AAED,SAAS,oEAAmE;CAC1E,GAAG,2CAA0C;EAC3C,MAAM,WAAW,IAAI,8BAAY;EACjC,MAAM,QAAQ,mCAAS,GAAI;EAC3B,IAAI,QAAQ;EAEZ,MAAM,MAAM,MAAM,gBAAgB,OAAO;EACzC,SAAS,KAAI;EACb,IAAI,YAAW;EACf,OAAO,KAAK,EAAE,KAAK,CAAC;CACtB,CAAC;AACH,CAAC","names":["\\u0275fac","toSignal","inject"],"ignoreList":[],"sources":["interop.spec.ts","stock-stream.ts"],"sourcesContent":["import { Component, DestroyRef, inject, signal } from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport { outputFromObservable, rxResource, takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';\nimport { BehaviorSubject, Subject, interval, of } from 'rxjs';\nimport { FakeSocket, LIVE_SOCKET, StockFeed } from './stock-stream';\n\ndescribe('toSignal', () => {\n  it('without initialValue the signal is T | undefined until the first emission', () => {\n    TestBed.runInInjectionContext(() => {\n      const s$ = new Subject<number>();\n      const sig = toSignal(s$);\n      expect(sig()).toBeUndefined();\n      s$.next(5);\n      expect(sig()).toBe(5);\n    });\n  });\n\n  it('initialValue removes the undefined', () => {\n    TestBed.runInInjectionContext(() => {\n      const sig = toSignal(new Subject<number>(), { initialValue: 0 });\n      expect(sig()).toBe(0);\n    });\n  });\n\n  it('requireSync works with sync sources (BehaviorSubject, of) ...', () => {\n    TestBed.runInInjectionContext(() => {\n      expect(toSignal(new BehaviorSubject('x'), { requireSync: true })()).toBe('x');\n    });\n  });\n\n  it('... and throws if the source does not emit synchronously on subscribe', () => {\n    TestBed.runInInjectionContext(() => {\n      expect(() => toSignal(new Subject<number>(), { requireSync: true })).toThrow();\n    });\n  });\n\n  it('an error in the source is rethrown when the signal is READ', () => {\n    TestBed.runInInjectionContext(() => {\n      const s$ = new Subject<number>();\n      const sig = toSignal(s$, { initialValue: 0 });\n      s$.error(new Error('boom'));\n      expect(() => sig()).toThrow('boom');\n    });\n  });\n\n  it('unsubscribes automatically when the injection context is destroyed', () => {\n    const src = new Subject<number>();\n    TestBed.runInInjectionContext(() => toSignal(src));\n    expect(src.observed).toBe(true);\n    TestBed.resetTestingModule();\n    expect(src.observed).toBe(false);\n  });\n});\n\ndescribe('toObservable', () => {\n  it('emits via an effect: updates are batched, only the settled value is seen', () => {\n    TestBed.runInInjectionContext(() => {\n      const s = signal(1);\n      const seen: number[] = [];\n      toObservable(s).subscribe((v) => seen.push(v));\n      TestBed.tick();\n      expect(seen).toEqual([1]);\n      s.set(2);\n      s.set(3); // 2 is never seen\n      TestBed.tick();\n      expect(seen).toEqual([1, 3]);\n    });\n  });\n});\n\ndescribe('takeUntilDestroyed / DestroyRef', () => {\n  it('stops a subscription when the owner is destroyed (modern replacement of destroy$)', () => {\n    const src = new Subject<number>();\n    const seen: number[] = [];\n    TestBed.runInInjectionContext(() => {\n      src.pipe(takeUntilDestroyed()).subscribe((v) => seen.push(v));\n    });\n    src.next(1);\n    TestBed.resetTestingModule();\n    src.next(2);\n    expect(seen).toEqual([1]);\n    expect(src.observed).toBe(false);\n  });\n\n  it('outside an injection context, pass a DestroyRef explicitly', () => {\n    let ref!: DestroyRef;\n    TestBed.runInInjectionContext(() => (ref = inject(DestroyRef)));\n    const src = new Subject<number>();\n    src.pipe(takeUntilDestroyed(ref)).subscribe(); // e.g. inside a click handler\n    expect(src.observed).toBe(true);\n    TestBed.resetTestingModule();\n    expect(src.observed).toBe(false);\n  });\n});\n\ndescribe('outputFromObservable', () => {\n  @Component({ selector: 'app-ticker', template: '' })\n  class Ticker {\n    readonly tick$ = new Subject<number>();\n    readonly tick = outputFromObservable(this.tick$);\n  }\n\n  it('exposes an Observable as a component output', () => {\n    const fixture = TestBed.createComponent(Ticker);\n    const got: number[] = [];\n    fixture.componentInstance.tick.subscribe((v) => got.push(v));\n    fixture.componentInstance.tick$.next(42);\n    expect(got).toEqual([42]);\n  });\n});\n\ndescribe('rxResource', () => {\n  it('turns an Observable-returning loader into a signal-based resource', async () => {\n    const term = signal('shoe');\n    const res = TestBed.runInInjectionContext(() =>\n      rxResource({ params: () => term(), stream: ({ params }) => of(`results for ${params}`) }),\n    );\n    TestBed.tick();\n    await Promise.resolve();\n    await Promise.resolve();\n    TestBed.tick();\n    expect(res.value()).toBe('results for shoe');\n  });\n});\n\ndescribe('StockFeed (RxJS stream -> signal state, ShopLab stock.updated)', () => {\n  it('folds socket events into a signal and removes its listener on destroy', () => {\n    const socket = new FakeSocket();\n    TestBed.configureTestingModule({ providers: [{ provide: LIVE_SOCKET, useValue: socket }] });\n    const feed = TestBed.inject(StockFeed);\n    expect(feed.stockById()).toEqual({});\n    socket.emit('stock.updated', { productId: 1, stock: 10 });\n    socket.emit('stock.updated', { productId: 2, stock: 4 });\n    socket.emit('stock.updated', { productId: 1, stock: 9 });\n    expect(feed.stockById()).toEqual({ 1: 9, 2: 4 });\n    expect(socket.listenerCount('stock.updated')).toBe(1); // share(): one listener\n    TestBed.resetTestingModule();\n    expect(socket.listenerCount('stock.updated')).toBe(0);\n  });\n});\n\ndescribe('legacy destroy$ pattern still works (for reading old code)', () => {\n  it('takeUntil(destroy$) + ngOnDestroy', () => {\n    const destroy$ = new Subject<void>();\n    const ticks = interval(1000);\n    let count = 0;\n    // legacy: ticks.pipe(takeUntil(this.destroy$)).subscribe(...); ngOnDestroy: destroy$.next(); destroy$.complete()\n    const sub = ticks.subscribe(() => count++);\n    destroy$.next();\n    sub.unsubscribe();\n    expect(count).toBe(0);\n  });\n});\n","import { Injectable, InjectionToken, inject } from '@angular/core';\nimport { toSignal } from '@angular/core/rxjs-interop';\nimport { Observable, scan, share } from 'rxjs';\n\n/** shoplab-api emits `stock.updated` with this payload on the /live Socket.IO namespace. */\nexport interface StockUpdate {\n  productId: number;\n  stock: number;\n}\n\n/** The tiny slice of the socket.io client API we need, so the example needs no extra package. */\nexport interface SocketLike {\n  on(event: string, cb: (payload: any) => void): void;\n  off(event: string, cb: (payload: any) => void): void;\n}\nexport const LIVE_SOCKET = new InjectionToken<SocketLike>('LIVE_SOCKET');\n\n/** Wrap an event emitter as an Observable. The teardown removes the listener: this is the whole leak-prevention story. */\nexport function fromSocketEvent<T>(socket: SocketLike, event: string): Observable<T> {\n  return new Observable<T>((subscriber) => {\n    const handler = (payload: T) => subscriber.next(payload);\n    socket.on(event, handler);\n    return () => socket.off(event, handler);\n  });\n}\n\n/** A fake socket for tests and for the demo page. `emit` plays the server. */\nexport class FakeSocket implements SocketLike {\n  private handlers = new Map<string, Set<(p: any) => void>>();\n  on(event: string, cb: (p: any) => void) {\n    (this.handlers.get(event) ?? this.handlers.set(event, new Set()).get(event)!).add(cb);\n  }\n  off(event: string, cb: (p: any) => void) {\n    this.handlers.get(event)?.delete(cb);\n  }\n  emit(event: string, payload: unknown) {\n    this.handlers.get(event)?.forEach((cb) => cb(payload));\n  }\n  listenerCount(event: string) {\n    return this.handlers.get(event)?.size ?? 0;\n  }\n}\n\n@Injectable({ providedIn: 'root' })\nexport class StockFeed {\n  private readonly socket = inject(LIVE_SOCKET);\n\n  /** RxJS stays right here: an unbounded stream of events. `share()` = one listener for all subscribers. */\n  readonly updates$ = fromSocketEvent<StockUpdate>(this.socket, 'stock.updated').pipe(share());\n\n  /** Signals are right for the *state* derived from the stream: \"latest stock per product\". */\n  readonly stockById = toSignal(\n    this.updates$.pipe(scan((acc, u) => ({ ...acc, [u.productId]: u.stock }), {} as Record<number, number>)),\n    { initialValue: {} as Record<number, number> },\n  );\n}\n"],"file":"/projects/rxjs/src/app/12-rxjs-advanced-and-interop/interop.spec.ts"}

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/admin.ts"],
+  "sourcesContent": ["// admin.ts: a \"rarely used\" feature. main.ts loads it with import(),\n// so a splitting bundler puts it in its own chunk.\nexport function openAdmin(): string {\n  return 'ADMIN_MARKER: admin panel loaded on demand';\n}\n"],
+  "mappings": "AAEO,SAASA,GAAoB,CAClC,MAAO,4CACT",
+  "names": ["openAdmin"]
+}

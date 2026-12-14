@@ -1,0 +1,71 @@
+__vite_ssr_exportName__("PriceTag", () => { try { return PriceTag } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["CurrencyPipe"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","computed","input"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// projects/quality/src/app/23-testing/price-tag.ts
+
+
+
+var PriceTag = class _PriceTag {
+  cents = __vite_ssr_import_1__.input.required(
+    ...ngDevMode ? [{ debugName: "cents" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  currency = (0,__vite_ssr_import_1__.input)(
+    "USD",
+    ...ngDevMode ? [{ debugName: "currency" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  saleBelowCents = (0,__vite_ssr_import_1__.input)(
+    1500,
+    ...ngDevMode ? [{ debugName: "saleBelowCents" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  onSale = (0,__vite_ssr_import_1__.computed)(
+    () => this.cents() < this.saleBelowCents(),
+    ...ngDevMode ? [{ debugName: "onSale" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function PriceTag_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _PriceTag)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineComponent({ type: _PriceTag, selectors: [["app-price-tag"]], inputs: { cents: [1, "cents"], currency: [1, "currency"], saleBelowCents: [1, "saleBelowCents"] }, decls: 3, vars: 6, consts: [[1, "price"]], template: function PriceTag_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_2__.\u0275\u0275domElementStart(0, "span", 0);
+      __vite_ssr_import_2__.\u0275\u0275text(1);
+      __vite_ssr_import_2__.\u0275\u0275pipe(2, "currency");
+      __vite_ssr_import_2__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_2__.\u0275\u0275classProp("sale", ctx.onSale());
+      __vite_ssr_import_2__.\u0275\u0275advance();
+      __vite_ssr_import_2__.\u0275\u0275textInterpolate(__vite_ssr_import_2__.\u0275\u0275pipeBind2(2, 3, ctx.cents() / 100, ctx.currency()));
+    }
+  }, dependencies: [__vite_ssr_import_0__.CurrencyPipe], styles: ["\n.sale[_ngcontent-%COMP%] {\n  color: #1f8a4c;\n  font-weight: 600;\n}"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(PriceTag, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{ selector: "app-price-tag", imports: [__vite_ssr_import_0__.CurrencyPipe], template: `<span class="price" [class.sale]="onSale()">{{
+    cents() / 100 | currency: currency()
+  }}</span>`, styles: ["/* angular:styles/component:css;6711fcf9d3062a98;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\quality\\src\\app\\23-testing\\price-tag.ts */\n.sale {\n  color: #1f8a4c;\n  font-weight: 600;\n}\n"] }]
+  }], null, { cents: [{ type: __vite_ssr_import_2__.Input, args: [{ isSignal: true, alias: "cents", required: true }] }], currency: [{ type: __vite_ssr_import_2__.Input, args: [{ isSignal: true, alias: "currency", required: false }] }], saleBelowCents: [{ type: __vite_ssr_import_2__.Input, args: [{ isSignal: true, alias: "saleBelowCents", required: false }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassDebugInfo(PriceTag, { className: "PriceTag", filePath: "projects/quality/src/app/23-testing/price-tag.ts", lineNumber: 18 });
+})();
+
+
+//# debugId=c23e8eed-5eef-50f7-a80d-429773d708db
+//# sourceMappingURL=chunk-FGH4X2WI.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUZHSDRYMldJLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2NvbW1vbi5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;;;;;;AAgBM,IAAO,WAAP,MAAO,UAAQ;EACV,QAAQ,4BAAM;;;;;;EACd,WAAW;AAAA,IAAM;;;;;;EACjB,iBAAiB;AAAA,IAAM;;;;;;EACb,SAAS;AAAA,IAAS,MAAM,KAAK,MAAK,IAAK,KAAK,eAAc;;;;;;;qCAJlE,WAAQ;EAAA;+FAAR,WAAQ;AAAA;AAVR;AAA4C;;AAErD;;;AAF6B;AAAwB;AAAA;;oBAD7C,kCAAY;;;kGAWX,UAAQ;UAbpB;uBACW,iBAAe,SAChB,CAAC,kCAAY,GAAC,UACb;;cAEA;;;;mGAQC,UAAQ;AAAA","names":[],"ignoreList":[],"sources":["projects/quality/src/app/23-testing/price-tag.ts"],"sourcesContent":["import { CurrencyPipe } from '@angular/common';\nimport { Component, computed, input } from '@angular/core';\n\n/** Presentational component: shows a price, with a \"sale\" style under a threshold. */\n@Component({\n  selector: 'app-price-tag',\n  imports: [CurrencyPipe],\n  template: `<span class=\"price\" [class.sale]=\"onSale()\">{{\n    cents() / 100 | currency: currency()\n  }}</span>`,\n  styles: `\n    .sale {\n      color: #1f8a4c;\n      font-weight: 600;\n    }\n  `,\n})\nexport class PriceTag {\n  readonly cents = input.required<number>();\n  readonly currency = input('USD');\n  readonly saleBelowCents = input(1500);\n  protected readonly onSale = computed(() => this.cents() < this.saleBelowCents());\n}\n"],"file":"/chunk-FGH4X2WI.js"}

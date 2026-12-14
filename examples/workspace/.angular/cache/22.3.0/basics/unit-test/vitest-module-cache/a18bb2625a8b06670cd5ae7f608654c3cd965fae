@@ -1,0 +1,206 @@
+__vite_ssr_exportName__("ComponentsPage", () => { try { return ComponentsPage } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-GLHD4LAO.js", {"importedNames":["PRODUCTS"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","computed","input"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["NgModule"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","Input"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/basics/src/app/02-components-and-templates/components-page.ts
+
+
+// projects/basics/src/app/02-components-and-templates/product-card.ts
+
+
+var ProductCard = class _ProductCard {
+  product = __vite_ssr_import_2__.input.required(
+    ...ngDevMode ? [{ debugName: "product" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  stockLabel = (0,__vite_ssr_import_2__.computed)(
+    () => {
+      const stock = this.product().stock;
+      return stock === 0 ? "Out of stock" : `${stock} in stock`;
+    },
+    ...ngDevMode ? [{ debugName: "stockLabel" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function ProductCard_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ProductCard)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_3__.\u0275\u0275defineComponent({ type: _ProductCard, selectors: [["app-product-card"]], hostAttrs: [1, "card"], hostVars: 3, hostBindings: function ProductCard_HostBindings(rf, ctx) {
+    if (rf & 2) {
+      __vite_ssr_import_3__.\u0275\u0275attribute("data-product-id", ctx.product().id);
+      __vite_ssr_import_3__.\u0275\u0275classProp("out-of-stock", ctx.product().stock === 0);
+    }
+  }, inputs: { product: [1, "product"] }, decls: 6, vars: 3, consts: [[1, "name"], [1, "price"], [1, "stock"]], template: function ProductCard_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_3__.\u0275\u0275domElementStart(0, "h3", 0);
+      __vite_ssr_import_3__.\u0275\u0275text(1);
+      __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_3__.\u0275\u0275domElementStart(2, "p", 1);
+      __vite_ssr_import_3__.\u0275\u0275text(3);
+      __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_3__.\u0275\u0275domElementStart(4, "p", 2);
+      __vite_ssr_import_3__.\u0275\u0275text(5);
+      __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_3__.\u0275\u0275advance();
+      __vite_ssr_import_3__.\u0275\u0275textInterpolate(ctx.product().name);
+      __vite_ssr_import_3__.\u0275\u0275advance(2);
+      __vite_ssr_import_3__.\u0275\u0275textInterpolate1("$", ctx.product().price);
+      __vite_ssr_import_3__.\u0275\u0275advance(2);
+      __vite_ssr_import_3__.\u0275\u0275textInterpolate(ctx.stockLabel());
+    }
+  }, styles: ["\n[_nghost-%COMP%] {\n  display: block;\n  border: 1px solid #ccc;\n  border-radius: 6px;\n  padding: 0.5rem 1rem;\n}\n.out-of-stock[_nghost-%COMP%] {\n  opacity: 0.6;\n}\n.name[_ngcontent-%COMP%] {\n  margin: 0;\n}"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassMetadata(ProductCard, [{
+    type: __vite_ssr_import_2__.Component,
+    args: [{ selector: "app-product-card", host: {
+      class: "card",
+      "[class.out-of-stock]": "product().stock === 0",
+      "[attr.data-product-id]": "product().id"
+    }, template: `
+    <h3 class="name">{{ product().name }}</h3>
+    <p class="price">\${{ product().price }}</p>
+    <p class="stock">{{ stockLabel() }}</p>
+  `, styles: ["/* angular:styles/component:css;4b649df45ef98e9b;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\basics\\src\\app\\02-components-and-templates\\product-card.ts */\n:host {\n  display: block;\n  border: 1px solid #ccc;\n  border-radius: 6px;\n  padding: 0.5rem 1rem;\n}\n:host(.out-of-stock) {\n  opacity: 0.6;\n}\n.name {\n  margin: 0;\n}\n"] }]
+  }], null, { product: [{ type: __vite_ssr_import_3__.Input, args: [{ isSignal: true, alias: "product", required: true }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassDebugInfo(ProductCard, { className: "ProductCard", filePath: "projects/basics/src/app/02-components-and-templates/product-card.ts", lineNumber: 36 });
+})();
+
+// projects/basics/src/app/02-components-and-templates/legacy/legacy-badge.module.ts
+
+
+// projects/basics/src/app/02-components-and-templates/legacy/legacy-badge.component.ts
+
+
+var LegacyBadgeComponent = class _LegacyBadgeComponent {
+  label = "";
+  onSale = false;
+  static \u0275fac = function LegacyBadgeComponent_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LegacyBadgeComponent)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_6__.\u0275\u0275defineComponent({ type: _LegacyBadgeComponent, selectors: [["app-legacy-badge"]], inputs: { label: "label", onSale: "onSale" }, standalone: false, decls: 2, vars: 3, consts: [[1, "badge"]], template: function LegacyBadgeComponent_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_6__.\u0275\u0275elementStart(0, "span", 0);
+      __vite_ssr_import_6__.\u0275\u0275text(1);
+      __vite_ssr_import_6__.\u0275\u0275elementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_6__.\u0275\u0275classProp("sale", ctx.onSale);
+      __vite_ssr_import_6__.\u0275\u0275advance();
+      __vite_ssr_import_6__.\u0275\u0275textInterpolate(ctx.label);
+    }
+  }, styles: ["\n.badge[_ngcontent-%COMP%] {\n  padding: 0 .5rem;\n  background: #eee;\n}\n.sale[_ngcontent-%COMP%] {\n  background: #fc0;\n}"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.\u0275setClassMetadata(LegacyBadgeComponent, [{
+    type: __vite_ssr_import_5__.Component,
+    args: [{ selector: "app-legacy-badge", standalone: false, template: `<span class="badge" [class.sale]="onSale">{{ label }}</span>`, styles: ["/* angular:styles/component:css;388b50b1ad48dd09;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\basics\\src\\app\\02-components-and-templates\\legacy\\legacy-badge.component.ts */\n.badge {\n  padding: 0 .5rem;\n  background: #eee;\n}\n.sale {\n  background: #fc0;\n}\n"] }]
+  }], null, { label: [{
+    type: __vite_ssr_import_5__.Input
+  }], onSale: [{
+    type: __vite_ssr_import_5__.Input
+  }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.\u0275setClassDebugInfo(LegacyBadgeComponent, { className: "LegacyBadgeComponent", filePath: "projects/basics/src/app/02-components-and-templates/legacy/legacy-badge.component.ts", lineNumber: 14 });
+})();
+
+// projects/basics/src/app/02-components-and-templates/legacy/legacy-badge.module.ts
+
+var LegacyBadgeModule = class _LegacyBadgeModule {
+  static \u0275fac = function LegacyBadgeModule_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LegacyBadgeModule)();
+  };
+  static \u0275mod = /* @__PURE__ */ __vite_ssr_import_7__.\u0275\u0275defineNgModule({ type: _LegacyBadgeModule });
+  static \u0275inj = /* @__PURE__ */ __vite_ssr_import_7__.\u0275\u0275defineInjector({});
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.\u0275setClassMetadata(LegacyBadgeModule, [{
+    type: __vite_ssr_import_4__.NgModule,
+    args: [{
+      declarations: [LegacyBadgeComponent],
+      exports: [LegacyBadgeComponent]
+    }]
+  }], null, null);
+})();
+
+// projects/basics/src/app/02-components-and-templates/components-page.ts
+
+var _forTrack0 = ($index, $item) => $item.id;
+function ComponentsPage_For_4_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_8__.\u0275\u0275element(0, "app-product-card", 1);
+  };
+  if (rf & 2) {
+    const p_r1 = ctx.$implicit;
+    __vite_ssr_import_8__.\u0275\u0275property("product", p_r1);
+  }
+}
+var ComponentsPage = class _ComponentsPage {
+  products = __vite_ssr_import_0__.PRODUCTS;
+  static \u0275fac = function ComponentsPage_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ComponentsPage)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_8__.\u0275\u0275defineComponent({ type: _ComponentsPage, selectors: [["app-components-page"]], decls: 8, vars: 1, consts: [[1, "grid"], [3, "product"], ["label", "Sale", 3, "onSale"]], template: function ComponentsPage_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_8__.\u0275\u0275elementStart(0, "h2");
+      __vite_ssr_import_8__.\u0275\u0275text(1, "02 \xB7 Components & templates");
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(2, "section", 0);
+      __vite_ssr_import_8__.\u0275\u0275repeaterCreate(3, ComponentsPage_For_4_Template, 1, 1, "app-product-card", 1, _forTrack0);
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(5, "p");
+      __vite_ssr_import_8__.\u0275\u0275text(6, " Legacy NgModule-declared component: ");
+      __vite_ssr_import_8__.\u0275\u0275element(7, "app-legacy-badge", 2);
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_8__.\u0275\u0275advance(3);
+      __vite_ssr_import_8__.\u0275\u0275repeater(ctx.products);
+      __vite_ssr_import_8__.\u0275\u0275advance(4);
+      __vite_ssr_import_8__.\u0275\u0275property("onSale", true);
+    }
+  }, dependencies: [ProductCard, LegacyBadgeModule, LegacyBadgeComponent], styles: ["\n.grid[_ngcontent-%COMP%] {\n  display: grid;\n  gap: .5rem;\n  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));\n}"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.\u0275setClassMetadata(ComponentsPage, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{ selector: "app-components-page", imports: [ProductCard, LegacyBadgeModule], template: `
+    <h2>02 \xB7 Components &amp; templates</h2>
+    <section class="grid">
+      @for (p of products; track p.id) {
+        <app-product-card [product]="p" />
+      }
+    </section>
+    <p>
+      Legacy NgModule-declared component:
+      <app-legacy-badge label="Sale" [onSale]="true" />
+    </p>
+  `, styles: ["/* angular:styles/component:css;64b714241748eb49;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\basics\\src\\app\\02-components-and-templates\\components-page.ts */\n.grid {\n  display: grid;\n  gap: .5rem;\n  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));\n}\n"] }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.\u0275setClassDebugInfo(ComponentsPage, { className: "ComponentsPage", filePath: "projects/basics/src/app/02-components-and-templates/components-page.ts", lineNumber: 25 });
+})();
+
+
+//# debugId=5876f3c0-46d8-5aba-8ed7-dd1794b1a4ed
+//# sourceMappingURL=chunk-FBO4N3ER.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUZCTzROM0VSLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9jaHVuay1HTEhENExBTy5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;ACAA;;ACAA;ACAA;;;;;;;;;;;;AFmCM,IAAO,cAAP,MAAO,aAAW;EACb,UAAU,4BAAM;;;;;;EAEN,aAAa;AAAA,IAAS,MAAK;AAC5C,YAAM,QAAQ,KAAK,QAAO,EAAG;AAC7B,aAAO,UAAU,IAAI,iBAAiB,GAAG,KAAK;IAChD;;;;;;;qCANW,cAAW;EAAA;+FAAX,cAAW;AAAA;qEAAX,cAAS;AAAT,gFAAS,UAChB,CAAC;;;;AApBH;AAAiB;AAAoB;AACrC;AAAiB;AAAuB;AACxC;AAAiB;AAAkB;;;AAFlB;AAAA;AACA;AAAA;AACA;AAAA;;;;;kGAiBR,aAAW;UA3BvB;uBACW,oBAAkB,MACtB;MACJ,OAAO;MACP,wBAAwB;MACxB,0BAA0B;OAC3B,UACS;;;;KAIT;;;;mGAgBU,aAAW;AAAA;;;;;;;;AEtBlB,IAAO,uBAAP,MAAO,sBAAoB;EACtB,QAAQ;EACR,SAAS;;qCAFP,uBAAoB;EAAA;+FAApB,uBAAoB;AAAA;AAHpB;AAA0C;AAAW;;;AAAjC;AAAsB;AAAA;;;;;kGAG1C,sBAAoB;UANhCA;uBACW,oBAAkB,YAChB,OAAK,UACP,gEAA8D;;UAIvEC;;UACAA;;;;mGAFU,sBAAoB;AAAA;;;;ADL3B,IAAO,oBAAP,MAAO,mBAAiB;;qCAAjB,oBAAiB;EAAA;8FAAjB,mBAAiB;;;;kGAAjB,mBAAiB;UAJ7B;WAAS;MACR,cAAc,CAAC,oBAAoB;MACnC,SAAS,CAAC,oBAAoB;KAC/B;;;;;;;;;AFOO;;;;AAAkB;;;AAUpB,IAAO,iBAAP,MAAO,gBAAc;EACN,WAAW;;qCADnB,iBAAc;EAAA;+FAAd,iBAAc;AAAA;AAbvB;AAAI;AAA+B;AACnC;AACE;AAGF;AACA;AACE;AACA;AACF;;;AAPE;AAAA;AAM+B;AAAA;;oBAVzB,aAAa,mBAAiB;;;kGAe7B,gBAAc;UAnB1BD;uBACW,uBAAqB,SAGtB,CAAC,aAAa,iBAAiB,GAAC,UAC/B;;;;;;;;;;;KAWT;;;;mGAGU,gBAAc;AAAA","names":["Component","Input"],"ignoreList":[],"sources":["projects/basics/src/app/02-components-and-templates/components-page.ts","projects/basics/src/app/02-components-and-templates/product-card.ts","projects/basics/src/app/02-components-and-templates/legacy/legacy-badge.module.ts","projects/basics/src/app/02-components-and-templates/legacy/legacy-badge.component.ts"],"sourcesContent":["import { Component } from '@angular/core';\nimport { PRODUCTS } from '../shared/product';\nimport { ProductCard } from './product-card';\nimport { LegacyBadgeModule } from './legacy/legacy-badge.module';\n\n@Component({\n  selector: 'app-components-page',\n  // A standalone component imports what its template uses: another standalone\n  // component directly, a legacy component through the NgModule that declares it.\n  imports: [ProductCard, LegacyBadgeModule],\n  template: `\n    <h2>02 · Components &amp; templates</h2>\n    <section class=\"grid\">\n      @for (p of products; track p.id) {\n        <app-product-card [product]=\"p\" />\n      }\n    </section>\n    <p>\n      Legacy NgModule-declared component:\n      <app-legacy-badge label=\"Sale\" [onSale]=\"true\" />\n    </p>\n  `,\n  styles: `.grid { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }`,\n})\nexport class ComponentsPage {\n  protected readonly products = PRODUCTS;\n}\n","import { Component, computed, input } from '@angular/core';\nimport { Product } from '../shared/product';\n\n/**\n * A small presentational component: selector + inline template + inline styles\n * + `host` metadata. Modern style: standalone (no flag needed), signal input,\n * 2025 file name (`product-card.ts`, class `ProductCard`).\n */\n@Component({\n  selector: 'app-product-card',\n  host: {\n    class: 'card',\n    '[class.out-of-stock]': 'product().stock === 0',\n    '[attr.data-product-id]': 'product().id',\n  },\n  template: `\n    <h3 class=\"name\">{{ product().name }}</h3>\n    <p class=\"price\">\\${{ product().price }}</p>\n    <p class=\"stock\">{{ stockLabel() }}</p>\n  `,\n  styles: `\n    :host {\n      display: block;\n      border: 1px solid #ccc;\n      border-radius: 6px;\n      padding: 0.5rem 1rem;\n    }\n    :host(.out-of-stock) {\n      opacity: 0.6;\n    }\n    .name {\n      margin: 0;\n    }\n  `,\n})\nexport class ProductCard {\n  readonly product = input.required<Product>();\n\n  protected readonly stockLabel = computed(() => {\n    const stock = this.product().stock;\n    return stock === 0 ? 'Out of stock' : `${stock} in stock`;\n  });\n}\n","import { NgModule } from '@angular/core';\nimport { LegacyBadgeComponent } from './legacy-badge.component';\n\n/** The NgModule that declares (owns) the legacy component and exports it. */\n@NgModule({\n  declarations: [LegacyBadgeComponent],\n  exports: [LegacyBadgeComponent],\n})\nexport class LegacyBadgeModule {}\n","import { Component, Input } from '@angular/core';\n\n/**\n * LEGACY style (Angular <= 18 default): the component is NOT standalone, it is\n * declared in an NgModule, uses the `.component.ts` suffix and the @Input\n * decorator. `standalone: false` is mandatory in v19+ for this form.\n */\n@Component({\n  selector: 'app-legacy-badge',\n  standalone: false,\n  template: `<span class=\"badge\" [class.sale]=\"onSale\">{{ label }}</span>`,\n  styles: `.badge { padding: 0 .5rem; background: #eee; } .sale { background: #fc0; }`,\n})\nexport class LegacyBadgeComponent {\n  @Input() label = '';\n  @Input() onSale = false;\n}\n"],"file":"/chunk-FBO4N3ER.js"}

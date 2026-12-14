@@ -1,0 +1,45 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-NFSALD2X.js", {"importedNames":["ImageGallery"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-NJ77TAIJ.js", {"importedNames":["VirtualList"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-E4DIHDEF.js", {"importedNames":["shoplabImageLoader"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/chunk-GIMT3FZF.js");
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+
+
+
+
+
+// projects/rendering/src/app/22-performance/performance.spec.ts
+
+describe("performance examples", () => {
+	it("image loader maps requested widths onto the two files ShopLab serves", () => {
+		expect((0,__vite_ssr_import_2__.shoplabImageLoader)({
+			src: "canvas-backpack",
+			width: 400
+		})).toBe("/images/canvas-backpack-400.svg");
+		expect((0,__vite_ssr_import_2__.shoplabImageLoader)({
+			src: "canvas-backpack",
+			width: 800
+		})).toBe("/images/canvas-backpack-800.svg");
+		expect((0,__vite_ssr_import_2__.shoplabImageLoader)({ src: "canvas-backpack" })).toBe("/images/canvas-backpack-400.svg");
+	});
+	it("gallery renders one srcset per product image", async () => {
+		const fixture = __vite_ssr_import_5__.TestBed.createComponent((0,__vite_ssr_import_0__.ImageGallery));
+		await fixture.whenStable();
+		const imgs = fixture.nativeElement.querySelectorAll("img[srcset]");
+		expect(imgs.length).toBe(3);
+		expect(imgs[0].getAttribute("srcset")).toContain("400w");
+	});
+	it("virtual list creates far fewer rows than items", async () => {
+		const fixture = __vite_ssr_import_5__.TestBed.createComponent((0,__vite_ssr_import_1__.VirtualList));
+		fixture.detectChanges();
+		await fixture.whenStable();
+		const rows = fixture.nativeElement.querySelectorAll(".row").length;
+		expect(rows).toBeLessThan(200);
+	});
+});
+//# debugId=51e97ef4-6659-507f-800d-3ac0535563fb
+//# sourceMappingURL=spec-app-22-performance-performance.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3JlbmRlcmluZy9zcmMvYXBwLzIyLXBlcmZvcm1hbmNlL3BlcmZvcm1hbmNlLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiXSxbXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiJdLHt9LCIvY2h1bmstTkZTQUxEMlguanMiLCIvY2h1bmstTko3N1RBSUouanMiLCIvY2h1bmstRTRESUhERUYuanMiLCIvY2h1bmstR0lNVDNGWkYuanMiLCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;;;AAAA;;;;;;;;AAKA,SAAS,8BAA8B;CACrC,GAAG,8EAA8E;EAC/E,OAAO,6CAAmB;GAAE,KAAK;GAAmB,OAAO;EAAI,CAAC,CAAC,EAAE,KACjE,iCACF;EACA,OAAO,6CAAmB;GAAE,KAAK;GAAmB,OAAO;EAAI,CAAC,CAAC,EAAE,KACjE,iCACF;EACA,OAAO,6CAAmB,EAAE,KAAK,kBAAkB,CAAC,CAAC,EAAE,KAAK,iCAAiC;CAC/F,CAAC;CAED,GAAG,gDAAgD,YAAY;EAC7D,MAAM,UAAU,8BAAQ,mBAAgB,mCAAY;EACpD,MAAM,QAAQ,WAAW;EACzB,MAAM,OAAQ,QAAQ,cAA8B,iBAAiB,aAAa;EAClF,OAAO,KAAK,MAAM,EAAE,KAAK,CAAC;EAC1B,OAAO,KAAK,EAAC,CAAE,aAAa,QAAQ,CAAC,EAAE,UAAU,MAAM;CACzD,CAAC;CAED,GAAG,kDAAkD,YAAY;EAC/D,MAAM,UAAU,8BAAQ,mBAAgB,kCAAW;EACnD,QAAQ,cAAc;EACtB,MAAM,QAAQ,WAAW;EACzB,MAAM,OAAQ,QAAQ,cAA8B,iBAAiB,MAAM,EAAE;EAC7E,OAAO,IAAI,EAAE,aAAa,GAAG;CAC/B,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["performance.spec.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { shoplabImageLoader } from '../shared/image-loader';\nimport { ImageGallery } from './image-gallery';\nimport { VirtualList } from './virtual-list';\n\ndescribe('performance examples', () => {\n  it('image loader maps requested widths onto the two files ShopLab serves', () => {\n    expect(shoplabImageLoader({ src: 'canvas-backpack', width: 400 })).toBe(\n      '/images/canvas-backpack-400.svg',\n    );\n    expect(shoplabImageLoader({ src: 'canvas-backpack', width: 800 })).toBe(\n      '/images/canvas-backpack-800.svg',\n    );\n    expect(shoplabImageLoader({ src: 'canvas-backpack' })).toBe('/images/canvas-backpack-400.svg');\n  });\n\n  it('gallery renders one srcset per product image', async () => {\n    const fixture = TestBed.createComponent(ImageGallery);\n    await fixture.whenStable();\n    const imgs = (fixture.nativeElement as HTMLElement).querySelectorAll('img[srcset]');\n    expect(imgs.length).toBe(3);\n    expect(imgs[0].getAttribute('srcset')).toContain('400w');\n  });\n\n  it('virtual list creates far fewer rows than items', async () => {\n    const fixture = TestBed.createComponent(VirtualList);\n    fixture.detectChanges();\n    await fixture.whenStable();\n    const rows = (fixture.nativeElement as HTMLElement).querySelectorAll('.row').length;\n    expect(rows).toBeLessThan(200);\n  });\n});\n"],"file":"/projects/rendering/src/app/22-performance/performance.spec.ts"}

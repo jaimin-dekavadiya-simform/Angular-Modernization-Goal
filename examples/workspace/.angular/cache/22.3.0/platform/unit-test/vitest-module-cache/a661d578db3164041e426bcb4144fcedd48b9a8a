@@ -1,0 +1,118 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/service-worker/fesm2022/service-worker.mjs", {"importedNames":["SwUpdate"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["Subject"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","inject","signal"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/service-worker/fesm2022/service-worker.mjs", {"importedNames":["SwUpdate"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/platform/src/app/28-pwa/update.service.spec.ts
+
+
+
+// projects/platform/src/app/28-pwa/update.service.ts
+
+
+
+var AppUpdateService = class _AppUpdateService {
+	swUpdate = (0,__vite_ssr_import_4__.inject)((0,__vite_ssr_import_5__.SwUpdate));
+	updateReady = (0,__vite_ssr_import_4__.signal)(false, ...ngDevMode ? [{ debugName: "updateReady" }] : 
+	/* istanbul ignore next */
+	[]);
+	mustReload = (0,__vite_ssr_import_4__.signal)(false, ...ngDevMode ? [{ debugName: "mustReload" }] : 
+	/* istanbul ignore next */
+	[]);
+	lastEvents = (0,__vite_ssr_import_4__.signal)([], ...ngDevMode ? [{ debugName: "lastEvents" }] : 
+	/* istanbul ignore next */
+	[]);
+	subs = [];
+	start() {
+		if (!this.swUpdate.isEnabled) return;
+		this.subs.push(this.swUpdate.versionUpdates.subscribe((e) => {
+			this.lastEvents.update((l) => [...l, e.type]);
+			if (e.type === "VERSION_READY") this.updateReady.set(true);
+		}), this.swUpdate.unrecoverable.subscribe(() => this.mustReload.set(true)));
+	}
+	/** Ask the server whether a newer version exists (e.g. when the tab regains focus). */
+	check() {
+		return this.swUpdate.isEnabled ? this.swUpdate.checkForUpdate() : Promise.resolve(false);
+	}
+	reload() {
+		document.location.reload();
+	}
+	stop() {
+		this.subs.forEach((s) => s.unsubscribe());
+		this.subs = [];
+	}
+	static ɵfac = function AppUpdateService_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _AppUpdateService)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_6__.ɵɵdefineInjectable({
+		token: _AppUpdateService,
+		factory: _AppUpdateService.ɵfac,
+		providedIn: "root"
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassMetadata(AppUpdateService, [{
+		type: __vite_ssr_import_4__.Injectable,
+		args: [{ providedIn: "root" }]
+	}], null, null);
+})();
+// projects/platform/src/app/28-pwa/update.service.spec.ts
+describe("28 PWA: AppUpdateService (with a fake SwUpdate)", () => {
+	const versionUpdates = new __vite_ssr_import_3__.Subject();
+	const unrecoverable = new __vite_ssr_import_3__.Subject();
+	const fake = {
+		isEnabled: true,
+		versionUpdates,
+		unrecoverable,
+		checkForUpdate: vi.fn().mockResolvedValue(true)
+	};
+	beforeEach(() => __vite_ssr_import_1__.TestBed.configureTestingModule({ providers: [{
+		provide: __vite_ssr_import_2__.SwUpdate,
+		useValue: fake
+	}] }));
+	it("flags updateReady only on VERSION_READY", () => {
+		const svc = __vite_ssr_import_1__.TestBed.inject(AppUpdateService);
+		svc.start();
+		versionUpdates.next({
+			type: "VERSION_DETECTED",
+			version: { hash: "h2" }
+		});
+		expect(svc.updateReady()).toBe(false);
+		versionUpdates.next({
+			type: "VERSION_READY",
+			currentVersion: { hash: "h1" },
+			latestVersion: { hash: "h2" }
+		});
+		expect(svc.updateReady()).toBe(true);
+		expect(svc.lastEvents()).toEqual(["VERSION_DETECTED", "VERSION_READY"]);
+		svc.stop();
+	});
+	it("flags mustReload on unrecoverable state", () => {
+		const svc = __vite_ssr_import_1__.TestBed.inject(AppUpdateService);
+		svc.start();
+		unrecoverable.next({
+			type: "UNRECOVERABLE_STATE",
+			reason: "hash mismatch"
+		});
+		expect(svc.mustReload()).toBe(true);
+		svc.stop();
+	});
+	it("is inert when the service worker is disabled (dev, unsupported browser)", async () => {
+		__vite_ssr_import_1__.TestBed.resetTestingModule();
+		__vite_ssr_import_1__.TestBed.configureTestingModule({ providers: [{
+			provide: __vite_ssr_import_2__.SwUpdate,
+			useValue: (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, fake), { isEnabled: false })
+		}] });
+		const svc = __vite_ssr_import_1__.TestBed.inject(AppUpdateService);
+		svc.start();
+		expect(await svc.check()).toBe(false);
+	});
+});
+//# debugId=7dcb05a0-81ee-58c6-abad-5ccbe6dc6e3b
+//# sourceMappingURL=spec-app-28-pwa-update.service.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3BsYXRmb3JtL3NyYy9hcHAvMjgtcHdhL3VwZGF0ZS5zZXJ2aWNlLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIl0sW10sWyI3IiwiOCIsIjkiLCIxMCIsIjExIl0se30sIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvc2VydmljZS13b3JrZXIvZmVzbTIwMjIvc2VydmljZS13b3JrZXIubWpzIiwiL25vZGVfbW9kdWxlcy9yeGpzL2Rpc3QvY2pzL2luZGV4LmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;AACA;ACFA;AACA;;;;;;;;;;;AAUM,IAAO,mBAAP,MAAO,kBAAgB;CACV,WAAW,oCAAO,+BAAQ;CAClC,cAAc,iCAAO;;;CACrB,aAAa,iCAAO;;;CACpB,aAAa,iCAA+B;;;CAC7C,OAAuB;CAE/B,QAAa;EACX,IAAI,CAAC,KAAK,SAAS,WAAW;EAC9B,KAAK,KAAK,KACR,KAAK,SAAS,eAAe,WAAW,MAAK;GAC3C,KAAK,WAAW,QAAQ,MAAM,CAAC,GAAG,GAAG,EAAE,IAAI,CAAC;GAC5C,IAAI,EAAE,SAAS,iBAAiB,KAAK,YAAY,IAAI,IAAI;EAE3D,CAAC,GACD,KAAK,SAAS,cAAc,gBAAgB,KAAK,WAAW,IAAI,IAAI,CAAC,CAAC;CAE1E;;CAGA,QAAyB;EACvB,OAAO,KAAK,SAAS,YAAY,KAAK,SAAS,eAAc,IAAK,QAAQ,QAAQ,KAAK;CACzF;CAEA,SAAc;EACZ,SAAS,SAAS,OAAM;CAC1B;CAEA,OAAY;EACV,KAAK,KAAK,SAAS,MAAM,EAAE,YAAW,CAAE;EACxC,KAAK,OAAO;CACd;;mCA/BW,mBAAgB;CAAA;;SAAhB;EAAgB,SAAhB,kBAAgBA;EAAA,YADH;CAAM;;;4FACnB,kBAAgB;QAD5B;SAAW,EAAE,YAAY,OAAM,CAAE;;;;ADLlC,SAAS,yDAAyD;CAChE,MAAM,iBAAiB,IAAI,8BAAsB;CACjD,MAAM,gBAAgB,IAAI,8BAAyD;CACnF,MAAM,OAAO;EAAE,WAAW;EAAM;EAAgB;EAAe,gBAAgB,GAAG,GAAG,EAAE,kBAAkB,IAAI;CAAE;CAE/G,iBAAiB,8BAAQ,uBAAuB,EAAE,WAAW,CAAC;EAAE,SAASC;EAAU,UAAU;CAAK,CAAC,EAAE,CAAC,CAAC;CAEvG,GAAG,iDAAiD;EAClD,MAAM,MAAM,8BAAQ,OAAO,gBAAgB;EAC3C,IAAI,MAAM;EACV,eAAe,KAAK;GAAE,MAAM;GAAoB,SAAS,EAAE,MAAM,KAAK;EAAE,CAAC;EACzE,OAAO,IAAI,YAAY,CAAC,EAAE,KAAK,KAAK;EACpC,eAAe,KAAK;GAAE,MAAM;GAAiB,gBAAgB,EAAE,MAAM,KAAK;GAAG,eAAe,EAAE,MAAM,KAAK;EAAE,CAAC;EAC5G,OAAO,IAAI,YAAY,CAAC,EAAE,KAAK,IAAI;EACnC,OAAO,IAAI,WAAW,CAAC,EAAE,QAAQ,CAAC,oBAAoB,eAAe,CAAC;EACtE,IAAI,KAAK;CACX,CAAC;CAED,GAAG,iDAAiD;EAClD,MAAM,MAAM,8BAAQ,OAAO,gBAAgB;EAC3C,IAAI,MAAM;EACV,cAAc,KAAK;GAAE,MAAM;GAAuB,QAAQ;EAAgB,CAAC;EAC3E,OAAO,IAAI,WAAW,CAAC,EAAE,KAAK,IAAI;EAClC,IAAI,KAAK;CACX,CAAC;CAED,GAAG,2EAA2E,YAAY;EACxF,8BAAQ,mBAAmB;EAC3B,8BAAQ,uBAAuB,EAAE,WAAW,CAAC;GAAE,SAASA;GAAU,UAAU,qFAAK,OAAL,EAAW,WAAW,MAAM;EAAE,CAAC,EAAE,CAAC;EAC9G,MAAM,MAAM,8BAAQ,OAAO,gBAAgB;EAC3C,IAAI,MAAM;EACV,OAAO,MAAM,IAAI,MAAM,CAAC,EAAE,KAAK,KAAK;CACtC,CAAC;AACH,CAAC","names":["\\u0275fac","SwUpdate"],"ignoreList":[],"sources":["update.service.spec.ts","update.service.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { SwUpdate, VersionEvent } from '@angular/service-worker';\nimport { Subject } from 'rxjs';\nimport { AppUpdateService } from './update.service';\n\ndescribe('28 PWA: AppUpdateService (with a fake SwUpdate)', () => {\n  const versionUpdates = new Subject<VersionEvent>();\n  const unrecoverable = new Subject<{ type: 'UNRECOVERABLE_STATE'; reason: string }>();\n  const fake = { isEnabled: true, versionUpdates, unrecoverable, checkForUpdate: vi.fn().mockResolvedValue(true) };\n\n  beforeEach(() => TestBed.configureTestingModule({ providers: [{ provide: SwUpdate, useValue: fake }] }));\n\n  it('flags updateReady only on VERSION_READY', () => {\n    const svc = TestBed.inject(AppUpdateService);\n    svc.start();\n    versionUpdates.next({ type: 'VERSION_DETECTED', version: { hash: 'h2' } });\n    expect(svc.updateReady()).toBe(false);\n    versionUpdates.next({ type: 'VERSION_READY', currentVersion: { hash: 'h1' }, latestVersion: { hash: 'h2' } });\n    expect(svc.updateReady()).toBe(true);\n    expect(svc.lastEvents()).toEqual(['VERSION_DETECTED', 'VERSION_READY']);\n    svc.stop();\n  });\n\n  it('flags mustReload on unrecoverable state', () => {\n    const svc = TestBed.inject(AppUpdateService);\n    svc.start();\n    unrecoverable.next({ type: 'UNRECOVERABLE_STATE', reason: 'hash mismatch' });\n    expect(svc.mustReload()).toBe(true);\n    svc.stop();\n  });\n\n  it('is inert when the service worker is disabled (dev, unsupported browser)', async () => {\n    TestBed.resetTestingModule();\n    TestBed.configureTestingModule({ providers: [{ provide: SwUpdate, useValue: { ...fake, isEnabled: false } }] });\n    const svc = TestBed.inject(AppUpdateService);\n    svc.start();\n    expect(await svc.check()).toBe(false);\n  });\n});\n","import { Injectable, inject, signal } from '@angular/core';\nimport { SwUpdate, VersionEvent } from '@angular/service-worker';\nimport { Subscription } from 'rxjs';\n\n/**\n * Turns SwUpdate's event streams into two signals a UI can bind to:\n * a \"new version ready, reload?\" banner and an \"unrecoverable, you must reload\" flag.\n * Deliberately does NOT call activateUpdate(): a page reload is the safe way to switch versions\n * (lazy chunks of the old version may no longer exist on the server).\n */\n@Injectable({ providedIn: 'root' })\nexport class AppUpdateService {\n  private readonly swUpdate = inject(SwUpdate);\n  readonly updateReady = signal(false);\n  readonly mustReload = signal(false);\n  readonly lastEvents = signal<VersionEvent['type'][]>([]);\n  private subs: Subscription[] = [];\n\n  start(): void {\n    if (!this.swUpdate.isEnabled) return;\n    this.subs.push(\n      this.swUpdate.versionUpdates.subscribe((e) => {\n        this.lastEvents.update((l) => [...l, e.type]);\n        if (e.type === 'VERSION_READY') this.updateReady.set(true);\n        // VERSION_INSTALLATION_FAILED: report to monitoring, keep running the old version.\n      }),\n      this.swUpdate.unrecoverable.subscribe(() => this.mustReload.set(true)),\n    );\n  }\n\n  /** Ask the server whether a newer version exists (e.g. when the tab regains focus). */\n  check(): Promise<boolean> {\n    return this.swUpdate.isEnabled ? this.swUpdate.checkForUpdate() : Promise.resolve(false);\n  }\n\n  reload(): void {\n    document.location.reload();\n  }\n\n  stop(): void {\n    this.subs.forEach((s) => s.unsubscribe());\n    this.subs = [];\n  }\n}\n"],"file":"/projects/platform/src/app/28-pwa/update.service.spec.ts"}

@@ -1,0 +1,150 @@
+__vite_ssr_exportName__("LegacyAuthGuard", () => { try { return LegacyAuthGuard } catch {} });
+__vite_ssr_exportName__("LegacyFeatureModule", () => { try { return LegacyFeatureModule } catch {} });
+__vite_ssr_exportName__("LegacyProductComponent", () => { try { return LegacyProductComponent } catch {} });
+__vite_ssr_exportName__("LegacyProductResolver", () => { try { return LegacyProductResolver } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-764JDAUG.js", {"importedNames":["CatalogService"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-JSC5LSA3.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-QJCJOAD5.js", {"importedNames":["SessionStore"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["CommonModule"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","Injectable","NgModule"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterModule"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["map"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs");
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs");
+
+
+
+
+
+// projects/routing-http/src/app/13-routing/legacy/legacy-feature.module.ts
+
+
+
+
+
+
+
+var LegacyAuthGuard = class _LegacyAuthGuard {
+  constructor(session, router) {
+    this.session = session;
+    this.router = router;
+  }
+  session;
+  router;
+  canActivate(_route, state) {
+    return this.session.isLoggedIn() ? true : this.router.createUrlTree(["/routing/login"], { queryParams: { returnUrl: state.url } });
+  }
+  static \u0275fac = function LegacyAuthGuard_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LegacyAuthGuard)(__vite_ssr_import_8__.\u0275\u0275inject((0,__vite_ssr_import_2__.SessionStore)), __vite_ssr_import_8__.\u0275\u0275inject(__vite_ssr_import_9__.Router));
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_8__.\u0275\u0275defineInjectable({ token: _LegacyAuthGuard, factory: _LegacyAuthGuard.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.\u0275setClassMetadata(LegacyAuthGuard, [{
+    type: __vite_ssr_import_5__.Injectable,
+    args: [{ providedIn: "root" }]
+  }], () => [{ type: __vite_ssr_import_2__.SessionStore }, { type: __vite_ssr_import_9__.Router }], null);
+})();
+var LegacyProductResolver = class _LegacyProductResolver {
+  constructor(catalog) {
+    this.catalog = catalog;
+  }
+  catalog;
+  resolve(route) {
+    return this.catalog.findProduct(Number(route.paramMap.get("id") ?? 1));
+  }
+  static \u0275fac = function LegacyProductResolver_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LegacyProductResolver)(__vite_ssr_import_8__.\u0275\u0275inject((0,__vite_ssr_import_0__.CatalogService)));
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_8__.\u0275\u0275defineInjectable({ token: _LegacyProductResolver, factory: _LegacyProductResolver.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.\u0275setClassMetadata(LegacyProductResolver, [{
+    type: __vite_ssr_import_5__.Injectable,
+    args: [{ providedIn: "root" }]
+  }], () => [{ type: __vite_ssr_import_0__.CatalogService }], null);
+})();
+var LegacyProductComponent = class _LegacyProductComponent {
+  name$;
+  constructor(route) {
+    this.name$ = route.data.pipe((0,__vite_ssr_import_7__.map)((d) => d["product"]?.name));
+  }
+  static \u0275fac = function LegacyProductComponent_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LegacyProductComponent)(__vite_ssr_import_8__.\u0275\u0275directiveInject(__vite_ssr_import_9__.ActivatedRoute));
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_8__.\u0275\u0275defineComponent({ type: _LegacyProductComponent, selectors: [["app-legacy-product"]], standalone: false, decls: 5, vars: 3, template: function LegacyProductComponent_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_8__.\u0275\u0275elementStart(0, "h2");
+      __vite_ssr_import_8__.\u0275\u0275text(1, "Legacy module page");
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(2, "p");
+      __vite_ssr_import_8__.\u0275\u0275text(3);
+      __vite_ssr_import_8__.\u0275\u0275pipe(4, "async");
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_8__.\u0275\u0275advance(3);
+      __vite_ssr_import_8__.\u0275\u0275textInterpolate1("Resolved by a class resolver: ", __vite_ssr_import_8__.\u0275\u0275pipeBind1(4, 1, ctx.name$) ?? "none");
+    }
+  }, dependencies: [__vite_ssr_import_10__.AsyncPipe], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.\u0275setClassMetadata(LegacyProductComponent, [{
+    type: __vite_ssr_import_5__.Component,
+    args: [{
+      selector: "app-legacy-product",
+      standalone: false,
+      template: `<h2>Legacy module page</h2>
+    <p>Resolved by a class resolver: {{ (name$ | async) ?? 'none' }}</p>`
+    }]
+  }], () => [{ type: __vite_ssr_import_9__.ActivatedRoute }], null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.\u0275setClassDebugInfo(LegacyProductComponent, { className: "LegacyProductComponent", filePath: "projects/routing-http/src/app/13-routing/legacy/legacy-feature.module.ts", lineNumber: 53 });
+})();
+var LegacyFeatureModule = class _LegacyFeatureModule {
+  static \u0275fac = function LegacyFeatureModule_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LegacyFeatureModule)();
+  };
+  static \u0275mod = /* @__PURE__ */ __vite_ssr_import_8__.\u0275\u0275defineNgModule({ type: _LegacyFeatureModule });
+  static \u0275inj = /* @__PURE__ */ __vite_ssr_import_8__.\u0275\u0275defineInjector({ imports: [
+    __vite_ssr_import_4__.CommonModule,
+    // for the async pipe, the classic NgModule way
+    __vite_ssr_import_6__.RouterModule.forChild([
+      {
+        path: "",
+        component: LegacyProductComponent,
+        canActivate: [LegacyAuthGuard],
+        resolve: { product: LegacyProductResolver }
+      }
+    ])
+  ] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.\u0275setClassMetadata(LegacyFeatureModule, [{
+    type: __vite_ssr_import_5__.NgModule,
+    args: [{
+      declarations: [LegacyProductComponent],
+      imports: [
+        __vite_ssr_import_4__.CommonModule,
+        // for the async pipe, the classic NgModule way
+        __vite_ssr_import_6__.RouterModule.forChild([
+          {
+            path: "",
+            component: LegacyProductComponent,
+            canActivate: [LegacyAuthGuard],
+            resolve: { product: LegacyProductResolver }
+          }
+        ])
+      ]
+    }]
+  }], null, null);
+})();
+
+//# debugId=d946e271-1727-5c63-9f34-8606a21dfbcd
+//# sourceMappingURL=chunk-RDEB5BOK.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLVJERUI1Qk9LLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCJdLHt9LCIvY2h1bmstNzY0SkRBVUcuanMiLCIvY2h1bmstSlNDNUxTQTMuanMiLCIvY2h1bmstUUpDSk9BRDUuanMiLCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9jb21tb24ubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9yb3V0ZXIvZmVzbTIwMjIvcm91dGVyLm1qcyIsIi9ub2RlX21vZHVsZXMvcnhqcy9kaXN0L2Nqcy9pbmRleC5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;;;;;;AAGA;AACA;AACA;AAUA;;;;;;;;;;;;;;;;;AAOM,IAAO,kBAAP,MAAO,iBAAsC;EACjD,YACU,SACA,QAAc;AADd;AACA;EACP;EAFO;EACA;EAGV,YAAY,QAAgC,OAA8C;AACxF,WAAO,KAAK,QAAQ,WAAU,IAC1B,OACA,KAAK,OAAO,cAAc,CAAC,gBAAgB,GAAG,EAAE,aAAa,EAAE,WAAW,MAAM,IAAG,EAAE,CAAE;EAC7F;;qCAVW,kBAAe;EAAA;kGAAf,kBAAe,SAAf,iBAAe,uBADF,OAAM;;;kGACnB,iBAAe;UAD3B;WAAW,EAAE,YAAY,OAAM,CAAE;;;AAgB5B,IAAO,wBAAP,MAAO,uBAA6D;EACxE,YAAoB,SAAuB;AAAvB;EAA0B;EAA1B;EAEpB,QAAQ,OAA4D;AAClE,WAAO,KAAK,QAAQ,YAAY,OAAO,MAAM,SAAS,IAAI,IAAI,KAAK,CAAC,CAAC;EACvE;;qCALW,wBAAqB;EAAA;kGAArB,wBAAqB,SAArB,uBAAqB,uBADR,OAAM;;;kGACnB,uBAAqB;UADjC;WAAW,EAAE,YAAY,OAAM,CAAE;;;AAgB5B,IAAO,yBAAP,MAAO,wBAAsB;EACjC;EACA,YAAY,OAAqB;AAC/B,SAAK,QAAQ,MAAM,KAAK,KAAK,8BAAI,CAAC,MAAO,EAAE,SAAS,GAA2B,IAAI,CAAC;EACtF;;qCAJW,yBAAsB;EAAA;+FAAtB,yBAAsB;AAAA;AAHtB;AAAI;AAAkB;AAC/B;AAAG;;AAA6D;;;AAA7D;AAAA;;;;;kGAEM,wBAAsB;UANlC;WAAU;MACT,UAAU;MACV,YAAY;MACZ,UAAU;;KAEX;;;;mGACY,wBAAsB;AAAA;AA0B7B,IAAO,sBAAP,MAAO,qBAAmB;;qCAAnB,sBAAmB;EAAA;8FAAnB,qBAAmB;;IAX5B;;IACA,mCAAa,SAAS;MACpB;QACE,MAAM;QACN,WAAW;QACX,aAAa,CAAC,eAAe;QAC7B,SAAS,EAAE,SAAS,sBAAqB;;KAE5C;EAAC;;;kGAGO,qBAAmB;UAd/B;WAAS;MACR,cAAc,CAAC,sBAAsB;MACrC,SAAS;QACP;;QACA,mCAAa,SAAS;UACpB;YACE,MAAM;YACN,WAAW;YACX,aAAa,CAAC,eAAe;YAC7B,SAAS,EAAE,SAAS,sBAAqB;;SAE5C;;KAEJ","names":[],"ignoreList":[],"sources":["projects/routing-http/src/app/13-routing/legacy/legacy-feature.module.ts"],"sourcesContent":["// LEGACY STYLE (Angular 2 – 14 era), kept compiling on Angular 22 for side-by-side reading.\r\n// Every piece here has a modern replacement in ../guards.ts, ../product.resolver.ts and\r\n// ../routing.routes.ts. Do not write new code like this.\r\nimport { CommonModule } from '@angular/common';\r\nimport { Component, Injectable, NgModule } from '@angular/core';\r\nimport {\r\n  ActivatedRoute,\r\n  ActivatedRouteSnapshot,\r\n  CanActivate,\r\n  Resolve,\r\n  Router,\r\n  RouterModule,\r\n  RouterStateSnapshot,\r\n  UrlTree,\r\n} from '@angular/router';\r\nimport { Observable, map } from 'rxjs';\r\nimport { CatalogService } from '../../shared/catalog.service';\r\nimport { Product } from '../../shared/shoplab.models';\r\nimport { SessionStore } from '../../shared/session.store';\r\n\r\n/** Class guard. Modern: `authGuard: CanActivateFn` (a plain function using inject()). */\r\n@Injectable({ providedIn: 'root' })\r\nexport class LegacyAuthGuard implements CanActivate {\r\n  constructor(\r\n    private session: SessionStore,\r\n    private router: Router,\r\n  ) {}\r\n\r\n  canActivate(_route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean | UrlTree {\r\n    return this.session.isLoggedIn()\r\n      ? true\r\n      : this.router.createUrlTree(['/routing/login'], { queryParams: { returnUrl: state.url } });\r\n  }\r\n}\r\n\r\n/** Class resolver. Modern: `productResolver: ResolveFn<Product>`. */\r\n@Injectable({ providedIn: 'root' })\r\nexport class LegacyProductResolver implements Resolve<Product | undefined> {\r\n  constructor(private catalog: CatalogService) {}\r\n\r\n  resolve(route: ActivatedRouteSnapshot): Promise<Product | undefined> {\r\n    return this.catalog.findProduct(Number(route.paramMap.get('id') ?? 1));\r\n  }\r\n}\r\n\r\n/** NgModule-declared component reading data through ActivatedRoute observables. */\r\n@Component({\r\n  selector: 'app-legacy-product',\r\n  standalone: false,\r\n  template: `<h2>Legacy module page</h2>\r\n    <p>Resolved by a class resolver: {{ (name$ | async) ?? 'none' }}</p>`,\r\n})\r\nexport class LegacyProductComponent {\r\n  name$: Observable<string | undefined>;\r\n  constructor(route: ActivatedRoute) {\r\n    this.name$ = route.data.pipe(map((d) => (d['product'] as Product | undefined)?.name));\r\n  }\r\n}\r\n\r\n/**\r\n * Lazy feature module with RouterModule.forChild. Loaded the old way:\r\n *   loadChildren: () => import('./legacy/legacy-feature.module').then(m => m.LegacyFeatureModule)\r\n * Class guards/resolvers are referenced by their TOKEN (the class); the router asks DI for them.\r\n */\r\n@NgModule({\r\n  declarations: [LegacyProductComponent],\r\n  imports: [\r\n    CommonModule, // for the async pipe, the classic NgModule way\r\n    RouterModule.forChild([\r\n      {\r\n        path: '',\r\n        component: LegacyProductComponent,\r\n        canActivate: [LegacyAuthGuard],\r\n        resolve: { product: LegacyProductResolver },\r\n      },\r\n    ]),\r\n  ],\r\n})\r\nexport class LegacyFeatureModule {}\r\n"],"file":"/chunk-RDEB5BOK.js"}

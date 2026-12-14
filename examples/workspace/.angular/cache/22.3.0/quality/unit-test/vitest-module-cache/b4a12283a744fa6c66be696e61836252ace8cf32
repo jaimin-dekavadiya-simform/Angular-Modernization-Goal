@@ -1,0 +1,46 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-FGH4X2WI.js", {"importedNames":["PriceTag"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["inputBinding","signal"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+
+
+// projects/quality/src/app/23-testing/price-tag.spec.ts
+
+
+describe("PriceTag (TestBed component tests, zoneless)", () => {
+	beforeEach(async () => {
+		await __vite_ssr_import_3__.TestBed.configureTestingModule({ imports: [__vite_ssr_import_0__.PriceTag] }).compileComponents();
+	});
+	it("renders after setInput + await whenStable()", async () => {
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.PriceTag));
+		fixture.componentRef.setInput("cents", 1200);
+		await fixture.whenStable();
+		const span = fixture.nativeElement.querySelector(".price");
+		expect(span.textContent?.trim()).toBe("$12.00");
+		expect(span.classList).toContain("sale");
+	});
+	it("reacts to a signal bound with inputBinding() (createComponent bindings)", async () => {
+		const cents = (0,__vite_ssr_import_2__.signal)(4900, ...ngDevMode ? [{ debugName: "cents" }] : 
+		/* istanbul ignore next */
+		[]);
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.PriceTag), { bindings: [(0,__vite_ssr_import_2__.inputBinding)("cents", cents), (0,__vite_ssr_import_2__.inputBinding)("currency", () => "EUR")] });
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		expect(el.textContent).toContain("€49.00");
+		cents.set(900);
+		await fixture.whenStable();
+		expect(el.textContent).toContain("€9.00");
+		expect(el.querySelector(".sale")).not.toBeNull();
+	});
+	it("TestBed.getLastFixture() returns the most recently created fixture", async () => {
+		__vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.PriceTag)).componentRef.setInput("cents", 100);
+		const fixture = __vite_ssr_import_3__.TestBed.getLastFixture();
+		fixture.detectChanges();
+		expect(fixture.nativeElement.textContent).toContain("$1.00");
+	});
+});
+//# debugId=ed5c3de1-fdcf-5f88-9eb6-38e561cca024
+//# sourceMappingURL=spec-app-23-testing-price-tag.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3F1YWxpdHkvc3JjL2FwcC8yMy10ZXN0aW5nL3ByaWNlLXRhZy5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiXSxbXSxbIjciLCI4IiwiOSIsIjEwIl0se30sIi9jaHVuay1GR0g0WDJXSS5qcyIsIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;AACA;;;;;;AAGA,SAAS,sDAAqD;CAC5D,WAAW,YAAW;EACpB,MAAM,8BAAQ,uBAAuB,EAAE,SAAS,CAAC,8BAAQ,EAAC,CAAE,EAAE,kBAAiB;CACjF,CAAC;CAED,GAAG,+CAA+C,YAAW;EAC3D,MAAM,UAAU,8BAAQ,mBAAgB,+BAAQ;EAChD,QAAQ,aAAa,SAAS,SAAS,IAAI;EAC3C,MAAM,QAAQ,WAAU;EAExB,MAAM,OAAoB,QAAQ,cAAc,cAAc,QAAQ;EACtE,OAAO,KAAK,aAAa,KAAI,CAAE,EAAE,KAAK,QAAQ;EAC9C,OAAO,KAAK,SAAS,EAAE,UAAU,MAAM;CACzC,CAAC;CAED,GAAG,2EAA2E,YAAW;EACvF,MAAM,QAAQ,iCAAO;;;EACrB,MAAM,UAAU,8BAAQ,mBAAgB,iCAAU,EAChD,UAAU,CAAC,uCAAa,SAAS,KAAK,GAAG,uCAAa,kBAAkB,KAAK,CAAC,GAC/E;EACD,MAAM,QAAQ,WAAU;EACxB,MAAM,KAAkB,QAAQ;EAChC,OAAO,GAAG,WAAW,EAAE,UAAU,QAAQ;EAEzC,MAAM,IAAI,GAAG;EACb,MAAM,QAAQ,WAAU;EACxB,OAAO,GAAG,WAAW,EAAE,UAAU,OAAO;EACxC,OAAO,GAAG,cAAc,OAAO,CAAC,EAAE,IAAI,SAAQ;CAChD,CAAC;CAED,GAAG,sEAAsE,YAAW;EAClF,8BAAQ,mBAAgB,+BAAQ,EAAE,aAAa,SAAS,SAAS,GAAG;EACpE,MAAM,UAAU,8BAAQ,eAAuB;EAE/C,QAAQ,cAAa;EACrB,OAAO,QAAQ,cAAc,WAAW,EAAE,UAAU,OAAO;CAC7D,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["price-tag.spec.ts"],"sourcesContent":["import { inputBinding, signal } from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport { PriceTag } from './price-tag';\n\ndescribe('PriceTag (TestBed component tests, zoneless)', () => {\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({ imports: [PriceTag] }).compileComponents();\n  });\n\n  it('renders after setInput + await whenStable()', async () => {\n    const fixture = TestBed.createComponent(PriceTag);\n    fixture.componentRef.setInput('cents', 1200); // required input must be set before first render\n    await fixture.whenStable(); // zoneless: let the scheduler run change detection\n\n    const span: HTMLElement = fixture.nativeElement.querySelector('.price');\n    expect(span.textContent?.trim()).toBe('$12.00');\n    expect(span.classList).toContain('sale'); // 1200 < 1500\n  });\n\n  it('reacts to a signal bound with inputBinding() (createComponent bindings)', async () => {\n    const cents = signal(4900);\n    const fixture = TestBed.createComponent(PriceTag, {\n      bindings: [inputBinding('cents', cents), inputBinding('currency', () => 'EUR')],\n    });\n    await fixture.whenStable();\n    const el: HTMLElement = fixture.nativeElement;\n    expect(el.textContent).toContain('€49.00');\n\n    cents.set(900);\n    await fixture.whenStable();\n    expect(el.textContent).toContain('€9.00');\n    expect(el.querySelector('.sale')).not.toBeNull();\n  });\n\n  it('TestBed.getLastFixture() returns the most recently created fixture', async () => {\n    TestBed.createComponent(PriceTag).componentRef.setInput('cents', 100);\n    const fixture = TestBed.getLastFixture<PriceTag>();\n    // fixture.detectChanges() still works and is synchronous; whenStable() is the zoneless habit.\n    fixture.detectChanges();\n    expect(fixture.nativeElement.textContent).toContain('$1.00');\n  });\n});\n"],"file":"/projects/quality/src/app/23-testing/price-tag.spec.ts"}

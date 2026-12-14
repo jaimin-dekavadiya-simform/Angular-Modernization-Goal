@@ -1,0 +1,94 @@
+__vite_ssr_exportName__("ROUTING_ROUTES", () => { try { return ROUTING_ROUTES } catch {} });
+__vite_ssr_exportName__("default", () => { try { return routing_routes_default } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-XSDT7IDL.js", {"importedNames":["BoomPage","CategoryLayout","CategoryProduct","ForbiddenPage","LoginPage","NotFoundPage","ProductDetail","ProductEdit","ProductList","RouteErrorPage","RoutingShell"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-764JDAUG.js", {"importedNames":["CatalogService"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-JSC5LSA3.js");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/chunk-QJCJOAD5.js", {"importedNames":["SessionStore"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["inject"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["Router"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["inject"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RedirectCommand","Router"]});
+
+
+
+
+
+
+// projects/routing-http/src/app/13-routing/guards.ts
+
+
+var authGuard = (_route, state) => {
+  const session = (0,__vite_ssr_import_5__.inject)((0,__vite_ssr_import_3__.SessionStore));
+  if (session.isLoggedIn()) return true;
+  return (0,__vite_ssr_import_5__.inject)((0,__vite_ssr_import_6__.Router)).createUrlTree(["/routing/login"], {
+    queryParams: { returnUrl: state.url }
+  });
+};
+var adminMatchGuard = (_route, _segments, _currentSnapshot) => (0,__vite_ssr_import_5__.inject)((0,__vite_ssr_import_3__.SessionStore)).isAdmin();
+var unsavedChangesGuard = (component) => !component.hasUnsavedChanges() || window.confirm("Discard unsaved changes?");
+
+// projects/routing-http/src/app/13-routing/product.resolver.ts
+
+
+var productResolver = async (route) => {
+  const product = await (0,__vite_ssr_import_7__.inject)((0,__vite_ssr_import_1__.CatalogService)).findProduct(Number(route.paramMap.get("id")));
+  if (product) return product;
+  const router = (0,__vite_ssr_import_7__.inject)((0,__vite_ssr_import_8__.Router));
+  return new __vite_ssr_import_8__.RedirectCommand(router.parseUrl("/routing/not-found"), { skipLocationChange: true });
+};
+var productTitleResolver = async (route) => {
+  const product = await (0,__vite_ssr_import_7__.inject)((0,__vite_ssr_import_1__.CatalogService)).findProduct(Number(route.paramMap.get("id")));
+  return product ? `${product.name} \xB7 ShopLab` : "Not found \xB7 ShopLab";
+};
+
+// projects/routing-http/src/app/13-routing/routing.routes.ts
+var ROUTING_ROUTES = [
+  {
+    path: "",
+    component: __vite_ssr_import_0__.RoutingShell,
+    children: [
+      // pathMatch 'full': only the EMPTY remaining path redirects. Without it every URL would match ''.
+      { path: "", redirectTo: "products", pathMatch: "full" },
+      { path: "products", component: __vite_ssr_import_0__.ProductList, title: "Products \xB7 ShopLab", data: { section: "catalog" } },
+      {
+        path: "products/:id",
+        component: __vite_ssr_import_0__.ProductDetail,
+        resolve: { product: productResolver },
+        // → input `product`
+        title: productTitleResolver
+        // a title can be a ResolveFn too
+      },
+      // redirectTo as a FUNCTION (v18+): can read params and return a string or UrlTree.
+      { path: "old-products/:id", redirectTo: ({ params }) => `/routing/products/${params["id"]}` },
+      {
+        path: "categories/:slug",
+        component: __vite_ssr_import_0__.CategoryLayout,
+        children: [{ path: ":productId", component: __vite_ssr_import_0__.CategoryProduct }]
+      },
+      { path: "login", component: __vite_ssr_import_0__.LoginPage, title: "Login" },
+      // canActivate guard + lazy component (default export, no `.then`)
+      { path: "account", canActivate: [authGuard], loadComponent: () => __vite_ssr_dynamic_import__("/chunk-PSH7T5CB.js") },
+      // canMatch: for non-admins this config is skipped, so the NEXT 'admin' entry (forbidden) wins.
+      { path: "admin", canMatch: [adminMatchGuard], loadChildren: () => __vite_ssr_dynamic_import__("/chunk-YVMPOLNM.js") },
+      { path: "admin", component: __vite_ssr_import_0__.ForbiddenPage },
+      // Legacy lazy NgModule, still supported:
+      {
+        path: "legacy",
+        loadChildren: () => __vite_ssr_dynamic_import__("/chunk-RDEB5BOK.js").then((m) => m.LegacyFeatureModule)
+      },
+      { path: "edit/:id", component: __vite_ssr_import_0__.ProductEdit, canDeactivate: [unsavedChangesGuard] },
+      // errorComponent needs withErrorBoundaries() in provideRouter (Developer Preview, 22.3)
+      { path: "boom", component: __vite_ssr_import_0__.BoomPage, errorComponent: __vite_ssr_import_0__.RouteErrorPage },
+      { path: "not-found", component: __vite_ssr_import_0__.NotFoundPage },
+      { path: "**", component: __vite_ssr_import_0__.NotFoundPage, title: "Not found" }
+    ]
+  }
+];
+var routing_routes_default = ROUTING_ROUTES;
+
+//# debugId=eb34d4c1-453a-5326-9f41-a4a27f547f85
+//# sourceMappingURL=chunk-NOTZGFR5.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLU5PVFpHRlI1LmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiXSxbIjE0IiwiMTUiLCIxNiJdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCIsIjE1IiwiMTYiXSx7fSwiL2NodW5rLVhTRFQ3SURMLmpzIiwiL2NodW5rLTc2NEpEQVVHLmpzIiwiL2NodW5rLUpTQzVMU0EzLmpzIiwiL2NodW5rLVFKQ0pPQUQ1LmpzIiwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9yb3V0ZXIvZmVzbTIwMjIvcm91dGVyLm1qcyIsIi9jaHVuay1QU0g3VDVDQi5qcyIsIi9jaHVuay1ZVk1QT0xOTS5qcyIsIi9jaHVuay1SREVCNUJPSy5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;;;;;AAAA;AACA;ACDA;AACA;;;;;;;;;;ADQO,IAAM,YAA2B,CAAC,QAAQ,UAAU;AACzD,QAAM,UAAU,oCAAO,mCAAY;AACnC,MAAI,QAAQ,WAAW,EAAG,QAAO;AACjC,SAAO,oCAAO,6BAAM,EAAE,cAAc,CAAC,gBAAgB,GAAG;AAAA,IACtD,aAAa,EAAE,WAAW,MAAM,IAAI;AAAA,EACtC,CAAC;AACH;AAQO,IAAM,kBAA8B,CAAC,QAAQ,WAAW,qBAC7D,oCAAO,mCAAY,EAAE,QAAQ;AAWxB,IAAM,sBAA0D,CAAC,cACtE,CAAC,UAAU,kBAAkB,KAAK,OAAO,QAAQ,0BAA0B;;;;;ACxBtE,IAAM,kBAAsC,OAAO,UAAU;AAClE,QAAM,UAAU,MAAMA,oCAAO,qCAAc,EAAE,YAAY,OAAO,MAAM,SAAS,IAAI,IAAI,CAAC,CAAC;AACzF,MAAI,QAAS,QAAO;AACpB,QAAM,SAASA,oCAAOC,6BAAM;AAC5B,SAAO,IAAI,sCAAgB,OAAO,SAAS,oBAAoB,GAAG,EAAE,oBAAoB,KAAK,CAAC;AAChG;AAGO,IAAM,uBAA0C,OAAO,UAAU;AACtE,QAAM,UAAU,MAAMD,oCAAO,qCAAc,EAAE,YAAY,OAAO,MAAM,SAAS,IAAI,IAAI,CAAC,CAAC;AACzF,SAAO,UAAU,GAAG,QAAQ,IAAI,kBAAe;AACjD;;;ACFO,IAAM,iBAAyB;AAAA,EACpC;AAAA,IACE,MAAM;AAAA,IACN,WAAW;AAAA,IACX,UAAU;AAAA;AAAA,MAER,EAAE,MAAM,IAAI,YAAY,YAAY,WAAW,OAAO;AAAA,MACtD,EAAE,MAAM,YAAY,WAAW,mCAAa,OAAO,yBAAsB,MAAM,EAAE,SAAS,UAAU,EAAE;AAAA,MACtG;AAAA,QACE,MAAM;AAAA,QACN,WAAW;AAAA,QACX,SAAS,EAAE,SAAS,gBAAgB;AAAA;AAAA,QACpC,OAAO;AAAA;AAAA,MACT;AAAA;AAAA,MAEA,EAAE,MAAM,oBAAoB,YAAY,CAAC,EAAE,OAAO,MAAM,qBAAqB,OAAO,IAAI,CAAC,GAAG;AAAA,MAC5F;AAAA,QACE,MAAM;AAAA,QACN,WAAW;AAAA,QACX,UAAU,CAAC,EAAE,MAAM,cAAc,WAAW,sCAAgB,CAAC;AAAA,MAC/D;AAAA,MACA,EAAE,MAAM,SAAS,WAAW,iCAAW,OAAO,QAAQ;AAAA;AAAA,MAEtD,EAAE,MAAM,WAAW,aAAa,CAAC,SAAS,GAAG,eAAe,MAAM,4BAAO,qBAAgB,EAAE;AAAA;AAAA,MAE3F,EAAE,MAAM,SAAS,UAAU,CAAC,eAAe,GAAG,cAAc,MAAM,4BAAO,qBAAsB,EAAE;AAAA,MACjG,EAAE,MAAM,SAAS,WAAW,oCAAc;AAAA;AAAA,MAE1C;AAAA,QACE,MAAM;AAAA,QACN,cAAc,MACZ,4BAAO,qBAAgC,KAAE,EAAK,CAAC,MAAM,oBAAE;AAAmB,MAC9E;AAAA,MACA,EAAE,MAAM,YAAY,WAAW,mCAAa,eAAe,CAAC,mBAAmB,EAAE;AAAA;AAAA,MAEjF,EAAE,MAAM,QAAQ,WAAW,gCAAU,gBAAgB,qCAAe;AAAA,MACpE,EAAE,MAAM,aAAa,WAAW,mCAAa;AAAA,MAC7C,EAAE,MAAM,MAAM,WAAW,oCAAc,OAAO,YAAY;AAAA,IAC5D;AAAA,EACF;AACF;AAEA,IAAO,yBAAQ","names":["inject","Router"],"ignoreList":[],"sources":["projects/routing-http/src/app/13-routing/guards.ts","projects/routing-http/src/app/13-routing/product.resolver.ts","projects/routing-http/src/app/13-routing/routing.routes.ts"],"sourcesContent":["import { inject } from '@angular/core';\nimport { CanActivateFn, CanDeactivateFn, CanMatchFn, Router } from '@angular/router';\nimport { SessionStore } from '../shared/session.store';\n\n/**\n * CanActivateFn: \"may the user ENTER this route?\"\n * Returns `true`, or a UrlTree that redirects to the login page with a returnUrl.\n * Returning a UrlTree cancels the current navigation and starts a new one.\n */\nexport const authGuard: CanActivateFn = (_route, state) => {\n  const session = inject(SessionStore);\n  if (session.isLoggedIn()) return true;\n  return inject(Router).createUrlTree(['/routing/login'], {\n    queryParams: { returnUrl: state.url },\n  });\n};\n\n/**\n * CanMatchFn: \"should the router even CONSIDER this route config?\"\n * Since v22 the third argument (a partial snapshot of what matched so far) is required in the type.\n * Returning `false` makes the router skip this config and try the next one with the same path,\n * which here is the \"forbidden\" page. The lazy admin chunk is never downloaded for non-admins.\n */\nexport const adminMatchGuard: CanMatchFn = (_route, _segments, _currentSnapshot) =>\n  inject(SessionStore).isAdmin();\n\n/** Components that can have unsaved changes implement this. */\nexport interface HasUnsavedChanges {\n  hasUnsavedChanges(): boolean;\n}\n\n/**\n * CanDeactivateFn: \"may the user LEAVE this route?\"\n * Tests stub `window.confirm` with `vi.spyOn`.\n */\nexport const unsavedChangesGuard: CanDeactivateFn<HasUnsavedChanges> = (component) =>\n  !component.hasUnsavedChanges() || window.confirm('Discard unsaved changes?');\n","import { inject } from '@angular/core';\nimport { RedirectCommand, ResolveFn, Router } from '@angular/router';\nimport { CatalogService } from '../shared/catalog.service';\nimport { Product } from '../shared/shoplab.models';\n\n/**\n * ResolveFn: load data BEFORE the route activates. The component receives it as\n * `route.data['product']`, or (with withComponentInputBinding) as an input named `product`.\n *\n * Unknown id → return a RedirectCommand. The navigation is cancelled and replaced by a\n * navigation to /routing/not-found. `skipLocationChange` keeps the bad URL in the address bar.\n */\nexport const productResolver: ResolveFn<Product> = async (route) => {\n  const product = await inject(CatalogService).findProduct(Number(route.paramMap.get('id')));\n  if (product) return product;\n  const router = inject(Router);\n  return new RedirectCommand(router.parseUrl('/routing/not-found'), { skipLocationChange: true });\n};\n\n/** A `title` can be a string or a ResolveFn<string>. This one reuses the resolved product. */\nexport const productTitleResolver: ResolveFn<string> = async (route) => {\n  const product = await inject(CatalogService).findProduct(Number(route.paramMap.get('id')));\n  return product ? `${product.name} · ShopLab` : 'Not found · ShopLab';\n};\n","import { Routes } from '@angular/router';\nimport { adminMatchGuard, authGuard, unsavedChangesGuard } from './guards';\nimport {\n  BoomPage,\n  CategoryLayout,\n  CategoryProduct,\n  ForbiddenPage,\n  LoginPage,\n  NotFoundPage,\n  ProductDetail,\n  ProductEdit,\n  ProductList,\n  RouteErrorPage,\n  RoutingShell,\n} from './pages';\nimport { productResolver, productTitleResolver } from './product.resolver';\n\n/**\n * The routes of the \"routing\" demo, itself lazy-loaded from app.routes.ts under the `routing` prefix.\n * Every URL below is relative to `/routing`.\n */\nexport const ROUTING_ROUTES: Routes = [\n  {\n    path: '',\n    component: RoutingShell,\n    children: [\n      // pathMatch 'full': only the EMPTY remaining path redirects. Without it every URL would match ''.\n      { path: '', redirectTo: 'products', pathMatch: 'full' },\n      { path: 'products', component: ProductList, title: 'Products · ShopLab', data: { section: 'catalog' } },\n      {\n        path: 'products/:id',\n        component: ProductDetail,\n        resolve: { product: productResolver }, // → input `product`\n        title: productTitleResolver, // a title can be a ResolveFn too\n      },\n      // redirectTo as a FUNCTION (v18+): can read params and return a string or UrlTree.\n      { path: 'old-products/:id', redirectTo: ({ params }) => `/routing/products/${params['id']}` },\n      {\n        path: 'categories/:slug',\n        component: CategoryLayout,\n        children: [{ path: ':productId', component: CategoryProduct }],\n      },\n      { path: 'login', component: LoginPage, title: 'Login' },\n      // canActivate guard + lazy component (default export, no `.then`)\n      { path: 'account', canActivate: [authGuard], loadComponent: () => import('./account.page') },\n      // canMatch: for non-admins this config is skipped, so the NEXT 'admin' entry (forbidden) wins.\n      { path: 'admin', canMatch: [adminMatchGuard], loadChildren: () => import('./admin/admin.routes') },\n      { path: 'admin', component: ForbiddenPage },\n      // Legacy lazy NgModule, still supported:\n      {\n        path: 'legacy',\n        loadChildren: () =>\n          import('./legacy/legacy-feature.module').then((m) => m.LegacyFeatureModule),\n      },\n      { path: 'edit/:id', component: ProductEdit, canDeactivate: [unsavedChangesGuard] },\n      // errorComponent needs withErrorBoundaries() in provideRouter (Developer Preview, 22.3)\n      { path: 'boom', component: BoomPage, errorComponent: RouteErrorPage },\n      { path: 'not-found', component: NotFoundPage },\n      { path: '**', component: NotFoundPage, title: 'Not found' },\n    ],\n  },\n];\n\nexport default ROUTING_ROUTES;\n"],"file":"/chunk-NOTZGFR5.js"}

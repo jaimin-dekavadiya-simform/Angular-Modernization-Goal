@@ -1,0 +1,155 @@
+__vite_ssr_exportName__("TestingDemo", () => { try { return TestingDemo } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-SXKY2JSX.js", {"importedNames":["CartStore"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-FGH4X2WI.js", {"importedNames":["PriceTag"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-BB67RLIR.js", {"importedNames":["DEMO_PRODUCTS"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/chunk-4R77QJYA.js", {"importedNames":["SearchBox"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["CurrencyPipe"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","computed","inject","signal"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/material/fesm2022/button.mjs", {"importedNames":["MatButton"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+
+
+// projects/quality/src/app/23-testing/testing-demo.ts
+
+
+
+
+
+var _c0 = (a0) => ["product", a0];
+var _forTrack0 = ($index, $item) => $item.id;
+function TestingDemo_For_8_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r2 = __vite_ssr_import_8__.\u0275\u0275getCurrentView();
+    __vite_ssr_import_8__.\u0275\u0275elementStart(0, "li")(1, "a", 2);
+    __vite_ssr_import_8__.\u0275\u0275text(2);
+    __vite_ssr_import_8__.\u0275\u0275elementEnd();
+    __vite_ssr_import_8__.\u0275\u0275element(3, "app-price-tag", 3);
+    __vite_ssr_import_8__.\u0275\u0275elementStart(4, "button", 4);
+    __vite_ssr_import_8__.\u0275\u0275listener("click", function TestingDemo_For_8_Template_button_click_4_listener() {
+      const p_r3 = __vite_ssr_import_8__.\u0275\u0275restoreView(_r2).$implicit;
+      const ctx_r0 = __vite_ssr_import_8__.\u0275\u0275nextContext();
+      return __vite_ssr_import_8__.\u0275\u0275resetView(ctx_r0.cart.add(p_r3));
+    });
+    __vite_ssr_import_8__.\u0275\u0275text(5, " Add to cart ");
+    __vite_ssr_import_8__.\u0275\u0275elementEnd()();
+  };
+  if (rf & 2) {
+    const p_r3 = ctx.$implicit;
+    __vite_ssr_import_8__.\u0275\u0275advance();
+    __vite_ssr_import_8__.\u0275\u0275property("routerLink", __vite_ssr_import_8__.\u0275\u0275pureFunction1(4, _c0, p_r3.id));
+    __vite_ssr_import_8__.\u0275\u0275advance();
+    __vite_ssr_import_8__.\u0275\u0275textInterpolate(p_r3.name);
+    __vite_ssr_import_8__.\u0275\u0275advance();
+    __vite_ssr_import_8__.\u0275\u0275property("cents", p_r3.price);
+    __vite_ssr_import_8__.\u0275\u0275advance();
+    __vite_ssr_import_8__.\u0275\u0275attribute("aria-label", "Add " + p_r3.name + " to cart");
+  }
+}
+function TestingDemo_ForEmpty_9_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_8__.\u0275\u0275elementStart(0, "li");
+    __vite_ssr_import_8__.\u0275\u0275text(1);
+    __vite_ssr_import_8__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const ctx_r0 = __vite_ssr_import_8__.\u0275\u0275nextContext();
+    __vite_ssr_import_8__.\u0275\u0275advance();
+    __vite_ssr_import_8__.\u0275\u0275textInterpolate1('No products match "', ctx_r0.term(), '".');
+  }
+}
+var TestingDemo = class _TestingDemo {
+  cart = (0,__vite_ssr_import_5__.inject)((0,__vite_ssr_import_0__.CartStore));
+  term = (0,__vite_ssr_import_5__.signal)(
+    "",
+    ...ngDevMode ? [{ debugName: "term" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  visible = (0,__vite_ssr_import_5__.computed)(
+    () => {
+      const t = this.term().trim().toLowerCase();
+      return __vite_ssr_import_2__.DEMO_PRODUCTS.filter((p) => p.name.toLowerCase().includes(t));
+    },
+    ...ngDevMode ? [{ debugName: "visible" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function TestingDemo_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _TestingDemo)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_8__.\u0275\u0275defineComponent({ type: _TestingDemo, selectors: [["app-testing-demo"]], decls: 10, vars: 6, consts: [[3, "search"], ["aria-live", "polite", "data-testid", "cart-summary", 1, "cart"], [3, "routerLink"], [3, "cents"], ["matButton", "filled", "type", "button", 3, "click"]], template: function TestingDemo_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_8__.\u0275\u0275elementStart(0, "h2");
+      __vite_ssr_import_8__.\u0275\u0275text(1, "23 \xB7 Testing demo");
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(2, "app-search-box", 0);
+      __vite_ssr_import_8__.\u0275\u0275listener("search", function TestingDemo_Template_app_search_box_search_2_listener($event) {
+        return ctx.term.set($event);
+      });
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(3, "p", 1);
+      __vite_ssr_import_8__.\u0275\u0275text(4);
+      __vite_ssr_import_8__.\u0275\u0275pipe(5, "currency");
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+      __vite_ssr_import_8__.\u0275\u0275elementStart(6, "ul");
+      __vite_ssr_import_8__.\u0275\u0275repeaterCreate(7, TestingDemo_For_8_Template, 6, 6, "li", null, _forTrack0, false, TestingDemo_ForEmpty_9_Template, 2, 1, "li");
+      __vite_ssr_import_8__.\u0275\u0275elementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_8__.\u0275\u0275advance(4);
+      __vite_ssr_import_8__.\u0275\u0275textInterpolate2(" Cart: ", ctx.cart.count(), " item(s), ", __vite_ssr_import_8__.\u0275\u0275pipeBind2(5, 3, ctx.cart.totalCents() / 100, "USD"), " ");
+      __vite_ssr_import_8__.\u0275\u0275advance(3);
+      __vite_ssr_import_8__.\u0275\u0275repeater(ctx.visible());
+    }
+  }, dependencies: [__vite_ssr_import_3__.SearchBox, __vite_ssr_import_1__.PriceTag, __vite_ssr_import_6__.MatButton, __vite_ssr_import_7__.RouterLink, __vite_ssr_import_4__.CurrencyPipe], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.\u0275setClassMetadata(TestingDemo, [{
+    type: __vite_ssr_import_5__.Component,
+    args: [{
+      selector: "app-testing-demo",
+      imports: [__vite_ssr_import_3__.SearchBox, __vite_ssr_import_1__.PriceTag, __vite_ssr_import_6__.MatButton, __vite_ssr_import_4__.CurrencyPipe, __vite_ssr_import_7__.RouterLink],
+      template: `
+    <h2>23 \xB7 Testing demo</h2>
+    <app-search-box (search)="term.set($event)" />
+    <p class="cart" aria-live="polite" data-testid="cart-summary">
+      Cart: {{ cart.count() }} item(s), {{ cart.totalCents() / 100 | currency: 'USD' }}
+    </p>
+    <ul>
+      @for (p of visible(); track p.id) {
+        <li>
+          <a [routerLink]="['product', p.id]">{{ p.name }}</a>
+          <app-price-tag [cents]="p.price" />
+          <button
+            matButton="filled"
+            type="button"
+            (click)="cart.add(p)"
+            [attr.aria-label]="'Add ' + p.name + ' to cart'"
+          >
+            Add to cart
+          </button>
+        </li>
+      } @empty {
+        <li>No products match "{{ term() }}".</li>
+      }
+    </ul>
+  `
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.\u0275setClassDebugInfo(TestingDemo, { className: "TestingDemo", filePath: "projects/quality/src/app/23-testing/testing-demo.ts", lineNumber: 40 });
+})();
+
+
+//# debugId=c2777b1e-5bb3-5af6-8b6b-43bf16997abb
+//# sourceMappingURL=chunk-AQJDO6DL.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUFRSkRPNkRMLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCJdLHt9LCIvY2h1bmstU1hLWTJKU1guanMiLCIvY2h1bmstRkdINFgyV0kuanMiLCIvY2h1bmstQkI2N1JMSVIuanMiLCIvY2h1bmstNFI3N1FKWUEuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9jb21tb24ubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9tYXRlcmlhbC9mZXNtMjAyMi9idXR0b24ubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9yb3V0ZXIvZmVzbTIwMjIvcm91dGVyLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;;;AAAA;AACA;AACA;AACA;;;;;;;;;;;;;;;;;;AAkBQ,4DAAI;AACkC;AAAY;AAChD;AACA;AAGE;AAAA;AAAA;AAAA,yDAAS,qBAAW;IAAA;AAGpB;AACF,mDAAS;;;;AATN;AAAA;AAAiC;AAAA;AACrB;AAAA;AAKb;;;;;;AAMJ;AAAI;AAAiC;;;;AAAjC;AAAA;;;AAKN,IAAO,cAAP,MAAO,aAAW;EACH,OAAO,oCAAO,gCAAS;EACvB,OAAO;AAAA,IAAO;;;;;;EACd,UAAU;AAAA,IAAS,MAAK;AACzC,YAAM,IAAI,KAAK,KAAI,EAAG,KAAI,EAAG,YAAW;AACxC,aAAO,oCAAc,OAAO,CAAC,MAAM,EAAE,KAAK,YAAW,EAAG,SAAS,CAAC,CAAC;IACrE;;;;;;;qCANW,cAAW;EAAA;+FAAX,cAAW;AAAA;AAzBpB;AAAI;AAAiB;AACrB;AAAgB;AAAA,eAAU;MAAgB;AAA1C;AACA;AACE;;AACF;AACA;AACE;AAgBF;;;AAnBE;AAAA;AAGA;AAAA,8DAAS;;oBARH,iCAAW,gCAAU,iCAAyB,kCAAd,kCAAY;;;kGA2B3C,aAAW;UA7BvB;WAAU;MACT,UAAU;MACV,SAAS,CAAC,iCAAW,gCAAU,iCAAW,oCAAc,gCAAU;MAClE,UAAU;;;;;;;;;;;;;;;;;;;;;;;;;KAyBX;;;;mGACY,aAAW;AAAA","names":[],"ignoreList":[],"sources":["projects/quality/src/app/23-testing/testing-demo.ts"],"sourcesContent":["import { CurrencyPipe } from '@angular/common';\nimport { Component, computed, inject, signal } from '@angular/core';\nimport { MatButton } from '@angular/material/button';\nimport { RouterLink } from '@angular/router';\nimport { CartStore } from './cart-store';\nimport { DEMO_PRODUCTS } from './product';\nimport { PriceTag } from './price-tag';\nimport { SearchBox } from './search-box';\n\n/** The page that the unit tests, the Testing Library test and the Playwright E2E all exercise. */\n@Component({\n  selector: 'app-testing-demo',\n  imports: [SearchBox, PriceTag, MatButton, CurrencyPipe, RouterLink],\n  template: `\n    <h2>23 · Testing demo</h2>\n    <app-search-box (search)=\"term.set($event)\" />\n    <p class=\"cart\" aria-live=\"polite\" data-testid=\"cart-summary\">\n      Cart: {{ cart.count() }} item(s), {{ cart.totalCents() / 100 | currency: 'USD' }}\n    </p>\n    <ul>\n      @for (p of visible(); track p.id) {\n        <li>\n          <a [routerLink]=\"['product', p.id]\">{{ p.name }}</a>\n          <app-price-tag [cents]=\"p.price\" />\n          <button\n            matButton=\"filled\"\n            type=\"button\"\n            (click)=\"cart.add(p)\"\n            [attr.aria-label]=\"'Add ' + p.name + ' to cart'\"\n          >\n            Add to cart\n          </button>\n        </li>\n      } @empty {\n        <li>No products match \"{{ term() }}\".</li>\n      }\n    </ul>\n  `,\n})\nexport class TestingDemo {\n  protected readonly cart = inject(CartStore);\n  protected readonly term = signal('');\n  protected readonly visible = computed(() => {\n    const t = this.term().trim().toLowerCase();\n    return DEMO_PRODUCTS.filter((p) => p.name.toLowerCase().includes(t));\n  });\n}\n"],"file":"/chunk-AQJDO6DL.js"}

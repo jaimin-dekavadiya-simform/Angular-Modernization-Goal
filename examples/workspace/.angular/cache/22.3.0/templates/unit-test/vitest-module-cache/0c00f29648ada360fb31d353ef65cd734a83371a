@@ -1,0 +1,172 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-OMBRQSO7.js", {"importedNames":["PipesDemo","TruncatePipe","pipeCalls","truncate"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","LOCALE_ID"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["CurrencyPipe","DatePipe","DecimalPipe","registerLocaleData"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/common/locales/de.js", {"importedNames":["default"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/templates/src/app/06-pipes/pipes.spec.ts
+
+
+
+
+
+describe("06 pipes", () => {
+	async function setup() {
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.PipesDemo));
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		const text = (sel) => el.querySelector(sel).textContent.trim();
+		return {
+			fixture,
+			el,
+			text
+		};
+	}
+	it("formats with built-in pipes (default en-US locale)", async () => {
+		const { text } = await setup();
+		expect(text("#date")).toBe("2026-11-22 14:05");
+		expect(text("#date-short")).toBe("Nov 22, 2026");
+		expect(text("#currency")).toBe("€1,234.50");
+		expect(text("#currency-code")).toBe("USD1,235");
+		expect(text("#decimal")).toBe("4.3");
+		expect(text("#percent")).toBe("15%");
+		expect(text("#titlecase")).toBe("Mechanical Keyboard Deluxe");
+		expect(text("#slice")).toBe("[\n  \"usb-c\",\n  \"rgb\"\n]");
+		expect(text("#plural")).toBe("One item");
+		expect(text("#select")).toBe("Next day");
+		expect(text("#precedence")).toBe("SALE");
+	});
+	it("chains pipes left to right", async () => {
+		const { text } = await setup();
+		expect(text("#chain")).toBe("MECHANICAL…");
+	});
+	it("keyvalue sorts keys and exposes {key, value}", async () => {
+		const { el } = await setup();
+		const keys = Array.from(el.querySelectorAll("#specs dt")).map((d) => d.textContent);
+		expect(keys).toEqual([
+			"backlight",
+			"layout",
+			"switches"
+		]);
+	});
+	it("pure pipe ignores in-place mutation; impure pipe and new references do not", async () => {
+		const { fixture, el, text } = await setup();
+		expect(text("#pure")).toBe("pure: 1");
+		expect(text("#impure")).toBe("impure: 1");
+		const pureBefore = __vite_ssr_import_0__.pipeCalls.pure;
+		const impureBefore = __vite_ssr_import_0__.pipeCalls.impure;
+		el.querySelector("#mutate").click();
+		await fixture.whenStable();
+		expect(text("#pure")).toBe("pure: 1");
+		expect(text("#impure")).toBe("impure: 2");
+		expect(__vite_ssr_import_0__.pipeCalls.pure).toBe(pureBefore);
+		expect(__vite_ssr_import_0__.pipeCalls.impure).toBeGreaterThan(impureBefore);
+		el.querySelector("#replace").click();
+		await fixture.whenStable();
+		expect(text("#pure")).toBe("pure: 2");
+		expect(text("#computed")).toBe("computed(): 2");
+	});
+	it("async pipe and toSignal both track an observable", async () => {
+		const { fixture, text } = await setup();
+		expect(text("#async")).toBe("pending");
+		fixture.componentInstance.statusSubject.next("shipped");
+		await fixture.whenStable();
+		expect(text("#async")).toBe("shipped");
+		expect(text("#tosignal")).toBe("shipped");
+	});
+	it("custom pipe logic is a plain function, testable without TestBed", () => {
+		expect((0,__vite_ssr_import_0__.truncate)("USB-C hub", 20)).toBe("USB-C hub");
+		expect((0,__vite_ssr_import_0__.truncate)("Mechanical keyboard", 8)).toBe("Mechan…");
+		expect(new __vite_ssr_import_0__.TruncatePipe().transform(null)).toBe("");
+	});
+	it("respects LOCALE_ID once locale data is registered", async () => {
+		(0,__vite_ssr_import_4__.registerLocaleData)((0,__vite_ssr_import_5__.default));
+		class GermanHost {
+			day = new Date(Date.UTC(2026, 10, 22));
+			static ɵfac = function GermanHost_Factory(__ngFactoryType__) {
+				return new (__ngFactoryType__ || GermanHost)();
+			};
+			static ɵcmp = /* @__PURE__ */ __vite_ssr_import_6__.ɵɵdefineComponent({
+				type: GermanHost,
+				selectors: [["ng-component"]],
+				decls: 9,
+				vars: 13,
+				consts: [
+					["id", "c"],
+					["id", "n"],
+					["id", "d"]
+				],
+				template: function GermanHost_Template(rf, ctx) {
+					if (rf & 1) {
+						__vite_ssr_import_6__.ɵɵdomElementStart(0, "span", 0);
+						__vite_ssr_import_6__.ɵɵtext(1);
+						__vite_ssr_import_6__.ɵɵpipe(2, "currency");
+						__vite_ssr_import_6__.ɵɵdomElementEnd();
+						__vite_ssr_import_6__.ɵɵdomElementStart(3, "span", 1);
+						__vite_ssr_import_6__.ɵɵtext(4);
+						__vite_ssr_import_6__.ɵɵpipe(5, "number");
+						__vite_ssr_import_6__.ɵɵdomElementEnd();
+						__vite_ssr_import_6__.ɵɵdomElementStart(6, "span", 2);
+						__vite_ssr_import_6__.ɵɵtext(7);
+						__vite_ssr_import_6__.ɵɵpipe(8, "date");
+						__vite_ssr_import_6__.ɵɵdomElementEnd();
+					};
+					if (rf & 2) {
+						__vite_ssr_import_6__.ɵɵadvance();
+						__vite_ssr_import_6__.ɵɵtextInterpolate(__vite_ssr_import_6__.ɵɵpipeBind2(2, 3, 1234.5, "EUR"));
+						__vite_ssr_import_6__.ɵɵadvance(3);
+						__vite_ssr_import_6__.ɵɵtextInterpolate(__vite_ssr_import_6__.ɵɵpipeBind2(5, 6, 4.256, "1.1-1"));
+						__vite_ssr_import_6__.ɵɵadvance(3);
+						__vite_ssr_import_6__.ɵɵtextInterpolate(__vite_ssr_import_6__.ɵɵpipeBind3(8, 9, ctx.day, "longDate", "UTC"));
+					}
+				},
+				dependencies: [
+					__vite_ssr_import_4__.CurrencyPipe,
+					__vite_ssr_import_4__.DecimalPipe,
+					__vite_ssr_import_4__.DatePipe
+				],
+				encapsulation: 2
+			});
+		}
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassMetadata(GermanHost, [{
+				type: __vite_ssr_import_2__.Component,
+				args: [{
+					imports: [
+						__vite_ssr_import_4__.CurrencyPipe,
+						__vite_ssr_import_4__.DecimalPipe,
+						__vite_ssr_import_4__.DatePipe
+					],
+					template: `<span id="c">{{ 1234.5 | currency: 'EUR' }}</span>
+        <span id="n">{{ 4.256 | number: '1.1-1' }}</span>
+        <span id="d">{{ day | date: 'longDate' : 'UTC' }}</span>`
+				}]
+			}], null, null);
+		})();
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassDebugInfo(GermanHost, {
+				className: "GermanHost",
+				filePath: "projects/templates/src/app/06-pipes/pipes.spec.ts",
+				lineNumber: 87
+			});
+		})();
+		__vite_ssr_import_3__.TestBed.configureTestingModule({ providers: [{
+			provide: __vite_ssr_import_2__.LOCALE_ID,
+			useValue: "de-DE"
+		}] });
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent(GermanHost);
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		expect(el.querySelector("#c").textContent.replace(/\s/g, " ")).toBe("1.234,50 €");
+		expect(el.querySelector("#n").textContent).toBe("4,3");
+		expect(el.querySelector("#d").textContent).toBe("22. November 2026");
+	});
+});
+//# debugId=7e987a7a-ada8-5c5e-ba4b-3f9d893af562
+//# sourceMappingURL=spec-app-06-pipes-pipes.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3RlbXBsYXRlcy9zcmMvYXBwLzA2LXBpcGVzL3BpcGVzLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiXSxbXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiJdLHt9LCIvY2h1bmstT01CUlFTTzcuanMiLCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9jb21tb24ubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vbG9jYWxlcy9kZS5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275\\u0275domElementStart","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate","\\u0275\\u0275pipeBind2","\\u0275\\u0275pipeBind3"],"ignoreList":[],"sources":["pipes.spec.ts"],"sourcesContent":["import { Component, LOCALE_ID } from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport { CurrencyPipe, DatePipe, DecimalPipe, registerLocaleData } from '@angular/common';\nimport localeDe from '@angular/common/locales/de';\nimport { PipesDemo } from './pipes-demo';\nimport { TruncatePipe, truncate } from './truncate.pipe';\nimport { pipeCalls } from './in-stock.pipe';\n\ndescribe('06 pipes', () => {\n  async function setup() {\n    const fixture = TestBed.createComponent(PipesDemo);\n    await fixture.whenStable();\n    const el = fixture.nativeElement as HTMLElement;\n    const text = (sel: string) => el.querySelector(sel)!.textContent!.trim();\n    return { fixture, el, text };\n  }\n\n  it('formats with built-in pipes (default en-US locale)', async () => {\n    const { text } = await setup();\n    expect(text('#date')).toBe('2026-11-22 14:05');\n    expect(text('#date-short')).toBe('Nov 22, 2026');\n    expect(text('#currency')).toBe('€1,234.50');\n    expect(text('#currency-code')).toBe('USD1,235');\n    expect(text('#decimal')).toBe('4.3');\n    expect(text('#percent')).toBe('15%');\n    expect(text('#titlecase')).toBe('Mechanical Keyboard Deluxe');\n    expect(text('#slice')).toBe('[\\n  \"usb-c\",\\n  \"rgb\"\\n]');\n    expect(text('#plural')).toBe('One item');\n    expect(text('#select')).toBe('Next day');\n    expect(text('#precedence')).toBe('SALE');\n  });\n\n  it('chains pipes left to right', async () => {\n    const { text } = await setup();\n    expect(text('#chain')).toBe('MECHANICAL…');\n  });\n\n  it('keyvalue sorts keys and exposes {key, value}', async () => {\n    const { el } = await setup();\n    const keys = Array.from(el.querySelectorAll('#specs dt')).map((d) => d.textContent);\n    expect(keys).toEqual(['backlight', 'layout', 'switches']);\n  });\n\n  it('pure pipe ignores in-place mutation; impure pipe and new references do not', async () => {\n    const { fixture, el, text } = await setup();\n    expect(text('#pure')).toBe('pure: 1');\n    expect(text('#impure')).toBe('impure: 1');\n\n    const pureBefore = pipeCalls.pure;\n    const impureBefore = pipeCalls.impure;\n    (el.querySelector('#mutate') as HTMLButtonElement).click();\n    await fixture.whenStable();\n    expect(text('#pure')).toBe('pure: 1'); // stale! same reference\n    expect(text('#impure')).toBe('impure: 2'); // re-ran during this CD pass\n    expect(pipeCalls.pure).toBe(pureBefore); // transform() was not called\n    expect(pipeCalls.impure).toBeGreaterThan(impureBefore);\n\n    (el.querySelector('#replace') as HTMLButtonElement).click();\n    await fixture.whenStable();\n    expect(text('#pure')).toBe('pure: 2'); // new reference -> recomputed\n    expect(text('#computed')).toBe('computed(): 2');\n  });\n\n  it('async pipe and toSignal both track an observable', async () => {\n    const { fixture, text } = await setup();\n    expect(text('#async')).toBe('pending');\n    fixture.componentInstance.statusSubject.next('shipped');\n    await fixture.whenStable();\n    expect(text('#async')).toBe('shipped');\n    expect(text('#tosignal')).toBe('shipped');\n  });\n\n  it('custom pipe logic is a plain function, testable without TestBed', () => {\n    expect(truncate('USB-C hub', 20)).toBe('USB-C hub');\n    expect(truncate('Mechanical keyboard', 8)).toBe('Mechan…');\n    expect(new TruncatePipe().transform(null)).toBe('');\n  });\n\n  it('respects LOCALE_ID once locale data is registered', async () => {\n    registerLocaleData(localeDe);\n    @Component({\n      imports: [CurrencyPipe, DecimalPipe, DatePipe],\n      template: `<span id=\"c\">{{ 1234.5 | currency: 'EUR' }}</span>\n        <span id=\"n\">{{ 4.256 | number: '1.1-1' }}</span>\n        <span id=\"d\">{{ day | date: 'longDate' : 'UTC' }}</span>`,\n    })\n    class GermanHost {\n      day = new Date(Date.UTC(2026, 10, 22));\n    }\n    TestBed.configureTestingModule({ providers: [{ provide: LOCALE_ID, useValue: 'de-DE' }] });\n    const fixture = TestBed.createComponent(GermanHost);\n    await fixture.whenStable();\n    const el = fixture.nativeElement as HTMLElement;\n    expect(el.querySelector('#c')!.textContent!.replace(/\\s/g, ' ')).toBe('1.234,50 €');\n    expect(el.querySelector('#n')!.textContent).toBe('4,3');\n    expect(el.querySelector('#d')!.textContent).toBe('22. November 2026');\n  });\n});\n"],"file":"/projects/templates/src/app/06-pipes/pipes.spec.ts"}

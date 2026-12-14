@@ -1,0 +1,105 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectorRef","Component","inject"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/change-detection/src/app/19-change-detection/5-cdr/cdr-demo.spec.ts
+
+// projects/change-detection/src/app/19-change-detection/5-cdr/cdr-demo.ts
+
+
+var CdrDemo = class _CdrDemo {
+	cdr = (0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_2__.ChangeDetectorRef));
+	value = 0;
+	static ɵfac = function CdrDemo_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _CdrDemo)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_3__.ɵɵdefineComponent({
+		type: _CdrDemo,
+		selectors: [["app-cdr-demo"]],
+		decls: 2,
+		vars: 1,
+		consts: [[1, "v"]],
+		template: function CdrDemo_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_3__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_3__.ɵɵtext(1);
+				__vite_ssr_import_3__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_3__.ɵɵadvance();
+				__vite_ssr_import_3__.ɵɵtextInterpolate(ctx.value);
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.ɵsetClassMetadata(CdrDemo, [{
+		type: __vite_ssr_import_2__.Component,
+		args: [{
+			selector: "app-cdr-demo",
+			template: `<span class="v">{{ value }}</span>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.ɵsetClassDebugInfo(CdrDemo, {
+		className: "CdrDemo",
+		filePath: "projects/change-detection/src/app/19-change-detection/5-cdr/cdr-demo.ts",
+		lineNumber: 8
+	});
+})();
+// projects/change-detection/src/app/19-change-detection/5-cdr/cdr-demo.spec.ts
+describe("19 change detection: ChangeDetectorRef", () => {
+	async function setup() {
+		const fixture = __vite_ssr_import_1__.TestBed.createComponent(CdrDemo);
+		await fixture.whenStable();
+		const cmp = fixture.componentInstance;
+		const text = () => fixture.nativeElement.querySelector(".v").textContent;
+		return {
+			fixture,
+			cmp,
+			text
+		};
+	}
+	it("a plain field change alone renders nothing (OnPush, zoneless)", async () => {
+		const { fixture, cmp, text } = await setup();
+		cmp.value = 1;
+		await fixture.whenStable();
+		expect(text()).toBe("0");
+	});
+	it("markForCheck schedules a pass and the view re-renders", async () => {
+		const { fixture, cmp, text } = await setup();
+		cmp.value = 1;
+		cmp.cdr.markForCheck();
+		await fixture.whenStable();
+		expect(text()).toBe("1");
+	});
+	it("detectChanges renders synchronously, right now", async () => {
+		const { cmp, text } = await setup();
+		cmp.value = 2;
+		cmp.cdr.detectChanges();
+		expect(text()).toBe("2");
+	});
+	it("detach: markForCheck is ignored; detectChanges still works; reattach restores", async () => {
+		const { fixture, cmp, text } = await setup();
+		cmp.cdr.detach();
+		cmp.value = 3;
+		cmp.cdr.markForCheck();
+		await fixture.whenStable();
+		expect(text()).toBe("0");
+		cmp.cdr.detectChanges();
+		expect(text()).toBe("3");
+		cmp.cdr.reattach();
+		cmp.value = 4;
+		cmp.cdr.markForCheck();
+		await fixture.whenStable();
+		expect(text()).toBe("4");
+	});
+});
+//# debugId=537ff30d-58c6-56a1-81e0-b13757ffc9ca
+//# sourceMappingURL=spec-app-19-change-detection-5-cdr-cdr-demo.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2NoYW5nZS1kZXRlY3Rpb24vc3JjL2FwcC8xOS1jaGFuZ2UtZGV0ZWN0aW9uLzUtY2RyL2Nkci1kZW1vLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiXSxbXSxbIjciLCI4IiwiOSJdLHt9LCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;ACAA;;;;;;;;AAOM,IAAO,UAAP,MAAO,SAAO;CACT,MAAM,oCAAO,wCAAiB;CACvC,QAAQ;;mCAFG,UAAO;CAAA;;QAAP;EAAO;EAAA;EAAA;EAAA;EAAA;GAAA;IAFP,sBAAAA,kBAAA;IAAgB,sBAAAC,OAAA;IAAW,sBAAAC,gBAAA;;;IAAX,sBAAAC,UAAA;IAAA,sBAAAC,kBAAA;;;;;;;4FAEhB,SAAO;QAJnB;SAAU;GACT,UAAU;GACV,UAAU;GACX;;;;6FACY,SAAO;EAAA;EAAA;EAAA;CAAA;AAAA;;ADJpB,SAAS,gDAAgD;CACvD,eAAe,QAAQ;EACrB,MAAM,UAAU,8BAAQ,gBAAgB,OAAO;EAC/C,MAAM,QAAQ,WAAW;EACzB,MAAM,MAAM,QAAQ;EACpB,MAAM,aAAc,QAAQ,cAA8B,cAAc,IAAI,EAAG;EAC/E,OAAO;GAAE;GAAS;GAAK;EAAK;CAC9B;CAEA,GAAG,iEAAiE,YAAY;EAC9E,MAAM,EAAE,SAAS,KAAK,SAAS,MAAM,MAAM;EAC3C,IAAI,QAAQ;EACZ,MAAM,QAAQ,WAAW;EACzB,OAAO,KAAK,CAAC,EAAE,KAAK,GAAG;CACzB,CAAC;CAED,GAAG,yDAAyD,YAAY;EACtE,MAAM,EAAE,SAAS,KAAK,SAAS,MAAM,MAAM;EAC3C,IAAI,QAAQ;EACZ,IAAI,IAAI,aAAa;EACrB,MAAM,QAAQ,WAAW;EACzB,OAAO,KAAK,CAAC,EAAE,KAAK,GAAG;CACzB,CAAC;CAED,GAAG,kDAAkD,YAAY;EAC/D,MAAM,EAAE,KAAK,SAAS,MAAM,MAAM;EAClC,IAAI,QAAQ;EACZ,IAAI,IAAI,cAAc;EACtB,OAAO,KAAK,CAAC,EAAE,KAAK,GAAG;CACzB,CAAC;CAED,GAAG,iFAAiF,YAAY;EAC9F,MAAM,EAAE,SAAS,KAAK,SAAS,MAAM,MAAM;EAC3C,IAAI,IAAI,OAAO;EACf,IAAI,QAAQ;EACZ,IAAI,IAAI,aAAa;EACrB,MAAM,QAAQ,WAAW;EACzB,OAAO,KAAK,CAAC,EAAE,KAAK,GAAG;EAEvB,IAAI,IAAI,cAAc;EACtB,OAAO,KAAK,CAAC,EAAE,KAAK,GAAG;EAEvB,IAAI,IAAI,SAAS;EACjB,IAAI,QAAQ;EACZ,IAAI,IAAI,aAAa;EACrB,MAAM,QAAQ,WAAW;EACzB,OAAO,KAAK,CAAC,EAAE,KAAK,GAAG;CACzB,CAAC;AACH,CAAC","names":["\\u0275\\u0275domElementStart","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate"],"ignoreList":[],"sources":["cdr-demo.spec.ts","cdr-demo.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { CdrDemo } from './cdr-demo';\n\ndescribe('19 change detection: ChangeDetectorRef', () => {\n  async function setup() {\n    const fixture = TestBed.createComponent(CdrDemo);\n    await fixture.whenStable();\n    const cmp = fixture.componentInstance;\n    const text = () => (fixture.nativeElement as HTMLElement).querySelector('.v')!.textContent;\n    return { fixture, cmp, text };\n  }\n\n  it('a plain field change alone renders nothing (OnPush, zoneless)', async () => {\n    const { fixture, cmp, text } = await setup();\n    cmp.value = 1;\n    await fixture.whenStable();\n    expect(text()).toBe('0');\n  });\n\n  it('markForCheck schedules a pass and the view re-renders', async () => {\n    const { fixture, cmp, text } = await setup();\n    cmp.value = 1;\n    cmp.cdr.markForCheck();\n    await fixture.whenStable();\n    expect(text()).toBe('1');\n  });\n\n  it('detectChanges renders synchronously, right now', async () => {\n    const { cmp, text } = await setup();\n    cmp.value = 2;\n    cmp.cdr.detectChanges();\n    expect(text()).toBe('2'); // no await\n  });\n\n  it('detach: markForCheck is ignored; detectChanges still works; reattach restores', async () => {\n    const { fixture, cmp, text } = await setup();\n    cmp.cdr.detach();\n    cmp.value = 3;\n    cmp.cdr.markForCheck();\n    await fixture.whenStable();\n    expect(text()).toBe('0'); // detached views are skipped even when dirty\n\n    cmp.cdr.detectChanges(); // local digest\n    expect(text()).toBe('3');\n\n    cmp.cdr.reattach();\n    cmp.value = 4;\n    cmp.cdr.markForCheck();\n    await fixture.whenStable();\n    expect(text()).toBe('4');\n  });\n});\n","import { ChangeDetectorRef, Component, inject } from '@angular/core';\n\n/** ChangeDetectorRef tour. Plain field on purpose: we drive the four methods by hand. */\n@Component({\n  selector: 'app-cdr-demo',\n  template: `<span class=\"v\">{{ value }}</span>`,\n})\nexport class CdrDemo {\n  readonly cdr = inject(ChangeDetectorRef);\n  value = 0;\n}\n"],"file":"/projects/change-detection/src/app/19-change-detection/5-cdr/cdr-demo.spec.ts"}

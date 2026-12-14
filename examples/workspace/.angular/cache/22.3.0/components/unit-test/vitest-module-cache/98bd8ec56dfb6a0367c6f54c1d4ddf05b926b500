@@ -1,0 +1,321 @@
+__vite_ssr_exportName__("LifecycleLog", () => { try { return LifecycleLog } catch {} });
+__vite_ssr_exportName__("ClassicParent", () => { try { return ClassicParent } catch {} });
+__vite_ssr_exportName__("SignalParent", () => { try { return SignalParent } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component","Input","inject","signal"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","DestroyRef","afterNextRender","afterRenderEffect","computed","effect","inject","input","signal"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// projects/components/src/app/08-lifecycle-hooks/lifecycle-log.ts
+
+
+var LifecycleLog = class _LifecycleLog {
+  entries = [];
+  add(who, what) {
+    this.entries.push(`${who}.${what}`);
+  }
+  /** Insert a marker so the log can be split into phases. */
+  phase(name) {
+    this.entries.push(`--- ${name} ---`);
+  }
+  snapshot() {
+    return [...this.entries];
+  }
+  clear() {
+    this.entries = [];
+  }
+  static \u0275fac = function LifecycleLog_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LifecycleLog)();
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_1__.\u0275\u0275defineInjectable({ token: _LifecycleLog, factory: _LifecycleLog.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_1__.\u0275setClassMetadata(LifecycleLog, [{
+    type: __vite_ssr_import_0__.Injectable,
+    args: [{ providedIn: "root" }]
+  }], null, null);
+})();
+
+// projects/components/src/app/08-lifecycle-hooks/classic-hooks.ts
+
+
+function ClassicParent_Conditional_0_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275element(0, "lc-classic-child", 0);
+  };
+  if (rf & 2) {
+    const ctx_r0 = __vite_ssr_import_3__.\u0275\u0275nextContext();
+    __vite_ssr_import_3__.\u0275\u0275property("value", ctx_r0.value());
+  }
+}
+var ClassicChild = class _ClassicChild {
+  value = 0;
+  log = (0,__vite_ssr_import_2__.inject)(LifecycleLog);
+  constructor() {
+    this.log.add("child", `constructor(value=${this.value})`);
+  }
+  ngOnChanges(changes) {
+    const c = changes.value;
+    this.log.add("child", `ngOnChanges(value ${c.previousValue}->${c.currentValue}, first=${c.firstChange})`);
+  }
+  ngOnInit() {
+    this.log.add("child", `ngOnInit(value=${this.value})`);
+  }
+  ngDoCheck() {
+    this.log.add("child", "ngDoCheck");
+  }
+  ngAfterContentInit() {
+    this.log.add("child", "ngAfterContentInit");
+  }
+  ngAfterContentChecked() {
+    this.log.add("child", "ngAfterContentChecked");
+  }
+  ngAfterViewInit() {
+    this.log.add("child", "ngAfterViewInit");
+  }
+  ngAfterViewChecked() {
+    this.log.add("child", "ngAfterViewChecked");
+  }
+  ngOnDestroy() {
+    this.log.add("child", "ngOnDestroy");
+  }
+  static \u0275fac = function ClassicChild_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ClassicChild)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_3__.\u0275\u0275defineComponent({ type: _ClassicChild, selectors: [["lc-classic-child"]], inputs: { value: "value" }, features: [__vite_ssr_import_3__.\u0275\u0275NgOnChangesFeature], decls: 2, vars: 1, consts: [[1, "child"]], template: function ClassicChild_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_3__.\u0275\u0275domElementStart(0, "p", 0);
+      __vite_ssr_import_3__.\u0275\u0275text(1);
+      __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_3__.\u0275\u0275advance();
+      __vite_ssr_import_3__.\u0275\u0275textInterpolate1("classic child, value = ", ctx.value);
+    }
+  }, encapsulation: 2, changeDetection: 1 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassMetadata(ClassicChild, [{
+    type: __vite_ssr_import_2__.Component,
+    args: [{
+      selector: "lc-classic-child",
+      changeDetection: __vite_ssr_import_2__.ChangeDetectionStrategy.Eager,
+      template: `<p class="child">classic child, value = {{ value }}</p>`
+    }]
+  }], () => [], { value: [{
+    type: __vite_ssr_import_2__.Input
+  }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassDebugInfo(ClassicChild, { className: "ClassicChild", filePath: "projects/components/src/app/08-lifecycle-hooks/classic-hooks.ts", lineNumber: 28 });
+})();
+var ClassicParent = class _ClassicParent {
+  // The parent's own state is in signals so that changing it schedules
+  // change detection in a zoneless app (no zone.js to notice a plain field write).
+  value = (0,__vite_ssr_import_2__.signal)(
+    1,
+    ...ngDevMode ? [{ debugName: "value" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  showChild = (0,__vite_ssr_import_2__.signal)(
+    true,
+    ...ngDevMode ? [{ debugName: "showChild" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  log = (0,__vite_ssr_import_2__.inject)(LifecycleLog);
+  constructor() {
+    this.log.add("parent", "constructor");
+  }
+  // No ngOnChanges: the parent has no inputs, and Angular only calls
+  // ngOnChanges when at least one input is bound.
+  ngOnInit() {
+    this.log.add("parent", "ngOnInit");
+  }
+  ngDoCheck() {
+    this.log.add("parent", "ngDoCheck");
+  }
+  ngAfterContentInit() {
+    this.log.add("parent", "ngAfterContentInit");
+  }
+  ngAfterContentChecked() {
+    this.log.add("parent", "ngAfterContentChecked");
+  }
+  ngAfterViewInit() {
+    this.log.add("parent", "ngAfterViewInit");
+  }
+  ngAfterViewChecked() {
+    this.log.add("parent", "ngAfterViewChecked");
+  }
+  ngOnDestroy() {
+    this.log.add("parent", "ngOnDestroy");
+  }
+  static \u0275fac = function ClassicParent_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ClassicParent)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_3__.\u0275\u0275defineComponent({ type: _ClassicParent, selectors: [["lc-classic-parent"]], decls: 1, vars: 1, consts: [[3, "value"]], template: function ClassicParent_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_3__.\u0275\u0275conditionalCreate(0, ClassicParent_Conditional_0_Template, 1, 1, "lc-classic-child", 0);
+    };
+    if (rf & 2) {
+      __vite_ssr_import_3__.\u0275\u0275conditional(ctx.showChild() ? 0 : -1);
+    }
+  }, dependencies: [ClassicChild], encapsulation: 2, changeDetection: 1 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassMetadata(ClassicParent, [{
+    type: __vite_ssr_import_2__.Component,
+    args: [{
+      selector: "lc-classic-parent",
+      changeDetection: __vite_ssr_import_2__.ChangeDetectionStrategy.Eager,
+      imports: [ClassicChild],
+      template: `
+    @if (showChild()) {
+      <lc-classic-child [value]="value()" />
+    }
+  `
+    }]
+  }], () => [], null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassDebugInfo(ClassicParent, { className: "ClassicParent", filePath: "projects/components/src/app/08-lifecycle-hooks/classic-hooks.ts", lineNumber: 83 });
+})();
+
+// projects/components/src/app/08-lifecycle-hooks/signal-hooks.ts
+
+
+function SignalParent_Conditional_0_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_5__.\u0275\u0275element(0, "lc-signal-child", 0);
+  };
+  if (rf & 2) {
+    const ctx_r0 = __vite_ssr_import_5__.\u0275\u0275nextContext();
+    __vite_ssr_import_5__.\u0275\u0275property("value", ctx_r0.value());
+  }
+}
+var SignalChild = class _SignalChild {
+  value = (0,__vite_ssr_import_4__.input)(
+    0,
+    ...ngDevMode ? [{ debugName: "value" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  doubled = (0,__vite_ssr_import_4__.computed)(
+    () => this.value() * 2,
+    ...ngDevMode ? [{ debugName: "doubled" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  log = (0,__vite_ssr_import_4__.inject)(LifecycleLog);
+  constructor() {
+    this.log.add("child", `constructor(value=${this.value()})`);
+    (0,__vite_ssr_import_4__.effect)(() => {
+      this.log.add("child", `effect(value=${this.value()})`);
+    });
+    (0,__vite_ssr_import_4__.afterNextRender)({
+      read: () => this.log.add("child", "afterNextRender(read)")
+    });
+    (0,__vite_ssr_import_4__.afterRenderEffect)({
+      write: () => this.log.add("child", `afterRenderEffect.write(doubled=${this.doubled()})`),
+      read: () => this.log.add("child", "afterRenderEffect.read")
+    });
+    (0,__vite_ssr_import_4__.inject)((0,__vite_ssr_import_4__.DestroyRef)).onDestroy(() => this.log.add("child", "DestroyRef.onDestroy"));
+  }
+  static \u0275fac = function SignalChild_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _SignalChild)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_5__.\u0275\u0275defineComponent({ type: _SignalChild, selectors: [["lc-signal-child"]], inputs: { value: [1, "value"] }, decls: 2, vars: 1, consts: [[1, "child"]], template: function SignalChild_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_5__.\u0275\u0275domElementStart(0, "p", 0);
+      __vite_ssr_import_5__.\u0275\u0275text(1);
+      __vite_ssr_import_5__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_5__.\u0275\u0275advance();
+      __vite_ssr_import_5__.\u0275\u0275textInterpolate1("signal child, doubled = ", ctx.doubled());
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.\u0275setClassMetadata(SignalChild, [{
+    type: __vite_ssr_import_4__.Component,
+    args: [{
+      selector: "lc-signal-child",
+      template: `<p class="child">signal child, doubled = {{ doubled() }}</p>`
+    }]
+  }], () => [], { value: [{ type: __vite_ssr_import_5__.Input, args: [{ isSignal: true, alias: "value", required: false }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.\u0275setClassDebugInfo(SignalChild, { className: "SignalChild", filePath: "projects/components/src/app/08-lifecycle-hooks/signal-hooks.ts", lineNumber: 25 });
+})();
+var SignalParent = class _SignalParent {
+  value = (0,__vite_ssr_import_4__.signal)(
+    1,
+    ...ngDevMode ? [{ debugName: "value" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  showChild = (0,__vite_ssr_import_4__.signal)(
+    true,
+    ...ngDevMode ? [{ debugName: "showChild" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  log = (0,__vite_ssr_import_4__.inject)(LifecycleLog);
+  constructor() {
+    this.log.add("parent", "constructor");
+    (0,__vite_ssr_import_4__.effect)(() => {
+      this.log.add("parent", `effect(value=${this.value()}, showChild=${this.showChild()})`);
+    });
+    (0,__vite_ssr_import_4__.afterNextRender)({
+      read: () => this.log.add("parent", "afterNextRender(read)")
+    });
+    (0,__vite_ssr_import_4__.afterRenderEffect)({
+      read: () => this.log.add("parent", `afterRenderEffect.read(value=${this.value()})`)
+    });
+    (0,__vite_ssr_import_4__.inject)((0,__vite_ssr_import_4__.DestroyRef)).onDestroy(() => this.log.add("parent", "DestroyRef.onDestroy"));
+  }
+  static \u0275fac = function SignalParent_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _SignalParent)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_5__.\u0275\u0275defineComponent({ type: _SignalParent, selectors: [["lc-signal-parent"]], decls: 1, vars: 1, consts: [[3, "value"]], template: function SignalParent_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_5__.\u0275\u0275conditionalCreate(0, SignalParent_Conditional_0_Template, 1, 1, "lc-signal-child", 0);
+    };
+    if (rf & 2) {
+      __vite_ssr_import_5__.\u0275\u0275conditional(ctx.showChild() ? 0 : -1);
+    }
+  }, dependencies: [SignalChild], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.\u0275setClassMetadata(SignalParent, [{
+    type: __vite_ssr_import_4__.Component,
+    args: [{
+      selector: "lc-signal-parent",
+      imports: [SignalChild],
+      template: `
+    @if (showChild()) {
+      <lc-signal-child [value]="value()" />
+    }
+  `
+    }]
+  }], () => [], null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.\u0275setClassDebugInfo(SignalParent, { className: "SignalParent", filePath: "projects/components/src/app/08-lifecycle-hooks/signal-hooks.ts", lineNumber: 61 });
+})();
+
+
+//# debugId=6174197b-d8ef-57d1-9e35-ae19577c3bcb
+//# sourceMappingURL=chunk-E6S3EOWY.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUU2UzNFT1dZLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyJdLFtdLFsiNyJdLHt9LCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":["inject","Component","signal"],"ignoreList":[],"sources":["projects/components/src/app/08-lifecycle-hooks/lifecycle-log.ts","projects/components/src/app/08-lifecycle-hooks/classic-hooks.ts","projects/components/src/app/08-lifecycle-hooks/signal-hooks.ts"],"sourcesContent":["import { Injectable } from '@angular/core';\n\n/**\n * Records lifecycle events in the order they really happen.\n * Both the demo page and the unit tests read from it, and the\n * visual `visuals/component-lifecycle.html` replays the order the tests recorded.\n *\n * Deliberately a PLAIN array, not a signal: `ngDoCheck` and the `...Checked` hooks\n * run on every change detection pass. If logging wrote a signal that a template\n * reads, every log entry would schedule another pass, which logs again: an endless loop.\n */\n@Injectable({ providedIn: 'root' })\nexport class LifecycleLog {\n  private entries: string[] = [];\n\n  add(who: string, what: string): void {\n    this.entries.push(`${who}.${what}`);\n  }\n\n  /** Insert a marker so the log can be split into phases. */\n  phase(name: string): void {\n    this.entries.push(`--- ${name} ---`);\n  }\n\n  snapshot(): string[] {\n    return [...this.entries];\n  }\n\n  clear(): void {\n    this.entries = [];\n  }\n}\n","import {\n  AfterContentChecked,\n  AfterContentInit,\n  AfterViewChecked,\n  AfterViewInit,\n  ChangeDetectionStrategy,\n  Component,\n  DoCheck,\n  Input,\n  OnChanges,\n  OnDestroy,\n  OnInit,\n  SimpleChanges,\n  inject,\n  signal,\n} from '@angular/core';\nimport { LifecycleLog } from './lifecycle-log';\n\n/**\n * \"Classic\" child: decorator input + every lifecycle interface.\n * `Eager` reproduces the pre-v22 default (CheckAlways), the way legacy apps behave.\n */\n@Component({\n  selector: 'lc-classic-child',\n  changeDetection: ChangeDetectionStrategy.Eager,\n  template: `<p class=\"child\">classic child, value = {{ value }}</p>`,\n})\nexport class ClassicChild\n  implements\n    OnChanges,\n    OnInit,\n    DoCheck,\n    AfterContentInit,\n    AfterContentChecked,\n    AfterViewInit,\n    AfterViewChecked,\n    OnDestroy\n{\n  @Input() value = 0;\n  private readonly log = inject(LifecycleLog);\n\n  constructor() {\n    // Inputs are NOT set yet: `this.value` is still the field initializer (0).\n    this.log.add('child', `constructor(value=${this.value})`);\n  }\n  ngOnChanges(changes: SimpleChanges<ClassicChild>): void {\n    const c = changes.value!;\n    this.log.add('child', `ngOnChanges(value ${c.previousValue}->${c.currentValue}, first=${c.firstChange})`);\n  }\n  ngOnInit(): void {\n    this.log.add('child', `ngOnInit(value=${this.value})`);\n  }\n  ngDoCheck(): void {\n    this.log.add('child', 'ngDoCheck');\n  }\n  ngAfterContentInit(): void {\n    this.log.add('child', 'ngAfterContentInit');\n  }\n  ngAfterContentChecked(): void {\n    this.log.add('child', 'ngAfterContentChecked');\n  }\n  ngAfterViewInit(): void {\n    this.log.add('child', 'ngAfterViewInit');\n  }\n  ngAfterViewChecked(): void {\n    this.log.add('child', 'ngAfterViewChecked');\n  }\n  ngOnDestroy(): void {\n    this.log.add('child', 'ngOnDestroy');\n  }\n}\n\n@Component({\n  selector: 'lc-classic-parent',\n  changeDetection: ChangeDetectionStrategy.Eager,\n  imports: [ClassicChild],\n  template: `\n    @if (showChild()) {\n      <lc-classic-child [value]=\"value()\" />\n    }\n  `,\n})\nexport class ClassicParent\n  implements\n    OnInit,\n    DoCheck,\n    AfterContentInit,\n    AfterContentChecked,\n    AfterViewInit,\n    AfterViewChecked,\n    OnDestroy\n{\n  // The parent's own state is in signals so that changing it schedules\n  // change detection in a zoneless app (no zone.js to notice a plain field write).\n  readonly value = signal(1);\n  readonly showChild = signal(true);\n  private readonly log = inject(LifecycleLog);\n\n  constructor() {\n    this.log.add('parent', 'constructor');\n  }\n  // No ngOnChanges: the parent has no inputs, and Angular only calls\n  // ngOnChanges when at least one input is bound.\n  ngOnInit(): void {\n    this.log.add('parent', 'ngOnInit');\n  }\n  ngDoCheck(): void {\n    this.log.add('parent', 'ngDoCheck');\n  }\n  ngAfterContentInit(): void {\n    this.log.add('parent', 'ngAfterContentInit');\n  }\n  ngAfterContentChecked(): void {\n    this.log.add('parent', 'ngAfterContentChecked');\n  }\n  ngAfterViewInit(): void {\n    this.log.add('parent', 'ngAfterViewInit');\n  }\n  ngAfterViewChecked(): void {\n    this.log.add('parent', 'ngAfterViewChecked');\n  }\n  ngOnDestroy(): void {\n    this.log.add('parent', 'ngOnDestroy');\n  }\n}\n","import {\n  Component,\n  DestroyRef,\n  afterNextRender,\n  afterRenderEffect,\n  computed,\n  effect,\n  inject,\n  input,\n  signal,\n} from '@angular/core';\nimport { LifecycleLog } from './lifecycle-log';\n\n/**\n * \"Signal-era\" child: no lifecycle interfaces at all.\n * - the input is a signal, so \"react to input change\" is an `effect`/`computed`\n * - DOM work goes in `afterNextRender` (once) / `afterRenderEffect` (when its signals change)\n * - cleanup goes in `DestroyRef.onDestroy`\n * Uses the v22 default change detection (OnPush).\n */\n@Component({\n  selector: 'lc-signal-child',\n  template: `<p class=\"child\">signal child, doubled = {{ doubled() }}</p>`,\n})\nexport class SignalChild {\n  readonly value = input(0);\n  readonly doubled = computed(() => this.value() * 2);\n  private readonly log = inject(LifecycleLog);\n\n  constructor() {\n    // Reading an input in the constructor is legal for input() WITH a default\n    // (you get the default); input.required() would throw NG0950 here.\n    this.log.add('child', `constructor(value=${this.value()})`);\n\n    effect(() => {\n      this.log.add('child', `effect(value=${this.value()})`);\n    });\n\n    afterNextRender({\n      read: () => this.log.add('child', 'afterNextRender(read)'),\n    });\n\n    afterRenderEffect({\n      write: () => this.log.add('child', `afterRenderEffect.write(doubled=${this.doubled()})`),\n      read: () => this.log.add('child', 'afterRenderEffect.read'),\n    });\n\n    inject(DestroyRef).onDestroy(() => this.log.add('child', 'DestroyRef.onDestroy'));\n  }\n}\n\n@Component({\n  selector: 'lc-signal-parent',\n  imports: [SignalChild],\n  template: `\n    @if (showChild()) {\n      <lc-signal-child [value]=\"value()\" />\n    }\n  `,\n})\nexport class SignalParent {\n  readonly value = signal(1);\n  readonly showChild = signal(true);\n  private readonly log = inject(LifecycleLog);\n\n  constructor() {\n    this.log.add('parent', 'constructor');\n\n    effect(() => {\n      this.log.add('parent', `effect(value=${this.value()}, showChild=${this.showChild()})`);\n    });\n\n    afterNextRender({\n      read: () => this.log.add('parent', 'afterNextRender(read)'),\n    });\n\n    afterRenderEffect({\n      read: () => this.log.add('parent', `afterRenderEffect.read(value=${this.value()})`),\n    });\n\n    inject(DestroyRef).onDestroy(() => this.log.add('parent', 'DestroyRef.onDestroy'));\n  }\n}\n"],"file":"/chunk-E6S3EOWY.js"}

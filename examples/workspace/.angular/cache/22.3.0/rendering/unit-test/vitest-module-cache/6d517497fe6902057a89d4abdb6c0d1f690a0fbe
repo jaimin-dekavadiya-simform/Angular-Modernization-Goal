@@ -1,0 +1,101 @@
+__vite_ssr_exportName__("ImageGallery", () => { try { return ImageGallery } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-E4DIHDEF.js", {"importedNames":["shoplabImageLoader"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-GIMT3FZF.js", {"importedNames":["CatalogService"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","inject"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["IMAGE_LOADER","NgOptimizedImage"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+// projects/rendering/src/app/22-performance/image-gallery.ts
+
+
+
+var _forTrack0 = ($index, $item) => $item.id;
+function ImageGallery_For_6_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_4__.\u0275\u0275elementStart(0, "figure");
+    __vite_ssr_import_4__.\u0275\u0275element(1, "img", 3);
+    __vite_ssr_import_4__.\u0275\u0275elementStart(2, "figcaption");
+    __vite_ssr_import_4__.\u0275\u0275text(3);
+    __vite_ssr_import_4__.\u0275\u0275elementEnd()();
+  };
+  if (rf & 2) {
+    const p_r1 = ctx.$implicit;
+    const \u0275$index_9_r2 = ctx.$index;
+    __vite_ssr_import_4__.\u0275\u0275advance();
+    __vite_ssr_import_4__.\u0275\u0275property("ngSrc", p_r1.slug)("ngSrcset", "400w, 800w")("priority", \u0275$index_9_r2 === 0)("alt", p_r1.name);
+    __vite_ssr_import_4__.\u0275\u0275advance(2);
+    __vite_ssr_import_4__.\u0275\u0275textInterpolate(p_r1.name);
+  }
+}
+var ImageGallery = class _ImageGallery {
+  products = (0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_1__.CatalogService)).all();
+  static \u0275fac = function ImageGallery_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ImageGallery)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_4__.\u0275\u0275defineComponent({ type: _ImageGallery, selectors: [["app-image-gallery"]], features: [__vite_ssr_import_4__.\u0275\u0275ProvidersFeature([{ provide: __vite_ssr_import_3__.IMAGE_LOADER, useValue: __vite_ssr_import_0__.shoplabImageLoader }])], decls: 11, vars: 0, consts: [[1, "grid"], [1, "hero"], ["ngSrc", "canvas-backpack", "fill", "", "sizes", "100vw", "alt", "Canvas backpack hero"], ["width", "400", "height", "300", "sizes", "(min-width: 800px) 25vw, 50vw", 3, "ngSrc", "ngSrcset", "priority", "alt"]], template: function ImageGallery_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_4__.\u0275\u0275elementStart(0, "h1");
+      __vite_ssr_import_4__.\u0275\u0275text(1, "NgOptimizedImage");
+      __vite_ssr_import_4__.\u0275\u0275elementEnd();
+      __vite_ssr_import_4__.\u0275\u0275elementStart(2, "h2");
+      __vite_ssr_import_4__.\u0275\u0275text(3, "Fixed size, LCP image first (priority)");
+      __vite_ssr_import_4__.\u0275\u0275elementEnd();
+      __vite_ssr_import_4__.\u0275\u0275elementStart(4, "div", 0);
+      __vite_ssr_import_4__.\u0275\u0275repeaterCreate(5, ImageGallery_For_6_Template, 4, 5, "figure", null, _forTrack0);
+      __vite_ssr_import_4__.\u0275\u0275elementEnd();
+      __vite_ssr_import_4__.\u0275\u0275elementStart(7, "h2");
+      __vite_ssr_import_4__.\u0275\u0275text(8, "fill: the image takes its parent's box");
+      __vite_ssr_import_4__.\u0275\u0275elementEnd();
+      __vite_ssr_import_4__.\u0275\u0275elementStart(9, "div", 1);
+      __vite_ssr_import_4__.\u0275\u0275element(10, "img", 2);
+      __vite_ssr_import_4__.\u0275\u0275elementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_4__.\u0275\u0275advance(5);
+      __vite_ssr_import_4__.\u0275\u0275repeater(ctx.products);
+    }
+  }, dependencies: [__vite_ssr_import_3__.NgOptimizedImage], styles: ["\n.grid[_ngcontent-%COMP%] {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));\n  gap: 1rem;\n}\n.hero[_ngcontent-%COMP%] {\n  position: relative;\n  width: 100%;\n  aspect-ratio: 4 / 3;\n}\nimg[_ngcontent-%COMP%] {\n  max-width: 100%;\n  height: auto;\n}"] });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.\u0275setClassMetadata(ImageGallery, [{
+    type: __vite_ssr_import_2__.Component,
+    args: [{ selector: "app-image-gallery", imports: [__vite_ssr_import_3__.NgOptimizedImage], providers: [{ provide: __vite_ssr_import_3__.IMAGE_LOADER, useValue: __vite_ssr_import_0__.shoplabImageLoader }], template: `
+    <h1>NgOptimizedImage</h1>
+
+    <h2>Fixed size, LCP image first (priority)</h2>
+    <div class="grid">
+      @for (p of products; track p.id; let first = $first) {
+        <figure>
+          <img
+            [ngSrc]="p.slug"
+            width="400"
+            height="300"
+            sizes="(min-width: 800px) 25vw, 50vw"
+            [ngSrcset]="'400w, 800w'"
+            [priority]="first"
+            [alt]="p.name"
+          />
+          <figcaption>{{ p.name }}</figcaption>
+        </figure>
+      }
+    </div>
+
+    <h2>fill: the image takes its parent's box</h2>
+    <div class="hero">
+      <img ngSrc="canvas-backpack" fill sizes="100vw" alt="Canvas backpack hero" />
+    </div>
+  `, styles: ["/* angular:styles/component:css;71ac5ae5d75b8766;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\rendering\\src\\app\\22-performance\\image-gallery.ts */\n.grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));\n  gap: 1rem;\n}\n.hero {\n  position: relative;\n  width: 100%;\n  aspect-ratio: 4 / 3;\n}\nimg {\n  max-width: 100%;\n  height: auto;\n}\n"] }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.\u0275setClassDebugInfo(ImageGallery, { className: "ImageGallery", filePath: "projects/rendering/src/app/22-performance/image-gallery.ts", lineNumber: 42 });
+})();
+
+
+//# debugId=3ae8aa89-37ae-5db9-b205-fb77cadde342
+//# sourceMappingURL=chunk-NFSALD2X.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLU5GU0FMRDJYLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiXSxbXSxbIjciLCI4IiwiOSIsIjEwIl0se30sIi9jaHVuay1FNERJSERFRi5qcyIsIi9jaHVuay1HSU1UM0ZaRi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2NvbW1vbi5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;AAAA;AACA;;;;;;;;;;;;AAmBQ;AACE;AASA;AAAY;AAAY,mDAAa;;;;;AARnC;AAAA,mEAAgB,0BAIS,qCACP;AAGR;AAAA;;;AAWhB,IAAO,eAAP,MAAO,cAAY;EACJ,WAAW,oCAAO,qCAAc,EAAE,IAAG;;qCAD7C,eAAY;EAAA;+FAAZ,eAAY,kGAjCZ,CAAC,EAAE,SAAS,oCAAc,UAAU,yCAAkB,CAAE,CAAC;AAAA;AAOlE;AAAI;AAAgB;AAEpB;AAAI;AAAsC;AAC1C;AACE;AAcF;AAEA;AAAI;AAAsC;AAC1C;AACE;AACF;;;AAnBE;AAAA;;oBAZM,sCAAgB;;;kGAkCf,cAAY;UApCxB;uBACW,qBAAmB,SACpB,CAAC,sCAAgB,GAAC,WAChB,CAAC,EAAE,SAAS,oCAAc,UAAU,yCAAkB,CAAE,GAAC,UAM1D;;;;;;;;;;;;;;;;;;;;;;;;;KAyBT;;;;mGAEU,cAAY;AAAA","names":[],"ignoreList":[],"sources":["projects/rendering/src/app/22-performance/image-gallery.ts"],"sourcesContent":["import { Component, inject } from '@angular/core';\nimport { IMAGE_LOADER, NgOptimizedImage } from '@angular/common';\nimport { CatalogService } from '../shared/catalog';\nimport { shoplabImageLoader } from '../shared/image-loader';\n\n@Component({\n  selector: 'app-image-gallery',\n  imports: [NgOptimizedImage],\n  providers: [{ provide: IMAGE_LOADER, useValue: shoplabImageLoader }],\n  styles: `\n    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; }\n    .hero { position: relative; width: 100%; aspect-ratio: 4 / 3; }\n    img { max-width: 100%; height: auto; }\n  `,\n  template: `\n    <h1>NgOptimizedImage</h1>\n\n    <h2>Fixed size, LCP image first (priority)</h2>\n    <div class=\"grid\">\n      @for (p of products; track p.id; let first = $first) {\n        <figure>\n          <img\n            [ngSrc]=\"p.slug\"\n            width=\"400\"\n            height=\"300\"\n            sizes=\"(min-width: 800px) 25vw, 50vw\"\n            [ngSrcset]=\"'400w, 800w'\"\n            [priority]=\"first\"\n            [alt]=\"p.name\"\n          />\n          <figcaption>{{ p.name }}</figcaption>\n        </figure>\n      }\n    </div>\n\n    <h2>fill: the image takes its parent's box</h2>\n    <div class=\"hero\">\n      <img ngSrc=\"canvas-backpack\" fill sizes=\"100vw\" alt=\"Canvas backpack hero\" />\n    </div>\n  `,\n})\nexport class ImageGallery {\n  protected readonly products = inject(CatalogService).all();\n}\n"],"file":"/chunk-NFSALD2X.js"}

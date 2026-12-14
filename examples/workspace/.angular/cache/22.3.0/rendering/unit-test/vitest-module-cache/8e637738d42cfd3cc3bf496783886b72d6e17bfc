@@ -1,0 +1,126 @@
+__vite_ssr_exportName__("RenderInfo", () => { try { return RenderInfo } catch {} });
+__vite_ssr_exportName__("BrowserOnly", () => { try { return BrowserOnly } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","PLATFORM_ID","afterNextRender","inject","signal"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["isPlatformBrowser"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","PLATFORM_ID","TransferState","inject","makeStateKey"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["isPlatformServer"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// projects/rendering/src/app/21-ssr-and-hydration/browser-only.ts
+
+
+
+// projects/rendering/src/app/21-ssr-and-hydration/render-info.ts
+
+
+
+var RENDERED_AT = (0,__vite_ssr_import_2__.makeStateKey)("rendered-at");
+var RenderInfo = class _RenderInfo {
+  state = (0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_2__.TransferState));
+  constructor() {
+    if ((0,__vite_ssr_import_3__.isPlatformServer)((0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_2__.PLATFORM_ID)))) {
+      this.state.set(RENDERED_AT, Date.now());
+    }
+  }
+  /** 0 when the page was not server-rendered (client render mode, or tests). */
+  renderedAt() {
+    return this.state.get(RENDERED_AT, 0);
+  }
+  static \u0275fac = function RenderInfo_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _RenderInfo)();
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_4__.\u0275\u0275defineInjectable({ token: _RenderInfo, factory: _RenderInfo.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.\u0275setClassMetadata(RenderInfo, [{
+    type: __vite_ssr_import_2__.Injectable,
+    args: [{ providedIn: "root" }]
+  }], () => [], null);
+})();
+
+// projects/rendering/src/app/21-ssr-and-hydration/browser-only.ts
+
+var BrowserOnly = class _BrowserOnly {
+  info = (0,__vite_ssr_import_0__.inject)(RenderInfo);
+  isBrowser = (0,__vite_ssr_import_1__.isPlatformBrowser)((0,__vite_ssr_import_0__.inject)((0,__vite_ssr_import_0__.PLATFORM_ID)));
+  platform = this.isBrowser ? "browser" : "server";
+  width = (0,__vite_ssr_import_0__.signal)(
+    null,
+    ...ngDevMode ? [{ debugName: "width" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  theme = (0,__vite_ssr_import_0__.signal)(
+    "(none)",
+    ...ngDevMode ? [{ debugName: "theme" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  constructor() {
+    (0,__vite_ssr_import_0__.afterNextRender)(() => {
+      this.width.set(window.innerWidth);
+    });
+    if (this.isBrowser) {
+      this.theme.set(localStorage.getItem("theme") ?? "(none)");
+    }
+  }
+  static \u0275fac = function BrowserOnly_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _BrowserOnly)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_5__.\u0275\u0275defineComponent({ type: _BrowserOnly, selectors: [["app-browser-only"]], decls: 10, vars: 4, consts: [["data-testid", "platform"], ["data-testid", "width"], ["data-testid", "saved"], ["data-testid", "render-info"]], template: function BrowserOnly_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_5__.\u0275\u0275domElementStart(0, "h1");
+      __vite_ssr_import_5__.\u0275\u0275text(1, "Browser-only APIs");
+      __vite_ssr_import_5__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_5__.\u0275\u0275domElementStart(2, "p", 0);
+      __vite_ssr_import_5__.\u0275\u0275text(3);
+      __vite_ssr_import_5__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_5__.\u0275\u0275domElementStart(4, "p", 1);
+      __vite_ssr_import_5__.\u0275\u0275text(5);
+      __vite_ssr_import_5__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_5__.\u0275\u0275domElementStart(6, "p", 2);
+      __vite_ssr_import_5__.\u0275\u0275text(7);
+      __vite_ssr_import_5__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_5__.\u0275\u0275domElementStart(8, "p", 3);
+      __vite_ssr_import_5__.\u0275\u0275text(9);
+      __vite_ssr_import_5__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_5__.\u0275\u0275advance(3);
+      __vite_ssr_import_5__.\u0275\u0275textInterpolate1("Rendered on the: ", ctx.platform);
+      __vite_ssr_import_5__.\u0275\u0275advance(2);
+      __vite_ssr_import_5__.\u0275\u0275textInterpolate1("Viewport width: ", ctx.width() ?? "unknown until the browser renders");
+      __vite_ssr_import_5__.\u0275\u0275advance(2);
+      __vite_ssr_import_5__.\u0275\u0275textInterpolate1("Saved theme: ", ctx.theme());
+      __vite_ssr_import_5__.\u0275\u0275advance(2);
+      __vite_ssr_import_5__.\u0275\u0275textInterpolate1("Server render timestamp (TransferState): ", ctx.info.renderedAt());
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.\u0275setClassMetadata(BrowserOnly, [{
+    type: __vite_ssr_import_0__.Component,
+    args: [{
+      selector: "app-browser-only",
+      template: `
+    <h1>Browser-only APIs</h1>
+    <p data-testid="platform">Rendered on the: {{ platform }}</p>
+    <p data-testid="width">Viewport width: {{ width() ?? 'unknown until the browser renders' }}</p>
+    <p data-testid="saved">Saved theme: {{ theme() }}</p>
+    <p data-testid="render-info">Server render timestamp (TransferState): {{ info.renderedAt() }}</p>
+  `
+    }]
+  }], () => [], null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.\u0275setClassDebugInfo(BrowserOnly, { className: "BrowserOnly", filePath: "projects/rendering/src/app/21-ssr-and-hydration/browser-only.ts", lineNumber: 19 });
+})();
+
+
+//# debugId=115655fe-be98-5b56-b243-bd8493e24059
+//# sourceMappingURL=chunk-GGRB6SDU.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUdHUkI2U0RVLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbXSxbIjciLCI4Il0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2NvbW1vbi5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;AACA;ACDA;AACA;;;;;;;;;;;AAEA,IAAM,cAAc,uCAAqB,aAAa;AAQhD,IAAO,aAAP,MAAO,YAAU;EACJ,QAAQ,oCAAO,oCAAa;EAE7C;AACE,QAAI,2CAAiB,oCAAO,kCAAW,CAAC,GAAG;AACzC,WAAK,MAAM,IAAI,aAAa,KAAK,IAAG,CAAE;IACxC;EACF;;EAGA,aAAoB;AAClB,WAAO,KAAK,MAAM,IAAI,aAAa,CAAC;EACtC;;qCAZW,aAAU;EAAA;kGAAV,aAAU,SAAV,YAAU,uBADG,OAAM;;;kGACnB,YAAU;UADtB;WAAW,EAAE,YAAY,OAAM,CAAE;;;;;;ADQ5B,IAAO,cAAP,MAAO,aAAW;EACH,OAAOA,iCAAO,UAAU;EAC1B,YAAY,4CAAkBA,oCAAOC,kCAAW,CAAC;EAC/C,WAAW,KAAK,YAAY,YAAY;EACxC,QAAQ;AAAA,IAAsB;;;;;;EAC9B,QAAQ;AAAA,IAAO;;;;;;EAElC;AAEE,8CAAgB,MAAK;AACnB,WAAK,MAAM,IAAI,OAAO,UAAU;IAClC,CAAC;AAGD,QAAI,KAAK,WAAW;AAClB,WAAK,MAAM,IAAI,aAAa,QAAQ,OAAO,KAAK,QAAQ;IAC1D;EACF;;qCAjBW,cAAW;EAAA;+FAAX,cAAW;AAAA;AAPpB;AAAI;AAAiB;AACrB;AAA0B;AAA+B;AACzD;AAAuB;AAAoE;AAC3F;AAAuB;AAA0B;AACjD;AAA6B;AAAgE;;;AAHnE;AAAA;AACH;AAAA;AACA;AAAA;AACM;AAAA;;;;;kGAGpB,aAAW;UAVvB;WAAU;MACT,UAAU;MACV,UAAU;;;;;;;KAOX;;;;mGACY,aAAW;AAAA","names":["inject","PLATFORM_ID"],"ignoreList":[],"sources":["projects/rendering/src/app/21-ssr-and-hydration/browser-only.ts","projects/rendering/src/app/21-ssr-and-hydration/render-info.ts"],"sourcesContent":["import { Component, PLATFORM_ID, afterNextRender, inject, signal } from '@angular/core';\nimport { isPlatformBrowser } from '@angular/common';\nimport { RenderInfo } from './render-info';\n\n/**\n * Three ways to deal with browser-only APIs (window, localStorage, ResizeObserver, ...).\n * This route uses RenderMode.Client, but the same component is safe under SSR as written.\n */\n@Component({\n  selector: 'app-browser-only',\n  template: `\n    <h1>Browser-only APIs</h1>\n    <p data-testid=\"platform\">Rendered on the: {{ platform }}</p>\n    <p data-testid=\"width\">Viewport width: {{ width() ?? 'unknown until the browser renders' }}</p>\n    <p data-testid=\"saved\">Saved theme: {{ theme() }}</p>\n    <p data-testid=\"render-info\">Server render timestamp (TransferState): {{ info.renderedAt() }}</p>\n  `,\n})\nexport class BrowserOnly {\n  protected readonly info = inject(RenderInfo);\n  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));\n  protected readonly platform = this.isBrowser ? 'browser' : 'server';\n  protected readonly width = signal<number | null>(null);\n  protected readonly theme = signal('(none)');\n\n  constructor() {\n    // 1. afterNextRender never runs on the server: the right place for DOM / window code.\n    afterNextRender(() => {\n      this.width.set(window.innerWidth);\n    });\n\n    // 2. isPlatformBrowser guard for code that must run in the constructor / a service.\n    if (this.isBrowser) {\n      this.theme.set(localStorage.getItem('theme') ?? '(none)');\n    }\n  }\n}\n","import { Injectable, PLATFORM_ID, TransferState, inject, makeStateKey } from '@angular/core';\nimport { isPlatformServer } from '@angular/common';\n\nconst RENDERED_AT = makeStateKey<number>('rendered-at');\n\n/**\n * Manual TransferState: a value computed ONLY on the server is serialised into the HTML\n * (`<script id=\"ng-state\" type=\"application/json\">`) and read back by the browser,\n * so both sides agree and nothing is recomputed (or mismatches the server HTML).\n */\n@Injectable({ providedIn: 'root' })\nexport class RenderInfo {\n  private readonly state = inject(TransferState);\n\n  constructor() {\n    if (isPlatformServer(inject(PLATFORM_ID))) {\n      this.state.set(RENDERED_AT, Date.now());\n    }\n  }\n\n  /** 0 when the page was not server-rendered (client render mode, or tests). */\n  renderedAt(): number {\n    return this.state.get(RENDERED_AT, 0);\n  }\n}\n"],"file":"/chunk-GGRB6SDU.js"}

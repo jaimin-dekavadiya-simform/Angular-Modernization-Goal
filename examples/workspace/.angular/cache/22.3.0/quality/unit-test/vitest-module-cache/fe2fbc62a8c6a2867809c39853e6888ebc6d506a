@@ -1,0 +1,581 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-CGZBV6BD.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/cdk/fesm2022/a11y.mjs", {"importedNames":["LiveAnnouncer"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@testing-library/angular/fesm2022/testing-library-angular.mjs", {"importedNames":["render","screen"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@testing-library/user-event/dist/esm/index.js", {"importedNames":["default"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/cdk/fesm2022/a11y.mjs", {"importedNames":["CdkMonitorFocus","CdkTrapFocus","LiveAnnouncer"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","inject","signal"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/aria/fesm2022/listbox.mjs", {"importedNames":["Listbox","Option"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/aria/fesm2022/tabs.mjs", {"importedNames":["Tab","TabContent","TabList","TabPanel","Tabs"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_12__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/quality/src/app/25-a11y/a11y-demo.spec.ts
+
+
+
+// projects/quality/src/app/25-a11y/a11y-demo.ts
+
+
+// projects/quality/src/app/25-a11y/aria-listbox-demo.ts
+
+
+
+function AriaListboxDemo_For_4_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_8__.ɵɵelementStart(0, "li", 2);
+		__vite_ssr_import_8__.ɵɵtext(1);
+		__vite_ssr_import_8__.ɵɵelementEnd();
+	};
+	if (rf & 2) {
+		const s_r1 = ctx.$implicit;
+		__vite_ssr_import_8__.ɵɵproperty("value", s_r1)("label", s_r1);
+		__vite_ssr_import_8__.ɵɵadvance();
+		__vite_ssr_import_8__.ɵɵtextInterpolate(s_r1);
+	}
+}
+var AriaListboxDemo = class _AriaListboxDemo {
+	sizes = [
+		"S",
+		"M",
+		"L",
+		"XL"
+	];
+	selected = (0,__vite_ssr_import_7__.signal)([], ...ngDevMode ? [{ debugName: "selected" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function AriaListboxDemo_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _AriaListboxDemo)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineComponent({
+		type: _AriaListboxDemo,
+		selectors: [["app-aria-listbox-demo"]],
+		decls: 7,
+		vars: 2,
+		consts: [
+			["id", "size-label"],
+			[
+				"ngListbox",
+				"",
+				"aria-labelledby",
+				"size-label",
+				"selectionMode",
+				"explicit",
+				3,
+				"valueChange",
+				"value"
+			],
+			[
+				"ngOption",
+				"",
+				3,
+				"value",
+				"label"
+			],
+			["data-testid", "lb-selected"]
+		],
+		template: function AriaListboxDemo_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_8__.ɵɵelementStart(0, "span", 0);
+				__vite_ssr_import_8__.ɵɵtext(1, "Choose a size");
+				__vite_ssr_import_8__.ɵɵelementEnd();
+				__vite_ssr_import_8__.ɵɵelementStart(2, "ul", 1);
+				__vite_ssr_import_8__.ɵɵtwoWayListener("valueChange", function AriaListboxDemo_Template_ul_valueChange_2_listener($event) {
+					__vite_ssr_import_8__.ɵɵtwoWayBindingSet(ctx.selected, $event) || (ctx.selected = $event);
+					return $event;
+				});
+				__vite_ssr_import_8__.ɵɵrepeaterCreate(3, AriaListboxDemo_For_4_Template, 2, 3, "li", 2, __vite_ssr_import_8__.ɵɵrepeaterTrackByIdentity);
+				__vite_ssr_import_8__.ɵɵelementEnd();
+				__vite_ssr_import_8__.ɵɵelementStart(5, "p", 3);
+				__vite_ssr_import_8__.ɵɵtext(6);
+				__vite_ssr_import_8__.ɵɵelementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_8__.ɵɵadvance(2);
+				__vite_ssr_import_8__.ɵɵtwoWayProperty("value", ctx.selected);
+				__vite_ssr_import_8__.ɵɵadvance();
+				__vite_ssr_import_8__.ɵɵrepeater(ctx.sizes);
+				__vite_ssr_import_8__.ɵɵadvance(3);
+				__vite_ssr_import_8__.ɵɵtextInterpolate1("Selected: ", ctx.selected().join(", ") || "none");
+			}
+		},
+		dependencies: [__vite_ssr_import_6__.Listbox, __vite_ssr_import_6__.Option],
+		styles: ["\n[ngListbox][_ngcontent-%COMP%] {\n  list-style: none;\n  padding: 0;\n  width: 10rem;\n  border: 1px solid #d9dde3;\n}\n[ngOption][_ngcontent-%COMP%] {\n  padding: 0.25rem 0.5rem;\n  cursor: pointer;\n}\n[ngOption][aria-selected=true][_ngcontent-%COMP%] {\n  background: #2f6fde;\n  color: #fff;\n}\n[ngOption][_ngcontent-%COMP%]:focus-visible, \n[ngListbox][_ngcontent-%COMP%]:focus-visible {\n  outline: 3px solid #1b1f24;\n}"]
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(AriaListboxDemo, [{
+		type: __vite_ssr_import_7__.Component,
+		args: [{
+			selector: "app-aria-listbox-demo",
+			imports: [__vite_ssr_import_6__.Listbox, __vite_ssr_import_6__.Option],
+			template: `
+    <span id="size-label">Choose a size</span>
+    <ul ngListbox aria-labelledby="size-label" [(value)]="selected" selectionMode="explicit">
+      @for (s of sizes; track s) {
+        <li ngOption [value]="s" [label]="s">{{ s }}</li>
+      }
+    </ul>
+    <p data-testid="lb-selected">Selected: {{ selected().join(', ') || 'none' }}</p>
+  `,
+			styles: ["/* angular:styles/component:css;bb0e701af052c541;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\quality\\src\\app\\25-a11y\\aria-listbox-demo.ts */\n[ngListbox] {\n  list-style: none;\n  padding: 0;\n  width: 10rem;\n  border: 1px solid #d9dde3;\n}\n[ngOption] {\n  padding: 0.25rem 0.5rem;\n  cursor: pointer;\n}\n[ngOption][aria-selected=true] {\n  background: #2f6fde;\n  color: #fff;\n}\n[ngOption]:focus-visible,\n[ngListbox]:focus-visible {\n  outline: 3px solid #1b1f24;\n}\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassDebugInfo(AriaListboxDemo, {
+		className: "AriaListboxDemo",
+		filePath: "projects/quality/src/app/25-a11y/aria-listbox-demo.ts",
+		lineNumber: 38
+	});
+})();
+// projects/quality/src/app/25-a11y/aria-tabs-demo.ts
+
+
+
+function AriaTabsDemo_ng_template_9_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_11__.ɵɵtext(0, "A sturdy ceramic mug.");
+	}
+}
+function AriaTabsDemo_ng_template_11_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_11__.ɵɵtext(0, "350 ml, dishwasher safe.");
+	}
+}
+function AriaTabsDemo_ng_template_13_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_11__.ɵɵtext(0, "4.8 / 5 from 120 reviews.");
+	}
+}
+var AriaTabsDemo = class _AriaTabsDemo {
+	selected = (0,__vite_ssr_import_10__.signal)("desc", ...ngDevMode ? [{ debugName: "selected" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function AriaTabsDemo_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _AriaTabsDemo)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_11__.ɵɵdefineComponent({
+		type: _AriaTabsDemo,
+		selectors: [["app-aria-tabs-demo"]],
+		decls: 14,
+		vars: 1,
+		consts: [
+			["ngTabs", ""],
+			[
+				"ngTabList",
+				"",
+				"aria-label",
+				"Product info",
+				3,
+				"selectedTabChange",
+				"selectedTab"
+			],
+			[
+				"ngTab",
+				"",
+				"value",
+				"desc"
+			],
+			[
+				"ngTab",
+				"",
+				"value",
+				"specs"
+			],
+			[
+				"ngTab",
+				"",
+				"value",
+				"reviews"
+			],
+			[
+				"ngTabPanel",
+				"",
+				"value",
+				"desc"
+			],
+			["ngTabContent", ""],
+			[
+				"ngTabPanel",
+				"",
+				"value",
+				"specs"
+			],
+			[
+				"ngTabPanel",
+				"",
+				"value",
+				"reviews"
+			]
+		],
+		template: function AriaTabsDemo_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_11__.ɵɵelementStart(0, "div", 0)(1, "ul", 1);
+				__vite_ssr_import_11__.ɵɵtwoWayListener("selectedTabChange", function AriaTabsDemo_Template_ul_selectedTabChange_1_listener($event) {
+					__vite_ssr_import_11__.ɵɵtwoWayBindingSet(ctx.selected, $event) || (ctx.selected = $event);
+					return $event;
+				});
+				__vite_ssr_import_11__.ɵɵelementStart(2, "li", 2);
+				__vite_ssr_import_11__.ɵɵtext(3, "Description");
+				__vite_ssr_import_11__.ɵɵelementEnd();
+				__vite_ssr_import_11__.ɵɵelementStart(4, "li", 3);
+				__vite_ssr_import_11__.ɵɵtext(5, "Specs");
+				__vite_ssr_import_11__.ɵɵelementEnd();
+				__vite_ssr_import_11__.ɵɵelementStart(6, "li", 4);
+				__vite_ssr_import_11__.ɵɵtext(7, "Reviews");
+				__vite_ssr_import_11__.ɵɵelementEnd()();
+				__vite_ssr_import_11__.ɵɵelementStart(8, "div", 5);
+				__vite_ssr_import_11__.ɵɵtemplate(9, AriaTabsDemo_ng_template_9_Template, 1, 0, "ng-template", 6);
+				__vite_ssr_import_11__.ɵɵelementEnd();
+				__vite_ssr_import_11__.ɵɵelementStart(10, "div", 7);
+				__vite_ssr_import_11__.ɵɵtemplate(11, AriaTabsDemo_ng_template_11_Template, 1, 0, "ng-template", 6);
+				__vite_ssr_import_11__.ɵɵelementEnd();
+				__vite_ssr_import_11__.ɵɵelementStart(12, "div", 8);
+				__vite_ssr_import_11__.ɵɵtemplate(13, AriaTabsDemo_ng_template_13_Template, 1, 0, "ng-template", 6);
+				__vite_ssr_import_11__.ɵɵelementEnd()();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_11__.ɵɵadvance();
+				__vite_ssr_import_11__.ɵɵtwoWayProperty("selectedTab", ctx.selected);
+			}
+		},
+		dependencies: [
+			__vite_ssr_import_9__.Tabs,
+			__vite_ssr_import_9__.TabList,
+			__vite_ssr_import_9__.Tab,
+			__vite_ssr_import_9__.TabPanel,
+			__vite_ssr_import_9__.TabContent
+		],
+		styles: ["\n[ngTabList][_ngcontent-%COMP%] {\n  display: flex;\n  gap: 0.5rem;\n  list-style: none;\n  padding: 0;\n}\n[ngTab][_ngcontent-%COMP%] {\n  padding: 0.25rem 0.75rem;\n  border: 1px solid #d9dde3;\n  border-radius: 4px 4px 0 0;\n  cursor: pointer;\n}\n[ngTab][aria-selected=true][_ngcontent-%COMP%] {\n  background: #2f6fde;\n  color: #fff;\n}\n[ngTab][_ngcontent-%COMP%]:focus-visible {\n  outline: 3px solid #1b1f24;\n}"]
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.ɵsetClassMetadata(AriaTabsDemo, [{
+		type: __vite_ssr_import_10__.Component,
+		args: [{
+			selector: "app-aria-tabs-demo",
+			imports: [
+				__vite_ssr_import_9__.Tabs,
+				__vite_ssr_import_9__.TabList,
+				__vite_ssr_import_9__.Tab,
+				__vite_ssr_import_9__.TabPanel,
+				__vite_ssr_import_9__.TabContent
+			],
+			template: `
+    <div ngTabs>
+      <ul ngTabList [(selectedTab)]="selected" aria-label="Product info">
+        <li ngTab value="desc">Description</li>
+        <li ngTab value="specs">Specs</li>
+        <li ngTab value="reviews">Reviews</li>
+      </ul>
+      <div ngTabPanel value="desc"><ng-template ngTabContent>A sturdy ceramic mug.</ng-template></div>
+      <div ngTabPanel value="specs"><ng-template ngTabContent>350 ml, dishwasher safe.</ng-template></div>
+      <div ngTabPanel value="reviews"><ng-template ngTabContent>4.8 / 5 from 120 reviews.</ng-template></div>
+    </div>
+  `,
+			styles: ["/* angular:styles/component:css;2ae0813472a73f4a;C:\\Users\\jashd\\Desktop\\Angular-Modernization-Goal\\examples\\workspace\\projects\\quality\\src\\app\\25-a11y\\aria-tabs-demo.ts */\n[ngTabList] {\n  display: flex;\n  gap: 0.5rem;\n  list-style: none;\n  padding: 0;\n}\n[ngTab] {\n  padding: 0.25rem 0.75rem;\n  border: 1px solid #d9dde3;\n  border-radius: 4px 4px 0 0;\n  cursor: pointer;\n}\n[ngTab][aria-selected=true] {\n  background: #2f6fde;\n  color: #fff;\n}\n[ngTab]:focus-visible {\n  outline: 3px solid #1b1f24;\n}\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.ɵsetClassDebugInfo(AriaTabsDemo, {
+		className: "AriaTabsDemo",
+		filePath: "projects/quality/src/app/25-a11y/aria-tabs-demo.ts",
+		lineNumber: 45
+	});
+})();
+// projects/quality/src/app/25-a11y/a11y-demo.ts
+
+function A11yDemo_Conditional_28_Template(rf, ctx) {
+	if (rf & 1) {
+		const _r1 = __vite_ssr_import_12__.ɵɵgetCurrentView();
+		__vite_ssr_import_12__.ɵɵelementStart(0, "div", 14)(1, "h4", 19);
+		__vite_ssr_import_12__.ɵɵtext(2, "Confirm order");
+		__vite_ssr_import_12__.ɵɵelementEnd();
+		__vite_ssr_import_12__.ɵɵelementStart(3, "button", 20);
+		__vite_ssr_import_12__.ɵɵtext(4, "Confirm");
+		__vite_ssr_import_12__.ɵɵelementEnd();
+		__vite_ssr_import_12__.ɵɵelementStart(5, "button", 6);
+		__vite_ssr_import_12__.ɵɵlistener("click", function A11yDemo_Conditional_28_Template_button_click_5_listener() {
+			__vite_ssr_import_12__.ɵɵrestoreView(_r1);
+			const ctx_r1 = __vite_ssr_import_12__.ɵɵnextContext();
+			return __vite_ssr_import_12__.ɵɵresetView(ctx_r1.dialogOpen.set(false));
+		});
+		__vite_ssr_import_12__.ɵɵtext(6, "Cancel");
+		__vite_ssr_import_12__.ɵɵelementEnd()();
+	};
+	if (rf & 2) {
+		__vite_ssr_import_12__.ɵɵproperty("cdkTrapFocusAutoCapture", true);
+	}
+}
+var A11yDemo = class _A11yDemo {
+	announcer = (0,__vite_ssr_import_5__.inject)((0,__vite_ssr_import_4__.LiveAnnouncer));
+	expanded = (0,__vite_ssr_import_5__.signal)(false, ...ngDevMode ? [{ debugName: "expanded" }] : 
+	/* istanbul ignore next */
+	[]);
+	dialogOpen = (0,__vite_ssr_import_5__.signal)(false, ...ngDevMode ? [{ debugName: "dialogOpen" }] : 
+	/* istanbul ignore next */
+	[]);
+	saved = (0,__vite_ssr_import_5__.signal)(0, ...ngDevMode ? [{ debugName: "saved" }] : 
+	/* istanbul ignore next */
+	[]);
+	focusOrigin = (0,__vite_ssr_import_5__.signal)("none", ...ngDevMode ? [{ debugName: "focusOrigin" }] : 
+	/* istanbul ignore next */
+	[]);
+	save() {
+		this.saved.update((n) => n + 1);
+		void this.announcer.announce(`Saved ${this.saved()} time(s)`, "polite");
+	}
+	onFocusChange(origin) {
+		this.focusOrigin.set(origin ?? "none");
+	}
+	static ɵfac = function A11yDemo_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _A11yDemo)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_12__.ɵɵdefineComponent({
+		type: _A11yDemo,
+		selectors: [["app-a11y-demo"]],
+		decls: 37,
+		vars: 5,
+		consts: [
+			["aria-labelledby", "attr-h"],
+			["id", "attr-h"],
+			[
+				"type",
+				"button",
+				"aria-controls",
+				"details-panel",
+				1,
+				"disclosure",
+				3,
+				"click"
+			],
+			[
+				"id",
+				"details-panel",
+				"role",
+				"region",
+				"aria-label",
+				"Shipping details",
+				3,
+				"hidden"
+			],
+			["aria-labelledby", "live-h"],
+			["id", "live-h"],
+			[
+				"type",
+				"button",
+				3,
+				"click"
+			],
+			["data-testid", "saved"],
+			["aria-labelledby", "focus-h"],
+			["id", "focus-h"],
+			[
+				"type",
+				"button",
+				"cdkMonitorElementFocus",
+				"",
+				3,
+				"cdkFocusChange"
+			],
+			["data-testid", "origin"],
+			["aria-labelledby", "trap-h"],
+			["id", "trap-h"],
+			[
+				"role",
+				"dialog",
+				"aria-modal",
+				"true",
+				"aria-labelledby",
+				"dlg-h",
+				"cdkTrapFocus",
+				"",
+				1,
+				"dialog",
+				3,
+				"cdkTrapFocusAutoCapture"
+			],
+			["aria-labelledby", "tabs-h"],
+			["id", "tabs-h"],
+			["aria-labelledby", "lb-h"],
+			["id", "lb-h"],
+			["id", "dlg-h"],
+			["type", "button"]
+		],
+		template: function A11yDemo_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_12__.ɵɵelementStart(0, "h2");
+				__vite_ssr_import_12__.ɵɵtext(1, "25 · Accessibility demo");
+				__vite_ssr_import_12__.ɵɵelementEnd();
+				__vite_ssr_import_12__.ɵɵelementStart(2, "section", 0)(3, "h3", 1);
+				__vite_ssr_import_12__.ɵɵtext(4, "1. Binding ARIA state with [attr.aria-*]");
+				__vite_ssr_import_12__.ɵɵelementEnd();
+				__vite_ssr_import_12__.ɵɵelementStart(5, "button", 2);
+				__vite_ssr_import_12__.ɵɵlistener("click", function A11yDemo_Template_button_click_5_listener() {
+					return ctx.expanded.set(!ctx.expanded());
+				});
+				__vite_ssr_import_12__.ɵɵtext(6, " Shipping details ");
+				__vite_ssr_import_12__.ɵɵelementEnd();
+				__vite_ssr_import_12__.ɵɵelementStart(7, "div", 3);
+				__vite_ssr_import_12__.ɵɵtext(8, " Free shipping over $50. ");
+				__vite_ssr_import_12__.ɵɵelementEnd()();
+				__vite_ssr_import_12__.ɵɵelementStart(9, "section", 4)(10, "h3", 5);
+				__vite_ssr_import_12__.ɵɵtext(11, "2. LiveAnnouncer (CDK)");
+				__vite_ssr_import_12__.ɵɵelementEnd();
+				__vite_ssr_import_12__.ɵɵelementStart(12, "button", 6);
+				__vite_ssr_import_12__.ɵɵlistener("click", function A11yDemo_Template_button_click_12_listener() {
+					return ctx.save();
+				});
+				__vite_ssr_import_12__.ɵɵtext(13, "Save draft");
+				__vite_ssr_import_12__.ɵɵelementEnd();
+				__vite_ssr_import_12__.ɵɵelementStart(14, "span", 7);
+				__vite_ssr_import_12__.ɵɵtext(15);
+				__vite_ssr_import_12__.ɵɵelementEnd()();
+				__vite_ssr_import_12__.ɵɵelementStart(16, "section", 8)(17, "h3", 9);
+				__vite_ssr_import_12__.ɵɵtext(18, "3. FocusMonitor via cdkMonitorElementFocus");
+				__vite_ssr_import_12__.ɵɵelementEnd();
+				__vite_ssr_import_12__.ɵɵelementStart(19, "button", 10);
+				__vite_ssr_import_12__.ɵɵlistener("cdkFocusChange", function A11yDemo_Template_button_cdkFocusChange_19_listener($event) {
+					return ctx.onFocusChange($event);
+				});
+				__vite_ssr_import_12__.ɵɵtext(20, " Focus me (keyboard or mouse) ");
+				__vite_ssr_import_12__.ɵɵelementEnd();
+				__vite_ssr_import_12__.ɵɵelementStart(21, "span", 11);
+				__vite_ssr_import_12__.ɵɵtext(22);
+				__vite_ssr_import_12__.ɵɵelementEnd()();
+				__vite_ssr_import_12__.ɵɵelementStart(23, "section", 12)(24, "h3", 13);
+				__vite_ssr_import_12__.ɵɵtext(25, "4. FocusTrap (cdkTrapFocus)");
+				__vite_ssr_import_12__.ɵɵelementEnd();
+				__vite_ssr_import_12__.ɵɵelementStart(26, "button", 6);
+				__vite_ssr_import_12__.ɵɵlistener("click", function A11yDemo_Template_button_click_26_listener() {
+					return ctx.dialogOpen.set(true);
+				});
+				__vite_ssr_import_12__.ɵɵtext(27, "Open dialog");
+				__vite_ssr_import_12__.ɵɵelementEnd();
+				__vite_ssr_import_12__.ɵɵconditionalCreate(28, A11yDemo_Conditional_28_Template, 7, 1, "div", 14);
+				__vite_ssr_import_12__.ɵɵelementEnd();
+				__vite_ssr_import_12__.ɵɵelementStart(29, "section", 15)(30, "h3", 16);
+				__vite_ssr_import_12__.ɵɵtext(31, "5. Angular Aria: tabs");
+				__vite_ssr_import_12__.ɵɵelementEnd();
+				__vite_ssr_import_12__.ɵɵelement(32, "app-aria-tabs-demo");
+				__vite_ssr_import_12__.ɵɵelementEnd();
+				__vite_ssr_import_12__.ɵɵelementStart(33, "section", 17)(34, "h3", 18);
+				__vite_ssr_import_12__.ɵɵtext(35, "6. Angular Aria: listbox");
+				__vite_ssr_import_12__.ɵɵelementEnd();
+				__vite_ssr_import_12__.ɵɵelement(36, "app-aria-listbox-demo");
+				__vite_ssr_import_12__.ɵɵelementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_12__.ɵɵadvance(5);
+				__vite_ssr_import_12__.ɵɵattribute("aria-expanded", ctx.expanded());
+				__vite_ssr_import_12__.ɵɵadvance(2);
+				__vite_ssr_import_12__.ɵɵproperty("hidden", !ctx.expanded());
+				__vite_ssr_import_12__.ɵɵadvance(8);
+				__vite_ssr_import_12__.ɵɵtextInterpolate1("Saved ", ctx.saved(), "x");
+				__vite_ssr_import_12__.ɵɵadvance(7);
+				__vite_ssr_import_12__.ɵɵtextInterpolate1("last focus origin: ", ctx.focusOrigin());
+				__vite_ssr_import_12__.ɵɵadvance(6);
+				__vite_ssr_import_12__.ɵɵconditional(ctx.dialogOpen() ? 28 : -1);
+			}
+		},
+		dependencies: [
+			__vite_ssr_import_4__.CdkTrapFocus,
+			__vite_ssr_import_4__.CdkMonitorFocus,
+			AriaTabsDemo,
+			AriaListboxDemo
+		],
+		styles: ["\n[_nghost-%COMP%] {\n  display: block;\n  padding: 1rem;\n}\nsection[_ngcontent-%COMP%] {\n  margin-block: 1rem;\n}\n.dialog[_ngcontent-%COMP%] {\n  margin-top: 0.5rem;\n  padding: 1rem;\n  border: 2px solid #2f6fde;\n  border-radius: 8px;\n  max-width: 20rem;\n}\nbutton[_ngcontent-%COMP%]:focus-visible {\n  outline: 3px solid #2f6fde;\n  outline-offset: 2px;\n}\n.cdk-keyboard-focused[_ngcontent-%COMP%] {\n  box-shadow: 0 0 0 2px #1f8a4c;\n}"]
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_12__.ɵsetClassMetadata(A11yDemo, [{
+		type: __vite_ssr_import_5__.Component,
+		args: [{
+			selector: "app-a11y-demo",
+			imports: [
+				__vite_ssr_import_4__.CdkTrapFocus,
+				__vite_ssr_import_4__.CdkMonitorFocus,
+				AriaTabsDemo,
+				AriaListboxDemo
+			],
+			template: "<h2>25 · Accessibility demo</h2>\n\n<section aria-labelledby=\"attr-h\">\n  <h3 id=\"attr-h\">1. Binding ARIA state with [attr.aria-*]</h3>\n  <button\n    type=\"button\"\n    class=\"disclosure\"\n    [attr.aria-expanded]=\"expanded()\"\n    aria-controls=\"details-panel\"\n    (click)=\"expanded.set(!expanded())\"\n  >\n    Shipping details\n  </button>\n  <div id=\"details-panel\" role=\"region\" aria-label=\"Shipping details\" [hidden]=\"!expanded()\">\n    Free shipping over $50.\n  </div>\n</section>\n\n<section aria-labelledby=\"live-h\">\n  <h3 id=\"live-h\">2. LiveAnnouncer (CDK)</h3>\n  <button type=\"button\" (click)=\"save()\">Save draft</button>\n  <span data-testid=\"saved\">Saved {{ saved() }}x</span>\n</section>\n\n<section aria-labelledby=\"focus-h\">\n  <h3 id=\"focus-h\">3. FocusMonitor via cdkMonitorElementFocus</h3>\n  <button type=\"button\" cdkMonitorElementFocus (cdkFocusChange)=\"onFocusChange($event)\">\n    Focus me (keyboard or mouse)\n  </button>\n  <span data-testid=\"origin\">last focus origin: {{ focusOrigin() }}</span>\n</section>\n\n<section aria-labelledby=\"trap-h\">\n  <h3 id=\"trap-h\">4. FocusTrap (cdkTrapFocus)</h3>\n  <button type=\"button\" (click)=\"dialogOpen.set(true)\">Open dialog</button>\n  @if (dialogOpen()) {\n    <div role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dlg-h\" class=\"dialog\" cdkTrapFocus [cdkTrapFocusAutoCapture]=\"true\">\n      <h4 id=\"dlg-h\">Confirm order</h4>\n      <button type=\"button\">Confirm</button>\n      <button type=\"button\" (click)=\"dialogOpen.set(false)\">Cancel</button>\n    </div>\n  }\n</section>\n\n<section aria-labelledby=\"tabs-h\">\n  <h3 id=\"tabs-h\">5. Angular Aria: tabs</h3>\n  <app-aria-tabs-demo />\n</section>\n\n<section aria-labelledby=\"lb-h\">\n  <h3 id=\"lb-h\">6. Angular Aria: listbox</h3>\n  <app-aria-listbox-demo />\n</section>\n",
+			styles: ["/* projects/quality/src/app/25-a11y/a11y-demo.css */\n:host {\n  display: block;\n  padding: 1rem;\n}\nsection {\n  margin-block: 1rem;\n}\n.dialog {\n  margin-top: 0.5rem;\n  padding: 1rem;\n  border: 2px solid #2f6fde;\n  border-radius: 8px;\n  max-width: 20rem;\n}\nbutton:focus-visible {\n  outline: 3px solid #2f6fde;\n  outline-offset: 2px;\n}\n.cdk-keyboard-focused {\n  box-shadow: 0 0 0 2px #1f8a4c;\n}\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_12__.ɵsetClassDebugInfo(A11yDemo, {
+		className: "A11yDemo",
+		filePath: "projects/quality/src/app/25-a11y/a11y-demo.ts",
+		lineNumber: 13
+	});
+})();
+// projects/quality/src/app/25-a11y/a11y-demo.spec.ts
+describe("A11yDemo (role-based queries)", () => {
+	it("disclosure button exposes aria-expanded and toggles the region", async () => {
+		const user = __vite_ssr_import_3__.default.setup();
+		await (0,__vite_ssr_import_2__.render)(A11yDemo);
+		const toggle = __vite_ssr_import_2__.screen.getByRole("button", { name: "Shipping details" });
+		expect(toggle.getAttribute("aria-expanded")).toBe("false");
+		await user.click(toggle);
+		expect(toggle.getAttribute("aria-expanded")).toBe("true");
+		expect(__vite_ssr_import_2__.screen.getByRole("region", { name: "Shipping details" })).toBeTruthy();
+	});
+	it("LiveAnnouncer.announce is called with the message", async () => {
+		const user = __vite_ssr_import_3__.default.setup();
+		const { fixture } = await (0,__vite_ssr_import_2__.render)(A11yDemo);
+		const announcer = fixture.debugElement.injector.get((0,__vite_ssr_import_1__.LiveAnnouncer));
+		const spy = vi.spyOn(announcer, "announce");
+		await user.click(__vite_ssr_import_2__.screen.getByRole("button", { name: "Save draft" }));
+		expect(spy).toHaveBeenCalledWith("Saved 1 time(s)", "polite");
+	});
+	it("FocusMonitor (cdkMonitorElementFocus) reports a focus origin", async () => {
+		const user = __vite_ssr_import_3__.default.setup();
+		await (0,__vite_ssr_import_2__.render)(A11yDemo);
+		await user.click(__vite_ssr_import_2__.screen.getByRole("button", { name: /Focus me/ }));
+		expect(await __vite_ssr_import_2__.screen.findByText(/last focus origin: (mouse|keyboard|program)/)).toBeTruthy();
+	});
+	it("opens a modal dialog and auto-captures focus inside it (FocusTrap)", async () => {
+		const user = __vite_ssr_import_3__.default.setup();
+		await (0,__vite_ssr_import_2__.render)(A11yDemo);
+		await user.click(__vite_ssr_import_2__.screen.getByRole("button", { name: "Open dialog" }));
+		const dialog = await __vite_ssr_import_2__.screen.findByRole("dialog", { name: "Confirm order" });
+		await vi.waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true));
+	});
+});
+describe("Angular Aria patterns (headless, but roles are real)", () => {
+	it("tabs: roles, selected state and keyboard navigation", async () => {
+		const user = __vite_ssr_import_3__.default.setup();
+		await (0,__vite_ssr_import_2__.render)(A11yDemo);
+		expect(__vite_ssr_import_2__.screen.getByRole("tablist", { name: "Product info" })).toBeTruthy();
+		const desc = __vite_ssr_import_2__.screen.getByRole("tab", { name: "Description" });
+		expect(desc.getAttribute("aria-selected")).toBe("true");
+		desc.focus();
+		await user.keyboard("{ArrowRight}");
+		expect(__vite_ssr_import_2__.screen.getByRole("tab", { name: "Specs" }).getAttribute("aria-selected")).toBe("true");
+		expect(await __vite_ssr_import_2__.screen.findByRole("tabpanel")).toBeTruthy();
+	});
+	it("listbox: options are exposed and selection is reported", async () => {
+		const user = __vite_ssr_import_3__.default.setup();
+		await (0,__vite_ssr_import_2__.render)(A11yDemo);
+		const options = __vite_ssr_import_2__.screen.getAllByRole("option");
+		expect(options.map((o) => o.textContent?.trim())).toEqual([
+			"S",
+			"M",
+			"L",
+			"XL"
+		]);
+		await user.click(__vite_ssr_import_2__.screen.getByRole("option", { name: "L" }));
+		expect(__vite_ssr_import_2__.screen.getByRole("option", { name: "L" }).getAttribute("aria-selected")).toBe("true");
+		expect(__vite_ssr_import_2__.screen.getByTestId("lb-selected").textContent).toContain("L");
+	});
+});
+//# debugId=9b30fdd9-9673-50ee-b628-3477511044b9
+//# sourceMappingURL=spec-app-25-a11y-a11y-demo.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3F1YWxpdHkvc3JjL2FwcC8yNS1hMTF5L2ExMXktZGVtby5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiXSxbXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiIsIjEzIl0se30sIi9jaHVuay1DR1pCVjZCRC5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY2RrL2Zlc20yMDIyL2ExMXkubWpzIiwiL25vZGVfbW9kdWxlcy9AdGVzdGluZy1saWJyYXJ5L2FuZ3VsYXIvZmVzbTIwMjIvdGVzdGluZy1saWJyYXJ5LWFuZ3VsYXIubWpzIiwiL25vZGVfbW9kdWxlcy9AdGVzdGluZy1saWJyYXJ5L3VzZXItZXZlbnQvZGlzdC9lc20vaW5kZXguanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2FyaWEvZmVzbTIwMjIvbGlzdGJveC5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2FyaWEvZmVzbTIwMjIvdGFicy5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275\\u0275elementStart","\\u0275\\u0275text","\\u0275\\u0275elementEnd","\\u0275\\u0275property","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate","\\u0275\\u0275twoWayListener","\\u0275\\u0275twoWayBindingSet","\\u0275\\u0275repeaterCreate","\\u0275\\u0275repeaterTrackByIdentity","\\u0275\\u0275twoWayProperty","\\u0275\\u0275repeater","\\u0275\\u0275textInterpolate1","signal","\\u0275\\u0275template","Component","\\u0275\\u0275listener","\\u0275\\u0275restoreView","\\u0275\\u0275nextContext","\\u0275\\u0275resetView","\\u0275\\u0275conditionalCreate","\\u0275\\u0275element","\\u0275\\u0275conditional","LiveAnnouncer"],"ignoreList":[],"sources":["a11y-demo.spec.ts","a11y-demo.ts","aria-listbox-demo.ts","aria-tabs-demo.ts","a11y-demo.html"],"sourcesContent":["import { LiveAnnouncer } from '@angular/cdk/a11y';\nimport { render, screen } from '@testing-library/angular';\nimport userEvent from '@testing-library/user-event';\nimport { A11yDemo } from './a11y-demo';\n\ndescribe('A11yDemo (role-based queries)', () => {\n  it('disclosure button exposes aria-expanded and toggles the region', async () => {\n    const user = userEvent.setup();\n    await render(A11yDemo);\n    const toggle = screen.getByRole('button', { name: 'Shipping details' });\n    expect(toggle.getAttribute('aria-expanded')).toBe('false');\n\n    await user.click(toggle);\n\n    expect(toggle.getAttribute('aria-expanded')).toBe('true');\n    expect(screen.getByRole('region', { name: 'Shipping details' })).toBeTruthy();\n  });\n\n  it('LiveAnnouncer.announce is called with the message', async () => {\n    const user = userEvent.setup();\n    const { fixture } = await render(A11yDemo);\n    const announcer = fixture.debugElement.injector.get(LiveAnnouncer);\n    const spy = vi.spyOn(announcer, 'announce');\n\n    await user.click(screen.getByRole('button', { name: 'Save draft' }));\n\n    expect(spy).toHaveBeenCalledWith('Saved 1 time(s)', 'polite');\n  });\n\n  it('FocusMonitor (cdkMonitorElementFocus) reports a focus origin', async () => {\n    const user = userEvent.setup();\n    await render(A11yDemo);\n    await user.click(screen.getByRole('button', { name: /Focus me/ }));\n    expect(await screen.findByText(/last focus origin: (mouse|keyboard|program)/)).toBeTruthy();\n  });\n\n  it('opens a modal dialog and auto-captures focus inside it (FocusTrap)', async () => {\n    const user = userEvent.setup();\n    await render(A11yDemo);\n    await user.click(screen.getByRole('button', { name: 'Open dialog' }));\n    const dialog = await screen.findByRole('dialog', { name: 'Confirm order' });\n    await vi.waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true));\n  });\n});\n\ndescribe('Angular Aria patterns (headless, but roles are real)', () => {\n  it('tabs: roles, selected state and keyboard navigation', async () => {\n    const user = userEvent.setup();\n    await render(A11yDemo);\n    expect(screen.getByRole('tablist', { name: 'Product info' })).toBeTruthy();\n    const desc = screen.getByRole('tab', { name: 'Description' });\n    expect(desc.getAttribute('aria-selected')).toBe('true');\n\n    desc.focus();\n    await user.keyboard('{ArrowRight}');\n\n    expect(screen.getByRole('tab', { name: 'Specs' }).getAttribute('aria-selected')).toBe('true');\n    expect(await screen.findByRole('tabpanel')).toBeTruthy();\n  });\n\n  it('listbox: options are exposed and selection is reported', async () => {\n    const user = userEvent.setup();\n    await render(A11yDemo);\n    const options = screen.getAllByRole('option');\n    expect(options.map((o) => o.textContent?.trim())).toEqual(['S', 'M', 'L', 'XL']);\n\n    await user.click(screen.getByRole('option', { name: 'L' }));\n\n    expect(screen.getByRole('option', { name: 'L' }).getAttribute('aria-selected')).toBe('true');\n    expect(screen.getByTestId('lb-selected').textContent).toContain('L');\n  });\n});\n","import { CdkMonitorFocus, CdkTrapFocus, FocusOrigin, LiveAnnouncer } from '@angular/cdk/a11y';\nimport { Component, inject, signal } from '@angular/core';\nimport { AriaListboxDemo } from './aria-listbox-demo';\nimport { AriaTabsDemo } from './aria-tabs-demo';\n\n/** Accessibility tour: ARIA attribute bindings, CDK a11y, and Angular Aria patterns. */\n@Component({\n  selector: 'app-a11y-demo',\n  imports: [CdkTrapFocus, CdkMonitorFocus, AriaTabsDemo, AriaListboxDemo],\n  templateUrl: './a11y-demo.html',\n  styleUrl: './a11y-demo.css',\n})\nexport class A11yDemo {\n  private readonly announcer = inject(LiveAnnouncer);\n\n  protected readonly expanded = signal(false);\n  protected readonly dialogOpen = signal(false);\n  protected readonly saved = signal(0);\n  protected readonly focusOrigin = signal<FocusOrigin | 'none'>('none');\n\n  protected save(): void {\n    this.saved.update((n) => n + 1);\n    // Writes to a visually-hidden aria-live region that screen readers read out.\n    void this.announcer.announce(`Saved ${this.saved()} time(s)`, 'polite');\n  }\n\n  protected onFocusChange(origin: FocusOrigin): void {\n    this.focusOrigin.set(origin ?? 'none');\n  }\n}\n","import { Listbox, Option } from '@angular/aria/listbox';\nimport { Component, signal } from '@angular/core';\n\n/** A single-select listbox built from the headless `ngListbox` / `ngOption` directives. */\n@Component({\n  selector: 'app-aria-listbox-demo',\n  imports: [Listbox, Option],\n  template: `\n    <span id=\"size-label\">Choose a size</span>\n    <ul ngListbox aria-labelledby=\"size-label\" [(value)]=\"selected\" selectionMode=\"explicit\">\n      @for (s of sizes; track s) {\n        <li ngOption [value]=\"s\" [label]=\"s\">{{ s }}</li>\n      }\n    </ul>\n    <p data-testid=\"lb-selected\">Selected: {{ selected().join(', ') || 'none' }}</p>\n  `,\n  styles: `\n    [ngListbox] {\n      list-style: none;\n      padding: 0;\n      width: 10rem;\n      border: 1px solid #d9dde3;\n    }\n    [ngOption] {\n      padding: 0.25rem 0.5rem;\n      cursor: pointer;\n    }\n    [ngOption][aria-selected='true'] {\n      background: #2f6fde;\n      color: #fff;\n    }\n    [ngOption]:focus-visible,\n    [ngListbox]:focus-visible {\n      outline: 3px solid #1b1f24;\n    }\n  `,\n})\nexport class AriaListboxDemo {\n  protected readonly sizes = ['S', 'M', 'L', 'XL'];\n  protected readonly selected = signal<string[]>([]);\n}\n","import { Tab, TabContent, TabList, TabPanel, Tabs } from '@angular/aria/tabs';\nimport { Component, signal } from '@angular/core';\n\n/**\n * Angular Aria is HEADLESS: the directives add roles, aria-* attributes, roving tabindex and\n * keyboard handling (arrow keys, Home/End) but ship no CSS. You style via attribute selectors.\n */\n@Component({\n  selector: 'app-aria-tabs-demo',\n  imports: [Tabs, TabList, Tab, TabPanel, TabContent],\n  template: `\n    <div ngTabs>\n      <ul ngTabList [(selectedTab)]=\"selected\" aria-label=\"Product info\">\n        <li ngTab value=\"desc\">Description</li>\n        <li ngTab value=\"specs\">Specs</li>\n        <li ngTab value=\"reviews\">Reviews</li>\n      </ul>\n      <div ngTabPanel value=\"desc\"><ng-template ngTabContent>A sturdy ceramic mug.</ng-template></div>\n      <div ngTabPanel value=\"specs\"><ng-template ngTabContent>350 ml, dishwasher safe.</ng-template></div>\n      <div ngTabPanel value=\"reviews\"><ng-template ngTabContent>4.8 / 5 from 120 reviews.</ng-template></div>\n    </div>\n  `,\n  styles: `\n    [ngTabList] {\n      display: flex;\n      gap: 0.5rem;\n      list-style: none;\n      padding: 0;\n    }\n    [ngTab] {\n      padding: 0.25rem 0.75rem;\n      border: 1px solid #d9dde3;\n      border-radius: 4px 4px 0 0;\n      cursor: pointer;\n    }\n    [ngTab][aria-selected='true'] {\n      background: #2f6fde;\n      color: #fff;\n    }\n    [ngTab]:focus-visible {\n      outline: 3px solid #1b1f24;\n    }\n  `,\n})\nexport class AriaTabsDemo {\n  protected readonly selected = signal('desc');\n}\n","<h2>25 · Accessibility demo</h2>\n\n<section aria-labelledby=\"attr-h\">\n  <h3 id=\"attr-h\">1. Binding ARIA state with [attr.aria-*]</h3>\n  <button\n    type=\"button\"\n    class=\"disclosure\"\n    [attr.aria-expanded]=\"expanded()\"\n    aria-controls=\"details-panel\"\n    (click)=\"expanded.set(!expanded())\"\n  >\n    Shipping details\n  </button>\n  <div id=\"details-panel\" role=\"region\" aria-label=\"Shipping details\" [hidden]=\"!expanded()\">\n    Free shipping over $50.\n  </div>\n</section>\n\n<section aria-labelledby=\"live-h\">\n  <h3 id=\"live-h\">2. LiveAnnouncer (CDK)</h3>\n  <button type=\"button\" (click)=\"save()\">Save draft</button>\n  <span data-testid=\"saved\">Saved {{ saved() }}x</span>\n</section>\n\n<section aria-labelledby=\"focus-h\">\n  <h3 id=\"focus-h\">3. FocusMonitor via cdkMonitorElementFocus</h3>\n  <button type=\"button\" cdkMonitorElementFocus (cdkFocusChange)=\"onFocusChange($event)\">\n    Focus me (keyboard or mouse)\n  </button>\n  <span data-testid=\"origin\">last focus origin: {{ focusOrigin() }}</span>\n</section>\n\n<section aria-labelledby=\"trap-h\">\n  <h3 id=\"trap-h\">4. FocusTrap (cdkTrapFocus)</h3>\n  <button type=\"button\" (click)=\"dialogOpen.set(true)\">Open dialog</button>\n  @if (dialogOpen()) {\n    <div role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dlg-h\" class=\"dialog\" cdkTrapFocus [cdkTrapFocusAutoCapture]=\"true\">\n      <h4 id=\"dlg-h\">Confirm order</h4>\n      <button type=\"button\">Confirm</button>\n      <button type=\"button\" (click)=\"dialogOpen.set(false)\">Cancel</button>\n    </div>\n  }\n</section>\n\n<section aria-labelledby=\"tabs-h\">\n  <h3 id=\"tabs-h\">5. Angular Aria: tabs</h3>\n  <app-aria-tabs-demo />\n</section>\n\n<section aria-labelledby=\"lb-h\">\n  <h3 id=\"lb-h\">6. Angular Aria: listbox</h3>\n  <app-aria-listbox-demo />\n</section>\n"],"file":"/projects/quality/src/app/25-a11y/a11y-demo.spec.ts"}

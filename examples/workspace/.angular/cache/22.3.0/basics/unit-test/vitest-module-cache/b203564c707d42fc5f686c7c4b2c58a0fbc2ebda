@@ -1,0 +1,38 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-AU6A2A4Q.js", {"importedNames":["AnatomyPage","SHOP_CONFIG"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-SHTMZ5XJ.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+
+
+// projects/basics/src/app/01-cli-and-project-anatomy/anatomy-page.spec.ts
+
+describe("AnatomyPage (01 CLI & project anatomy)", () => {
+	it("reports Angular 22 and that the app is zoneless", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.AnatomyPage));
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		expect(el.querySelector("[data-testid=ng-version]")?.textContent).toMatch(/^22\./);
+		expect(el.querySelector("[data-testid=zone]")?.textContent).toContain("zoneless");
+	});
+	it("uses the SHOP_CONFIG default when nothing is provided", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.AnatomyPage));
+		await fixture.whenStable();
+		expect(fixture.nativeElement.textContent).toContain("http://localhost:3000/api");
+	});
+	it("lets a test (or another app) override the config without fileReplacements", async () => {
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [{
+			provide: __vite_ssr_import_0__.SHOP_CONFIG,
+			useValue: {
+				apiBaseUrl: "https://staging.example/api",
+				currency: "EUR"
+			}
+		}] });
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.AnatomyPage));
+		await fixture.whenStable();
+		expect(fixture.nativeElement.querySelector("[data-testid=api]").textContent).toContain("https://staging.example/api");
+	});
+});
+//# debugId=61d209bd-5459-5d2e-a810-04e145aaa6af
+//# sourceMappingURL=spec-app-01-cli-and-project-anatomy-anatomy-page.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2Jhc2ljcy9zcmMvYXBwLzAxLWNsaS1hbmQtcHJvamVjdC1hbmF0b215L2FuYXRvbXktcGFnZS5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5Il0sW10sWyI3IiwiOCIsIjkiXSx7fSwiL2NodW5rLUFVNkEyQTRRLmpzIiwiL2NodW5rLVNIVE1aNVhKLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;;;;;AAIA,SAAS,gDAAgD;CACvD,GAAG,mDAAmD,YAAY;EAChE,MAAM,UAAU,8BAAQ,mBAAgB,kCAAW;EACnD,MAAM,QAAQ,WAAW;EACzB,MAAM,KAAK,QAAQ;EACnB,OAAO,GAAG,cAAc,0BAA0B,GAAG,WAAW,EAAE,QAAQ,OAAO;EACjF,OAAO,GAAG,cAAc,oBAAoB,GAAG,WAAW,EAAE,UAAU,UAAU;CAClF,CAAC;CAED,GAAG,yDAAyD,YAAY;EACtE,MAAM,UAAU,8BAAQ,mBAAgB,kCAAW;EACnD,MAAM,QAAQ,WAAW;EACzB,OAAO,QAAQ,cAAc,WAAW,EAAE,UAAU,2BAA2B;CACjF,CAAC;CAED,GAAG,6EAA6E,YAAY;EAC1F,8BAAQ,uBAAuB,EAC7B,WAAW,CAAC;GAAE,SAAS;GAAa,UAAU;IAAE,YAAY;IAA+B,UAAU;GAAM;EAAE,CAAC,EAChH,CAAC;EACD,MAAM,UAAU,8BAAQ,mBAAgB,kCAAW;EACnD,MAAM,QAAQ,WAAW;EACzB,OAAO,QAAQ,cAAc,cAAc,mBAAmB,EAAE,WAAW,EAAE,UAAU,6BAA6B;CACtH,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["anatomy-page.spec.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { AnatomyPage } from './anatomy-page';\nimport { SHOP_CONFIG } from './shop-config';\n\ndescribe('AnatomyPage (01 CLI & project anatomy)', () => {\n  it('reports Angular 22 and that the app is zoneless', async () => {\n    const fixture = TestBed.createComponent(AnatomyPage);\n    await fixture.whenStable();\n    const el = fixture.nativeElement as HTMLElement;\n    expect(el.querySelector('[data-testid=ng-version]')?.textContent).toMatch(/^22\\./);\n    expect(el.querySelector('[data-testid=zone]')?.textContent).toContain('zoneless');\n  });\n\n  it('uses the SHOP_CONFIG default when nothing is provided', async () => {\n    const fixture = TestBed.createComponent(AnatomyPage);\n    await fixture.whenStable();\n    expect(fixture.nativeElement.textContent).toContain('http://localhost:3000/api');\n  });\n\n  it('lets a test (or another app) override the config without fileReplacements', async () => {\n    TestBed.configureTestingModule({\n      providers: [{ provide: SHOP_CONFIG, useValue: { apiBaseUrl: 'https://staging.example/api', currency: 'EUR' } }],\n    });\n    const fixture = TestBed.createComponent(AnatomyPage);\n    await fixture.whenStable();\n    expect(fixture.nativeElement.querySelector('[data-testid=api]').textContent).toContain('https://staging.example/api');\n  });\n});\n"],"file":"/projects/basics/src/app/01-cli-and-project-anatomy/anatomy-page.spec.ts"}

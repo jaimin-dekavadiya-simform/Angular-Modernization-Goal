@@ -1,0 +1,50 @@
+__vite_ssr_exportName__("default", () => { try { return AccountPage } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-QJCJOAD5.js", {"importedNames":["SessionStore"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","inject"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+// projects/routing-http/src/app/13-routing/account.page.ts
+
+
+var AccountPage = class _AccountPage {
+  session = (0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_0__.SessionStore));
+  static \u0275fac = function AccountPage_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _AccountPage)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_3__.\u0275\u0275defineComponent({ type: _AccountPage, selectors: [["app-account"]], decls: 4, vars: 1, template: function AccountPage_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_3__.\u0275\u0275domElementStart(0, "h2");
+      __vite_ssr_import_3__.\u0275\u0275text(1, "My account");
+      __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_3__.\u0275\u0275domElementStart(2, "p");
+      __vite_ssr_import_3__.\u0275\u0275text(3);
+      __vite_ssr_import_3__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_3__.\u0275\u0275advance(3);
+      __vite_ssr_import_3__.\u0275\u0275textInterpolate1("Logged in as ", ctx.session.role(), ". This component lives in its own lazy chunk.");
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassMetadata(AccountPage, [{
+    type: __vite_ssr_import_2__.Component,
+    args: [{
+      selector: "app-account",
+      template: `<h2>My account</h2>
+    <p>Logged in as {{ session.role() }}. This component lives in its own lazy chunk.</p>`
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassDebugInfo(AccountPage, { className: "AccountPage", filePath: "projects/routing-http/src/app/13-routing/account.page.ts", lineNumber: 13 });
+})();
+
+//# debugId=2de84b40-ff31-57f2-84d4-d2c1cb6792b6
+//# sourceMappingURL=chunk-PSH7T5CB.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLVBTSDdUNUNCLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5Il0sW10sWyI3IiwiOCIsIjkiXSx7fSwiL2NodW5rLVFKQ0pPQUQ1LmpzIiwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;AAAA;;;;;;;;AAYA,IAAqB,cAArB,MAAqB,aAAW;EACX,UAAU,oCAAO,mCAAY;;qCAD7B,cAAW;EAAA;+FAAX,cAAW;AAAA;AAHnB;AAAI;AAAU;AACvB;AAAG;AAA8E;;;AAA9E;AAAA;;;;;kGAEc,aAAW;UAL/B;WAAU;MACT,UAAU;MACV,UAAU;;KAEX;;;;mGACoB,aAAW;AAAA","names":[],"ignoreList":[],"sources":["projects/routing-http/src/app/13-routing/account.page.ts"],"sourcesContent":["import { Component, inject } from '@angular/core';\nimport { SessionStore } from '../shared/session.store';\n\n/**\n * Lazy-loaded with `loadComponent: () => import('./account.page')`.\n * Because it is the file's DEFAULT export, the route does not need `.then(m => m.AccountPage)`.\n */\n@Component({\n  selector: 'app-account',\n  template: `<h2>My account</h2>\n    <p>Logged in as {{ session.role() }}. This component lives in its own lazy chunk.</p>`,\n})\nexport default class AccountPage {\n  protected readonly session = inject(SessionStore);\n}\n"],"file":"/chunk-PSH7T5CB.js"}

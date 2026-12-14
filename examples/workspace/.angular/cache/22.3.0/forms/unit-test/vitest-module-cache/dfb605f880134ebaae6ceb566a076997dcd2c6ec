@@ -1,0 +1,420 @@
+__vite_ssr_exportName__("expiryNotPast", () => { try { return expiryNotPast } catch {} });
+__vite_ssr_exportName__("createCheckoutForm", () => { try { return createCheckoutForm } catch {} });
+__vite_ssr_exportName__("ReactiveCheckout", () => { try { return ReactiveCheckout } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-QEPJRJLG.js", {"importedNames":["CardNumberInput"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-4LNB2WEF.js", {"importedNames":["CheckoutApi","PostalCodeLookup","RULES","isExpired"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","inject","signal"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/rxjs-interop.mjs", {"importedNames":["toSignal"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/forms.mjs", {"importedNames":["NonNullableFormBuilder","ReactiveFormsModule","Validators"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["map"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/forms.mjs");
+
+
+
+// projects/forms/src/app/14-forms-template-and-reactive/checkout-validators.ts
+function expiryNotPast(now = () => /* @__PURE__ */ new Date()) {
+  return (control) => (0,__vite_ssr_import_1__.isExpired)(control.value ?? "", now()) ? { expired: true } : null;
+}
+var postalCodeMatchesCountry = (group) => {
+  const country = group.get("country")?.value;
+  const postal = group.get("postalCode")?.value;
+  if (!postal || country?.trim().toLowerCase() !== "india") return null;
+  return __vite_ssr_import_1__.RULES.indianPin.test(postal) ? null : { indianPin: { actual: postal } };
+};
+function deliverablePostalCode(lookup) {
+  return async (control) => await lookup.isDeliverable(control.value) ? null : { notDeliverable: true };
+}
+
+// projects/forms/src/app/14-forms-template-and-reactive/reactive-checkout.ts
+
+
+
+
+
+
+function ReactiveCheckout_Conditional_9_Conditional_0_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_6__.\u0275\u0275elementStart(0, "small", 16);
+    __vite_ssr_import_6__.\u0275\u0275text(1);
+    __vite_ssr_import_6__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const c_r1 = __vite_ssr_import_6__.\u0275\u0275nextContext();
+    __vite_ssr_import_6__.\u0275\u0275advance();
+    __vite_ssr_import_6__.\u0275\u0275textInterpolate1(" ", c_r1.hasError("required") ? "Full name is required." : "At least 2 characters.", " ");
+  }
+}
+function ReactiveCheckout_Conditional_9_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_6__.\u0275\u0275conditionalCreate(0, ReactiveCheckout_Conditional_9_Conditional_0_Template, 2, 1, "small", 16);
+  };
+  if (rf & 2) {
+    const c_r1 = ctx;
+    __vite_ssr_import_6__.\u0275\u0275conditional(c_r1.invalid && c_r1.touched ? 0 : -1);
+  }
+}
+function ReactiveCheckout_Conditional_19_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_6__.\u0275\u0275elementStart(0, "small");
+    __vite_ssr_import_6__.\u0275\u0275text(1, "Checking postal code\u2026");
+    __vite_ssr_import_6__.\u0275\u0275elementEnd();
+  }
+}
+function ReactiveCheckout_Conditional_20_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_6__.\u0275\u0275elementStart(0, "small", 6);
+    __vite_ssr_import_6__.\u0275\u0275text(1, "We don't deliver there yet.");
+    __vite_ssr_import_6__.\u0275\u0275elementEnd();
+  }
+}
+function ReactiveCheckout_Conditional_21_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_6__.\u0275\u0275elementStart(0, "small", 7);
+    __vite_ssr_import_6__.\u0275\u0275text(1, "Indian PIN codes have 6 digits.");
+    __vite_ssr_import_6__.\u0275\u0275elementEnd();
+  }
+}
+function ReactiveCheckout_Conditional_31_Conditional_0_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_6__.\u0275\u0275elementStart(0, "small", 17);
+    __vite_ssr_import_6__.\u0275\u0275text(1);
+    __vite_ssr_import_6__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const c_r2 = __vite_ssr_import_6__.\u0275\u0275nextContext();
+    __vite_ssr_import_6__.\u0275\u0275advance();
+    __vite_ssr_import_6__.\u0275\u0275textInterpolate1(" ", c_r2.getError("declined") ?? "Card number must be 16 digits.", " ");
+  }
+}
+function ReactiveCheckout_Conditional_31_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_6__.\u0275\u0275conditionalCreate(0, ReactiveCheckout_Conditional_31_Conditional_0_Template, 2, 1, "small", 17);
+  };
+  if (rf & 2) {
+    const c_r2 = ctx;
+    __vite_ssr_import_6__.\u0275\u0275conditional(c_r2.invalid && c_r2.touched ? 0 : -1);
+  }
+}
+function ReactiveCheckout_Conditional_35_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_6__.\u0275\u0275elementStart(0, "small", 6);
+    __vite_ssr_import_6__.\u0275\u0275text(1, "This card has expired.");
+    __vite_ssr_import_6__.\u0275\u0275elementEnd();
+  }
+}
+function ReactiveCheckout_For_43_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r3 = __vite_ssr_import_6__.\u0275\u0275getCurrentView();
+    __vite_ssr_import_6__.\u0275\u0275elementStart(0, "input", 18);
+    __vite_ssr_import_6__.\u0275\u0275controlCreate();
+    __vite_ssr_import_6__.\u0275\u0275elementEnd();
+    __vite_ssr_import_6__.\u0275\u0275elementStart(1, "button", 13);
+    __vite_ssr_import_6__.\u0275\u0275listener("click", function ReactiveCheckout_For_43_Template_button_click_1_listener() {
+      const \u0275$index_87_r4 = __vite_ssr_import_6__.\u0275\u0275restoreView(_r3).$index;
+      const ctx_r4 = __vite_ssr_import_6__.\u0275\u0275nextContext();
+      return __vite_ssr_import_6__.\u0275\u0275resetView(ctx_r4.form.controls.promoCodes.removeAt(\u0275$index_87_r4));
+    });
+    __vite_ssr_import_6__.\u0275\u0275text(2, "Remove");
+    __vite_ssr_import_6__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    const code_r6 = ctx.$implicit;
+    const \u0275$index_87_r4 = ctx.$index;
+    __vite_ssr_import_6__.\u0275\u0275property("formControl", code_r6);
+    __vite_ssr_import_6__.\u0275\u0275attribute("aria-label", "Promo code " + (\u0275$index_87_r4 + 1));
+    __vite_ssr_import_6__.\u0275\u0275control();
+  }
+}
+function createCheckoutForm(fb, lookup) {
+  return fb.group({
+    shippingAddress: fb.group({
+      fullName: ["", [__vite_ssr_import_4__.Validators.required, __vite_ssr_import_4__.Validators.minLength(2), __vite_ssr_import_4__.Validators.maxLength(80)]],
+      line1: ["", [__vite_ssr_import_4__.Validators.required, __vite_ssr_import_4__.Validators.minLength(3), __vite_ssr_import_4__.Validators.maxLength(120)]],
+      city: ["", [__vite_ssr_import_4__.Validators.required, __vite_ssr_import_4__.Validators.minLength(2), __vite_ssr_import_4__.Validators.maxLength(60)]],
+      // Async validator + updateOn 'blur': the lookup runs once per blur, not per keystroke.
+      postalCode: fb.control("", {
+        validators: [__vite_ssr_import_4__.Validators.required, __vite_ssr_import_4__.Validators.pattern(__vite_ssr_import_1__.RULES.postalCode)],
+        asyncValidators: [deliverablePostalCode(lookup)],
+        updateOn: "blur"
+      }),
+      country: ["India", [__vite_ssr_import_4__.Validators.required, __vite_ssr_import_4__.Validators.minLength(2)]]
+    }, { validators: [postalCodeMatchesCountry] }),
+    payment: fb.group({
+      cardNumber: ["", [__vite_ssr_import_4__.Validators.required, __vite_ssr_import_4__.Validators.pattern(__vite_ssr_import_1__.RULES.cardNumber)]],
+      expiry: ["", [__vite_ssr_import_4__.Validators.required, __vite_ssr_import_4__.Validators.pattern(__vite_ssr_import_1__.RULES.expiry), expiryNotPast()]],
+      // Starts disabled: excluded from .value and from validity until enabled.
+      cvc: fb.control({ value: "", disabled: true }, [
+        __vite_ssr_import_4__.Validators.required,
+        __vite_ssr_import_4__.Validators.pattern(__vite_ssr_import_1__.RULES.cvc)
+      ])
+    }),
+    // Dynamic array (client-only demo, NOT sent to the API).
+    promoCodes: fb.array([])
+  });
+}
+var ReactiveCheckout = class _ReactiveCheckout {
+  api = (0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_1__.CheckoutApi));
+  fb = (0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_4__.NonNullableFormBuilder));
+  form = createCheckoutForm(this.fb, (0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_1__.PostalCodeLookup)));
+  addr = this.form.controls.shippingAddress;
+  pay = this.form.controls.payment;
+  busy = (0,__vite_ssr_import_2__.signal)(
+    false,
+    ...ngDevMode ? [{ debugName: "busy" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  message = (0,__vite_ssr_import_2__.signal)(
+    "",
+    ...ngDevMode ? [{ debugName: "message" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  /** valueChanges / statusChanges are Observables; toSignal turns them into template-friendly signals. */
+  last4 = (0,__vite_ssr_import_3__.toSignal)(this.pay.controls.cardNumber.valueChanges.pipe((0,__vite_ssr_import_5__.map)((v) => v.slice(-4) || "\u2014")), { initialValue: "\u2014" });
+  status = (0,__vite_ssr_import_3__.toSignal)(this.form.statusChanges, { initialValue: this.form.status });
+  constructor() {
+    this.pay.controls.cardNumber.valueChanges.subscribe((v) => {
+      const cvc = this.pay.controls.cvc;
+      if (__vite_ssr_import_1__.RULES.cardNumber.test(v))
+        cvc.enable({ emitEvent: false });
+      else
+        cvc.disable({ emitEvent: false });
+    });
+  }
+  addPromo() {
+    this.form.controls.promoCodes.push(this.fb.control("", [__vite_ssr_import_4__.Validators.pattern(/^[A-Z0-9]{4,12}$/)]));
+  }
+  /** Shape the request. getRawValue() includes disabled controls; .value would drop cvc while disabled. */
+  toRequest() {
+    const { shippingAddress, payment } = this.form.getRawValue();
+    return { shippingAddress, payment };
+  }
+  async placeOrder() {
+    if (this.form.invalid || this.form.pending) {
+      this.form.markAllAsTouched();
+      this.message.set("Please fix the errors above.");
+      return;
+    };
+    this.busy.set(true);
+    const result = await this.api.placeOrder(this.toRequest());
+    this.busy.set(false);
+    if (result.ok) {
+      this.message.set(`Order #${result.order.id} placed`);
+      this.form.reset();
+    } else if (result.status === 402) {
+      const card = this.pay.controls.cardNumber;
+      card.setErrors({ declined: "Card declined by the bank." });
+      card.markAsTouched();
+      this.message.set("Payment failed.");
+    } else {
+      this.message.set(result.message);
+    }
+  }
+  static \u0275fac = function ReactiveCheckout_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ReactiveCheckout)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_6__.\u0275\u0275defineComponent({ type: _ReactiveCheckout, selectors: [["app-reactive-checkout"]], decls: 52, vars: 11, consts: [[3, "ngSubmit", "formGroup"], ["formGroupName", "shippingAddress"], ["formControlName", "fullName"], ["formControlName", "line1"], ["formControlName", "city"], ["formControlName", "postalCode", "data-testid", "postal"], [1, "error"], ["data-testid", "pin-error", 1, "error"], ["formControlName", "country"], ["formGroupName", "payment"], ["formControlName", "cardNumber"], ["formControlName", "expiry"], ["formControlName", "cvc", "data-testid", "cvc"], ["type", "button", 3, "click"], ["type", "submit", 3, "disabled"], ["data-testid", "status"], ["data-testid", "fullName-error", 1, "error"], ["data-testid", "card-error", 1, "error"], [3, "formControl"]], template: function ReactiveCheckout_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_6__.\u0275\u0275elementStart(0, "h2");
+      __vite_ssr_import_6__.\u0275\u0275text(1, "Reactive checkout (typed)");
+      __vite_ssr_import_6__.\u0275\u0275elementEnd();
+      __vite_ssr_import_6__.\u0275\u0275elementStart(2, "form", 0);
+      __vite_ssr_import_6__.\u0275\u0275listener("ngSubmit", function ReactiveCheckout_Template_form_ngSubmit_2_listener() {
+        return ctx.placeOrder();
+      });
+      __vite_ssr_import_6__.\u0275\u0275elementStart(3, "fieldset", 1)(4, "legend");
+      __vite_ssr_import_6__.\u0275\u0275text(5, "Shipping address");
+      __vite_ssr_import_6__.\u0275\u0275elementEnd();
+      __vite_ssr_import_6__.\u0275\u0275elementStart(6, "label");
+      __vite_ssr_import_6__.\u0275\u0275text(7, "Full name ");
+      __vite_ssr_import_6__.\u0275\u0275elementStart(8, "input", 2);
+      __vite_ssr_import_6__.\u0275\u0275controlCreate();
+      __vite_ssr_import_6__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_6__.\u0275\u0275conditionalCreate(9, ReactiveCheckout_Conditional_9_Template, 1, 1);
+      __vite_ssr_import_6__.\u0275\u0275elementStart(10, "label");
+      __vite_ssr_import_6__.\u0275\u0275text(11, "Address line 1 ");
+      __vite_ssr_import_6__.\u0275\u0275elementStart(12, "input", 3);
+      __vite_ssr_import_6__.\u0275\u0275controlCreate();
+      __vite_ssr_import_6__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_6__.\u0275\u0275elementStart(13, "label");
+      __vite_ssr_import_6__.\u0275\u0275text(14, "City ");
+      __vite_ssr_import_6__.\u0275\u0275elementStart(15, "input", 4);
+      __vite_ssr_import_6__.\u0275\u0275controlCreate();
+      __vite_ssr_import_6__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_6__.\u0275\u0275elementStart(16, "label");
+      __vite_ssr_import_6__.\u0275\u0275text(17, "Postal code ");
+      __vite_ssr_import_6__.\u0275\u0275elementStart(18, "input", 5);
+      __vite_ssr_import_6__.\u0275\u0275controlCreate();
+      __vite_ssr_import_6__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_6__.\u0275\u0275conditionalCreate(19, ReactiveCheckout_Conditional_19_Template, 2, 0, "small");
+      __vite_ssr_import_6__.\u0275\u0275conditionalCreate(20, ReactiveCheckout_Conditional_20_Template, 2, 0, "small", 6);
+      __vite_ssr_import_6__.\u0275\u0275conditionalCreate(21, ReactiveCheckout_Conditional_21_Template, 2, 0, "small", 7);
+      __vite_ssr_import_6__.\u0275\u0275elementStart(22, "label");
+      __vite_ssr_import_6__.\u0275\u0275text(23, "Country ");
+      __vite_ssr_import_6__.\u0275\u0275elementStart(24, "input", 8);
+      __vite_ssr_import_6__.\u0275\u0275controlCreate();
+      __vite_ssr_import_6__.\u0275\u0275elementEnd()()();
+      __vite_ssr_import_6__.\u0275\u0275elementStart(25, "fieldset", 9)(26, "legend");
+      __vite_ssr_import_6__.\u0275\u0275text(27, "Payment");
+      __vite_ssr_import_6__.\u0275\u0275elementEnd();
+      __vite_ssr_import_6__.\u0275\u0275elementStart(28, "label");
+      __vite_ssr_import_6__.\u0275\u0275text(29, "Card number ");
+      __vite_ssr_import_6__.\u0275\u0275elementStart(30, "app-card-number-input", 10);
+      __vite_ssr_import_6__.\u0275\u0275controlCreate();
+      __vite_ssr_import_6__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_6__.\u0275\u0275conditionalCreate(31, ReactiveCheckout_Conditional_31_Template, 1, 1);
+      __vite_ssr_import_6__.\u0275\u0275elementStart(32, "label");
+      __vite_ssr_import_6__.\u0275\u0275text(33, "Expiry (MM/YY) ");
+      __vite_ssr_import_6__.\u0275\u0275elementStart(34, "input", 11);
+      __vite_ssr_import_6__.\u0275\u0275controlCreate();
+      __vite_ssr_import_6__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_6__.\u0275\u0275conditionalCreate(35, ReactiveCheckout_Conditional_35_Template, 2, 0, "small", 6);
+      __vite_ssr_import_6__.\u0275\u0275elementStart(36, "label");
+      __vite_ssr_import_6__.\u0275\u0275text(37, "CVC ");
+      __vite_ssr_import_6__.\u0275\u0275elementStart(38, "input", 12);
+      __vite_ssr_import_6__.\u0275\u0275controlCreate();
+      __vite_ssr_import_6__.\u0275\u0275elementEnd()()();
+      __vite_ssr_import_6__.\u0275\u0275elementStart(39, "fieldset")(40, "legend");
+      __vite_ssr_import_6__.\u0275\u0275text(41, "Promo codes");
+      __vite_ssr_import_6__.\u0275\u0275elementEnd();
+      __vite_ssr_import_6__.\u0275\u0275repeaterCreate(42, ReactiveCheckout_For_43_Template, 3, 2, null, null, __vite_ssr_import_6__.\u0275\u0275repeaterTrackByIdentity);
+      __vite_ssr_import_6__.\u0275\u0275elementStart(44, "button", 13);
+      __vite_ssr_import_6__.\u0275\u0275listener("click", function ReactiveCheckout_Template_button_click_44_listener() {
+        return ctx.addPromo();
+      });
+      __vite_ssr_import_6__.\u0275\u0275text(45, "Add promo code");
+      __vite_ssr_import_6__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_6__.\u0275\u0275elementStart(46, "p");
+      __vite_ssr_import_6__.\u0275\u0275text(47);
+      __vite_ssr_import_6__.\u0275\u0275elementEnd();
+      __vite_ssr_import_6__.\u0275\u0275elementStart(48, "button", 14);
+      __vite_ssr_import_6__.\u0275\u0275text(49, "Place order");
+      __vite_ssr_import_6__.\u0275\u0275elementEnd();
+      __vite_ssr_import_6__.\u0275\u0275elementStart(50, "p", 15);
+      __vite_ssr_import_6__.\u0275\u0275text(51);
+      __vite_ssr_import_6__.\u0275\u0275elementEnd()();
+    };
+    if (rf & 2) {
+      let tmp_2_0;
+      let tmp_11_0;
+      __vite_ssr_import_6__.\u0275\u0275advance(2);
+      __vite_ssr_import_6__.\u0275\u0275property("formGroup", ctx.form);
+      __vite_ssr_import_6__.\u0275\u0275advance(6);
+      __vite_ssr_import_6__.\u0275\u0275control();
+      __vite_ssr_import_6__.\u0275\u0275advance();
+      __vite_ssr_import_6__.\u0275\u0275conditional((tmp_2_0 = ctx.addr.controls.fullName) ? 9 : -1, tmp_2_0);
+      __vite_ssr_import_6__.\u0275\u0275advance(3);
+      __vite_ssr_import_6__.\u0275\u0275control();
+      __vite_ssr_import_6__.\u0275\u0275advance(3);
+      __vite_ssr_import_6__.\u0275\u0275control();
+      __vite_ssr_import_6__.\u0275\u0275advance(3);
+      __vite_ssr_import_6__.\u0275\u0275control();
+      __vite_ssr_import_6__.\u0275\u0275advance();
+      __vite_ssr_import_6__.\u0275\u0275conditional(ctx.addr.controls.postalCode.pending ? 19 : -1);
+      __vite_ssr_import_6__.\u0275\u0275advance();
+      __vite_ssr_import_6__.\u0275\u0275conditional(ctx.addr.controls.postalCode.hasError("notDeliverable") ? 20 : -1);
+      __vite_ssr_import_6__.\u0275\u0275advance();
+      __vite_ssr_import_6__.\u0275\u0275conditional(ctx.addr.hasError("indianPin") && ctx.addr.controls.postalCode.touched ? 21 : -1);
+      __vite_ssr_import_6__.\u0275\u0275advance(3);
+      __vite_ssr_import_6__.\u0275\u0275control();
+      __vite_ssr_import_6__.\u0275\u0275advance(6);
+      __vite_ssr_import_6__.\u0275\u0275control();
+      __vite_ssr_import_6__.\u0275\u0275advance();
+      __vite_ssr_import_6__.\u0275\u0275conditional((tmp_11_0 = ctx.pay.controls.cardNumber) ? 31 : -1, tmp_11_0);
+      __vite_ssr_import_6__.\u0275\u0275advance(3);
+      __vite_ssr_import_6__.\u0275\u0275control();
+      __vite_ssr_import_6__.\u0275\u0275advance();
+      __vite_ssr_import_6__.\u0275\u0275conditional(ctx.pay.controls.expiry.hasError("expired") ? 35 : -1);
+      __vite_ssr_import_6__.\u0275\u0275advance(3);
+      __vite_ssr_import_6__.\u0275\u0275control();
+      __vite_ssr_import_6__.\u0275\u0275advance(4);
+      __vite_ssr_import_6__.\u0275\u0275repeater(ctx.form.controls.promoCodes.controls);
+      __vite_ssr_import_6__.\u0275\u0275advance(5);
+      __vite_ssr_import_6__.\u0275\u0275textInterpolate2("Card ending: ", ctx.last4(), " \xB7 Form status: ", ctx.status());
+      __vite_ssr_import_6__.\u0275\u0275advance();
+      __vite_ssr_import_6__.\u0275\u0275property("disabled", ctx.busy());
+      __vite_ssr_import_6__.\u0275\u0275advance(3);
+      __vite_ssr_import_6__.\u0275\u0275textInterpolate(ctx.message());
+    }
+  }, dependencies: [__vite_ssr_import_4__.ReactiveFormsModule, __vite_ssr_import_7__.\u0275NgNoValidate, __vite_ssr_import_7__.DefaultValueAccessor, __vite_ssr_import_7__.NgControlStatus, __vite_ssr_import_7__.NgControlStatusGroup, __vite_ssr_import_7__.FormControlDirective, __vite_ssr_import_7__.FormGroupDirective, __vite_ssr_import_7__.FormControlName, __vite_ssr_import_7__.FormGroupName, __vite_ssr_import_0__.CardNumberInput], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.\u0275setClassMetadata(ReactiveCheckout, [{
+    type: __vite_ssr_import_2__.Component,
+    args: [{
+      selector: "app-reactive-checkout",
+      imports: [__vite_ssr_import_4__.ReactiveFormsModule, __vite_ssr_import_0__.CardNumberInput],
+      template: `
+    <h2>Reactive checkout (typed)</h2>
+    <form [formGroup]="form" (ngSubmit)="placeOrder()">
+      <fieldset formGroupName="shippingAddress">
+        <legend>Shipping address</legend>
+        <label>Full name <input formControlName="fullName" /></label>
+        @if (addr.controls.fullName; as c) {
+          @if (c.invalid && c.touched) {
+            <small class="error" data-testid="fullName-error">
+              {{ c.hasError('required') ? 'Full name is required.' : 'At least 2 characters.' }}
+            </small>
+          }
+        }
+        <label>Address line 1 <input formControlName="line1" /></label>
+        <label>City <input formControlName="city" /></label>
+        <label>Postal code <input formControlName="postalCode" data-testid="postal" /></label>
+        @if (addr.controls.postalCode.pending) { <small>Checking postal code\u2026</small> }
+        @if (addr.controls.postalCode.hasError('notDeliverable')) {
+          <small class="error">We don't deliver there yet.</small>
+        }
+        @if (addr.hasError('indianPin') && addr.controls.postalCode.touched) {
+          <small class="error" data-testid="pin-error">Indian PIN codes have 6 digits.</small>
+        }
+        <label>Country <input formControlName="country" /></label>
+      </fieldset>
+
+      <fieldset formGroupName="payment">
+        <legend>Payment</legend>
+        <label>Card number <app-card-number-input formControlName="cardNumber" /></label>
+        @if (pay.controls.cardNumber; as c) {
+          @if (c.invalid && c.touched) {
+            <small class="error" data-testid="card-error">
+              {{ c.getError('declined') ?? 'Card number must be 16 digits.' }}
+            </small>
+          }
+        }
+        <label>Expiry (MM/YY) <input formControlName="expiry" /></label>
+        @if (pay.controls.expiry.hasError('expired')) {
+          <small class="error">This card has expired.</small>
+        }
+        <label>CVC <input formControlName="cvc" data-testid="cvc" /></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Promo codes</legend>
+        @for (code of form.controls.promoCodes.controls; track code; let i = $index) {
+          <input [formControl]="code" [attr.aria-label]="'Promo code ' + (i + 1)" />
+          <button type="button" (click)="form.controls.promoCodes.removeAt(i)">Remove</button>
+        }
+        <button type="button" (click)="addPromo()">Add promo code</button>
+      </fieldset>
+
+      <p>Card ending: {{ last4() }} \xB7 Form status: {{ status() }}</p>
+      <button type="submit" [disabled]="busy()">Place order</button>
+      <p data-testid="status">{{ message() }}</p>
+    </form>
+  `
+    }]
+  }], () => [], null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.\u0275setClassDebugInfo(ReactiveCheckout, { className: "ReactiveCheckout", filePath: "projects/forms/src/app/14-forms-template-and-reactive/reactive-checkout.ts", lineNumber: 118 });
+})();
+
+
+//# debugId=c9c70b7b-a946-58cf-ab0f-306c8fcab429
+//# sourceMappingURL=chunk-ERQY3MCC.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUVSUVkzTUNDLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIl0sW10sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiXSx7fSwiL2NodW5rLVFFUEpSSkxHLmpzIiwiL2NodW5rLTRMTkIyV0VGLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3J4anMtaW50ZXJvcC5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2Zvcm1zL2Zlc20yMDIyL2Zvcm1zLm1qcyIsIi9ub2RlX21vZHVsZXMvcnhqcy9kaXN0L2Nqcy9pbmRleC5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["projects/forms/src/app/14-forms-template-and-reactive/reactive-checkout.ts","projects/forms/src/app/14-forms-template-and-reactive/checkout-validators.ts"],"sourcesContent":["import { Component, inject, signal } from '@angular/core';\nimport { toSignal } from '@angular/core/rxjs-interop';\nimport {\n  FormArray,\n  FormControl,\n  NonNullableFormBuilder,\n  ReactiveFormsModule,\n  Validators,\n} from '@angular/forms';\nimport { map } from 'rxjs';\nimport { CheckoutApi, PostalCodeLookup } from '../shared/checkout-api';\nimport { CheckoutRequest, RULES } from '../shared/checkout.model';\nimport { CardNumberInput } from './card-number-input';\nimport {\n  deliverablePostalCode,\n  expiryNotPast,\n  postalCodeMatchesCountry,\n} from './checkout-validators';\n\n/**\n * Builds the typed checkout form. Kept outside the component so tests (and the doc)\n * can inspect the INFERRED types without rendering anything.\n */\nexport function createCheckoutForm(fb: NonNullableFormBuilder, lookup: PostalCodeLookup) {\n  return fb.group({\n    shippingAddress: fb.group(\n      {\n        fullName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(80)]],\n        line1: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(120)]],\n        city: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(60)]],\n        // Async validator + updateOn 'blur': the lookup runs once per blur, not per keystroke.\n        postalCode: fb.control('', {\n          validators: [Validators.required, Validators.pattern(RULES.postalCode)],\n          asyncValidators: [deliverablePostalCode(lookup)],\n          updateOn: 'blur',\n        }),\n        country: ['India', [Validators.required, Validators.minLength(2)]],\n      },\n      { validators: [postalCodeMatchesCountry] }, // cross-field (group-level) validator\n    ),\n    payment: fb.group({\n      cardNumber: ['', [Validators.required, Validators.pattern(RULES.cardNumber)]],\n      expiry: ['', [Validators.required, Validators.pattern(RULES.expiry), expiryNotPast()]],\n      // Starts disabled: excluded from .value and from validity until enabled.\n      cvc: fb.control({ value: '', disabled: true }, [\n        Validators.required,\n        Validators.pattern(RULES.cvc),\n      ]),\n    }),\n    // Dynamic array (client-only demo, NOT sent to the API).\n    promoCodes: fb.array<FormControl<string>>([]),\n  });\n}\n\nexport type CheckoutForm = ReturnType<typeof createCheckoutForm>;\n\n@Component({\n  selector: 'app-reactive-checkout',\n  imports: [ReactiveFormsModule, CardNumberInput],\n  template: `\n    <h2>Reactive checkout (typed)</h2>\n    <form [formGroup]=\"form\" (ngSubmit)=\"placeOrder()\">\n      <fieldset formGroupName=\"shippingAddress\">\n        <legend>Shipping address</legend>\n        <label>Full name <input formControlName=\"fullName\" /></label>\n        @if (addr.controls.fullName; as c) {\n          @if (c.invalid && c.touched) {\n            <small class=\"error\" data-testid=\"fullName-error\">\n              {{ c.hasError('required') ? 'Full name is required.' : 'At least 2 characters.' }}\n            </small>\n          }\n        }\n        <label>Address line 1 <input formControlName=\"line1\" /></label>\n        <label>City <input formControlName=\"city\" /></label>\n        <label>Postal code <input formControlName=\"postalCode\" data-testid=\"postal\" /></label>\n        @if (addr.controls.postalCode.pending) { <small>Checking postal code…</small> }\n        @if (addr.controls.postalCode.hasError('notDeliverable')) {\n          <small class=\"error\">We don't deliver there yet.</small>\n        }\n        @if (addr.hasError('indianPin') && addr.controls.postalCode.touched) {\n          <small class=\"error\" data-testid=\"pin-error\">Indian PIN codes have 6 digits.</small>\n        }\n        <label>Country <input formControlName=\"country\" /></label>\n      </fieldset>\n\n      <fieldset formGroupName=\"payment\">\n        <legend>Payment</legend>\n        <label>Card number <app-card-number-input formControlName=\"cardNumber\" /></label>\n        @if (pay.controls.cardNumber; as c) {\n          @if (c.invalid && c.touched) {\n            <small class=\"error\" data-testid=\"card-error\">\n              {{ c.getError('declined') ?? 'Card number must be 16 digits.' }}\n            </small>\n          }\n        }\n        <label>Expiry (MM/YY) <input formControlName=\"expiry\" /></label>\n        @if (pay.controls.expiry.hasError('expired')) {\n          <small class=\"error\">This card has expired.</small>\n        }\n        <label>CVC <input formControlName=\"cvc\" data-testid=\"cvc\" /></label>\n      </fieldset>\n\n      <fieldset>\n        <legend>Promo codes</legend>\n        @for (code of form.controls.promoCodes.controls; track code; let i = $index) {\n          <input [formControl]=\"code\" [attr.aria-label]=\"'Promo code ' + (i + 1)\" />\n          <button type=\"button\" (click)=\"form.controls.promoCodes.removeAt(i)\">Remove</button>\n        }\n        <button type=\"button\" (click)=\"addPromo()\">Add promo code</button>\n      </fieldset>\n\n      <p>Card ending: {{ last4() }} · Form status: {{ status() }}</p>\n      <button type=\"submit\" [disabled]=\"busy()\">Place order</button>\n      <p data-testid=\"status\">{{ message() }}</p>\n    </form>\n  `,\n})\nexport class ReactiveCheckout {\n  private readonly api = inject(CheckoutApi);\n  private readonly fb = inject(NonNullableFormBuilder);\n\n  readonly form = createCheckoutForm(this.fb, inject(PostalCodeLookup));\n  protected readonly addr = this.form.controls.shippingAddress;\n  protected readonly pay = this.form.controls.payment;\n\n  readonly busy = signal(false);\n  readonly message = signal('');\n\n  /** valueChanges / statusChanges are Observables; toSignal turns them into template-friendly signals. */\n  protected readonly last4 = toSignal(\n    this.pay.controls.cardNumber.valueChanges.pipe(map((v) => v.slice(-4) || '—')),\n    { initialValue: '—' },\n  );\n  protected readonly status = toSignal(this.form.statusChanges, { initialValue: this.form.status });\n\n  constructor() {\n    // Enable the CVC only once the card number looks complete.\n    this.pay.controls.cardNumber.valueChanges.subscribe((v) => {\n      const cvc = this.pay.controls.cvc;\n      if (RULES.cardNumber.test(v)) cvc.enable({ emitEvent: false });\n      else cvc.disable({ emitEvent: false });\n    });\n  }\n\n  addPromo() {\n    this.form.controls.promoCodes.push(\n      this.fb.control('', [Validators.pattern(/^[A-Z0-9]{4,12}$/)]),\n    );\n  }\n\n  /** Shape the request. getRawValue() includes disabled controls; .value would drop cvc while disabled. */\n  toRequest(): CheckoutRequest {\n    const { shippingAddress, payment } = this.form.getRawValue();\n    return { shippingAddress, payment };\n  }\n\n  async placeOrder() {\n    if (this.form.invalid || this.form.pending) {\n      this.form.markAllAsTouched();\n      this.message.set('Please fix the errors above.');\n      return;\n    }\n    this.busy.set(true);\n    const result = await this.api.placeOrder(this.toRequest());\n    this.busy.set(false);\n    if (result.ok) {\n      this.message.set(`Order #${result.order.id} placed`);\n      this.form.reset(); // NonNullable controls reset to their INITIAL value, not null\n    } else if (result.status === 402) {\n      const card = this.pay.controls.cardNumber;\n      card.setErrors({ declined: 'Card declined by the bank.' });\n      card.markAsTouched();\n      this.message.set('Payment failed.');\n    } else {\n      this.message.set(result.message);\n    }\n  }\n}\n\n/** Exported only so the doc can point at an example of FormArray typing. */\nexport type PromoArray = FormArray<FormControl<string>>;\n","import { AbstractControl, AsyncValidatorFn, ValidationErrors, ValidatorFn } from '@angular/forms';\nimport { PostalCodeLookup } from '../shared/checkout-api';\nimport { RULES, isExpired } from '../shared/checkout.model';\n\n/** Sync validator on one control: MM/YY must not be in the past. */\nexport function expiryNotPast(now: () => Date = () => new Date()): ValidatorFn {\n  return (control: AbstractControl<string>): ValidationErrors | null =>\n    isExpired(control.value ?? '', now()) ? { expired: true } : null;\n}\n\n/**\n * Cross-field validator. It sits on the shippingAddress GROUP because it needs two\n * children (country + postalCode). The error lands on the group, not on the control.\n */\nexport const postalCodeMatchesCountry: ValidatorFn = (group) => {\n  const country = group.get('country')?.value as string | undefined;\n  const postal = group.get('postalCode')?.value as string | undefined;\n  if (!postal || country?.trim().toLowerCase() !== 'india') return null;\n  return RULES.indianPin.test(postal) ? null : { indianPin: { actual: postal } };\n};\n\n/**\n * Async validator factory. Async validators run only after all sync validators pass;\n * while they run, control.status === 'PENDING'.\n */\nexport function deliverablePostalCode(lookup: PostalCodeLookup): AsyncValidatorFn {\n  return async (control) =>\n    (await lookup.isDeliverable(control.value)) ? null : { notDeliverable: true };\n}\n"],"file":"/chunk-ERQY3MCC.js"}

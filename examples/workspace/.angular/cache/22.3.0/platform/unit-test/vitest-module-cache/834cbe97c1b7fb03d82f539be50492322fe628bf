@@ -1,0 +1,206 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["SecurityContext"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs", {"importedNames":["DomSanitizer"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","SecurityContext","computed","inject","input"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs", {"importedNames":["DomSanitizer"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/platform/src/app/27-security/html-sanitization.spec.ts
+
+
+
+// projects/platform/src/app/27-security/html-sanitization.ts
+
+
+
+var EVIL_REVIEW = "<b>Great!</b><img src=\"x\" onerror=\"alert(1)\"><script>alert(2)<\/script><a href=\"javascript:alert(3)\">click</a>";
+var ReviewView = class _ReviewView {
+	sanitizer = (0,__vite_ssr_import_4__.inject)((0,__vite_ssr_import_5__.DomSanitizer));
+	review = (0,__vite_ssr_import_4__.input)(EVIL_REVIEW, ...ngDevMode ? [{ debugName: "review" }] : 
+	/* istanbul ignore next */
+	[]);
+	/** DANGER: only ever call this on HTML you produced or sanitized yourself (e.g. DOMPurify + review). */
+	trusted = (0,__vite_ssr_import_4__.computed)(() => this.sanitizer.bypassSecurityTrustHtml(this.review()), ...ngDevMode ? [{ debugName: "trusted" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function ReviewView_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _ReviewView)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_6__.ɵɵdefineComponent({
+		type: _ReviewView,
+		selectors: [["app-review-view"]],
+		inputs: { review: [1, "review"] },
+		decls: 4,
+		vars: 3,
+		consts: [
+			[1, "escaped"],
+			[
+				1,
+				"sanitized",
+				3,
+				"innerHTML"
+			],
+			[
+				1,
+				"bypassed",
+				3,
+				"innerHTML"
+			]
+		],
+		template: function ReviewView_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_6__.ɵɵdomElementStart(0, "div", 0);
+				__vite_ssr_import_6__.ɵɵtext(1);
+				__vite_ssr_import_6__.ɵɵdomElementEnd();
+				__vite_ssr_import_6__.ɵɵdomElement(2, "div", 1)(3, "div", 2);
+			};
+			if (rf & 2) {
+				__vite_ssr_import_6__.ɵɵadvance();
+				__vite_ssr_import_6__.ɵɵtextInterpolate(ctx.review());
+				__vite_ssr_import_6__.ɵɵadvance();
+				__vite_ssr_import_6__.ɵɵdomProperty("innerHTML", ctx.review(), __vite_ssr_import_6__.ɵɵsanitizeHtml);
+				__vite_ssr_import_6__.ɵɵadvance();
+				__vite_ssr_import_6__.ɵɵdomProperty("innerHTML", ctx.trusted(), __vite_ssr_import_6__.ɵɵsanitizeHtml);
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassMetadata(ReviewView, [{
+		type: __vite_ssr_import_4__.Component,
+		args: [{
+			selector: "app-review-view",
+			template: `
+    <div class="escaped">{{ review() }}</div>
+    <div class="sanitized" [innerHTML]="review()"></div>
+    <div class="bypassed" [innerHTML]="trusted()"></div>
+  `
+		}]
+	}], null, { review: [{
+		type: __vite_ssr_import_6__.Input,
+		args: [{
+			isSignal: true,
+			alias: "review",
+			required: false
+		}]
+	}] });
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassDebugInfo(ReviewView, {
+		className: "ReviewView",
+		filePath: "projects/platform/src/app/27-security/html-sanitization.ts",
+		lineNumber: 22
+	});
+})();
+var ProfileLink = class _ProfileLink {
+	url = __vite_ssr_import_4__.input.required(...ngDevMode ? [{ debugName: "url" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function ProfileLink_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _ProfileLink)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_6__.ɵɵdefineComponent({
+		type: _ProfileLink,
+		selectors: [["app-profile-link"]],
+		inputs: { url: [1, "url"] },
+		decls: 2,
+		vars: 1,
+		consts: [[
+			1,
+			"profile",
+			3,
+			"href"
+		]],
+		template: function ProfileLink_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_6__.ɵɵdomElementStart(0, "a", 0);
+				__vite_ssr_import_6__.ɵɵtext(1, "Website");
+				__vite_ssr_import_6__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_6__.ɵɵdomProperty("href", ctx.url(), __vite_ssr_import_6__.ɵɵsanitizeUrl);
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassMetadata(ProfileLink, [{
+		type: __vite_ssr_import_4__.Component,
+		args: [{
+			selector: "app-profile-link",
+			template: `<a class="profile" [href]="url()">Website</a>`
+		}]
+	}], null, { url: [{
+		type: __vite_ssr_import_6__.Input,
+		args: [{
+			isSignal: true,
+			alias: "url",
+			required: true
+		}]
+	}] });
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassDebugInfo(ProfileLink, {
+		className: "ProfileLink",
+		filePath: "projects/platform/src/app/27-security/html-sanitization.ts",
+		lineNumber: 34
+	});
+})();
+function sanitizeToString(html, sanitizer) {
+	return sanitizer.sanitize(__vite_ssr_import_4__.SecurityContext.HTML, html);
+}
+// projects/platform/src/app/27-security/html-sanitization.spec.ts
+describe("27 security: XSS defences", () => {
+	let warn;
+	beforeEach(() => {
+		warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+	});
+	afterEach(() => warn.mockRestore());
+	function review(text = EVIL_REVIEW) {
+		const f = __vite_ssr_import_1__.TestBed.createComponent(ReviewView);
+		f.componentRef.setInput("review", text);
+		f.detectChanges();
+		return f.nativeElement;
+	}
+	it("interpolation escapes: no elements are created, the markup is shown as text", () => {
+		const box = review().querySelector(".escaped");
+		expect(box.children.length).toBe(0);
+		expect(box.textContent).toBe(EVIL_REVIEW);
+	});
+	it("[innerHTML] sanitizes: <script>, onerror and javascript: are removed, <b> survives", () => {
+		const box = review().querySelector(".sanitized");
+		expect(box.querySelector("b")?.textContent).toBe("Great!");
+		expect(box.querySelector("script")).toBeNull();
+		expect(box.innerHTML).not.toContain("onerror");
+		expect(box.innerHTML).not.toContain("<script");
+		expect(box.querySelector("a").getAttribute("href")).toBe("unsafe:javascript:alert(3)");
+		expect(warn.mock.calls.some((c) => String(c[0]).includes("sanitizing HTML stripped some content"))).toBe(true);
+	});
+	it("bypassSecurityTrustHtml skips sanitization: the onerror handler is now in the DOM", () => {
+		const box = review().querySelector(".bypassed");
+		expect(box.querySelector("img")?.getAttribute("onerror")).toBe("alert(1)");
+	});
+	it("URL binding: javascript: becomes unsafe:, https stays", () => {
+		const f = __vite_ssr_import_1__.TestBed.createComponent(ProfileLink);
+		f.componentRef.setInput("url", "javascript:alert(1)");
+		f.detectChanges();
+		const a = f.nativeElement.querySelector("a");
+		expect(a.getAttribute("href")).toBe("unsafe:javascript:alert(1)");
+		f.componentRef.setInput("url", "https://shoplab.test/me");
+		f.detectChanges();
+		expect(a.getAttribute("href")).toBe("https://shoplab.test/me");
+	});
+	it("DomSanitizer.sanitize cleans per security context", () => {
+		const s = __vite_ssr_import_1__.TestBed.inject((0,__vite_ssr_import_3__.DomSanitizer));
+		expect(sanitizeToString("<i>ok</i><script>x()<\/script>", s)).toBe("<i>ok</i>");
+		expect(s.sanitize(__vite_ssr_import_2__.SecurityContext.URL, "javascript:x()")).toBe("unsafe:javascript:x()");
+	});
+});
+//# debugId=11a9556c-a0ea-5334-83ac-e5692dabbb92
+//# sourceMappingURL=spec-app-27-security-html-sanitization.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3BsYXRmb3JtL3NyYy9hcHAvMjctc2VjdXJpdHkvaHRtbC1zYW5pdGl6YXRpb24uc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIl0sW10sWyI3IiwiOCIsIjkiLCIxMCJdLHt9LCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL3BsYXRmb3JtLWJyb3dzZXIvZmVzbTIwMjIvcGxhdGZvcm0tYnJvd3Nlci5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275\\u0275domElementStart","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","\\u0275\\u0275domElement","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate","\\u0275\\u0275domProperty","\\u0275\\u0275sanitizeHtml","\\u0275\\u0275sanitizeUrl","DomSanitizer","SecurityContext"],"ignoreList":[],"sources":["html-sanitization.spec.ts","html-sanitization.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { SecurityContext } from '@angular/core';\nimport { DomSanitizer } from '@angular/platform-browser';\nimport { EVIL_REVIEW, ProfileLink, ReviewView, sanitizeToString } from './html-sanitization';\n\ndescribe('27 security: XSS defences', () => {\n  let warn: ReturnType<typeof vi.spyOn>;\n  beforeEach(() => {\n    warn = vi.spyOn(console, 'warn').mockImplementation(() => {});\n  });\n  afterEach(() => warn.mockRestore());\n\n  function review(text = EVIL_REVIEW) {\n    const f = TestBed.createComponent(ReviewView);\n    f.componentRef.setInput('review', text);\n    f.detectChanges();\n    return f.nativeElement as HTMLElement;\n  }\n\n  it('interpolation escapes: no elements are created, the markup is shown as text', () => {\n    const box = review().querySelector('.escaped')!;\n    expect(box.children.length).toBe(0);\n    expect(box.textContent).toBe(EVIL_REVIEW);\n  });\n\n  it('[innerHTML] sanitizes: <script>, onerror and javascript: are removed, <b> survives', () => {\n    const box = review().querySelector('.sanitized')!;\n    expect(box.querySelector('b')?.textContent).toBe('Great!');\n    expect(box.querySelector('script')).toBeNull();\n    expect(box.innerHTML).not.toContain('onerror');\n    expect(box.innerHTML).not.toContain('<script');\n    expect(box.querySelector('a')!.getAttribute('href')).toBe('unsafe:javascript:alert(3)');\n    expect(\n      warn.mock.calls.some((c: unknown[]) => String(c[0]).includes('sanitizing HTML stripped some content')),\n    ).toBe(true);\n  });\n\n  it('bypassSecurityTrustHtml skips sanitization: the onerror handler is now in the DOM', () => {\n    const box = review().querySelector('.bypassed')!;\n    expect(box.querySelector('img')?.getAttribute('onerror')).toBe('alert(1)');\n  });\n\n  it('URL binding: javascript: becomes unsafe:, https stays', () => {\n    const f = TestBed.createComponent(ProfileLink);\n    f.componentRef.setInput('url', 'javascript:alert(1)');\n    f.detectChanges();\n    const a = (f.nativeElement as HTMLElement).querySelector('a')!;\n    expect(a.getAttribute('href')).toBe('unsafe:javascript:alert(1)');\n    f.componentRef.setInput('url', 'https://shoplab.test/me');\n    f.detectChanges();\n    expect(a.getAttribute('href')).toBe('https://shoplab.test/me');\n  });\n\n  it('DomSanitizer.sanitize cleans per security context', () => {\n    const s = TestBed.inject(DomSanitizer);\n    expect(sanitizeToString('<i>ok</i><script>x()</script>', s)).toBe('<i>ok</i>');\n    expect(s.sanitize(SecurityContext.URL, 'javascript:x()')).toBe('unsafe:javascript:x()');\n  });\n});\n","import { Component, SecurityContext, computed, inject, input } from '@angular/core';\nimport { DomSanitizer, SafeHtml } from '@angular/platform-browser';\n\n/** What a malicious product review might look like. */\nexport const EVIL_REVIEW =\n  '<b>Great!</b><img src=\"x\" onerror=\"alert(1)\"><script>alert(2)</script><a href=\"javascript:alert(3)\">click</a>';\n\n/**\n * Three ways to put user content into the DOM.\n *  1. Interpolation `{{ }}`: always escaped, the text is never parsed as HTML.\n *  2. `[innerHTML]`: parsed as HTML, but Angular SANITIZES it first (drops <script>, on* handlers, javascript: URLs).\n *  3. `bypassSecurityTrustHtml`: you promise the string is safe; Angular does NOT sanitize it. Dangerous.\n */\n@Component({\n  selector: 'app-review-view',\n  template: `\n    <div class=\"escaped\">{{ review() }}</div>\n    <div class=\"sanitized\" [innerHTML]=\"review()\"></div>\n    <div class=\"bypassed\" [innerHTML]=\"trusted()\"></div>\n  `,\n})\nexport class ReviewView {\n  private readonly sanitizer = inject(DomSanitizer);\n  readonly review = input(EVIL_REVIEW);\n  /** DANGER: only ever call this on HTML you produced or sanitized yourself (e.g. DOMPurify + review). */\n  protected readonly trusted = computed<SafeHtml>(() => this.sanitizer.bypassSecurityTrustHtml(this.review()));\n}\n\n/** Binding a user-controlled URL to `href`: Angular rewrites unsafe schemes to `unsafe:...`. */\n@Component({\n  selector: 'app-profile-link',\n  template: `<a class=\"profile\" [href]=\"url()\">Website</a>`,\n})\nexport class ProfileLink {\n  readonly url = input.required<string>();\n}\n\n/** Explicit sanitizer use: turn a string into sanitized HTML without a template binding. */\nexport function sanitizeToString(html: string, sanitizer: DomSanitizer): string | null {\n  \n  return sanitizer.sanitize(SecurityContext.HTML, html);\n}\n"],"file":"/projects/platform/src/app/27-security/html-sanitization.spec.ts"}

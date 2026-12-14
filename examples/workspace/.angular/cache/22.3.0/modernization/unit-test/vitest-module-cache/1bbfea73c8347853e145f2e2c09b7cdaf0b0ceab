@@ -1,0 +1,36 @@
+__vite_ssr_exportName__("PRODUCTS", () => { try { return PRODUCTS } catch {} });
+__vite_ssr_exportName__("PricePipe", () => { try { return PricePipe } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Pipe"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// projects/modernization/src/app/02-standalone/models.ts
+var PRODUCTS = [
+  { id: 1, name: "Mechanical Keyboard", priceCents: 8999, inStock: true },
+  { id: 2, name: "USB-C Hub", priceCents: 3450, inStock: true },
+  { id: 3, name: "4K Monitor", priceCents: 32900, inStock: false }
+];
+
+// projects/modernization/src/app/02-standalone/modern/price.pipe.ts
+
+
+var PricePipe = class _PricePipe {
+  transform(cents, currency = "USD") {
+    return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(cents / 100);
+  }
+  static \u0275fac = function PricePipe_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _PricePipe)();
+  };
+  static \u0275pipe = /* @__PURE__ */ __vite_ssr_import_1__.\u0275\u0275definePipe({ name: "price", type: _PricePipe, pure: true });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_1__.\u0275setClassMetadata(PricePipe, [{
+    type: __vite_ssr_import_0__.Pipe,
+    args: [{ name: "price" }]
+  }], null, null);
+})();
+
+
+//# debugId=bcb2bddf-a0d5-5576-9fe4-008034d0cb58
+//# sourceMappingURL=chunk-STWLQVH5.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLVNUV0xRVkg1LmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyJdLFtdLFsiNyJdLHt9LCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;;;ACUO,IAAM,WAA+B;AAAA,EAC1C,EAAE,IAAI,GAAG,MAAM,uBAAuB,YAAY,MAAM,SAAS,KAAK;AAAA,EACtE,EAAE,IAAI,GAAG,MAAM,aAAa,YAAY,MAAM,SAAS,KAAK;AAAA,EAC5D,EAAE,IAAI,GAAG,MAAM,cAAc,YAAY,OAAO,SAAS,MAAM;AACjE;;;;;ADVM,IAAO,YAAP,MAAO,WAAkC;EAC7C,UAAU,OAAe,WAAW,OAAc;AAChD,WAAO,IAAI,KAAK,aAAa,SAAS,EAAE,OAAO,YAAY,SAAQ,CAAE,EAAE,OAAO,QAAQ,GAAG;EAC3F;;qCAHW,YAAS;EAAA;0GAAT,YAAS;;;kGAAT,WAAS;UADrB;WAAK,EAAE,MAAM,QAAO,CAAE","names":[],"ignoreList":[],"sources":["projects/modernization/src/app/02-standalone/modern/price.pipe.ts","projects/modernization/src/app/02-standalone/models.ts"],"sourcesContent":["import { Pipe, PipeTransform } from '@angular/core';\n\n/** MODERN: standalone by default (v19+), no `standalone` flag needed. */\n@Pipe({ name: 'price' })\nexport class PricePipe implements PipeTransform {\n  transform(cents: number, currency = 'USD'): string {\n    return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(cents / 100);\n  }\n}\n","// Shared ShopLab domain types for the 02-standalone examples.\n// In-memory data so the examples build and test without shoplab-api running.\n\nexport interface Product {\n  id: number;\n  name: string;\n  priceCents: number;\n  inStock: boolean;\n}\n\nexport const PRODUCTS: readonly Product[] = [\n  { id: 1, name: 'Mechanical Keyboard', priceCents: 8999, inStock: true },\n  { id: 2, name: 'USB-C Hub', priceCents: 3450, inStock: true },\n  { id: 3, name: '4K Monitor', priceCents: 32900, inStock: false },\n];\n"],"file":"/chunk-STWLQVH5.js"}

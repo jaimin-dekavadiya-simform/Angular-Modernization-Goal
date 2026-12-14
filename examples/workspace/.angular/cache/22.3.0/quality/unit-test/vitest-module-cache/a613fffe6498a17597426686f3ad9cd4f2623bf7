@@ -1,0 +1,51 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-SXKY2JSX.js", {"importedNames":["CART_STORAGE","CartStore"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-BB67RLIR.js", {"importedNames":["DEMO_PRODUCTS"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+
+
+
+// projects/quality/src/app/23-testing/cart-store.spec.ts
+
+describe("CartStore (service with signals + effect)", () => {
+	let saved;
+	const fakeStorage = { setItem: (k, v) => saved[k] = v };
+	beforeEach(() => {
+		saved = {};
+		__vite_ssr_import_3__.TestBed.configureTestingModule({ providers: [{
+			provide: __vite_ssr_import_0__.CART_STORAGE,
+			useValue: fakeStorage
+		}] });
+	});
+	it("derives count and total with computed()", () => {
+		const store = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_0__.CartStore));
+		const [mug, , apron] = __vite_ssr_import_1__.DEMO_PRODUCTS;
+		store.add(mug);
+		store.add(mug);
+		store.add(apron);
+		expect(store.count()).toBe(3);
+		expect(store.totalCents()).toBe(2 * 1200 + 3500);
+		expect(store.lines().map((l) => l.qty)).toEqual([2, 1]);
+	});
+	it("runs the persistence effect only after TestBed.tick()", () => {
+		const store = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_0__.CartStore));
+		store.add(__vite_ssr_import_1__.DEMO_PRODUCTS[0]);
+		expect(saved["shoplab-cart"]).toBeUndefined();
+		__vite_ssr_import_3__.TestBed.tick();
+		expect(JSON.parse(saved["shoplab-cart"])).toHaveLength(1);
+	});
+	it("can spy on the fake with vi.spyOn", () => {
+		const spy = vi.spyOn(fakeStorage, "setItem");
+		const store = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_0__.CartStore));
+		__vite_ssr_import_3__.TestBed.tick();
+		store.clear();
+		__vite_ssr_import_3__.TestBed.tick();
+		expect(spy).toHaveBeenCalledWith("shoplab-cart", "[]");
+		spy.mockRestore();
+	});
+});
+//# debugId=8c7bfc2e-9b47-5dee-9ccf-a3c522b5ea46
+//# sourceMappingURL=spec-app-23-testing-cart-store.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3F1YWxpdHkvc3JjL2FwcC8yMy10ZXN0aW5nL2NhcnQtc3RvcmUuc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIl0sW10sWyI3IiwiOCIsIjkiLCIxMCJdLHt9LCIvY2h1bmstU1hLWTJKU1guanMiLCIvY2h1bmstQkI2N1JMSVIuanMiLCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;AAAA;;;;;;AAIA,SAAS,mDAAmD;CAE1D,IAAI;CACJ,MAAM,cAA+B,EAAE,UAAU,GAAG,MAAO,MAAM,KAAK,EAAG;CAEzE,iBAAiB;EACf,QAAQ,CAAC;EACT,8BAAQ,uBAAuB,EAC7B,WAAW,CAAC;GAAE,SAAS;GAAc,UAAU;EAAY,CAAC,EAC9D,CAAC;CACH,CAAC;CAED,GAAG,iDAAiD;EAClD,MAAM,QAAQ,8BAAQ,UAAO,gCAAS;EACtC,MAAM,CAAC,OAAO,SAAS;EAEvB,MAAM,IAAI,GAAG;EACb,MAAM,IAAI,GAAG;EACb,MAAM,IAAI,KAAK;EAEf,OAAO,MAAM,MAAM,CAAC,EAAE,KAAK,CAAC;EAC5B,OAAO,MAAM,WAAW,CAAC,EAAE,KAAK,IAAI,OAAO,IAAI;EAC/C,OAAO,MAAM,MAAM,EAAE,KAAK,MAAM,EAAE,GAAG,CAAC,EAAE,QAAQ,CAAC,GAAG,CAAC,CAAC;CACxD,CAAC;CAED,GAAG,+DAA+D;EAChE,MAAM,QAAQ,8BAAQ,UAAO,gCAAS;EACtC,MAAM,IAAI,oCAAc,EAAE;EAG1B,OAAO,MAAM,eAAe,EAAE,cAAc;EAE5C,8BAAQ,KAAK;EAEb,OAAO,KAAK,MAAM,MAAM,eAAe,CAAC,EAAE,aAAa,CAAC;CAC1D,CAAC;CAED,GAAG,2CAA2C;EAC5C,MAAM,MAAM,GAAG,MAAM,aAAa,SAAS;EAC3C,MAAM,QAAQ,8BAAQ,UAAO,gCAAS;EACtC,8BAAQ,KAAK;EACb,MAAM,MAAM;EACZ,8BAAQ,KAAK;EAEb,OAAO,GAAG,EAAE,qBAAqB,gBAAgB,IAAI;EACrD,IAAI,YAAY;CAClB,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["cart-store.spec.ts"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { CART_STORAGE, CartStore, KeyValueStorage } from './cart-store';\nimport { DEMO_PRODUCTS } from './product';\n\ndescribe('CartStore (service with signals + effect)', () => {\n  // A hand-written fake: simpler and more honest than mocking localStorage globally.\n  let saved: Record<string, string>;\n  const fakeStorage: KeyValueStorage = { setItem: (k, v) => (saved[k] = v) };\n\n  beforeEach(() => {\n    saved = {};\n    TestBed.configureTestingModule({\n      providers: [{ provide: CART_STORAGE, useValue: fakeStorage }],\n    });\n  });\n\n  it('derives count and total with computed()', () => {\n    const store = TestBed.inject(CartStore);\n    const [mug, , apron] = DEMO_PRODUCTS;\n\n    store.add(mug);\n    store.add(mug);\n    store.add(apron);\n\n    expect(store.count()).toBe(3);\n    expect(store.totalCents()).toBe(2 * 1200 + 3500);\n    expect(store.lines().map((l) => l.qty)).toEqual([2, 1]);\n  });\n\n  it('runs the persistence effect only after TestBed.tick()', () => {\n    const store = TestBed.inject(CartStore);\n    store.add(DEMO_PRODUCTS[0]);\n\n    // Effects are scheduled, not synchronous: nothing written yet.\n    expect(saved['shoplab-cart']).toBeUndefined();\n\n    TestBed.tick(); // flush effects (+ change detection); replaces the deprecated flushEffects()\n\n    expect(JSON.parse(saved['shoplab-cart'])).toHaveLength(1);\n  });\n\n  it('can spy on the fake with vi.spyOn', () => {\n    const spy = vi.spyOn(fakeStorage, 'setItem');\n    const store = TestBed.inject(CartStore);\n    TestBed.tick(); // initial effect run writes \"[]\"\n    store.clear();\n    TestBed.tick(); // same value ([] -> []) is a new array, so the effect runs again\n\n    expect(spy).toHaveBeenCalledWith('shoplab-cart', '[]');\n    spy.mockRestore();\n  });\n});\n"],"file":"/projects/quality/src/app/23-testing/cart-store.spec.ts"}

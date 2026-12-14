@@ -1,0 +1,433 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-KR2I4HC4.js", {"importedNames":["AuthState","CartStore","ProductView","Qty","Toast","ToastHost","authGuard","productResolver"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","ViewContainerRef","inject"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["provideHttpClient"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http-testing.mjs", {"importedNames":["HttpTestingController","provideHttpClientTesting"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["Router"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["CommonModule"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component","EventEmitter","HostBinding","HostListener","Injectable","Input","NgModule","Output","ViewChild"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["BehaviorSubject","Subject","interval","takeUntil"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs");
+const __vite_ssr_import_12__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/modernization/src/app/05-catalog/catalog.spec.ts
+
+
+
+
+
+// projects/modernization/src/app/05-catalog/legacy.ts
+
+
+
+
+
+var _c0 = ["incBtn"];
+function LegacyQty_em_5_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_10__.ɵɵelementStart(0, "em");
+		__vite_ssr_import_10__.ɵɵtext(1, "max");
+		__vite_ssr_import_10__.ɵɵelementEnd();
+	}
+}
+function LegacyQty_li_7_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_10__.ɵɵelementStart(0, "li");
+		__vite_ssr_import_10__.ɵɵtext(1);
+		__vite_ssr_import_10__.ɵɵelementEnd();
+	};
+	if (rf & 2) {
+		const t_r1 = ctx.$implicit;
+		__vite_ssr_import_10__.ɵɵadvance();
+		__vite_ssr_import_10__.ɵɵtextInterpolate(t_r1);
+	}
+}
+var LegacyCartService = class _LegacyCartService {
+	items$ = new __vite_ssr_import_9__.BehaviorSubject([]);
+	cart$ = this.items$.asObservable();
+	add(item) {
+		this.items$.next([...this.items$.value, item]);
+	}
+	get count() {
+		return this.items$.value.reduce((n, i) => n + i.qty, 0);
+	}
+	static ɵfac = function LegacyCartService_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _LegacyCartService)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_10__.ɵɵdefineInjectable({
+		token: _LegacyCartService,
+		factory: _LegacyCartService.ɵfac,
+		providedIn: "root"
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_10__.ɵsetClassMetadata(LegacyCartService, [{
+		type: __vite_ssr_import_8__.Injectable,
+		args: [{ providedIn: "root" }]
+	}], null, null);
+})();
+var LegacyQty = class _LegacyQty {
+	max = 10;
+	value = 1;
+	tags = [];
+	valueChange = new __vite_ssr_import_8__.EventEmitter();
+	incBtn;
+	get maxed() {
+		return this.value >= this.max;
+	}
+	onUp() {
+		this.inc();
+	}
+	destroy$ = new __vite_ssr_import_9__.Subject();
+	ticks = 0;
+	constructor() {
+		(0,__vite_ssr_import_9__.interval)(1e3).pipe((0,__vite_ssr_import_9__.takeUntil)(this.destroy$)).subscribe(() => this.ticks++);
+	}
+	ngOnChanges(c) {
+		if (c["value"]) this.value = Math.min(this.value, this.max);
+	}
+	inc() {
+		if (this.value < this.max) {
+			this.value++;
+			this.valueChange.emit(this.value);
+		}
+	}
+	trackByTag(_, t) {
+		return t;
+	}
+	ngOnDestroy() {
+		this.destroy$.next();
+		this.destroy$.complete();
+	}
+	static ɵfac = function LegacyQty_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _LegacyQty)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_10__.ɵɵdefineComponent({
+		type: _LegacyQty,
+		selectors: [["app-legacy-qty"]],
+		viewQuery: function LegacyQty_Query(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_10__.ɵɵviewQuery(_c0, 7);
+			};
+			if (rf & 2) {
+				let _t;
+				__vite_ssr_import_10__.ɵɵqueryRefresh(_t = __vite_ssr_import_10__.ɵɵloadQuery()) && (ctx.incBtn = _t.first);
+			}
+		},
+		hostVars: 2,
+		hostBindings: function LegacyQty_HostBindings(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_10__.ɵɵlistener("keydown.arrowup", function LegacyQty_keydown_arrowup_HostBindingHandler() {
+					return ctx.onUp();
+				});
+			};
+			if (rf & 2) {
+				__vite_ssr_import_10__.ɵɵclassProp("maxed", ctx.maxed);
+			}
+		},
+		inputs: {
+			max: "max",
+			value: "value",
+			tags: "tags"
+		},
+		outputs: { valueChange: "valueChange" },
+		standalone: false,
+		features: [__vite_ssr_import_10__.ɵɵNgOnChangesFeature],
+		decls: 8,
+		vars: 4,
+		consts: [
+			["incBtn", ""],
+			[
+				"type",
+				"button",
+				3,
+				"click"
+			],
+			[4, "ngIf"],
+			[
+				4,
+				"ngFor",
+				"ngForOf",
+				"ngForTrackBy"
+			]
+		],
+		template: function LegacyQty_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_10__.ɵɵelementStart(0, "button", 1, 0);
+				__vite_ssr_import_10__.ɵɵlistener("click", function LegacyQty_Template_button_click_0_listener() {
+					return ctx.inc();
+				});
+				__vite_ssr_import_10__.ɵɵtext(2, "+");
+				__vite_ssr_import_10__.ɵɵelementEnd();
+				__vite_ssr_import_10__.ɵɵelementStart(3, "span");
+				__vite_ssr_import_10__.ɵɵtext(4);
+				__vite_ssr_import_10__.ɵɵelementEnd();
+				__vite_ssr_import_10__.ɵɵtemplate(5, LegacyQty_em_5_Template, 2, 0, "em", 2);
+				__vite_ssr_import_10__.ɵɵelementStart(6, "ul");
+				__vite_ssr_import_10__.ɵɵtemplate(7, LegacyQty_li_7_Template, 2, 1, "li", 3);
+				__vite_ssr_import_10__.ɵɵelementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_10__.ɵɵadvance(4);
+				__vite_ssr_import_10__.ɵɵtextInterpolate(ctx.value);
+				__vite_ssr_import_10__.ɵɵadvance();
+				__vite_ssr_import_10__.ɵɵproperty("ngIf", ctx.value >= ctx.max);
+				__vite_ssr_import_10__.ɵɵadvance(2);
+				__vite_ssr_import_10__.ɵɵproperty("ngForOf", ctx.tags)("ngForTrackBy", ctx.trackByTag);
+			}
+		},
+		dependencies: [__vite_ssr_import_11__.NgForOf, __vite_ssr_import_11__.NgIf],
+		encapsulation: 2,
+		changeDetection: 1
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_10__.ɵsetClassMetadata(LegacyQty, [{
+		type: __vite_ssr_import_8__.Component,
+		args: [{
+			selector: "app-legacy-qty",
+			// `Eager` keeps the pre-v22 default behaviour (what `ng update` writes for you).
+			changeDetection: __vite_ssr_import_8__.ChangeDetectionStrategy.Eager,
+			template: `
+    <button type="button" (click)="inc()" #incBtn>+</button>
+    <span>{{ value }}</span>
+    <em *ngIf="value >= max">max</em>
+    <ul><li *ngFor="let t of tags; trackBy: trackByTag">{{ t }}</li></ul>
+  `,
+			standalone: false
+		}]
+	}], () => [], {
+		max: [{ type: __vite_ssr_import_8__.Input }],
+		value: [{ type: __vite_ssr_import_8__.Input }],
+		tags: [{ type: __vite_ssr_import_8__.Input }],
+		valueChange: [{ type: __vite_ssr_import_8__.Output }],
+		incBtn: [{
+			type: __vite_ssr_import_8__.ViewChild,
+			args: ["incBtn", { static: true }]
+		}],
+		maxed: [{
+			type: __vite_ssr_import_8__.HostBinding,
+			args: ["class.maxed"]
+		}],
+		onUp: [{
+			type: __vite_ssr_import_8__.HostListener,
+			args: ["keydown.arrowup"]
+		}]
+	});
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_10__.ɵsetClassDebugInfo(LegacyQty, {
+		className: "LegacyQty",
+		filePath: "projects/modernization/src/app/05-catalog/legacy.ts",
+		lineNumber: 34
+	});
+})();
+var LegacyQtyModule = class _LegacyQtyModule {
+	static ɵfac = function LegacyQtyModule_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _LegacyQtyModule)();
+	};
+	static ɵmod = /* @__PURE__ */ __vite_ssr_import_10__.ɵɵdefineNgModule({ type: _LegacyQtyModule });
+	static ɵinj = /* @__PURE__ */ __vite_ssr_import_10__.ɵɵdefineInjector({ imports: [__vite_ssr_import_7__.CommonModule] });
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_10__.ɵsetClassMetadata(LegacyQtyModule, [{
+		type: __vite_ssr_import_8__.NgModule,
+		args: [{
+			declarations: [LegacyQty],
+			imports: [__vite_ssr_import_7__.CommonModule],
+			exports: [LegacyQty]
+		}]
+	}], null, null);
+})();
+// projects/modernization/src/app/05-catalog/catalog.spec.ts
+
+describe("05-catalog: legacy vs modern equivalence", () => {
+	it("BehaviorSubject service and signal store give the same count", () => {
+		const l = __vite_ssr_import_3__.TestBed.inject(LegacyCartService);
+		const m = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_0__.CartStore));
+		const item = {
+			id: 1,
+			name: "x",
+			priceCents: 1,
+			qty: 3
+		};
+		l.add(item);
+		m.add(item);
+		expect(l.count).toBe(3);
+		expect(m.count()).toBe(3);
+	});
+	it("modern Qty: input transform, model two-way, @if/@for/@empty, host class, viewChild", async () => {
+		class Host {
+			v = 1;
+			tags = [];
+			static ɵfac = function Host_Factory(__ngFactoryType__) {
+				return new (__ngFactoryType__ || Host)();
+			};
+			static ɵcmp = /* @__PURE__ */ __vite_ssr_import_12__.ɵɵdefineComponent({
+				type: Host,
+				selectors: [["ng-component"]],
+				decls: 1,
+				vars: 2,
+				consts: [[
+					"max",
+					"2",
+					3,
+					"valueChange",
+					"value",
+					"tags"
+				]],
+				template: function Host_Template(rf, ctx) {
+					if (rf & 1) {
+						__vite_ssr_import_12__.ɵɵelementStart(0, "app-qty", 0);
+						__vite_ssr_import_12__.ɵɵtwoWayListener("valueChange", function Host_Template_app_qty_valueChange_0_listener($event) {
+							__vite_ssr_import_12__.ɵɵtwoWayBindingSet(ctx.v, $event) || (ctx.v = $event);
+							return $event;
+						});
+						__vite_ssr_import_12__.ɵɵelementEnd();
+					};
+					if (rf & 2) {
+						__vite_ssr_import_12__.ɵɵtwoWayProperty("value", ctx.v);
+						__vite_ssr_import_12__.ɵɵproperty("tags", ctx.tags);
+					}
+				},
+				dependencies: [__vite_ssr_import_0__.Qty],
+				encapsulation: 2
+			});
+		}
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_12__.ɵsetClassMetadata(Host, [{
+				type: __vite_ssr_import_2__.Component,
+				args: [{
+					imports: [__vite_ssr_import_0__.Qty],
+					template: `<app-qty [(value)]="v" max="2" [tags]="tags" />`
+				}]
+			}], null, null);
+		})();
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_12__.ɵsetClassDebugInfo(Host, {
+				className: "Host",
+				filePath: "projects/modernization/src/app/05-catalog/catalog.spec.ts",
+				lineNumber: 22
+			});
+		})();
+		const f = __vite_ssr_import_3__.TestBed.createComponent(Host);
+		await f.whenStable();
+		const el = f.nativeElement;
+		expect(el.textContent).toContain("no tags");
+		el.querySelector("button").click();
+		await f.whenStable();
+		expect(f.componentInstance.v).toBe(2);
+		expect(el.querySelector("app-qty").classList).toContain("maxed");
+		expect(el.textContent).toContain("max");
+		expect(el.querySelector("button").getAttribute("data-ready")).toBe("true");
+	});
+	it("legacy Qty still works on v22 (NgModule + Eager)", async () => {
+		class Host {
+			static ɵfac = function Host_Factory(__ngFactoryType__) {
+				return new (__ngFactoryType__ || Host)();
+			};
+			static ɵcmp = /* @__PURE__ */ __vite_ssr_import_12__.ɵɵdefineComponent({
+				type: Host,
+				selectors: [["ng-component"]],
+				decls: 1,
+				vars: 2,
+				consts: [[
+					3,
+					"max",
+					"value"
+				]],
+				template: function Host_Template1(rf, ctx) {
+					if (rf & 1) {
+						__vite_ssr_import_12__.ɵɵelement(0, "app-legacy-qty", 0);
+					};
+					if (rf & 2) {
+						__vite_ssr_import_12__.ɵɵproperty("max", 1)("value", 1);
+					}
+				},
+				dependencies: [LegacyQtyModule, LegacyQty],
+				encapsulation: 2
+			});
+		}
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_12__.ɵsetClassMetadata(Host, [{
+				type: __vite_ssr_import_2__.Component,
+				args: [{
+					imports: [LegacyQtyModule],
+					template: `<app-legacy-qty [max]="1" [value]="1" />`
+				}]
+			}], null, null);
+		})();
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_12__.ɵsetClassDebugInfo(Host, {
+				className: "Host",
+				filePath: "projects/modernization/src/app/05-catalog/catalog.spec.ts",
+				lineNumber: 40
+			});
+		})();
+		const f = __vite_ssr_import_3__.TestBed.createComponent(Host);
+		await f.whenStable();
+		expect(f.nativeElement.textContent).toContain("max");
+	});
+	it("functional guard redirects unless logged in", () => {
+		__vite_ssr_import_3__.TestBed.configureTestingModule({ providers: [__vite_ssr_import_0__.AuthState] });
+		const run = () => __vite_ssr_import_3__.TestBed.runInInjectionContext(() => (0,__vite_ssr_import_0__.authGuard)({}, {}));
+		expect(String(run())).toBe(String(__vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_6__.Router)).parseUrl("/login")));
+		__vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_0__.AuthState)).loggedIn.set(true);
+		expect(run()).toBe(true);
+	});
+	it("functional resolver reads the snapshot", () => {
+		const snap = { paramMap: { get: () => "7" } };
+		expect(__vite_ssr_import_3__.TestBed.runInInjectionContext(() => (0,__vite_ssr_import_0__.productResolver)(snap, {}))).toBe("product-7");
+	});
+	it("httpResource loads and exposes value()", async () => {
+		__vite_ssr_import_3__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_4__.provideHttpClient)(), (0,__vite_ssr_import_5__.provideHttpClientTesting)()] });
+		const f = __vite_ssr_import_3__.TestBed.createComponent((0,__vite_ssr_import_0__.ProductView));
+		f.componentRef.setInput("id", 5);
+		__vite_ssr_import_3__.TestBed.tick();
+		const http = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_5__.HttpTestingController));
+		http.expectOne("/api/products/5").flush({ name: "Lamp" });
+		await f.whenStable();
+		expect(f.nativeElement.textContent).toContain("Lamp");
+	});
+	it("ViewContainerRef.createComponent replaces ComponentFactoryResolver", () => {
+		class Host {
+			vcr = (0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_2__.ViewContainerRef));
+			static ɵfac = function Host_Factory(__ngFactoryType__) {
+				return new (__ngFactoryType__ || Host)();
+			};
+			static ɵcmp = /* @__PURE__ */ __vite_ssr_import_12__.ɵɵdefineComponent({
+				type: Host,
+				selectors: [["ng-component"]],
+				decls: 0,
+				vars: 0,
+				template: function Host_Template2(rf, ctx) {},
+				encapsulation: 2
+			});
+		}
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_12__.ɵsetClassMetadata(Host, [{
+				type: __vite_ssr_import_2__.Component,
+				args: [{ template: `` }]
+			}], null, null);
+		})();
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_12__.ɵsetClassDebugInfo(Host, {
+				className: "Host",
+				filePath: "projects/modernization/src/app/05-catalog/catalog.spec.ts",
+				lineNumber: 72
+			});
+		})();
+		const f = __vite_ssr_import_3__.TestBed.createComponent(Host);
+		const ref = __vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_0__.ToastHost)).show(f.componentInstance.vcr, (0,__vite_ssr_import_0__.Toast));
+		ref.changeDetectorRef.detectChanges();
+		expect(f.nativeElement.parentElement.textContent).toContain("toast");
+	});
+});
+//# debugId=4138dd4c-0a2c-53f4-a382-bd9a2decb5bb
+//# sourceMappingURL=spec-app-05-catalog-catalog.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL21vZGVybml6YXRpb24vc3JjL2FwcC8wNS1jYXRhbG9nL2NhdGFsb2cuc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiIsIjEzIiwiMTQiLCIxNSJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCIsIjE1Il0se30sIi9jaHVuay1LUjJJNEhDNC5qcyIsIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2h0dHAubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvaHR0cC10ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcm91dGVyL2Zlc20yMDIyL3JvdXRlci5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9jb21tb24ubWpzIiwiL25vZGVfbW9kdWxlcy9yeGpzL2Rpc3QvY2pzL2luZGV4LmpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275\\u0275elementStart","\\u0275\\u0275text","\\u0275\\u0275elementEnd","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate","\\u0275fac","\\u0275\\u0275listener","\\u0275\\u0275classProp","\\u0275\\u0275template","\\u0275\\u0275property","\\u0275\\u0275twoWayListener","\\u0275\\u0275twoWayBindingSet","\\u0275\\u0275twoWayProperty","Component","\\u0275\\u0275element"],"ignoreList":[],"sources":["catalog.spec.ts","legacy.ts"],"sourcesContent":["import { Component, ViewContainerRef, inject } from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport { provideHttpClient } from '@angular/common/http';\nimport { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';\nimport { Router } from '@angular/router';\nimport { LegacyCartService, LegacyQtyModule } from './legacy';\nimport { AuthState, CartStore, ProductView, Qty, Toast, ToastHost, authGuard, productResolver } from './modern';\n\ndescribe('05-catalog: legacy vs modern equivalence', () => {\n  it('BehaviorSubject service and signal store give the same count', () => {\n    const l = TestBed.inject(LegacyCartService);\n    const m = TestBed.inject(CartStore);\n    const item = { id: 1, name: 'x', priceCents: 1, qty: 3 };\n    l.add(item);\n    m.add(item);\n    expect(l.count).toBe(3);\n    expect(m.count()).toBe(3);\n  });\n\n  it('modern Qty: input transform, model two-way, @if/@for/@empty, host class, viewChild', async () => {\n    @Component({ imports: [Qty], template: `<app-qty [(value)]=\"v\" max=\"2\" [tags]=\"tags\" />` })\n    class Host {\n      v = 1;\n      tags: string[] = [];\n    }\n    const f = TestBed.createComponent(Host);\n    await f.whenStable();\n    const el: HTMLElement = f.nativeElement;\n    expect(el.textContent).toContain('no tags'); // @empty\n    el.querySelector('button')!.click();\n    await f.whenStable();\n    expect(f.componentInstance.v).toBe(2); // model() wrote back\n    expect(el.querySelector('app-qty')!.classList).toContain('maxed'); // host binding\n    expect(el.textContent).toContain('max'); // @if\n    expect(el.querySelector('button')!.getAttribute('data-ready')).toBe('true'); // viewChild + afterNextRender\n  });\n\n  it('legacy Qty still works on v22 (NgModule + Eager)', async () => {\n    @Component({ imports: [LegacyQtyModule], template: `<app-legacy-qty [max]=\"1\" [value]=\"1\" />` })\n    class Host {}\n    const f = TestBed.createComponent(Host);\n    await f.whenStable();\n    expect(f.nativeElement.textContent).toContain('max');\n  });\n\n  it('functional guard redirects unless logged in', () => {\n    TestBed.configureTestingModule({ providers: [AuthState] });\n    const run = () => TestBed.runInInjectionContext(() => authGuard({} as never, {} as never));\n    expect(String(run())).toBe(String(TestBed.inject(Router).parseUrl('/login')));\n    TestBed.inject(AuthState).loggedIn.set(true);\n    expect(run()).toBe(true);\n  });\n\n  it('functional resolver reads the snapshot', () => {\n    const snap = { paramMap: { get: () => '7' } } as never;\n    expect(TestBed.runInInjectionContext(() => productResolver(snap, {} as never))).toBe('product-7');\n  });\n\n  it('httpResource loads and exposes value()', async () => {\n    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });\n    const f = TestBed.createComponent(ProductView);\n    f.componentRef.setInput('id', 5);\n    TestBed.tick();\n    const http = TestBed.inject(HttpTestingController);\n    http.expectOne('/api/products/5').flush({ name: 'Lamp' });\n    await f.whenStable();\n    expect(f.nativeElement.textContent).toContain('Lamp');\n  });\n\n  it('ViewContainerRef.createComponent replaces ComponentFactoryResolver', () => {\n    @Component({ template: `` })\n    class Host {\n      vcr = inject(ViewContainerRef);\n    }\n    const f = TestBed.createComponent(Host);\n    const ref = TestBed.inject(ToastHost).show(f.componentInstance.vcr, Toast);\n    ref.changeDetectorRef.detectChanges();\n    expect(f.nativeElement.parentElement.textContent).toContain('toast');\n  });\n});\n","// Legacy (Angular 14-16 style) counterparts, kept compiling on v22 so tests can prove equivalence.\n// Deprecated/legacy APIs are used ON PURPOSE here.\nimport { CommonModule } from '@angular/common';\nimport {\n  ChangeDetectionStrategy, Component, ElementRef, EventEmitter, HostBinding, HostListener,\n  Injectable, Input, NgModule, OnChanges, OnDestroy, Output, SimpleChanges, ViewChild,\n} from '@angular/core';\nimport { BehaviorSubject, Subject, interval, takeUntil } from 'rxjs';\n\nexport interface CartItem { id: number; name: string; priceCents: number; qty: number }\n\n/** LEGACY: BehaviorSubject store. */\n@Injectable({ providedIn: 'root' })\nexport class LegacyCartService {\n  private readonly items$ = new BehaviorSubject<CartItem[]>([]);\n  readonly cart$ = this.items$.asObservable();\n  add(item: CartItem) { this.items$.next([...this.items$.value, item]); }\n  get count() { return this.items$.value.reduce((n, i) => n + i.qty, 0); }\n}\n\n/** LEGACY: decorators, ngOnChanges, EventEmitter, HostBinding/Listener, ViewChild, *ngIf/*ngFor. */\n@Component({\n  selector: 'app-legacy-qty',\n  // `Eager` keeps the pre-v22 default behaviour (what `ng update` writes for you).\n  changeDetection: ChangeDetectionStrategy.Eager,\n  template: `\n    <button type=\"button\" (click)=\"inc()\" #incBtn>+</button>\n    <span>{{ value }}</span>\n    <em *ngIf=\"value >= max\">max</em>\n    <ul><li *ngFor=\"let t of tags; trackBy: trackByTag\">{{ t }}</li></ul>\n  `,\n  standalone: false,\n})\nexport class LegacyQty implements OnChanges, OnDestroy {\n  @Input() max = 10;\n  @Input() value = 1;\n  @Input() tags: string[] = [];\n  @Output() valueChange = new EventEmitter<number>();\n  @ViewChild('incBtn', { static: true }) incBtn!: ElementRef<HTMLButtonElement>;\n  @HostBinding('class.maxed') get maxed() { return this.value >= this.max; }\n  @HostListener('keydown.arrowup') onUp() { this.inc(); }\n  private readonly destroy$ = new Subject<void>();\n  ticks = 0;\n  constructor() { interval(1000).pipe(takeUntil(this.destroy$)).subscribe(() => this.ticks++); }\n  ngOnChanges(c: SimpleChanges) { if (c['value']) this.value = Math.min(this.value, this.max); }\n  inc() { if (this.value < this.max) { this.value++; this.valueChange.emit(this.value); } }\n  trackByTag(_: number, t: string) { return t; }\n  ngOnDestroy() { this.destroy$.next(); this.destroy$.complete(); }\n}\n\n@NgModule({\n  declarations: [LegacyQty],\n  imports: [CommonModule],\n  exports: [LegacyQty],\n})\nexport class LegacyQtyModule {}\n"],"file":"/projects/modernization/src/app/05-catalog/catalog.spec.ts"}

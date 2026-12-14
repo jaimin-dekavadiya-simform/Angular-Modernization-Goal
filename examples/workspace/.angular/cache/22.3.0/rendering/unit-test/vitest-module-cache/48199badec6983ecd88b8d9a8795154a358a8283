@@ -1,0 +1,97 @@
+__vite_ssr_exportName__("routes", () => { try { return routes } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+// projects/rendering/src/app/home.ts
+
+
+
+var Home = class _Home {
+  static \u0275fac = function Home_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _Home)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_2__.\u0275\u0275defineComponent({ type: _Home, selectors: [["app-home"]], decls: 7, vars: 0, consts: [["routerLink", "/defer"]], template: function Home_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_2__.\u0275\u0275elementStart(0, "h1");
+      __vite_ssr_import_2__.\u0275\u0275text(1, "Hello, rendering");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(2, "p");
+      __vite_ssr_import_2__.\u0275\u0275text(3, "Examples for docs 03/20 (defer and lazy loading), 03/21 (SSR and hydration) and 03/22 (performance). Pick one in the navigation bar.");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd();
+      __vite_ssr_import_2__.\u0275\u0275elementStart(4, "p")(5, "a", 0);
+      __vite_ssr_import_2__.\u0275\u0275text(6, "Start with @defer");
+      __vite_ssr_import_2__.\u0275\u0275elementEnd()();
+    }
+  }, dependencies: [__vite_ssr_import_1__.RouterLink], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassMetadata(Home, [{
+    type: __vite_ssr_import_0__.Component,
+    args: [{
+      selector: "app-home",
+      imports: [__vite_ssr_import_1__.RouterLink],
+      template: `
+    <h1>Hello, rendering</h1>
+    <p>Examples for docs 03/20 (defer and lazy loading), 03/21 (SSR and hydration) and 03/22
+      (performance). Pick one in the navigation bar.</p>
+    <p><a routerLink="/defer">Start with &#64;defer</a></p>
+  `
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_2__.\u0275setClassDebugInfo(Home, { className: "Home", filePath: "projects/rendering/src/app/home.ts", lineNumber: 14 });
+})();
+
+// projects/rendering/src/app/app.routes.ts
+var routes = [
+  { path: "", component: Home, title: "ShopLab rendering examples" },
+  // 20: lazy loading
+  {
+    path: "defer",
+    loadComponent: () => __vite_ssr_dynamic_import__("/chunk-HSZ3H7TO.js").then((m) => m.DeferDemo)
+  },
+  {
+    path: "legacy-dynamic",
+    loadComponent: () => __vite_ssr_dynamic_import__("/chunk-HSZWFCLR.js").then((m) => m.LegacyDynamic)
+  },
+  {
+    path: "admin",
+    // `preload: true` is read by SelectivePreloading (see app.config.ts).
+    data: { preload: true, preloadDelayMs: 3e3 },
+    loadChildren: () => __vite_ssr_dynamic_import__("/chunk-JORSUZ2F.js").then((m) => m.ADMIN_ROUTES)
+  },
+  // 21: SSR and hydration
+  {
+    path: "ssr/product/:id",
+    loadComponent: () => __vite_ssr_dynamic_import__("/chunk-GVOHOUTV.js").then((m) => m.ProductPage)
+  },
+  {
+    path: "ssr/browser-only",
+    loadComponent: () => __vite_ssr_dynamic_import__("/chunk-C5PT7MCH.js").then((m) => m.BrowserOnly)
+  },
+  {
+    path: "ssr/hydration",
+    loadComponent: () => __vite_ssr_dynamic_import__("/chunk-HPWPJVOG.js").then((m) => m.HydrationDemo)
+  },
+  {
+    path: "ssr/transfer",
+    loadComponent: () => __vite_ssr_dynamic_import__("/chunk-4EFITXJS.js").then((m) => m.TransferDemo)
+  },
+  // 22: performance
+  {
+    path: "perf/images",
+    loadComponent: () => __vite_ssr_dynamic_import__("/chunk-F4EULYLM.js").then((m) => m.ImageGallery)
+  },
+  {
+    path: "perf/virtual-scroll",
+    loadComponent: () => __vite_ssr_dynamic_import__("/chunk-U7JALBVM.js").then((m) => m.VirtualList)
+  }
+];
+
+
+//# debugId=02bf7cc6-1c84-5dcd-9287-5c3fd18c9a2f
+//# sourceMappingURL=chunk-CZ3HFWH4.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUNaM0hGV0g0LmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiXSxbIjkiLCIxMCIsIjExIiwiMTIiLCIxMyIsIjE0IiwiMTUiLCIxNiIsIjE3Il0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiLCIxMyIsIjE0IiwiMTUiLCIxNiIsIjE3Il0se30sIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcm91dGVyL2Zlc20yMDIyL3JvdXRlci5tanMiLCIvY2h1bmstSFNaM0g3VE8uanMiLCIvY2h1bmstSFNaV0ZDTFIuanMiLCIvY2h1bmstSk9SU1VaMkYuanMiLCIvY2h1bmstR1ZPSE9VVFYuanMiLCIvY2h1bmstQzVQVDdNQ0guanMiLCIvY2h1bmstSFBXUEpWT0cuanMiLCIvY2h1bmstNEVGSVRYSlMuanMiLCIvY2h1bmstRjRFVUxZTE0uanMiLCIvY2h1bmstVTdKQUxCVk0uanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;;;;;;AAYM,IAAO,OAAP,MAAO,MAAI;;qCAAJ,OAAI;EAAA;+FAAJ,OAAI;AAAA;AANb;AAAI;AAAgB;AACpB;AAAG;AAC6C;AAChD,6DAAG;AAAuB;AAAqB,qDAAI;;oBAL3C,gCAAU;;;kGAQT,MAAI;UAVhB;WAAU;MACT,UAAU;MACV,SAAS,CAAC,gCAAU;MACpB,UAAU;;;;;;KAMX;;;;mGACY,MAAI;AAAA;;;ACVV,IAAM,SAAiB;AAAA,EAC5B,EAAE,MAAM,IAAI,WAAW,MAAM,OAAO,6BAA6B;AAAA;AAAA,EAGjE;AAAA,IACE,MAAM;AAAA,IACN,eAAe,MAAM,4BAAO,qBAAwC,KAAE,EAAK,CAAC,MAAM,UAAE;AAAS,EAC/F;AAAA,EACA;AAAA,IACE,MAAM;AAAA,IACN,eAAe,MACb,4BAAO,qBAA4C,KAAE,EAAK,CAAC,MAAM,cAAE;AAAa,EACpF;AAAA,EACA;AAAA,IACE,MAAM;AAAA;AAAA,IAEN,MAAM,EAAE,SAAS,MAAM,gBAAgB,IAAK;AAAA,IAC5C,cAAc,MACZ,4BAAO,qBAAgD,KAAE,EAAK,CAAC,MAAM,aAAE;AAAY,EACvF;AAAA;AAAA,EAGA;AAAA,IACE,MAAM;AAAA,IACN,eAAe,MAAM,4BAAO,qBAAqC,KAAE,EAAK,CAAC,MAAM,YAAE;AAAW,EAC9F;AAAA,EACA;AAAA,IACE,MAAM;AAAA,IACN,eAAe,MAAM,4BAAO,qBAAqC,KAAE,EAAK,CAAC,MAAM,YAAE;AAAW,EAC9F;AAAA,EACA;AAAA,IACE,MAAM;AAAA,IACN,eAAe,MACb,4BAAO,qBAAuC,KAAE,EAAK,CAAC,MAAM,cAAE;AAAa,EAC/E;AAAA,EACA;AAAA,IACE,MAAM;AAAA,IACN,eAAe,MACb,4BAAO,qBAAsC,KAAE,EAAK,CAAC,MAAM,aAAE;AAAY,EAC7E;AAAA;AAAA,EAGA;AAAA,IACE,MAAM;AAAA,IACN,eAAe,MAAM,4BAAO,qBAAgC,KAAE,EAAK,CAAC,MAAM,aAAE;AAAY,EAC1F;AAAA,EACA;AAAA,IACE,MAAM;AAAA,IACN,eAAe,MAAM,4BAAO,qBAA+B,KAAE,EAAK,CAAC,MAAM,YAAE;AAAW,EACxF;AACF","names":[],"ignoreList":[],"sources":["projects/rendering/src/app/home.ts","projects/rendering/src/app/app.routes.ts"],"sourcesContent":["import { Component } from '@angular/core';\nimport { RouterLink } from '@angular/router';\n\n@Component({\n  selector: 'app-home',\n  imports: [RouterLink],\n  template: `\n    <h1>Hello, rendering</h1>\n    <p>Examples for docs 03/20 (defer and lazy loading), 03/21 (SSR and hydration) and 03/22\n      (performance). Pick one in the navigation bar.</p>\n    <p><a routerLink=\"/defer\">Start with &#64;defer</a></p>\n  `,\n})\nexport class Home {}\n","import { Routes } from '@angular/router';\nimport { Home } from './home';\n\nexport const routes: Routes = [\n  { path: '', component: Home, title: 'ShopLab rendering examples' },\n\n  // 20: lazy loading\n  {\n    path: 'defer',\n    loadComponent: () => import('./20-defer-and-lazy-loading/defer-demo').then((m) => m.DeferDemo),\n  },\n  {\n    path: 'legacy-dynamic',\n    loadComponent: () =>\n      import('./20-defer-and-lazy-loading/legacy-dynamic').then((m) => m.LegacyDynamic),\n  },\n  {\n    path: 'admin',\n    // `preload: true` is read by SelectivePreloading (see app.config.ts).\n    data: { preload: true, preloadDelayMs: 3000 },\n    loadChildren: () =>\n      import('./20-defer-and-lazy-loading/admin/admin.routes').then((m) => m.ADMIN_ROUTES),\n  },\n\n  // 21: SSR and hydration\n  {\n    path: 'ssr/product/:id',\n    loadComponent: () => import('./21-ssr-and-hydration/product-page').then((m) => m.ProductPage),\n  },\n  {\n    path: 'ssr/browser-only',\n    loadComponent: () => import('./21-ssr-and-hydration/browser-only').then((m) => m.BrowserOnly),\n  },\n  {\n    path: 'ssr/hydration',\n    loadComponent: () =>\n      import('./21-ssr-and-hydration/hydration-demo').then((m) => m.HydrationDemo),\n  },\n  {\n    path: 'ssr/transfer',\n    loadComponent: () =>\n      import('./21-ssr-and-hydration/transfer-demo').then((m) => m.TransferDemo),\n  },\n\n  // 22: performance\n  {\n    path: 'perf/images',\n    loadComponent: () => import('./22-performance/image-gallery').then((m) => m.ImageGallery),\n  },\n  {\n    path: 'perf/virtual-scroll',\n    loadComponent: () => import('./22-performance/virtual-list').then((m) => m.VirtualList),\n  },\n];\n"],"file":"/chunk-CZ3HFWH4.js"}

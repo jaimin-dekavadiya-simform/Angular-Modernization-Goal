@@ -1,0 +1,380 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-6J76OQ5Y.js", {"importedNames":["LegacyPricePipe","LegacyProductCardComponent","LegacyShopModule","PricePipe","ProductCard","provideGreeting"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["importProvidersFrom"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/testing.mjs", {"importedNames":["RouterTestingHarness"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["importProvidersFrom"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink","RouterOutlet"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_12__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","signal"]});
+const __vite_ssr_import_13__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/modernization/src/app/02-history/history.spec.ts
+
+
+
+
+// projects/modernization/src/app/02-history/history.routes.ts
+
+// projects/modernization/src/app/02-history/history-home.ts
+
+
+
+var HistoryHome = class _HistoryHome {
+	static ɵfac = function HistoryHome_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _HistoryHome)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_9__.ɵɵdefineComponent({
+		type: _HistoryHome,
+		selectors: [["app-history-home"]],
+		decls: 10,
+		vars: 0,
+		consts: [
+			[1, "history"],
+			["routerLink", "ngmodule"],
+			["routerLink", "standalone"]
+		],
+		template: function HistoryHome_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_9__.ɵɵelementStart(0, "section", 0)(1, "h2");
+				__vite_ssr_import_9__.ɵɵtext(2, "Module 02: history demos");
+				__vite_ssr_import_9__.ɵɵelementEnd();
+				__vite_ssr_import_9__.ɵɵelementStart(3, "nav")(4, "a", 1);
+				__vite_ssr_import_9__.ɵɵtext(5, "NgModule-based (legacy)");
+				__vite_ssr_import_9__.ɵɵelementEnd();
+				__vite_ssr_import_9__.ɵɵtext(6, " · ");
+				__vite_ssr_import_9__.ɵɵelementStart(7, "a", 2);
+				__vite_ssr_import_9__.ɵɵtext(8, "Standalone (modern)");
+				__vite_ssr_import_9__.ɵɵelementEnd()();
+				__vite_ssr_import_9__.ɵɵelement(9, "router-outlet");
+				__vite_ssr_import_9__.ɵɵelementEnd();
+			}
+		},
+		dependencies: [__vite_ssr_import_8__.RouterLink, __vite_ssr_import_8__.RouterOutlet],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.ɵsetClassMetadata(HistoryHome, [{
+		type: __vite_ssr_import_7__.Component,
+		args: [{
+			selector: "app-history-home",
+			imports: [__vite_ssr_import_8__.RouterLink, __vite_ssr_import_8__.RouterOutlet],
+			template: `
+    <section class="history">
+      <h2>Module 02: history demos</h2>
+      <nav>
+        <a routerLink="ngmodule">NgModule-based (legacy)</a> \xB7
+        <a routerLink="standalone">Standalone (modern)</a>
+      </nav>
+      <router-outlet />
+    </section>
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.ɵsetClassDebugInfo(HistoryHome, {
+		className: "HistoryHome",
+		filePath: "projects/modernization/src/app/02-history/history-home.ts",
+		lineNumber: 18
+	});
+})();
+// projects/modernization/src/app/02-history/legacy-ngmodule/ngmodule-page.ts
+
+// projects/modernization/src/app/02-history/products.ts
+var PRODUCTS = [
+	{
+		id: 1,
+		name: "Mechanical keyboard",
+		priceCents: 8999,
+		inStock: true
+	},
+	{
+		id: 2,
+		name: "USB-C hub",
+		priceCents: 3450,
+		inStock: false
+	},
+	{
+		id: 3,
+		name: "Desk lamp",
+		priceCents: 2599,
+		inStock: true
+	}
+];
+// projects/modernization/src/app/02-history/legacy-ngmodule/ngmodule-page.ts
+
+var _forTrack0 = ($index, $item) => $item.id;
+function NgModulePage_For_6_Template(rf, ctx) {
+	if (rf & 1) {
+		const _r1 = __vite_ssr_import_11__.ɵɵgetCurrentView();
+		__vite_ssr_import_11__.ɵɵelementStart(0, "legacy-product-card", 2);
+		__vite_ssr_import_11__.ɵɵlistener("addToCart", function NgModulePage_For_6_Template_legacy_product_card_addToCart_0_listener($event) {
+			__vite_ssr_import_11__.ɵɵrestoreView(_r1);
+			const ctx_r1 = __vite_ssr_import_11__.ɵɵnextContext();
+			return __vite_ssr_import_11__.ɵɵresetView(ctx_r1.onAdd($event));
+		});
+		__vite_ssr_import_11__.ɵɵelementEnd();
+	};
+	if (rf & 2) {
+		const p_r3 = ctx.$implicit;
+		__vite_ssr_import_11__.ɵɵproperty("product", p_r3);
+	}
+}
+var NgModulePage = class _NgModulePage {
+	products = PRODUCTS;
+	cartTotal = (0,__vite_ssr_import_10__.signal)(0, ...ngDevMode ? [{ debugName: "cartTotal" }] : 
+	/* istanbul ignore next */
+	[]);
+	onAdd(p) {
+		this.cartTotal.update((t) => t + p.priceCents);
+	}
+	static ɵfac = function NgModulePage_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _NgModulePage)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_11__.ɵɵdefineComponent({
+		type: _NgModulePage,
+		selectors: [["app-ngmodule-page"]],
+		decls: 7,
+		vars: 3,
+		consts: [
+			[1, "total"],
+			[3, "product"],
+			[
+				3,
+				"addToCart",
+				"product"
+			]
+		],
+		template: function NgModulePage_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_11__.ɵɵelementStart(0, "h2");
+				__vite_ssr_import_11__.ɵɵtext(1, "NgModule-based (legacy) shop");
+				__vite_ssr_import_11__.ɵɵelementEnd();
+				__vite_ssr_import_11__.ɵɵelementStart(2, "p", 0);
+				__vite_ssr_import_11__.ɵɵtext(3);
+				__vite_ssr_import_11__.ɵɵpipe(4, "legacyPrice");
+				__vite_ssr_import_11__.ɵɵelementEnd();
+				__vite_ssr_import_11__.ɵɵrepeaterCreate(5, NgModulePage_For_6_Template, 1, 1, "legacy-product-card", 1, _forTrack0);
+			};
+			if (rf & 2) {
+				__vite_ssr_import_11__.ɵɵadvance(3);
+				__vite_ssr_import_11__.ɵɵtextInterpolate1("Total in cart: ", __vite_ssr_import_11__.ɵɵpipeBind1(4, 1, ctx.cartTotal()));
+				__vite_ssr_import_11__.ɵɵadvance(2);
+				__vite_ssr_import_11__.ɵɵrepeater(ctx.products);
+			}
+		},
+		dependencies: [
+			__vite_ssr_import_0__.LegacyShopModule,
+			__vite_ssr_import_0__.LegacyProductCardComponent,
+			__vite_ssr_import_0__.LegacyPricePipe
+		],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.ɵsetClassMetadata(NgModulePage, [{
+		type: __vite_ssr_import_10__.Component,
+		args: [{
+			selector: "app-ngmodule-page",
+			imports: [__vite_ssr_import_0__.LegacyShopModule],
+			template: `
+    <h2>NgModule-based (legacy) shop</h2>
+    <p class="total">Total in cart: {{ cartTotal() | legacyPrice }}</p>
+    @for (p of products; track p.id) {
+      <legacy-product-card [product]="p" (addToCart)="onAdd($event)" />
+    }
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.ɵsetClassDebugInfo(NgModulePage, {
+		className: "NgModulePage",
+		filePath: "projects/modernization/src/app/02-history/legacy-ngmodule/ngmodule-page.ts",
+		lineNumber: 21
+	});
+})();
+// projects/modernization/src/app/02-history/standalone/standalone-page.ts
+
+
+var _forTrack02 = ($index, $item) => $item.id;
+function StandalonePage_For_6_Template(rf, ctx) {
+	if (rf & 1) {
+		const _r1 = __vite_ssr_import_13__.ɵɵgetCurrentView();
+		__vite_ssr_import_13__.ɵɵelementStart(0, "app-product-card", 2);
+		__vite_ssr_import_13__.ɵɵlistener("addToCart", function StandalonePage_For_6_Template_app_product_card_addToCart_0_listener($event) {
+			__vite_ssr_import_13__.ɵɵrestoreView(_r1);
+			const ctx_r1 = __vite_ssr_import_13__.ɵɵnextContext();
+			return __vite_ssr_import_13__.ɵɵresetView(ctx_r1.onAdd($event));
+		});
+		__vite_ssr_import_13__.ɵɵelementEnd();
+	};
+	if (rf & 2) {
+		const p_r3 = ctx.$implicit;
+		__vite_ssr_import_13__.ɵɵproperty("product", p_r3);
+	}
+}
+var StandalonePage = class _StandalonePage {
+	products = PRODUCTS;
+	cartTotal = (0,__vite_ssr_import_12__.signal)(0, ...ngDevMode ? [{ debugName: "cartTotal" }] : 
+	/* istanbul ignore next */
+	[]);
+	onAdd(p) {
+		this.cartTotal.update((t) => t + p.priceCents);
+	}
+	static ɵfac = function StandalonePage_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _StandalonePage)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_13__.ɵɵdefineComponent({
+		type: _StandalonePage,
+		selectors: [["app-standalone-page"]],
+		decls: 7,
+		vars: 3,
+		consts: [
+			[1, "total"],
+			[3, "product"],
+			[
+				3,
+				"addToCart",
+				"product"
+			]
+		],
+		template: function StandalonePage_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_13__.ɵɵelementStart(0, "h2");
+				__vite_ssr_import_13__.ɵɵtext(1, "Standalone (modern) shop");
+				__vite_ssr_import_13__.ɵɵelementEnd();
+				__vite_ssr_import_13__.ɵɵelementStart(2, "p", 0);
+				__vite_ssr_import_13__.ɵɵtext(3);
+				__vite_ssr_import_13__.ɵɵpipe(4, "price");
+				__vite_ssr_import_13__.ɵɵelementEnd();
+				__vite_ssr_import_13__.ɵɵrepeaterCreate(5, StandalonePage_For_6_Template, 1, 1, "app-product-card", 1, _forTrack02);
+			};
+			if (rf & 2) {
+				__vite_ssr_import_13__.ɵɵadvance(3);
+				__vite_ssr_import_13__.ɵɵtextInterpolate1("Total in cart: ", __vite_ssr_import_13__.ɵɵpipeBind1(4, 1, ctx.cartTotal()));
+				__vite_ssr_import_13__.ɵɵadvance(2);
+				__vite_ssr_import_13__.ɵɵrepeater(ctx.products);
+			}
+		},
+		dependencies: [__vite_ssr_import_0__.ProductCard, __vite_ssr_import_0__.PricePipe],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_13__.ɵsetClassMetadata(StandalonePage, [{
+		type: __vite_ssr_import_12__.Component,
+		args: [{
+			selector: "app-standalone-page",
+			imports: [__vite_ssr_import_0__.ProductCard, __vite_ssr_import_0__.PricePipe],
+			template: `
+    <h2>Standalone (modern) shop</h2>
+    <p class="total">Total in cart: {{ cartTotal() | price }}</p>
+    @for (p of products; track p.id) {
+      <app-product-card [product]="p" (addToCart)="onAdd($event)" />
+    }
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_13__.ɵsetClassDebugInfo(StandalonePage, {
+		className: "StandalonePage",
+		filePath: "projects/modernization/src/app/02-history/standalone/standalone-page.ts",
+		lineNumber: 17
+	});
+})();
+// projects/modernization/src/app/02-history/history.routes.ts
+var HISTORY_ROUTES = [{
+	path: "",
+	component: HistoryHome,
+	children: [{
+		path: "ngmodule",
+		component: NgModulePage,
+		// Bridge: pull the providers out of a legacy ModuleWithProviders into a route injector.
+		providers: [(0,__vite_ssr_import_6__.importProvidersFrom)(__vite_ssr_import_0__.LegacyShopModule.forRoot({ prefix: "Added (NgModule)" }))]
+	}, {
+		path: "standalone",
+		component: StandalonePage,
+		providers: [(0,__vite_ssr_import_0__.provideGreeting)({ prefix: "Added (standalone)" })]
+	}]
+}];
+// projects/modernization/src/app/02-history/history.spec.ts
+function text(el, selector) {
+	return el.querySelector(selector)?.textContent?.trim() ?? "";
+}
+describe("02-history: NgModule-based component inside a standalone app", () => {
+	beforeEach(() => {
+		__vite_ssr_import_3__.TestBed.configureTestingModule({
+			imports: [NgModulePage],
+			providers: [(0,__vite_ssr_import_2__.importProvidersFrom)(__vite_ssr_import_0__.LegacyShopModule.forRoot({ prefix: "Hi" }))]
+		});
+	});
+	it("renders the module-declared component and pipe", async () => {
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent(NgModulePage);
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		expect(el.querySelectorAll("legacy-product-card").length).toBe(3);
+		expect(text(el, ".price")).toBe("$89.99");
+		expect(el.querySelectorAll(".oos").length).toBe(1);
+	});
+	it("uses providers that came from ModuleWithProviders via importProvidersFrom", async () => {
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent(NgModulePage);
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		el.querySelector("legacy-product-card button").click();
+		await fixture.whenStable();
+		expect(text(el, ".note")).toBe("Hi, Mechanical keyboard!");
+		expect(text(el, ".total")).toBe("Total in cart: $89.99");
+	});
+});
+describe("02-history: standalone equivalent", () => {
+	beforeEach(() => {
+		__vite_ssr_import_3__.TestBed.configureTestingModule({
+			imports: [StandalonePage],
+			providers: [(0,__vite_ssr_import_0__.provideGreeting)({ prefix: "Hi" })]
+		});
+	});
+	it("behaves exactly like the NgModule version", async () => {
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent(StandalonePage);
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		expect(el.querySelectorAll("app-product-card").length).toBe(3);
+		expect(el.querySelectorAll(".oos").length).toBe(1);
+		el.querySelector("app-product-card button").click();
+		await fixture.whenStable();
+		expect(text(el, ".note")).toBe("Hi, Mechanical keyboard!");
+		expect(text(el, ".total")).toBe("Total in cart: $89.99");
+	});
+});
+describe("02-history: routes", () => {
+	it("serves both demos under child routes with route-level providers", async () => {
+		__vite_ssr_import_3__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_4__.provideRouter)([{
+			path: "history",
+			children: HISTORY_ROUTES
+		}])] });
+		const harness = await __vite_ssr_import_5__.RouterTestingHarness.create();
+		await harness.navigateByUrl("/history/ngmodule");
+		let root = harness.fixture.nativeElement;
+		root.querySelector("legacy-product-card button").click();
+		await harness.fixture.whenStable();
+		expect(text(root, ".note")).toBe("Added (NgModule), Mechanical keyboard!");
+		await harness.navigateByUrl("/history/standalone");
+		root = harness.fixture.nativeElement;
+		root.querySelector("app-product-card button").click();
+		await harness.fixture.whenStable();
+		expect(text(root, ".note")).toBe("Added (standalone), Mechanical keyboard!");
+	});
+});
+//# debugId=1c3f610e-01d1-529d-a8c8-3b3fc1aa91c9
+//# sourceMappingURL=spec-app-02-history-history.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL21vZGVybml6YXRpb24vc3JjL2FwcC8wMi1oaXN0b3J5L2hpc3Rvcnkuc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIl0se30sIi9jaHVuay02Sjc2T1E1WS5qcyIsIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcm91dGVyL2Zlc20yMDIyL3JvdXRlci5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL3JvdXRlci9mZXNtMjAyMi90ZXN0aW5nLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275\\u0275elementStart","\\u0275\\u0275text","\\u0275\\u0275elementEnd","\\u0275\\u0275element","\\u0275\\u0275listener","\\u0275\\u0275restoreView","\\u0275\\u0275nextContext","\\u0275\\u0275resetView","\\u0275\\u0275property","\\u0275\\u0275repeaterCreate","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate1","\\u0275\\u0275pipeBind1","\\u0275\\u0275repeater","Component","signal","_forTrack0","importProvidersFrom"],"ignoreList":[],"sources":["history.spec.ts","history.routes.ts","history-home.ts","legacy-ngmodule/ngmodule-page.ts","standalone/standalone-page.ts","products.ts"],"sourcesContent":["import { importProvidersFrom } from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport { provideRouter } from '@angular/router';\nimport { RouterTestingHarness } from '@angular/router/testing';\nimport { HISTORY_ROUTES } from './history.routes';\nimport { LegacyShopModule } from './legacy-ngmodule/legacy-shop.module';\nimport { NgModulePage } from './legacy-ngmodule/ngmodule-page';\nimport { provideGreeting } from './standalone/greeting';\nimport { StandalonePage } from './standalone/standalone-page';\n\nfunction text(el: HTMLElement, selector: string): string {\n  return el.querySelector(selector)?.textContent?.trim() ?? '';\n}\n\ndescribe('02-history: NgModule-based component inside a standalone app', () => {\n  beforeEach(() => {\n    TestBed.configureTestingModule({\n      imports: [NgModulePage],\n      providers: [importProvidersFrom(LegacyShopModule.forRoot({ prefix: 'Hi' }))],\n    });\n  });\n\n  it('renders the module-declared component and pipe', async () => {\n    const fixture = TestBed.createComponent(NgModulePage);\n    await fixture.whenStable();\n    const el = fixture.nativeElement as HTMLElement;\n    expect(el.querySelectorAll('legacy-product-card').length).toBe(3);\n    expect(text(el, '.price')).toBe('$89.99');\n    expect(el.querySelectorAll('.oos').length).toBe(1); // *ngIf from CommonModule\n  });\n\n  it('uses providers that came from ModuleWithProviders via importProvidersFrom', async () => {\n    const fixture = TestBed.createComponent(NgModulePage);\n    await fixture.whenStable();\n    const el = fixture.nativeElement as HTMLElement;\n    (el.querySelector('legacy-product-card button') as HTMLButtonElement).click();\n    await fixture.whenStable();\n    expect(text(el, '.note')).toBe('Hi, Mechanical keyboard!');\n    expect(text(el, '.total')).toBe('Total in cart: $89.99');\n  });\n});\n\ndescribe('02-history: standalone equivalent', () => {\n  beforeEach(() => {\n    TestBed.configureTestingModule({\n      imports: [StandalonePage],\n      providers: [provideGreeting({ prefix: 'Hi' })],\n    });\n  });\n\n  it('behaves exactly like the NgModule version', async () => {\n    const fixture = TestBed.createComponent(StandalonePage);\n    await fixture.whenStable();\n    const el = fixture.nativeElement as HTMLElement;\n    expect(el.querySelectorAll('app-product-card').length).toBe(3);\n    expect(el.querySelectorAll('.oos').length).toBe(1);\n    (el.querySelector('app-product-card button') as HTMLButtonElement).click();\n    await fixture.whenStable();\n    expect(text(el, '.note')).toBe('Hi, Mechanical keyboard!');\n    expect(text(el, '.total')).toBe('Total in cart: $89.99');\n  });\n});\n\ndescribe('02-history: routes', () => {\n  it('serves both demos under child routes with route-level providers', async () => {\n    TestBed.configureTestingModule({\n      providers: [provideRouter([{ path: 'history', children: HISTORY_ROUTES }])],\n    });\n    const harness = await RouterTestingHarness.create();\n\n    await harness.navigateByUrl('/history/ngmodule');\n    let root = harness.fixture.nativeElement as HTMLElement;\n    (root.querySelector('legacy-product-card button') as HTMLButtonElement).click();\n    await harness.fixture.whenStable();\n    expect(text(root, '.note')).toBe('Added (NgModule), Mechanical keyboard!');\n\n    await harness.navigateByUrl('/history/standalone');\n    root = harness.fixture.nativeElement as HTMLElement;\n    (root.querySelector('app-product-card button') as HTMLButtonElement).click();\n    await harness.fixture.whenStable();\n    expect(text(root, '.note')).toBe('Added (standalone), Mechanical keyboard!');\n  });\n});\n","import { importProvidersFrom } from '@angular/core';\nimport { Routes } from '@angular/router';\nimport { HistoryHome } from './history-home';\nimport { LegacyShopModule } from './legacy-ngmodule/legacy-shop.module';\nimport { NgModulePage } from './legacy-ngmodule/ngmodule-page';\nimport { provideGreeting } from './standalone/greeting';\nimport { StandalonePage } from './standalone/standalone-page';\n\n/** Everything for docs in 02-angular-history-and-why lives under /history. */\nexport const HISTORY_ROUTES: Routes = [\n  {\n    path: '',\n    component: HistoryHome,\n    children: [\n      {\n        path: 'ngmodule',\n        component: NgModulePage,\n        // Bridge: pull the providers out of a legacy ModuleWithProviders into a route injector.\n        providers: [importProvidersFrom(LegacyShopModule.forRoot({ prefix: 'Added (NgModule)' }))],\n      },\n      {\n        path: 'standalone',\n        component: StandalonePage,\n        providers: [provideGreeting({ prefix: 'Added (standalone)' })],\n      },\n    ],\n  },\n];\n\nexport default HISTORY_ROUTES;\n","import { Component } from '@angular/core';\nimport { RouterLink, RouterOutlet } from '@angular/router';\n\n@Component({\n  selector: 'app-history-home',\n  imports: [RouterLink, RouterOutlet],\n  template: `\n    <section class=\"history\">\n      <h2>Module 02: history demos</h2>\n      <nav>\n        <a routerLink=\"ngmodule\">NgModule-based (legacy)</a> ·\n        <a routerLink=\"standalone\">Standalone (modern)</a>\n      </nav>\n      <router-outlet />\n    </section>\n  `,\n})\nexport class HistoryHome {}\n","import { Component, signal } from '@angular/core';\nimport { PRODUCTS, Product } from '../products';\nimport { LegacyShopModule } from './legacy-shop.module';\n\n/**\n * A modern standalone component can import a legacy NgModule directly.\n * The module's exported component and pipe become usable in this template.\n * Its providers come from the route (importProvidersFrom(LegacyShopModule.forRoot(...))).\n */\n@Component({\n  selector: 'app-ngmodule-page',\n  imports: [LegacyShopModule],\n  template: `\n    <h2>NgModule-based (legacy) shop</h2>\n    <p class=\"total\">Total in cart: {{ cartTotal() | legacyPrice }}</p>\n    @for (p of products; track p.id) {\n      <legacy-product-card [product]=\"p\" (addToCart)=\"onAdd($event)\" />\n    }\n  `,\n})\nexport class NgModulePage {\n  protected readonly products = PRODUCTS;\n  protected readonly cartTotal = signal(0);\n\n  onAdd(p: Product): void {\n    this.cartTotal.update((t) => t + p.priceCents);\n  }\n}\n","import { Component, signal } from '@angular/core';\nimport { PRODUCTS, Product } from '../products';\nimport { PricePipe } from './price.pipe';\nimport { ProductCard } from './product-card';\n\n@Component({\n  selector: 'app-standalone-page',\n  imports: [ProductCard, PricePipe],\n  template: `\n    <h2>Standalone (modern) shop</h2>\n    <p class=\"total\">Total in cart: {{ cartTotal() | price }}</p>\n    @for (p of products; track p.id) {\n      <app-product-card [product]=\"p\" (addToCart)=\"onAdd($event)\" />\n    }\n  `,\n})\nexport class StandalonePage {\n  protected readonly products = PRODUCTS;\n  protected readonly cartTotal = signal(0);\n\n  onAdd(p: Product): void {\n    this.cartTotal.update((t) => t + p.priceCents);\n  }\n}\n","/** Tiny in-memory ShopLab catalogue shared by the legacy and modern demos (no API needed). */\nexport interface Product {\n  id: number;\n  name: string;\n  priceCents: number;\n  inStock: boolean;\n}\n\nexport const PRODUCTS: Product[] = [\n  { id: 1, name: 'Mechanical keyboard', priceCents: 8999, inStock: true },\n  { id: 2, name: 'USB-C hub', priceCents: 3450, inStock: false },\n  { id: 3, name: 'Desk lamp', priceCents: 2599, inStock: true },\n];\n"],"file":"/projects/modernization/src/app/02-history/history.spec.ts"}

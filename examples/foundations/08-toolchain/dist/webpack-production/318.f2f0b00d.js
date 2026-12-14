@@ -1,0 +1,2 @@
+"use strict";(Array.isArray(globalThis.webpackChunk)?globalThis.webpackChunk:globalThis.webpackChunk=[]).push([[318],{318(a,n,e){function i(){return"ADMIN_MARKER: admin panel loaded on demand"}e.d(n,{openAdmin:()=>i})}}]);
+//# sourceMappingURL=318.f2f0b00d.js.map

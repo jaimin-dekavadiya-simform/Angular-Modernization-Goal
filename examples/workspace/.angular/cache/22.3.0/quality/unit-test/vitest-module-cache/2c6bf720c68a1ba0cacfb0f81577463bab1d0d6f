@@ -1,0 +1,41 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-4R77QJYA.js", {"importedNames":["SearchBox"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed","fakeAsync"]});
+
+
+// projects/quality/src/app/23-testing/search-box.spec.ts
+
+describe("SearchBox (Vitest fake timers)", () => {
+	beforeEach(() => vi.useFakeTimers());
+	afterEach(() => vi.useRealTimers());
+	it("emits only once, 300 ms after the last keystroke", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent((0,__vite_ssr_import_0__.SearchBox));
+		const emitted = vi.fn();
+		fixture.componentInstance.search.subscribe(emitted);
+		fixture.detectChanges();
+		const input = fixture.nativeElement.querySelector("input");
+		for (const value of [
+			"m",
+			"mu",
+			"mug"
+		]) {
+			input.value = value;
+			input.dispatchEvent(new Event("input"));
+			vi.advanceTimersByTime(100);
+		};
+		expect(emitted).not.toHaveBeenCalled();
+		vi.advanceTimersByTime(200);
+		expect(emitted).toHaveBeenCalledTimes(1);
+		expect(emitted).toHaveBeenCalledWith("mug");
+	});
+});
+describe("legacy fakeAsync in a zoneless workspace", () => {
+	it("throws because fakeAsync needs zone.js (and its testing patch)", () => {
+		expect(() => (0,__vite_ssr_import_2__.fakeAsync)(() => {})()).toThrow(/zone/i);
+	});
+});
+//# debugId=b606247b-5c35-52d6-b7eb-5db1f1160861
+//# sourceMappingURL=spec-app-23-testing-search-box.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3F1YWxpdHkvc3JjL2FwcC8yMy10ZXN0aW5nL3NlYXJjaC1ib3guc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSJdLFtdLFsiNyIsIjgiLCI5Il0se30sIi9jaHVuay00Ujc3UUpZQS5qcyIsIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;;;;;AAGA,SAAS,wCAAwC;CAC/C,iBAAiB,GAAG,cAAc,CAAC;CACnC,gBAAgB,GAAG,cAAc,CAAC;CAElC,GAAG,oDAAoD,YAAY;EACjE,MAAM,UAAU,8BAAQ,mBAAgB,gCAAS;EACjD,MAAM,UAAU,GAAG,GAAG;EACtB,QAAQ,kBAAkB,OAAO,UAAU,OAAO;EAGlD,QAAQ,cAAc;EAEtB,MAAM,QAA0B,QAAQ,cAAc,cAAc,OAAO;EAC3E,WAAW,SAAS;GAAC;GAAK;GAAM;EAAK,GAAG;GACtC,MAAM,QAAQ;GACd,MAAM,cAAc,IAAI,MAAM,OAAO,CAAC;GACtC,GAAG,oBAAoB,GAAG;EAC5B;EACA,OAAO,OAAO,EAAE,IAAI,iBAAiB;EAErC,GAAG,oBAAoB,GAAG;EAC1B,OAAO,OAAO,EAAE,sBAAsB,CAAC;EACvC,OAAO,OAAO,EAAE,qBAAqB,KAAK;CAC5C,CAAC;AACH,CAAC;AAED,SAAS,kDAAkD;CACzD,GAAG,wEAAwE;EACzE,aAAa,0CAAgB,CAAC,CAAC,EAAE,CAAC,EAAE,QAAQ,OAAO;CACrD,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["search-box.spec.ts"],"sourcesContent":["import { TestBed, fakeAsync } from '@angular/core/testing';\r\nimport { SearchBox } from './search-box';\r\n\r\ndescribe('SearchBox (Vitest fake timers)', () => {\r\n  beforeEach(() => vi.useFakeTimers());\r\n  afterEach(() => vi.useRealTimers());\r\n\r\n  it('emits only once, 300 ms after the last keystroke', async () => {\r\n    const fixture = TestBed.createComponent(SearchBox);\r\n    const emitted = vi.fn();\r\n    fixture.componentInstance.search.subscribe(emitted);\r\n    // NOTE: with vi.useFakeTimers() do NOT await whenStable() (it waits on a timer that never\r\n    // fires); render synchronously with detectChanges() instead.\r\n    fixture.detectChanges();\r\n\r\n    const input: HTMLInputElement = fixture.nativeElement.querySelector('input');\r\n    for (const value of ['m', 'mu', 'mug']) {\r\n      input.value = value;\r\n      input.dispatchEvent(new Event('input'));\r\n      vi.advanceTimersByTime(100);\r\n    }\r\n    expect(emitted).not.toHaveBeenCalled(); // only 100 ms since the last keystroke\r\n\r\n    vi.advanceTimersByTime(200);\r\n    expect(emitted).toHaveBeenCalledTimes(1);\r\n    expect(emitted).toHaveBeenCalledWith('mug');\r\n  });\r\n});\r\n\r\ndescribe('legacy fakeAsync in a zoneless workspace', () => {\r\n  it('throws because fakeAsync needs zone.js (and its testing patch)', () => {\r\n    expect(() => fakeAsync(() => {})()).toThrow(/zone/i);\r\n  });\r\n});\r\n"],"file":"/projects/quality/src/app/23-testing/search-box.spec.ts"}

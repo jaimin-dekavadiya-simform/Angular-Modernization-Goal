@@ -1,0 +1,618 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injector","computed","effect","linkedSignal","signal","untracked"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/rxjs-interop.mjs", {"importedNames":["toObservable","toSignal"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["BehaviorSubject","Subject"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Service","computed","effect","signal"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component","computed","inject","linkedSignal","signal"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/di-signals/src/app/10-signals/signals.spec.ts
+
+
+
+
+// projects/di-signals/src/app/10-signals/cart.store.ts
+
+
+var CartStore = class _CartStore {
+	items = (0,__vite_ssr_import_5__.signal)([], ...ngDevMode ? [{ debugName: "items" }] : 
+	/* istanbul ignore next */
+	[]);
+	taxRate = (0,__vite_ssr_import_5__.signal)(.1, ...ngDevMode ? [{ debugName: "taxRate" }] : 
+	/* istanbul ignore next */
+	[]);
+	runs = {
+		subtotal: 0,
+		total: 0,
+		isEmpty: 0,
+		effect: 0
+	};
+	effectLog = [];
+	subtotal = (0,__vite_ssr_import_5__.computed)(() => {
+		this.runs.subtotal++;
+		return this.items().reduce((sum, i) => sum + i.priceCents * i.qty, 0);
+	}, ...ngDevMode ? [{ debugName: "subtotal" }] : 
+	/* istanbul ignore next */
+	[]);
+	total = (0,__vite_ssr_import_5__.computed)(() => {
+		this.runs.total++;
+		return Math.round(this.subtotal() * (1 + this.taxRate()));
+	}, ...ngDevMode ? [{ debugName: "total" }] : 
+	/* istanbul ignore next */
+	[]);
+	isEmpty = (0,__vite_ssr_import_5__.computed)(() => {
+		this.runs.isEmpty++;
+		return this.items().length === 0;
+	}, ...ngDevMode ? [{ debugName: "isEmpty" }] : 
+	/* istanbul ignore next */
+	[]);
+	constructor() {
+		(0,__vite_ssr_import_5__.effect)(() => {
+			this.runs.effect++;
+			this.effectLog.push(this.total());
+		});
+	}
+	add(sku, priceCents) {
+		this.items.update((list) => {
+			const existing = list.find((i) => i.sku === sku);
+			return existing ? list.map((i) => i === existing ? (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, i), { qty: i.qty + 1 }) : i) : [...list, {
+				sku,
+				priceCents,
+				qty: 1
+			}];
+		});
+	}
+	static ɵfac = function CartStore_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _CartStore)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_6__.ɵɵdefineService({
+		token: _CartStore,
+		factory: _CartStore.ɵfac
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassMetadata(CartStore, [{ type: __vite_ssr_import_5__.Service }], () => [], null);
+})();
+// projects/di-signals/src/app/10-signals/signals-page.ts
+
+
+function SignalsPage_Conditional_4_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_8__.ɵɵdomElementStart(0, "p");
+		__vite_ssr_import_8__.ɵɵtext(1, "Cart is empty");
+		__vite_ssr_import_8__.ɵɵdomElementEnd();
+	}
+}
+var SignalsPage = class _SignalsPage {
+	cart = (0,__vite_ssr_import_7__.inject)(CartStore);
+	product = (0,__vite_ssr_import_7__.signal)("shoe", ...ngDevMode ? [{ debugName: "product" }] : 
+	/* istanbul ignore next */
+	[]);
+	sizes = (0,__vite_ssr_import_7__.computed)(() => this.product() === "shoe" ? ["42", "43"] : [
+		"M",
+		"L",
+		"XL"
+	], ...ngDevMode ? [{ debugName: "sizes" }] : 
+	/* istanbul ignore next */
+	[]);
+	size = (0,__vite_ssr_import_7__.linkedSignal)((0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, ngDevMode ? { debugName: "size" } : 
+	/* istanbul ignore next */
+	{}), {
+		source: this.sizes,
+		computation: (list, prev) => prev && list.includes(prev.value) ? prev.value : list[0]
+	}));
+	static ɵfac = function SignalsPage_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _SignalsPage)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineComponent({
+		type: _SignalsPage,
+		selectors: [["shop-signals-page"]],
+		decls: 17,
+		vars: 6,
+		consts: [
+			[
+				"type",
+				"button",
+				"id",
+				"add",
+				3,
+				"click"
+			],
+			[
+				"type",
+				"button",
+				"id",
+				"tax",
+				3,
+				"click"
+			],
+			[
+				"type",
+				"button",
+				"id",
+				"switch",
+				3,
+				"click"
+			],
+			[
+				"type",
+				"button",
+				"id",
+				"xl",
+				3,
+				"click"
+			]
+		],
+		template: function SignalsPage_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_8__.ɵɵdomElementStart(0, "h2");
+				__vite_ssr_import_8__.ɵɵtext(1, "10 · Signals");
+				__vite_ssr_import_8__.ɵɵdomElementEnd();
+				__vite_ssr_import_8__.ɵɵdomElementStart(2, "p");
+				__vite_ssr_import_8__.ɵɵtext(3);
+				__vite_ssr_import_8__.ɵɵdomElementEnd();
+				__vite_ssr_import_8__.ɵɵconditionalCreate(4, SignalsPage_Conditional_4_Template, 2, 0, "p");
+				__vite_ssr_import_8__.ɵɵdomElementStart(5, "button", 0);
+				__vite_ssr_import_8__.ɵɵdomListener("click", function SignalsPage_Template_button_click_5_listener() {
+					return ctx.cart.add("shoe", 5e3);
+				});
+				__vite_ssr_import_8__.ɵɵtext(6, "Add shoe");
+				__vite_ssr_import_8__.ɵɵdomElementEnd();
+				__vite_ssr_import_8__.ɵɵdomElementStart(7, "button", 1);
+				__vite_ssr_import_8__.ɵɵdomListener("click", function SignalsPage_Template_button_click_7_listener() {
+					return ctx.cart.taxRate.set(.2);
+				});
+				__vite_ssr_import_8__.ɵɵtext(8, "Tax 20%");
+				__vite_ssr_import_8__.ɵɵdomElementEnd();
+				__vite_ssr_import_8__.ɵɵdomElementStart(9, "h3");
+				__vite_ssr_import_8__.ɵɵtext(10, "linkedSignal: the chosen size resets when the product changes");
+				__vite_ssr_import_8__.ɵɵdomElementEnd();
+				__vite_ssr_import_8__.ɵɵdomElementStart(11, "button", 2);
+				__vite_ssr_import_8__.ɵɵdomListener("click", function SignalsPage_Template_button_click_11_listener() {
+					return ctx.product.set(ctx.product() === "shoe" ? "shirt" : "shoe");
+				});
+				__vite_ssr_import_8__.ɵɵtext(12);
+				__vite_ssr_import_8__.ɵɵdomElementEnd();
+				__vite_ssr_import_8__.ɵɵdomElementStart(13, "button", 3);
+				__vite_ssr_import_8__.ɵɵdomListener("click", function SignalsPage_Template_button_click_13_listener() {
+					return ctx.size.set("XL");
+				});
+				__vite_ssr_import_8__.ɵɵtext(14, "Pick XL");
+				__vite_ssr_import_8__.ɵɵdomElementEnd();
+				__vite_ssr_import_8__.ɵɵdomElementStart(15, "p");
+				__vite_ssr_import_8__.ɵɵtext(16);
+				__vite_ssr_import_8__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_8__.ɵɵadvance(3);
+				__vite_ssr_import_8__.ɵɵtextInterpolate3("items: ", ctx.cart.items().length, " · subtotal: ", ctx.cart.subtotal(), " · total: ", ctx.cart.total());
+				__vite_ssr_import_8__.ɵɵadvance();
+				__vite_ssr_import_8__.ɵɵconditional(ctx.cart.isEmpty() ? 4 : -1);
+				__vite_ssr_import_8__.ɵɵadvance(8);
+				__vite_ssr_import_8__.ɵɵtextInterpolate1(" Switch product (", ctx.product(), ") ");
+				__vite_ssr_import_8__.ɵɵadvance(4);
+				__vite_ssr_import_8__.ɵɵtextInterpolate1("size: ", ctx.size());
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(SignalsPage, [{
+		type: __vite_ssr_import_7__.Component,
+		args: [{
+			selector: "shop-signals-page",
+			changeDetection: __vite_ssr_import_7__.ChangeDetectionStrategy.OnPush,
+			template: `
+    <h2>10 \xB7 Signals</h2>
+    <p>items: {{ cart.items().length }} \xB7 subtotal: {{ cart.subtotal() }} \xB7 total: {{ cart.total() }}</p>
+    @if (cart.isEmpty()) {
+      <p>Cart is empty</p>
+    }
+    <button type="button" id="add" (click)="cart.add('shoe', 5000)">Add shoe</button>
+    <button type="button" id="tax" (click)="cart.taxRate.set(0.2)">Tax 20%</button>
+
+    <h3>linkedSignal: the chosen size resets when the product changes</h3>
+    <button type="button" id="switch" (click)="product.set(product() === 'shoe' ? 'shirt' : 'shoe')">
+      Switch product ({{ product() }})
+    </button>
+    <button type="button" id="xl" (click)="size.set('XL')">Pick XL</button>
+    <p>size: {{ size() }}</p>
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassDebugInfo(SignalsPage, {
+		className: "SignalsPage",
+		filePath: "projects/di-signals/src/app/10-signals/signals-page.ts",
+		lineNumber: 25
+	});
+})();
+// projects/di-signals/src/app/10-signals/signals.spec.ts
+describe("10 signals: basics", () => {
+	it("signal: read by calling, write with set/update; asReadonly hides the setters", () => {
+		const n = (0,__vite_ssr_import_1__.signal)(1, ...ngDevMode ? [{ debugName: "n" }] : 
+		/* istanbul ignore next */
+		[]);
+		n.set(2);
+		n.update((v) => v * 10);
+		expect(n()).toBe(20);
+		const ro = n.asReadonly();
+		expect(ro()).toBe(20);
+		expect(ro.set).toBeUndefined();
+	});
+	it("computed is lazy: never runs until read", () => {
+		let runs = 0;
+		const a = (0,__vite_ssr_import_1__.signal)(1, ...ngDevMode ? [{ debugName: "a" }] : 
+		/* istanbul ignore next */
+		[]);
+		const double = (0,__vite_ssr_import_1__.computed)(() => (runs++, a() * 2), ...ngDevMode ? [{ debugName: "double" }] : 
+		/* istanbul ignore next */
+		[]);
+		expect(runs).toBe(0);
+		expect(double()).toBe(2);
+		expect(runs).toBe(1);
+	});
+	it("computed is memoized: repeated reads and unrelated writes do not recompute", () => {
+		let runs = 0;
+		const a = (0,__vite_ssr_import_1__.signal)(1, ...ngDevMode ? [{ debugName: "a" }] : 
+		/* istanbul ignore next */
+		[]);
+		const unrelated = (0,__vite_ssr_import_1__.signal)(0, ...ngDevMode ? [{ debugName: "unrelated" }] : 
+		/* istanbul ignore next */
+		[]);
+		const double = (0,__vite_ssr_import_1__.computed)(() => (runs++, a() * 2), ...ngDevMode ? [{ debugName: "double" }] : 
+		/* istanbul ignore next */
+		[]);
+		double();
+		double();
+		unrelated.set(5);
+		double();
+		expect(runs).toBe(1);
+		a.set(2);
+		expect(double()).toBe(4);
+		expect(runs).toBe(2);
+	});
+	it("computed has dynamic dependencies: only what the last run read", () => {
+		let runs = 0;
+		const useA = (0,__vite_ssr_import_1__.signal)(true, ...ngDevMode ? [{ debugName: "useA" }] : 
+		/* istanbul ignore next */
+		[]);
+		const a = (0,__vite_ssr_import_1__.signal)("A", ...ngDevMode ? [{ debugName: "a" }] : 
+		/* istanbul ignore next */
+		[]);
+		const b = (0,__vite_ssr_import_1__.signal)("B", ...ngDevMode ? [{ debugName: "b" }] : 
+		/* istanbul ignore next */
+		[]);
+		const pick = (0,__vite_ssr_import_1__.computed)(() => (runs++, useA() ? a() : b()), ...ngDevMode ? [{ debugName: "pick" }] : 
+		/* istanbul ignore next */
+		[]);
+		expect(pick()).toBe("A");
+		b.set("B2");
+		pick();
+		expect(runs).toBe(1);
+		useA.set(false);
+		expect(pick()).toBe("B2");
+		a.set("A2");
+		pick();
+		expect(runs).toBe(2);
+	});
+	it("in-place mutation is invisible; an immutable update is seen", () => {
+		const list = (0,__vite_ssr_import_1__.signal)([1], ...ngDevMode ? [{ debugName: "list" }] : 
+		/* istanbul ignore next */
+		[]);
+		const len = (0,__vite_ssr_import_1__.computed)(() => list().length, ...ngDevMode ? [{ debugName: "len" }] : 
+		/* istanbul ignore next */
+		[]);
+		expect(len()).toBe(1);
+		list().push(2);
+		expect(len()).toBe(1);
+		list.update((l) => [...l, 3]);
+		expect(len()).toBe(3);
+	});
+	it("custom equal short-circuits downstream work", () => {
+		let runs = 0;
+		const user = (0,__vite_ssr_import_1__.signal)({
+			id: 1,
+			name: "A"
+		}, (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, ngDevMode ? { debugName: "user" } : 
+		/* istanbul ignore next */
+		{}), { equal: (x, y) => x.id === y.id }));
+		const label = (0,__vite_ssr_import_1__.computed)(() => (runs++, `user#${user().id}`), ...ngDevMode ? [{ debugName: "label" }] : 
+		/* istanbul ignore next */
+		[]);
+		label();
+		user.set({
+			id: 1,
+			name: "renamed"
+		});
+		expect(label()).toBe("user#1");
+		expect(runs).toBe(1);
+		user.set({
+			id: 2,
+			name: "B"
+		});
+		expect(label()).toBe("user#2");
+		expect(runs).toBe(2);
+	});
+});
+describe("10 signals: cart graph (the visual)", () => {
+	it("nothing computes until something reads (lazy), then only what is read", () => {
+		const cart = __vite_ssr_import_2__.TestBed.inject(CartStore);
+		expect(cart.runs).toMatchObject({
+			subtotal: 0,
+			total: 0,
+			isEmpty: 0
+		});
+		cart.add("shoe", 5e3);
+		expect(cart.runs).toMatchObject({
+			subtotal: 0,
+			total: 0,
+			isEmpty: 0
+		});
+		expect(cart.total()).toBe(5500);
+		expect(cart.runs).toMatchObject({
+			subtotal: 1,
+			total: 1,
+			isEmpty: 0
+		});
+	});
+	it("diamond is glitch-free: the effect never sees a mixed (new subtotal, old tax) state", () => {
+		const cart = __vite_ssr_import_2__.TestBed.inject(CartStore);
+		cart.add("shoe", 1e4);
+		__vite_ssr_import_2__.TestBed.tick();
+		expect(cart.effectLog).toEqual([11e3]);
+		cart.add("shoe", 1e4);
+		cart.taxRate.set(.5);
+		__vite_ssr_import_2__.TestBed.tick();
+		expect(cart.effectLog).toEqual([11e3, 3e4]);
+		expect(cart.runs.total).toBe(2);
+		expect(cart.runs.subtotal).toBe(2);
+	});
+	it("a computed that lands on an equal value does not re-run its consumers", () => {
+		const cart = __vite_ssr_import_2__.TestBed.inject(CartStore);
+		let downstream = 0;
+		const msg = (0,__vite_ssr_import_1__.computed)(() => (downstream++, cart.isEmpty() ? "empty" : "has items"), ...ngDevMode ? [{ debugName: "msg" }] : 
+		/* istanbul ignore next */
+		[]);
+		expect(msg()).toBe("empty");
+		cart.add("a", 1);
+		expect(msg()).toBe("has items");
+		expect(downstream).toBe(2);
+		cart.add("b", 2);
+		expect(msg()).toBe("has items");
+		expect(cart.runs.isEmpty).toBe(3);
+		expect(downstream).toBe(2);
+	});
+});
+describe("10 signals: cart graph, scenarios used by visuals/signal-graph.html", () => {
+	it("equal short-circuit: reordering items recomputes subtotal but NOT total or the effect", () => {
+		const cart = __vite_ssr_import_2__.TestBed.inject(CartStore);
+		cart.add("shoe", 1e4);
+		cart.add("hat", 5e3);
+		__vite_ssr_import_2__.TestBed.tick();
+		expect(cart.effectLog).toEqual([16500]);
+		expect(cart.runs).toMatchObject({
+			subtotal: 1,
+			total: 1,
+			effect: 1,
+			isEmpty: 0
+		});
+		cart.items.update((l) => [...l].reverse());
+		__vite_ssr_import_2__.TestBed.tick();
+		expect(cart.runs).toMatchObject({
+			subtotal: 2,
+			total: 1,
+			effect: 1
+		});
+		expect(cart.effectLog).toEqual([16500]);
+	});
+	it("setting a signal to an equal value notifies nobody", () => {
+		const cart = __vite_ssr_import_2__.TestBed.inject(CartStore);
+		cart.add("shoe", 1e4);
+		__vite_ssr_import_2__.TestBed.tick();
+		cart.taxRate.set(.1);
+		__vite_ssr_import_2__.TestBed.tick();
+		expect(cart.runs).toMatchObject({
+			subtotal: 1,
+			total: 1,
+			effect: 1
+		});
+	});
+});
+describe("10 signals: effect", () => {
+	it("root effect runs asynchronously (tick/microtask), not on the write", () => {
+		const log = [];
+		const s = (0,__vite_ssr_import_1__.signal)(1, ...ngDevMode ? [{ debugName: "s" }] : 
+		/* istanbul ignore next */
+		[]);
+		__vite_ssr_import_2__.TestBed.runInInjectionContext(() => (0,__vite_ssr_import_1__.effect)(() => void log.push(s())));
+		expect(log).toEqual([]);
+		__vite_ssr_import_2__.TestBed.tick();
+		expect(log).toEqual([1]);
+		s.set(2);
+		s.set(3);
+		expect(log).toEqual([1]);
+		__vite_ssr_import_2__.TestBed.tick();
+		expect(log).toEqual([1, 3]);
+	});
+	it("untracked: reads inside do not become dependencies", () => {
+		const log = [];
+		const a = (0,__vite_ssr_import_1__.signal)("a1", ...ngDevMode ? [{ debugName: "a" }] : 
+		/* istanbul ignore next */
+		[]);
+		const b = (0,__vite_ssr_import_1__.signal)("b1", ...ngDevMode ? [{ debugName: "b" }] : 
+		/* istanbul ignore next */
+		[]);
+		__vite_ssr_import_2__.TestBed.runInInjectionContext(() => (0,__vite_ssr_import_1__.effect)(() => void log.push(`${a()}+${(0,__vite_ssr_import_1__.untracked)(b)}`)));
+		__vite_ssr_import_2__.TestBed.tick();
+		b.set("b2");
+		__vite_ssr_import_2__.TestBed.tick();
+		expect(log).toEqual(["a1+b1"]);
+		a.set("a2");
+		__vite_ssr_import_2__.TestBed.tick();
+		expect(log).toEqual(["a1+b1", "a2+b2"]);
+	});
+	it("onCleanup runs before the next run and on destroy", () => {
+		const log = [];
+		const s = (0,__vite_ssr_import_1__.signal)(1, ...ngDevMode ? [{ debugName: "s" }] : 
+		/* istanbul ignore next */
+		[]);
+		const ref = __vite_ssr_import_2__.TestBed.runInInjectionContext(() => (0,__vite_ssr_import_1__.effect)((onCleanup) => {
+			const v = s();
+			log.push(`start ${v}`);
+			onCleanup(() => log.push(`cleanup ${v}`));
+		}));
+		__vite_ssr_import_2__.TestBed.tick();
+		s.set(2);
+		__vite_ssr_import_2__.TestBed.tick();
+		ref.destroy();
+		expect(log).toEqual([
+			"start 1",
+			"cleanup 1",
+			"start 2",
+			"cleanup 2"
+		]);
+	});
+	it("effect outside an injection context throws NG0203 unless you pass an injector", () => {
+		expect(() => (0,__vite_ssr_import_1__.effect)(() => {})).toThrowError(/NG0203/);
+		const ref = (0,__vite_ssr_import_1__.effect)(() => {}, (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, ngDevMode ? { debugName: "ref" } : 
+		/* istanbul ignore next */
+		{}), { injector: __vite_ssr_import_2__.TestBed.inject((0,__vite_ssr_import_1__.Injector)) }));
+		ref.destroy();
+	});
+	it("writing a signal inside an effect is allowed by default (but usually a smell)", () => {
+		const a = (0,__vite_ssr_import_1__.signal)(1, ...ngDevMode ? [{ debugName: "a" }] : 
+		/* istanbul ignore next */
+		[]);
+		const mirror = (0,__vite_ssr_import_1__.signal)(0, ...ngDevMode ? [{ debugName: "mirror" }] : 
+		/* istanbul ignore next */
+		[]);
+		__vite_ssr_import_2__.TestBed.runInInjectionContext(() => (0,__vite_ssr_import_1__.effect)(() => mirror.set(a() * 2)));
+		__vite_ssr_import_2__.TestBed.tick();
+		expect(mirror()).toBe(2);
+	});
+});
+describe("10 signals: linkedSignal", () => {
+	it("short form: writable, resets when its dependencies change", () => {
+		const options = (0,__vite_ssr_import_1__.signal)([
+			"S",
+			"M",
+			"L"
+		], ...ngDevMode ? [{ debugName: "options" }] : 
+		/* istanbul ignore next */
+		[]);
+		const selected = (0,__vite_ssr_import_1__.linkedSignal)(() => options()[0], ...ngDevMode ? [{ debugName: "selected" }] : 
+		/* istanbul ignore next */
+		[]);
+		expect(selected()).toBe("S");
+		selected.set("L");
+		expect(selected()).toBe("L");
+		options.set(["XS", "S"]);
+		expect(selected()).toBe("XS");
+	});
+	it("long form: previous value lets you keep the selection when still valid", () => {
+		const sizes = (0,__vite_ssr_import_1__.signal)(["M", "L"], ...ngDevMode ? [{ debugName: "sizes" }] : 
+		/* istanbul ignore next */
+		[]);
+		const size = (0,__vite_ssr_import_1__.linkedSignal)((0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, ngDevMode ? { debugName: "size" } : 
+		/* istanbul ignore next */
+		{}), {
+			source: sizes,
+			computation: (list, prev) => prev && list.includes(prev.value) ? prev.value : list[0]
+		}));
+		size.set("L");
+		sizes.set([
+			"S",
+			"M",
+			"L"
+		]);
+		expect(size()).toBe("L");
+		sizes.set(["S", "M"]);
+		expect(size()).toBe("S");
+	});
+	it("is lazy and memoized like computed", () => {
+		let runs = 0;
+		const src = (0,__vite_ssr_import_1__.signal)(1, ...ngDevMode ? [{ debugName: "src" }] : 
+		/* istanbul ignore next */
+		[]);
+		const l = (0,__vite_ssr_import_1__.linkedSignal)(() => (runs++, src() * 2), ...ngDevMode ? [{ debugName: "l" }] : 
+		/* istanbul ignore next */
+		[]);
+		expect(runs).toBe(0);
+		l();
+		l();
+		expect(runs).toBe(1);
+	});
+	it("the `set` option in the 22.3 typings intercepts writes", () => {
+		const base = (0,__vite_ssr_import_1__.signal)(10, ...ngDevMode ? [{ debugName: "base" }] : 
+		/* istanbul ignore next */
+		[]);
+		const clamped = (0,__vite_ssr_import_1__.linkedSignal)(() => base(), (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, ngDevMode ? { debugName: "clamped" } : 
+		/* istanbul ignore next */
+		{}), { set: (value, rawSet) => rawSet(Math.min(value, 100)) }));
+		clamped.set(500);
+		expect(clamped()).toBe(100);
+	});
+});
+describe("10 signals: rxjs interop (details in doc 12)", () => {
+	it("toSignal: initialValue / requireSync", () => {
+		const subject = new __vite_ssr_import_4__.Subject();
+		__vite_ssr_import_2__.TestBed.runInInjectionContext(() => {
+			const s = (0,__vite_ssr_import_3__.toSignal)(subject, { initialValue: 0 });
+			expect(s()).toBe(0);
+			subject.next(5);
+			expect(s()).toBe(5);
+			const sync = (0,__vite_ssr_import_3__.toSignal)(new __vite_ssr_import_4__.BehaviorSubject("x"), { requireSync: true });
+			expect(sync()).toBe("x");
+		});
+	});
+	it("toObservable emits via an effect: first value on tick, writes coalesced", () => {
+		const s = (0,__vite_ssr_import_1__.signal)(1, ...ngDevMode ? [{ debugName: "s" }] : 
+		/* istanbul ignore next */
+		[]);
+		const seen = [];
+		__vite_ssr_import_2__.TestBed.runInInjectionContext(() => (0,__vite_ssr_import_3__.toObservable)(s).subscribe((v) => seen.push(v)));
+		__vite_ssr_import_2__.TestBed.tick();
+		s.set(2);
+		s.set(3);
+		__vite_ssr_import_2__.TestBed.tick();
+		expect(seen).toEqual([1, 3]);
+	});
+});
+describe("10 signals: in a component template (OnPush, zoneless)", () => {
+	it("a signal write in a click re-renders the view with no markForCheck", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent(SignalsPage);
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		expect(el.textContent).toContain("Cart is empty");
+		el.querySelector("#add").click();
+		await fixture.whenStable();
+		expect(el.textContent).toContain("total: 5500");
+		expect(el.textContent).not.toContain("Cart is empty");
+	});
+	it("linkedSignal in a template: the chosen size resets when it is no longer valid", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent(SignalsPage);
+		await fixture.whenStable();
+		const el = fixture.nativeElement;
+		const click = async (id) => {
+			el.querySelector(id).click();
+			await fixture.whenStable();
+		};
+		expect(el.textContent).toContain("size: 42");
+		await click("#switch");
+		expect(el.textContent).toContain("size: M");
+		await click("#xl");
+		expect(el.textContent).toContain("size: XL");
+		await click("#switch");
+		expect(el.textContent).toContain("size: 42");
+	});
+});
+//# debugId=556ae260-6694-5c71-9352-dc237b68cf79
+//# sourceMappingURL=spec-app-10-signals-signals.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2RpLXNpZ25hbHMvc3JjL2FwcC8xMC1zaWduYWxzL3NpZ25hbHMuc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiXSxbXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiXSx7fSwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3J4anMtaW50ZXJvcC5tanMiLCIvbm9kZV9tb2R1bGVzL3J4anMvZGlzdC9janMvaW5kZXguanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275fac","\\u0275\\u0275domElementStart","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","signal","computed","\\u0275\\u0275conditionalCreate","\\u0275\\u0275domListener","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate3","\\u0275\\u0275conditional","\\u0275\\u0275textInterpolate1","effect","linkedSignal"],"ignoreList":[],"sources":["signals.spec.ts","cart.store.ts","signals-page.ts"],"sourcesContent":["import { Injector, computed, effect, linkedSignal, signal, untracked } from '@angular/core';\r\nimport { TestBed } from '@angular/core/testing';\r\nimport { toObservable, toSignal } from '@angular/core/rxjs-interop';\r\nimport { BehaviorSubject, Subject } from 'rxjs';\r\nimport { CartStore } from './cart.store';\r\nimport { SignalsPage } from './signals-page';\r\n\r\ndescribe('10 signals: basics', () => {\r\n  it('signal: read by calling, write with set/update; asReadonly hides the setters', () => {\r\n    const n = signal(1);\r\n    n.set(2);\r\n    n.update((v) => v * 10);\r\n    expect(n()).toBe(20);\r\n    const ro = n.asReadonly();\r\n    expect(ro()).toBe(20);\r\n    expect((ro as unknown as { set?: unknown }).set).toBeUndefined();\r\n  });\r\n\r\n  it('computed is lazy: never runs until read', () => {\r\n    let runs = 0;\r\n    const a = signal(1);\r\n    const double = computed(() => (runs++, a() * 2));\r\n    expect(runs).toBe(0);\r\n    expect(double()).toBe(2);\r\n    expect(runs).toBe(1);\r\n  });\r\n\r\n  it('computed is memoized: repeated reads and unrelated writes do not recompute', () => {\r\n    let runs = 0;\r\n    const a = signal(1);\r\n    const unrelated = signal(0);\r\n    const double = computed(() => (runs++, a() * 2));\r\n    double();\r\n    double();\r\n    unrelated.set(5);\r\n    double();\r\n    expect(runs).toBe(1);\r\n    a.set(2);\r\n    expect(double()).toBe(4);\r\n    expect(runs).toBe(2);\r\n  });\r\n\r\n  it('computed has dynamic dependencies: only what the last run read', () => {\r\n    let runs = 0;\r\n    const useA = signal(true);\r\n    const a = signal('A');\r\n    const b = signal('B');\r\n    const pick = computed(() => (runs++, useA() ? a() : b()));\r\n    expect(pick()).toBe('A');\r\n    b.set('B2'); // not a dependency right now\r\n    pick();\r\n    expect(runs).toBe(1);\r\n    useA.set(false);\r\n    expect(pick()).toBe('B2');\r\n    a.set('A2'); // no longer a dependency\r\n    pick();\r\n    expect(runs).toBe(2);\r\n  });\r\n\r\n  it('in-place mutation is invisible; an immutable update is seen', () => {\r\n    const list = signal<number[]>([1]);\r\n    const len = computed(() => list().length);\r\n    expect(len()).toBe(1);\r\n    list().push(2); // same reference: nobody is told\r\n    expect(len()).toBe(1); // STALE\r\n    list.update((l) => [...l, 3]);\r\n    expect(len()).toBe(3);\r\n  });\r\n\r\n  it('custom equal short-circuits downstream work', () => {\r\n    let runs = 0;\r\n    const user = signal({ id: 1, name: 'A' }, { equal: (x, y) => x.id === y.id });\r\n    const label = computed(() => (runs++, `user#${user().id}`));\r\n    label();\r\n    user.set({ id: 1, name: 'renamed' }); // \"equal\": ignored\r\n    expect(label()).toBe('user#1');\r\n    expect(runs).toBe(1);\r\n    user.set({ id: 2, name: 'B' });\r\n    expect(label()).toBe('user#2');\r\n    expect(runs).toBe(2);\r\n  });\r\n});\r\n\r\ndescribe('10 signals: cart graph (the visual)', () => {\r\n  it('nothing computes until something reads (lazy), then only what is read', () => {\r\n    const cart = TestBed.inject(CartStore);\r\n    expect(cart.runs).toMatchObject({ subtotal: 0, total: 0, isEmpty: 0 });\r\n    cart.add('shoe', 5000);\r\n    expect(cart.runs).toMatchObject({ subtotal: 0, total: 0, isEmpty: 0 }); // dirty, not recomputed\r\n    expect(cart.total()).toBe(5500);\r\n    expect(cart.runs).toMatchObject({ subtotal: 1, total: 1, isEmpty: 0 }); // isEmpty never read\r\n  });\r\n\r\n  it('diamond is glitch-free: the effect never sees a mixed (new subtotal, old tax) state', () => {\r\n    const cart = TestBed.inject(CartStore);\r\n    cart.add('shoe', 10000);\r\n    TestBed.tick();\r\n    expect(cart.effectLog).toEqual([11000]);\r\n    // change BOTH parents of `total`: subtotal (via items) and taxRate\r\n    cart.add('shoe', 10000); // subtotal 20000\r\n    cart.taxRate.set(0.5);\r\n    TestBed.tick();\r\n    // stale-tax glitch would be 22000, stale-subtotal 16500; consistent value is 30000\r\n    expect(cart.effectLog).toEqual([11000, 30000]);\r\n    expect(cart.runs.total).toBe(2);\r\n    expect(cart.runs.subtotal).toBe(2);\r\n  });\r\n\r\n  it('a computed that lands on an equal value does not re-run its consumers', () => {\r\n    const cart = TestBed.inject(CartStore);\r\n    let downstream = 0;\r\n    const msg = computed(() => (downstream++, cart.isEmpty() ? 'empty' : 'has items'));\r\n    expect(msg()).toBe('empty');\r\n    cart.add('a', 1);\r\n    expect(msg()).toBe('has items');\r\n    expect(downstream).toBe(2);\r\n    cart.add('b', 2); // items changed, isEmpty is still false\r\n    expect(msg()).toBe('has items');\r\n    expect(cart.runs.isEmpty).toBe(3); // isEmpty re-ran...\r\n    expect(downstream).toBe(2); // ...but msg did not\r\n  });\r\n});\r\n\r\ndescribe('10 signals: cart graph, scenarios used by visuals/signal-graph.html', () => {\r\n  it('equal short-circuit: reordering items recomputes subtotal but NOT total or the effect', () => {\r\n    const cart = TestBed.inject(CartStore);\r\n    cart.add('shoe', 10000);\r\n    cart.add('hat', 5000);\r\n    TestBed.tick();\r\n    expect(cart.effectLog).toEqual([16500]);\r\n    expect(cart.runs).toMatchObject({ subtotal: 1, total: 1, effect: 1, isEmpty: 0 });\r\n    cart.items.update((l) => [...l].reverse()); // new array, same subtotal\r\n    TestBed.tick();\r\n    expect(cart.runs).toMatchObject({ subtotal: 2, total: 1, effect: 1 });\r\n    expect(cart.effectLog).toEqual([16500]);\r\n  });\r\n\r\n  it('setting a signal to an equal value notifies nobody', () => {\r\n    const cart = TestBed.inject(CartStore);\r\n    cart.add('shoe', 10000);\r\n    TestBed.tick();\r\n    cart.taxRate.set(0.1); // already 0.1\r\n    TestBed.tick();\r\n    expect(cart.runs).toMatchObject({ subtotal: 1, total: 1, effect: 1 });\r\n  });\r\n});\r\n\r\ndescribe('10 signals: effect', () => {\r\n  it('root effect runs asynchronously (tick/microtask), not on the write', () => {\r\n    const log: number[] = [];\r\n    const s = signal(1);\r\n    TestBed.runInInjectionContext(() => effect(() => void log.push(s())));\r\n    expect(log).toEqual([]); // not even the first run yet\r\n    TestBed.tick();\r\n    expect(log).toEqual([1]);\r\n    s.set(2);\r\n    s.set(3);\r\n    expect(log).toEqual([1]);\r\n    TestBed.tick();\r\n    expect(log).toEqual([1, 3]); // 2 was never observed: writes are batched\r\n  });\r\n\r\n  it('untracked: reads inside do not become dependencies', () => {\r\n    const log: string[] = [];\r\n    const a = signal('a1');\r\n    const b = signal('b1');\r\n    TestBed.runInInjectionContext(() => effect(() => void log.push(`${a()}+${untracked(b)}`)));\r\n    TestBed.tick();\r\n    b.set('b2');\r\n    TestBed.tick();\r\n    expect(log).toEqual(['a1+b1']);\r\n    a.set('a2');\r\n    TestBed.tick();\r\n    expect(log).toEqual(['a1+b1', 'a2+b2']);\r\n  });\r\n\r\n  it('onCleanup runs before the next run and on destroy', () => {\r\n    const log: string[] = [];\r\n    const s = signal(1);\r\n    const ref = TestBed.runInInjectionContext(() =>\r\n      effect((onCleanup) => {\r\n        const v = s();\r\n        log.push(`start ${v}`);\r\n        onCleanup(() => log.push(`cleanup ${v}`));\r\n      }),\r\n    );\r\n    TestBed.tick();\r\n    s.set(2);\r\n    TestBed.tick();\r\n    ref.destroy();\r\n    expect(log).toEqual(['start 1', 'cleanup 1', 'start 2', 'cleanup 2']);\r\n  });\r\n\r\n  it('effect outside an injection context throws NG0203 unless you pass an injector', () => {\r\n    expect(() => effect(() => {})).toThrowError(/NG0203/);\r\n    const ref = effect(() => {}, { injector: TestBed.inject(Injector) });\r\n    ref.destroy();\r\n  });\r\n\r\n  it('writing a signal inside an effect is allowed by default (but usually a smell)', () => {\r\n    const a = signal(1);\r\n    const mirror = signal(0);\r\n    TestBed.runInInjectionContext(() => effect(() => mirror.set(a() * 2)));\r\n    TestBed.tick();\r\n    expect(mirror()).toBe(2); // a computed would have been the right tool\r\n  });\r\n});\r\n\r\ndescribe('10 signals: linkedSignal', () => {\r\n  it('short form: writable, resets when its dependencies change', () => {\r\n    const options = signal(['S', 'M', 'L']);\r\n    const selected = linkedSignal(() => options()[0]);\r\n    expect(selected()).toBe('S');\r\n    selected.set('L');\r\n    expect(selected()).toBe('L');\r\n    options.set(['XS', 'S']);\r\n    expect(selected()).toBe('XS'); // reset by the source\r\n  });\r\n\r\n  it('long form: previous value lets you keep the selection when still valid', () => {\r\n    const sizes = signal(['M', 'L']);\r\n    const size = linkedSignal<string[], string>({\r\n      source: sizes,\r\n      computation: (list, prev) => (prev && list.includes(prev.value) ? prev.value : list[0]),\r\n    });\r\n    size.set('L');\r\n    sizes.set(['S', 'M', 'L']);\r\n    expect(size()).toBe('L'); // kept\r\n    sizes.set(['S', 'M']);\r\n    expect(size()).toBe('S'); // reset\r\n  });\r\n\r\n  it('is lazy and memoized like computed', () => {\r\n    let runs = 0;\r\n    const src = signal(1);\r\n    const l = linkedSignal(() => (runs++, src() * 2));\r\n    expect(runs).toBe(0);\r\n    l();\r\n    l();\r\n    expect(runs).toBe(1);\r\n  });\r\n\r\n  it('the `set` option in the 22.3 typings intercepts writes', () => {\r\n    const base = signal(10);\r\n    const clamped = linkedSignal(() => base(), {\r\n      set: (value, rawSet) => rawSet(Math.min(value, 100)),\r\n    });\r\n    clamped.set(500);\r\n    expect(clamped()).toBe(100);\r\n  });\r\n});\r\n\r\ndescribe('10 signals: rxjs interop (details in doc 12)', () => {\r\n  it('toSignal: initialValue / requireSync', () => {\r\n    const subject = new Subject<number>();\r\n    TestBed.runInInjectionContext(() => {\r\n      const s = toSignal(subject, { initialValue: 0 });\r\n      expect(s()).toBe(0);\r\n      subject.next(5);\r\n      expect(s()).toBe(5);\r\n      const sync = toSignal(new BehaviorSubject('x'), { requireSync: true });\r\n      expect(sync()).toBe('x');\r\n    });\r\n  });\r\n\r\n  it('toObservable emits via an effect: first value on tick, writes coalesced', () => {\r\n    const s = signal(1);\r\n    const seen: number[] = [];\r\n    TestBed.runInInjectionContext(() => toObservable(s).subscribe((v) => seen.push(v)));\r\n    TestBed.tick();\r\n    s.set(2);\r\n    s.set(3);\r\n    TestBed.tick();\r\n    expect(seen).toEqual([1, 3]);\r\n  });\r\n});\r\n\r\ndescribe('10 signals: in a component template (OnPush, zoneless)', () => {\r\n  it('a signal write in a click re-renders the view with no markForCheck', async () => {\r\n    const fixture = TestBed.createComponent(SignalsPage);\r\n    await fixture.whenStable();\r\n    const el = fixture.nativeElement as HTMLElement;\r\n    expect(el.textContent).toContain('Cart is empty');\r\n    (el.querySelector('#add') as HTMLButtonElement).click();\r\n    await fixture.whenStable();\r\n    expect(el.textContent).toContain('total: 5500');\r\n    expect(el.textContent).not.toContain('Cart is empty');\r\n  });\r\n\r\n  it('linkedSignal in a template: the chosen size resets when it is no longer valid', async () => {\r\n    const fixture = TestBed.createComponent(SignalsPage);\r\n    await fixture.whenStable();\r\n    const el = fixture.nativeElement as HTMLElement;\r\n    const click = async (id: string) => {\r\n      (el.querySelector(id) as HTMLButtonElement).click();\r\n      await fixture.whenStable();\r\n    };\r\n    expect(el.textContent).toContain('size: 42');\r\n    await click('#switch'); // shirt\r\n    expect(el.textContent).toContain('size: M');\r\n    await click('#xl');\r\n    expect(el.textContent).toContain('size: XL');\r\n    await click('#switch'); // shoe: XL invalid -> first size\r\n    expect(el.textContent).toContain('size: 42');\r\n  });\r\n});\r\n","import { Service, computed, effect, signal } from '@angular/core';\n\nexport interface CartItem {\n  readonly sku: string;\n  readonly priceCents: number;\n  readonly qty: number;\n}\n\n/**\n * The cart graph from visuals/signal-graph.html:\n *\n *   items ──► subtotal ──► total ──► (effect)\n *   taxRate ─────────────────┘\n *   items ──► isEmpty\n *\n * Every `computed` counts how many times its function really ran, so tests (and\n * the doc) can PROVE laziness, memoization and glitch-freedom.\n */\n@Service()\nexport class CartStore {\n  readonly items = signal<readonly CartItem[]>([]);\n  readonly taxRate = signal(0.1);\n\n  readonly runs = { subtotal: 0, total: 0, isEmpty: 0, effect: 0 };\n  readonly effectLog: number[] = [];\n\n  readonly subtotal = computed(() => {\n    this.runs.subtotal++;\n    return this.items().reduce((sum, i) => sum + i.priceCents * i.qty, 0);\n  });\n\n  readonly total = computed(() => {\n    this.runs.total++;\n    return Math.round(this.subtotal() * (1 + this.taxRate()));\n  });\n\n  readonly isEmpty = computed(() => {\n    this.runs.isEmpty++;\n    return this.items().length === 0;\n  });\n\n  constructor() {\n    // Root effect (created in a service): runs as a microtask, never synchronously.\n    effect(() => {\n      this.runs.effect++;\n      this.effectLog.push(this.total());\n    });\n  }\n\n  add(sku: string, priceCents: number): void {\n    // immutable update: a NEW array, so the signal's `===` check sees a change\n    this.items.update((list) => {\n      const existing = list.find((i) => i.sku === sku);\n      return existing\n        ? list.map((i) => (i === existing ? { ...i, qty: i.qty + 1 } : i))\n        : [...list, { sku, priceCents, qty: 1 }];\n    });\n  }\n}\n","import { ChangeDetectionStrategy, Component, computed, inject, linkedSignal, signal } from '@angular/core';\nimport { CartStore } from './cart.store';\n\n/** A signals-in-templates page: no async pipe, no markForCheck, OnPush by default. */\n@Component({\n  selector: 'shop-signals-page',\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `\n    <h2>10 · Signals</h2>\n    <p>items: {{ cart.items().length }} · subtotal: {{ cart.subtotal() }} · total: {{ cart.total() }}</p>\n    @if (cart.isEmpty()) {\n      <p>Cart is empty</p>\n    }\n    <button type=\"button\" id=\"add\" (click)=\"cart.add('shoe', 5000)\">Add shoe</button>\n    <button type=\"button\" id=\"tax\" (click)=\"cart.taxRate.set(0.2)\">Tax 20%</button>\n\n    <h3>linkedSignal: the chosen size resets when the product changes</h3>\n    <button type=\"button\" id=\"switch\" (click)=\"product.set(product() === 'shoe' ? 'shirt' : 'shoe')\">\n      Switch product ({{ product() }})\n    </button>\n    <button type=\"button\" id=\"xl\" (click)=\"size.set('XL')\">Pick XL</button>\n    <p>size: {{ size() }}</p>\n  `,\n})\nexport class SignalsPage {\n  protected readonly cart = inject(CartStore);\n  protected readonly product = signal<'shoe' | 'shirt'>('shoe');\n  protected readonly sizes = computed(() => (this.product() === 'shoe' ? ['42', '43'] : ['M', 'L', 'XL']));\n  protected readonly size = linkedSignal<string[], string>({\n    source: this.sizes,\n    computation: (list, prev) => (prev && list.includes(prev.value) ? prev.value : list[0]),\n  });\n}\n"],"file":"/projects/di-signals/src/app/10-signals/signals.spec.ts"}

@@ -1,0 +1,439 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-4BE72QJS.js", {"importedNames":["LifecycleLog"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component","DestroyRef","afterNextRender","inject","input","signal"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/rxjs-interop.mjs", {"importedNames":["takeUntilDestroyed"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["Subject"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/components/src/app/08-lifecycle-hooks/lifecycle-extras.spec.ts
+
+
+
+
+
+var _c0 = ["*"];
+describe("Lifecycle extras", () => {
+	it("ExpressionChangedAfterItHasBeenChecked: a plain field changed in ngAfterViewInit throws NG0100", () => {
+		class Bad {
+			label = "before";
+			ngAfterViewInit() {
+				this.label = "after";
+			}
+			static ɵfac = function Bad_Factory(__ngFactoryType__) {
+				return new (__ngFactoryType__ || Bad)();
+			};
+			static ɵcmp = /* @__PURE__ */ __vite_ssr_import_6__.ɵɵdefineComponent({
+				type: Bad,
+				selectors: [["lc-bad"]],
+				decls: 1,
+				vars: 1,
+				template: function Bad_Template(rf, ctx) {
+					if (rf & 1) {
+						__vite_ssr_import_6__.ɵɵtext(0);
+					};
+					if (rf & 2) {
+						__vite_ssr_import_6__.ɵɵtextInterpolate(ctx.label);
+					}
+				},
+				encapsulation: 2,
+				changeDetection: 1
+			});
+		}
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassMetadata(Bad, [{
+				type: __vite_ssr_import_2__.Component,
+				args: [{
+					selector: "lc-bad",
+					changeDetection: __vite_ssr_import_2__.ChangeDetectionStrategy.Eager,
+					template: `{{ label }}`
+				}]
+			}], null, null);
+		})();
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassDebugInfo(Bad, {
+				className: "Bad",
+				filePath: "projects/components/src/app/08-lifecycle-hooks/lifecycle-extras.spec.ts",
+				lineNumber: 30
+			});
+		})();
+		const fixture = __vite_ssr_import_4__.TestBed.createComponent(Bad);
+		expect(() => fixture.detectChanges()).toThrowError(/NG0100/);
+	});
+	it("...the same change made through a signal in afterNextRender does not throw", async () => {
+		class Good {
+			label = (0,__vite_ssr_import_2__.signal)("before", ...ngDevMode ? [{ debugName: "label" }] : 
+			/* istanbul ignore next */
+			[]);
+			constructor() {
+				(0,__vite_ssr_import_2__.afterNextRender)(() => this.label.set("after"));
+			}
+			static ɵfac = function Good_Factory(__ngFactoryType__) {
+				return new (__ngFactoryType__ || Good)();
+			};
+			static ɵcmp = /* @__PURE__ */ __vite_ssr_import_6__.ɵɵdefineComponent({
+				type: Good,
+				selectors: [["lc-good"]],
+				decls: 1,
+				vars: 1,
+				template: function Good_Template(rf, ctx) {
+					if (rf & 1) {
+						__vite_ssr_import_6__.ɵɵtext(0);
+					};
+					if (rf & 2) {
+						__vite_ssr_import_6__.ɵɵtextInterpolate(ctx.label());
+					}
+				},
+				encapsulation: 2
+			});
+		}
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassMetadata(Good, [{
+				type: __vite_ssr_import_2__.Component,
+				args: [{
+					selector: "lc-good",
+					template: `{{ label() }}`
+				}]
+			}], () => [], null);
+		})();
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassDebugInfo(Good, {
+				className: "Good",
+				filePath: "projects/components/src/app/08-lifecycle-hooks/lifecycle-extras.spec.ts",
+				lineNumber: 42
+			});
+		})();
+		const fixture = __vite_ssr_import_4__.TestBed.createComponent(Good);
+		await fixture.whenStable();
+		expect(fixture.nativeElement.textContent).toBe("after");
+	});
+	it("ngOnChanges is never called for signal inputs (and ngOnInit still is)", async () => {
+		const calls = [];
+		class Sig {
+			v = (0,__vite_ssr_import_2__.input)(0, ...ngDevMode ? [{ debugName: "v" }] : 
+			/* istanbul ignore next */
+			[]);
+			ngOnChanges() {
+				calls.push("ngOnChanges");
+			}
+			ngOnInit() {
+				calls.push("ngOnInit");
+			}
+			static ɵfac = function Sig_Factory(__ngFactoryType__) {
+				return new (__ngFactoryType__ || Sig)();
+			};
+			static ɵcmp = /* @__PURE__ */ __vite_ssr_import_6__.ɵɵdefineComponent({
+				type: Sig,
+				selectors: [["lc-sig"]],
+				inputs: { v: [1, "v"] },
+				features: [__vite_ssr_import_6__.ɵɵNgOnChangesFeature],
+				decls: 1,
+				vars: 1,
+				template: function Sig_Template(rf, ctx) {
+					if (rf & 1) {
+						__vite_ssr_import_6__.ɵɵtext(0);
+					};
+					if (rf & 2) {
+						__vite_ssr_import_6__.ɵɵtextInterpolate(ctx.v());
+					}
+				},
+				encapsulation: 2
+			});
+		}
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassMetadata(Sig, [{
+				type: __vite_ssr_import_2__.Component,
+				args: [{
+					selector: "lc-sig",
+					template: `{{ v() }}`
+				}]
+			}], null, { v: [{
+				type: __vite_ssr_import_6__.Input,
+				args: [{
+					isSignal: true,
+					alias: "v",
+					required: false
+				}]
+			}] });
+		})();
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassDebugInfo(Sig, {
+				className: "Sig",
+				filePath: "projects/components/src/app/08-lifecycle-hooks/lifecycle-extras.spec.ts",
+				lineNumber: 56
+			});
+		})();
+		const fixture = __vite_ssr_import_4__.TestBed.createComponent(Sig);
+		fixture.componentRef.setInput("v", 5);
+		await fixture.whenStable();
+		fixture.componentRef.setInput("v", 6);
+		await fixture.whenStable();
+		expect(calls).toEqual(["ngOnInit"]);
+	});
+	it("takeUntilDestroyed completes a subscription when the component is destroyed", () => {
+		const source = new __vite_ssr_import_5__.Subject();
+		const seen = [];
+		class Sub {
+			constructor() {
+				source.pipe((0,__vite_ssr_import_3__.takeUntilDestroyed)()).subscribe((n) => seen.push(n));
+			}
+			static ɵfac = function Sub_Factory(__ngFactoryType__) {
+				return new (__ngFactoryType__ || Sub)();
+			};
+			static ɵcmp = /* @__PURE__ */ __vite_ssr_import_6__.ɵɵdefineComponent({
+				type: Sub,
+				selectors: [["lc-sub"]],
+				decls: 0,
+				vars: 0,
+				template: function Sub_Template(rf, ctx) {},
+				encapsulation: 2
+			});
+		}
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassMetadata(Sub, [{
+				type: __vite_ssr_import_2__.Component,
+				args: [{
+					selector: "lc-sub",
+					template: ""
+				}]
+			}], () => [], null);
+		})();
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassDebugInfo(Sub, {
+				className: "Sub",
+				filePath: "projects/components/src/app/08-lifecycle-hooks/lifecycle-extras.spec.ts",
+				lineNumber: 77
+			});
+		})();
+		const fixture = __vite_ssr_import_4__.TestBed.createComponent(Sub);
+		source.next(1);
+		fixture.destroy();
+		source.next(2);
+		expect(seen).toEqual([1]);
+		expect(source.observed).toBe(false);
+	});
+	it("DestroyRef.onDestroy returns an unregister function; cleanup runs once", () => {
+		let runs = 0;
+		class Dr {
+			constructor() {
+				const off = (0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_2__.DestroyRef)).onDestroy(() => runs++);
+				(0,__vite_ssr_import_2__.inject)((0,__vite_ssr_import_2__.DestroyRef)).onDestroy(() => runs += 10);
+				off();
+			}
+			static ɵfac = function Dr_Factory(__ngFactoryType__) {
+				return new (__ngFactoryType__ || Dr)();
+			};
+			static ɵcmp = /* @__PURE__ */ __vite_ssr_import_6__.ɵɵdefineComponent({
+				type: Dr,
+				selectors: [["lc-dr"]],
+				decls: 0,
+				vars: 0,
+				template: function Dr_Template(rf, ctx) {},
+				encapsulation: 2
+			});
+		}
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassMetadata(Dr, [{
+				type: __vite_ssr_import_2__.Component,
+				args: [{
+					selector: "lc-dr",
+					template: ""
+				}]
+			}], () => [], null);
+		})();
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassDebugInfo(Dr, {
+				className: "Dr",
+				filePath: "projects/components/src/app/08-lifecycle-hooks/lifecycle-extras.spec.ts",
+				lineNumber: 93
+			});
+		})();
+		__vite_ssr_import_4__.TestBed.createComponent(Dr).destroy();
+		expect(runs).toBe(10);
+	});
+	it("records sibling and projected-content ordering", async () => {
+		const log = () => __vite_ssr_import_4__.TestBed.inject((0,__vite_ssr_import_0__.LifecycleLog));
+		class Leaf {
+			name = __vite_ssr_import_2__.input.required(...ngDevMode ? [{ debugName: "name" }] : 
+			/* istanbul ignore next */
+			[]);
+			ngOnInit() {
+				log().add(this.name(), "ngOnInit");
+			}
+			ngDoCheck() {}
+			ngAfterContentInit() {
+				log().add(this.name(), "ngAfterContentInit");
+			}
+			ngAfterViewInit() {
+				log().add(this.name(), "ngAfterViewInit");
+			}
+			ngOnDestroy() {
+				log().add(this.name(), "ngOnDestroy");
+			}
+			static ɵfac = function Leaf_Factory(__ngFactoryType__) {
+				return new (__ngFactoryType__ || Leaf)();
+			};
+			static ɵcmp = /* @__PURE__ */ __vite_ssr_import_6__.ɵɵdefineComponent({
+				type: Leaf,
+				selectors: [["lc-leaf"]],
+				inputs: { name: [1, "name"] },
+				decls: 0,
+				vars: 0,
+				template: function Leaf_Template(rf, ctx) {},
+				encapsulation: 2,
+				changeDetection: 1
+			});
+		}
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassMetadata(Leaf, [{
+				type: __vite_ssr_import_2__.Component,
+				args: [{
+					selector: "lc-leaf",
+					changeDetection: __vite_ssr_import_2__.ChangeDetectionStrategy.Eager,
+					template: ""
+				}]
+			}], null, { name: [{
+				type: __vite_ssr_import_6__.Input,
+				args: [{
+					isSignal: true,
+					alias: "name",
+					required: true
+				}]
+			}] });
+		})();
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassDebugInfo(Leaf, {
+				className: "Leaf",
+				filePath: "projects/components/src/app/08-lifecycle-hooks/lifecycle-extras.spec.ts",
+				lineNumber: 108
+			});
+		})();
+		class Wrap {
+			ngOnInit() {
+				log().add("wrap", "ngOnInit");
+			}
+			ngAfterContentInit() {
+				log().add("wrap", "ngAfterContentInit");
+			}
+			ngAfterViewInit() {
+				log().add("wrap", "ngAfterViewInit");
+			}
+			static ɵfac = function Wrap_Factory(__ngFactoryType__) {
+				return new (__ngFactoryType__ || Wrap)();
+			};
+			static ɵcmp = /* @__PURE__ */ __vite_ssr_import_6__.ɵɵdefineComponent({
+				type: Wrap,
+				selectors: [["lc-wrap"]],
+				ngContentSelectors: _c0,
+				decls: 2,
+				vars: 0,
+				consts: [["name", "wrap-view-leaf"]],
+				template: function Wrap_Template(rf, ctx) {
+					if (rf & 1) {
+						__vite_ssr_import_6__.ɵɵprojectionDef();
+						__vite_ssr_import_6__.ɵɵelement(0, "lc-leaf", 0);
+						__vite_ssr_import_6__.ɵɵprojection(1);
+					}
+				},
+				dependencies: [Leaf],
+				encapsulation: 2,
+				changeDetection: 1
+			});
+		}
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassMetadata(Wrap, [{
+				type: __vite_ssr_import_2__.Component,
+				args: [{
+					selector: "lc-wrap",
+					changeDetection: __vite_ssr_import_2__.ChangeDetectionStrategy.Eager,
+					imports: [Leaf],
+					template: `<lc-leaf name="wrap-view-leaf" /><ng-content />`
+				}]
+			}], null, null);
+		})();
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassDebugInfo(Wrap, {
+				className: "Wrap",
+				filePath: "projects/components/src/app/08-lifecycle-hooks/lifecycle-extras.spec.ts",
+				lineNumber: 123
+			});
+		})();
+		class Host {
+			static ɵfac = function Host_Factory(__ngFactoryType__) {
+				return new (__ngFactoryType__ || Host)();
+			};
+			static ɵcmp = /* @__PURE__ */ __vite_ssr_import_6__.ɵɵdefineComponent({
+				type: Host,
+				selectors: [["lc-host"]],
+				decls: 4,
+				vars: 0,
+				consts: [
+					["name", "sibling-A"],
+					["name", "projected"],
+					["name", "sibling-B"]
+				],
+				template: function Host_Template(rf, ctx) {
+					if (rf & 1) {
+						__vite_ssr_import_6__.ɵɵelement(0, "lc-leaf", 0);
+						__vite_ssr_import_6__.ɵɵelementStart(1, "lc-wrap");
+						__vite_ssr_import_6__.ɵɵelement(2, "lc-leaf", 1);
+						__vite_ssr_import_6__.ɵɵelementEnd();
+						__vite_ssr_import_6__.ɵɵelement(3, "lc-leaf", 2);
+					}
+				},
+				dependencies: [Wrap, Leaf],
+				encapsulation: 2,
+				changeDetection: 1
+			});
+		}
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassMetadata(Host, [{
+				type: __vite_ssr_import_2__.Component,
+				args: [{
+					selector: "lc-host",
+					changeDetection: __vite_ssr_import_2__.ChangeDetectionStrategy.Eager,
+					imports: [Wrap, Leaf],
+					template: `
+        <lc-leaf name="sibling-A" />
+        <lc-wrap><lc-leaf name="projected" /></lc-wrap>
+        <lc-leaf name="sibling-B" />
+      `
+				}]
+			}], null, null);
+		})();
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassDebugInfo(Host, {
+				className: "Host",
+				filePath: "projects/components/src/app/08-lifecycle-hooks/lifecycle-extras.spec.ts",
+				lineNumber: 139
+			});
+		})();
+		log().clear();
+		const fixture = __vite_ssr_import_4__.TestBed.createComponent(Host);
+		__vite_ssr_import_4__.TestBed.tick();
+		expect(log().snapshot()).toEqual([
+			"sibling-A.ngOnInit",
+			"wrap.ngOnInit",
+			"projected.ngOnInit",
+			"sibling-B.ngOnInit",
+			"sibling-A.ngAfterContentInit",
+			"sibling-A.ngAfterViewInit",
+			"projected.ngAfterContentInit",
+			"projected.ngAfterViewInit",
+			"wrap.ngAfterContentInit",
+			"wrap-view-leaf.ngOnInit",
+			"wrap-view-leaf.ngAfterContentInit",
+			"wrap-view-leaf.ngAfterViewInit",
+			"wrap.ngAfterViewInit",
+			"sibling-B.ngAfterContentInit",
+			"sibling-B.ngAfterViewInit"
+		]);
+		fixture.destroy();
+	});
+});
+//# debugId=fc21ecd3-d3ba-5aba-bfd3-1f977a659a9b
+//# sourceMappingURL=spec-app-08-lifecycle-hooks-lifecycle-extras.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2NvbXBvbmVudHMvc3JjL2FwcC8wOC1saWZlY3ljbGUtaG9va3MvbGlmZWN5Y2xlLWV4dHJhcy5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIl0sW10sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiXSx7fSwiL2NodW5rLTRCRTcyUUpTLmpzIiwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3J4anMtaW50ZXJvcC5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL3J4anMvZGlzdC9janMvaW5kZXguanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275\\u0275text","\\u0275\\u0275textInterpolate","\\u0275\\u0275NgOnChangesFeature","\\u0275\\u0275element","\\u0275\\u0275projection","\\u0275\\u0275elementStart","\\u0275\\u0275elementEnd"],"ignoreList":[],"sources":["lifecycle-extras.spec.ts"],"sourcesContent":["import {\n  AfterViewInit,\n  ChangeDetectionStrategy,\n  Component,\n  DestroyRef,\n  DoCheck,\n  OnChanges,\n  OnDestroy,\n  OnInit,\n  AfterContentInit,\n  AfterViewInit as AVI,\n  afterNextRender,\n  inject,\n  input,\n  signal,\n} from '@angular/core';\nimport { takeUntilDestroyed } from '@angular/core/rxjs-interop';\nimport { TestBed } from '@angular/core/testing';\nimport { Subject } from 'rxjs';\nimport { LifecycleLog } from './lifecycle-log';\n\n/** Extra recorded experiments backing the claims in docs 03-core-angular/08-lifecycle-hooks.md */\ndescribe('Lifecycle extras', () => {\n  it('ExpressionChangedAfterItHasBeenChecked: a plain field changed in ngAfterViewInit throws NG0100', () => {\n    @Component({\n      selector: 'lc-bad',\n      changeDetection: ChangeDetectionStrategy.Eager,\n      template: `{{ label }}`,\n    })\n    class Bad implements AfterViewInit {\n      label = 'before';\n      ngAfterViewInit(): void {\n        this.label = 'after'; // the view above was already checked with 'before'\n      }\n    }\n    const fixture = TestBed.createComponent(Bad);\n    expect(() => fixture.detectChanges()).toThrowError(/NG0100/);\n  });\n\n  it('...the same change made through a signal in afterNextRender does not throw', async () => {\n    @Component({ selector: 'lc-good', template: `{{ label() }}` })\n    class Good {\n      readonly label = signal('before');\n      constructor() {\n        afterNextRender(() => this.label.set('after'));\n      }\n    }\n    const fixture = TestBed.createComponent(Good);\n    await fixture.whenStable();\n    expect(fixture.nativeElement.textContent).toBe('after');\n  });\n\n  it('ngOnChanges is never called for signal inputs (and ngOnInit still is)', async () => {\n    const calls: string[] = [];\n    @Component({ selector: 'lc-sig', template: `{{ v() }}` })\n    class Sig implements OnChanges, OnInit {\n      readonly v = input(0);\n      ngOnChanges(): void {\n        calls.push('ngOnChanges');\n      }\n      ngOnInit(): void {\n        calls.push('ngOnInit');\n      }\n    }\n    const fixture = TestBed.createComponent(Sig);\n    fixture.componentRef.setInput('v', 5);\n    await fixture.whenStable();\n    fixture.componentRef.setInput('v', 6);\n    await fixture.whenStable();\n    expect(calls).toEqual(['ngOnInit']);\n  });\n\n  it('takeUntilDestroyed completes a subscription when the component is destroyed', () => {\n    const source = new Subject<number>();\n    const seen: number[] = [];\n    @Component({ selector: 'lc-sub', template: '' })\n    class Sub {\n      constructor() {\n        source.pipe(takeUntilDestroyed()).subscribe((n) => seen.push(n));\n      }\n    }\n    const fixture = TestBed.createComponent(Sub);\n    source.next(1);\n    fixture.destroy();\n    source.next(2);\n    expect(seen).toEqual([1]);\n    expect(source.observed).toBe(false);\n  });\n\n  it('DestroyRef.onDestroy returns an unregister function; cleanup runs once', () => {\n    let runs = 0;\n    @Component({ selector: 'lc-dr', template: '' })\n    class Dr {\n      constructor() {\n        const off = inject(DestroyRef).onDestroy(() => runs++);\n        inject(DestroyRef).onDestroy(() => runs += 10);\n        off(); // unregister the first\n      }\n    }\n    TestBed.createComponent(Dr).destroy();\n    expect(runs).toBe(10);\n  });\n\n  it('records sibling and projected-content ordering', async () => {\n    const log = () => TestBed.inject(LifecycleLog);\n\n    @Component({ selector: 'lc-leaf', changeDetection: ChangeDetectionStrategy.Eager, template: '' })\n    class Leaf implements OnInit, DoCheck, AfterContentInit, AVI, OnDestroy {\n      readonly name = input.required<string>();\n      ngOnInit(): void { log().add(this.name(), 'ngOnInit'); }\n      ngDoCheck(): void { /* intentionally not logged: it repeats every pass */ }\n      ngAfterContentInit(): void { log().add(this.name(), 'ngAfterContentInit'); }\n      ngAfterViewInit(): void { log().add(this.name(), 'ngAfterViewInit'); }\n      ngOnDestroy(): void { log().add(this.name(), 'ngOnDestroy'); }\n    }\n\n    @Component({\n      selector: 'lc-wrap',\n      changeDetection: ChangeDetectionStrategy.Eager,\n      imports: [Leaf],\n      template: `<lc-leaf name=\"wrap-view-leaf\" /><ng-content />`,\n    })\n    class Wrap implements OnInit, AfterContentInit, AVI {\n      ngOnInit(): void { log().add('wrap', 'ngOnInit'); }\n      ngAfterContentInit(): void { log().add('wrap', 'ngAfterContentInit'); }\n      ngAfterViewInit(): void { log().add('wrap', 'ngAfterViewInit'); }\n    }\n\n    @Component({\n      selector: 'lc-host',\n      changeDetection: ChangeDetectionStrategy.Eager,\n      imports: [Wrap, Leaf],\n      template: `\n        <lc-leaf name=\"sibling-A\" />\n        <lc-wrap><lc-leaf name=\"projected\" /></lc-wrap>\n        <lc-leaf name=\"sibling-B\" />\n      `,\n    })\n    class Host {}\n\n    log().clear();\n    const fixture = TestBed.createComponent(Host);\n    TestBed.tick();\n    expect(log().snapshot()).toEqual([\n      'sibling-A.ngOnInit',\n      'wrap.ngOnInit',\n      'projected.ngOnInit',\n      'sibling-B.ngOnInit',\n      'sibling-A.ngAfterContentInit',\n      'sibling-A.ngAfterViewInit',\n      'projected.ngAfterContentInit',\n      'projected.ngAfterViewInit',\n      'wrap.ngAfterContentInit',\n      'wrap-view-leaf.ngOnInit',\n      'wrap-view-leaf.ngAfterContentInit',\n      'wrap-view-leaf.ngAfterViewInit',\n      'wrap.ngAfterViewInit',\n      'sibling-B.ngAfterContentInit',\n      'sibling-B.ngAfterViewInit',\n    ]);\n    fixture.destroy();\n  });\n});\n"],"file":"/projects/components/src/app/08-lifecycle-hooks/lifecycle-extras.spec.ts"}

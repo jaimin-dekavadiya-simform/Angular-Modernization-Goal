@@ -1,0 +1,198 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-MA6UDDNH.js", {"importedNames":["CompatCheckout","SignalCheckout","createCheckoutSchema","emptySignalCheckout"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-QEPJRJLG.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-6XMQGPQT.js", {"importedNames":["settle","typeInto"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/chunk-4LNB2WEF.js", {"importedNames":["API_URL","PostalCodeLookup","demoCheckout"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["provideHttpClient"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http-testing.mjs", {"importedNames":["HttpTestingController","provideHttpClientTesting"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["signal"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/signals.mjs", {"importedNames":["form"]});
+
+
+
+
+
+// projects/forms/src/app/15-signal-forms/signal-checkout.spec.ts
+
+
+
+
+
+function setup() {
+	__vite_ssr_import_8__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_5__.provideHttpClient)(), (0,__vite_ssr_import_6__.provideHttpClientTesting)()] });
+	__vite_ssr_import_8__.TestBed.inject((0,__vite_ssr_import_3__.PostalCodeLookup)).delayMs = 0;
+}
+describe("Signal Forms: schema behaviour (no DOM)", () => {
+	beforeEach(setup);
+	const make = () => {
+		const model = (0,__vite_ssr_import_7__.signal)((0,__vite_ssr_import_0__.emptySignalCheckout)(), ...ngDevMode ? [{ debugName: "model" }] : 
+		/* istanbul ignore next */
+		[]);
+		const f = __vite_ssr_import_8__.TestBed.runInInjectionContext(() => (0,__vite_ssr_import_9__.form)(model, (0,__vite_ssr_import_0__.createCheckoutSchema)(__vite_ssr_import_8__.TestBed.inject((0,__vite_ssr_import_3__.PostalCodeLookup)))));
+		return {
+			model,
+			f
+		};
+	};
+	const kinds = (errors) => errors.map((e) => e.kind);
+	it("starts invalid with `required` errors", () => {
+		const { f } = make();
+		expect(f().valid()).toBe(false);
+		expect(kinds(f.shippingAddress.fullName().errors())).toContain("required");
+	});
+	it("writing the field writes the model (the model is the source of truth)", () => {
+		const { f, model } = make();
+		f.shippingAddress.city().value.set("Pune");
+		expect(model().shippingAddress.city).toBe("Pune");
+		model.update((m) => (0,__vite_ssr_import_4__.__spreadProps)((0,__vite_ssr_import_4__.__spreadValues)({}, m), { shippingAddress: (0,__vite_ssr_import_4__.__spreadProps)((0,__vite_ssr_import_4__.__spreadValues)({}, m.shippingAddress), { city: "Delhi" }) }));
+		expect(f.shippingAddress.city().value()).toBe("Delhi");
+	});
+	it("cross-field rule re-runs when the OTHER field (country) changes", () => {
+		const { f } = make();
+		f.shippingAddress.postalCode().value.set("12345");
+		expect(kinds(f.shippingAddress.postalCode().errors())).toContain("indianPin");
+		f.shippingAddress.country().value.set("Germany");
+		expect(kinds(f.shippingAddress.postalCode().errors())).not.toContain("indianPin");
+	});
+	it("expired card yields an `expired` error", () => {
+		const { f } = make();
+		f.payment.expiry().value.set("01/20");
+		expect(kinds(f.payment.expiry().errors())).toContain("expired");
+	});
+	it("cvc is disabled until the card is complete; the VALUE stays in the model", () => {
+		const { f, model } = make();
+		expect(f.payment.cvc().disabled()).toBe(true);
+		f.payment.cardNumber().value.set("4242424242424242");
+		expect(f.payment.cvc().disabled()).toBe(false);
+		f.payment.cvc().value.set("123");
+		f.payment.cardNumber().value.set("42");
+		expect(f.payment.cvc().disabled()).toBe(true);
+		expect(model().payment.cvc).toBe("123");
+	});
+	it("applyEach validates every promo code, however many", () => {
+		const { f, model } = make();
+		model.update((m) => (0,__vite_ssr_import_4__.__spreadProps)((0,__vite_ssr_import_4__.__spreadValues)({}, m), { promoCodes: ["SAVE10", "bad"] }));
+		expect(f.promoCodes[0]().valid()).toBe(true);
+		expect(kinds(f.promoCodes[1]().errors())).toContain("pattern");
+	});
+	it("async validator: pending, then notDeliverable for 000xxx", async () => {
+		const { f } = make();
+		f.shippingAddress.postalCode().value.set("000111");
+		__vite_ssr_import_8__.TestBed.tick();
+		expect(f.shippingAddress.postalCode().pending()).toBe(true);
+		await new Promise((r) => setTimeout(r, 20));
+		__vite_ssr_import_8__.TestBed.tick();
+		expect(f.shippingAddress.postalCode().pending()).toBe(false);
+		expect(kinds(f.shippingAddress.postalCode().errors())).toContain("notDeliverable");
+	});
+	it("is typed: unknown fields do not compile", () => {
+		const { f } = make();
+		f.payment.cardNumbr;
+		expect(true).toBe(true);
+	});
+});
+describe("Signal Forms: component", () => {
+	beforeEach(setup);
+	it("shows errors only after touch; typing updates the model", async () => {
+		const fixture = __vite_ssr_import_8__.TestBed.createComponent((0,__vite_ssr_import_0__.SignalCheckout));
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		const el = fixture.nativeElement;
+		expect(el.querySelector("[data-testid=fullName-error] small")).toBeNull();
+		(0,__vite_ssr_import_2__.typeInto)(el, "input:not([data-testid])", "Jo", false);
+		expect(fixture.componentInstance.model().shippingAddress.fullName).toBe("Jo");
+		(0,__vite_ssr_import_2__.typeInto)(el, "input:not([data-testid])", "", true);
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		expect(el.querySelector("[data-testid=fullName-error]")?.textContent).toContain("required");
+	});
+	it("custom control: user sees groups of four, the model stores digits only", async () => {
+		const fixture = __vite_ssr_import_8__.TestBed.createComponent((0,__vite_ssr_import_0__.SignalCheckout));
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		const el = fixture.nativeElement;
+		(0,__vite_ssr_import_2__.typeInto)(el, "app-card-number-control input", "4242424242424242");
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		expect(fixture.componentInstance.model().payment.cardNumber).toBe("4242424242424242");
+		expect(el.querySelector("app-card-number-control input").value).toBe("4242 4242 4242 4242");
+	});
+	it("invalid submit: nothing is sent, message shown, every field touched", async () => {
+		const fixture = __vite_ssr_import_8__.TestBed.createComponent((0,__vite_ssr_import_0__.SignalCheckout));
+		const http = __vite_ssr_import_8__.TestBed.inject((0,__vite_ssr_import_6__.HttpTestingController));
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		const el = fixture.nativeElement;
+		el.querySelector("form").dispatchEvent(new Event("submit"));
+		await (0,__vite_ssr_import_2__.settle)(fixture, 5);
+		http.expectNone(`${__vite_ssr_import_3__.API_URL}/orders`);
+		expect(el.querySelector("[data-testid=status]")?.textContent).toContain("fix the errors");
+		expect(el.querySelector("[data-testid=card-error]")?.textContent).toContain("required");
+	});
+	async function fillValid(fixture, card = "4242424242424242") {
+		fixture.componentInstance.model.set((0,__vite_ssr_import_4__.__spreadProps)((0,__vite_ssr_import_4__.__spreadValues)({}, (0,__vite_ssr_import_3__.demoCheckout)(card)), { promoCodes: [] }));
+		await (0,__vite_ssr_import_2__.settle)(fixture, 20);
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+	}
+	it("valid submit POSTs exactly the API shape and resets", async () => {
+		const fixture = __vite_ssr_import_8__.TestBed.createComponent((0,__vite_ssr_import_0__.SignalCheckout));
+		const http = __vite_ssr_import_8__.TestBed.inject((0,__vite_ssr_import_6__.HttpTestingController));
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		await fillValid(fixture);
+		expect(fixture.componentInstance.f().valid()).toBe(true);
+		fixture.nativeElement.querySelector("form").dispatchEvent(new Event("submit"));
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		const req = http.expectOne(`${__vite_ssr_import_3__.API_URL}/orders`);
+		expect(req.request.body).toEqual((0,__vite_ssr_import_3__.demoCheckout)());
+		req.flush({
+			id: 9,
+			status: "paid",
+			total: 1
+		});
+		await (0,__vite_ssr_import_2__.settle)(fixture, 5);
+		expect(fixture.componentInstance.message()).toBe("Order #9 placed");
+		expect(fixture.componentInstance.model().shippingAddress.fullName).toBe("");
+	});
+	it("server 402 comes back as a `declined` error on the card field", async () => {
+		const fixture = __vite_ssr_import_8__.TestBed.createComponent((0,__vite_ssr_import_0__.SignalCheckout));
+		const http = __vite_ssr_import_8__.TestBed.inject((0,__vite_ssr_import_6__.HttpTestingController));
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		await fillValid(fixture, "4000000000000002");
+		fixture.nativeElement.querySelector("form").dispatchEvent(new Event("submit"));
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		http.expectOne(`${__vite_ssr_import_3__.API_URL}/orders`).flush({ message: "declined" }, {
+			status: 402,
+			statusText: "Payment Required"
+		});
+		await (0,__vite_ssr_import_2__.settle)(fixture, 5);
+		const errs = fixture.componentInstance.f.payment.cardNumber().errors();
+		expect(errs.map((e) => e.kind)).toContain("declined");
+		expect(fixture.nativeElement.querySelector("[data-testid=card-error]")?.textContent).toContain("declined");
+	});
+	it("adds and removes promo inputs", async () => {
+		const fixture = __vite_ssr_import_8__.TestBed.createComponent((0,__vite_ssr_import_0__.SignalCheckout));
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		fixture.componentInstance.addPromo();
+		fixture.componentInstance.addPromo();
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		const el = fixture.nativeElement;
+		expect(el.querySelectorAll("input[aria-label^=\"Promo code\"]").length).toBe(2);
+		fixture.componentInstance.removePromo(0);
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		expect(el.querySelectorAll("input[aria-label^=\"Promo code\"]").length).toBe(1);
+	});
+});
+describe("Signal Forms compat", () => {
+	it("a legacy FormControl inside compatForm feeds validity and value", async () => {
+		const fixture = __vite_ssr_import_8__.TestBed.createComponent((0,__vite_ssr_import_0__.CompatCheckout));
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		const c = fixture.componentInstance;
+		expect(c.f().valid()).toBe(false);
+		c.f.fullName().value.set("Demo");
+		c.model().card.setValue("4242424242424242");
+		await (0,__vite_ssr_import_2__.settle)(fixture);
+		expect(c.f().valid()).toBe(true);
+		expect(c.f.card().control().valid).toBe(true);
+	});
+});
+//# debugId=93550a68-6955-59d1-a3dc-3004f114652c
+//# sourceMappingURL=spec-app-15-signal-forms-signal-checkout.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2Zvcm1zL3NyYy9hcHAvMTUtc2lnbmFsLWZvcm1zL3NpZ25hbC1jaGVja291dC5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiLCIxNCIsIjE1IiwiMTYiXSxbXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiIsIjEzIiwiMTQiLCIxNSIsIjE2Il0se30sIi9jaHVuay1NQTZVREROSC5qcyIsIi9jaHVuay1RRVBKUkpMRy5qcyIsIi9jaHVuay02WE1RR1BRVC5qcyIsIi9jaHVuay00TE5CMldFRi5qcyIsIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2h0dHAubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvaHR0cC10ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvZm9ybXMvZmVzbTIwMjIvc2lnbmFscy5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":[],"ignoreList":[],"sources":["signal-checkout.spec.ts"],"sourcesContent":["import { provideHttpClient } from '@angular/common/http';\nimport { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';\nimport { signal } from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport { form } from '@angular/forms/signals';\nimport { API_URL, PostalCodeLookup } from '../shared/checkout-api';\nimport { demoCheckout } from '../shared/checkout.model';\nimport { settle, typeInto } from '../testing';\nimport { createCheckoutSchema, emptySignalCheckout } from './checkout-schema';\nimport { CompatCheckout } from './compat-checkout';\nimport { SignalCheckout } from './signal-checkout';\n\nfunction setup() {\n  TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });\n  TestBed.inject(PostalCodeLookup).delayMs = 0;\n}\n\ndescribe('Signal Forms: schema behaviour (no DOM)', () => {\n  beforeEach(setup);\n  const make = () => {\n    const model = signal(emptySignalCheckout());\n    const f = TestBed.runInInjectionContext(() =>\n      form(model, createCheckoutSchema(TestBed.inject(PostalCodeLookup))),\n    );\n    return { model, f };\n  };\n  const kinds = (errors: readonly { kind: string }[]) => errors.map((e) => e.kind);\n\n  it('starts invalid with `required` errors', () => {\n    const { f } = make();\n    expect(f().valid()).toBe(false);\n    expect(kinds(f.shippingAddress.fullName().errors())).toContain('required');\n  });\n\n  it('writing the field writes the model (the model is the source of truth)', () => {\n    const { f, model } = make();\n    f.shippingAddress.city().value.set('Pune');\n    expect(model().shippingAddress.city).toBe('Pune');\n    model.update((m) => ({ ...m, shippingAddress: { ...m.shippingAddress, city: 'Delhi' } }));\n    expect(f.shippingAddress.city().value()).toBe('Delhi');\n  });\n\n  it('cross-field rule re-runs when the OTHER field (country) changes', () => {\n    const { f } = make();\n    f.shippingAddress.postalCode().value.set('12345');\n    expect(kinds(f.shippingAddress.postalCode().errors())).toContain('indianPin');\n    f.shippingAddress.country().value.set('Germany');\n    expect(kinds(f.shippingAddress.postalCode().errors())).not.toContain('indianPin');\n  });\n\n  it('expired card yields an `expired` error', () => {\n    const { f } = make();\n    f.payment.expiry().value.set('01/20');\n    expect(kinds(f.payment.expiry().errors())).toContain('expired');\n  });\n\n  it('cvc is disabled until the card is complete; the VALUE stays in the model', () => {\n    const { f, model } = make();\n    expect(f.payment.cvc().disabled()).toBe(true);\n    f.payment.cardNumber().value.set('4242424242424242');\n    expect(f.payment.cvc().disabled()).toBe(false);\n    f.payment.cvc().value.set('123');\n    f.payment.cardNumber().value.set('42'); // disabled again\n    expect(f.payment.cvc().disabled()).toBe(true);\n    expect(model().payment.cvc).toBe('123');\n  });\n\n  it('applyEach validates every promo code, however many', () => {\n    const { f, model } = make();\n    model.update((m) => ({ ...m, promoCodes: ['SAVE10', 'bad'] }));\n    expect(f.promoCodes[0]().valid()).toBe(true);\n    expect(kinds(f.promoCodes[1]().errors())).toContain('pattern');\n  });\n\n  it('async validator: pending, then notDeliverable for 000xxx', async () => {\n    const { f } = make();\n    f.shippingAddress.postalCode().value.set('000111');\n    TestBed.tick(); // resources start on the next change-detection turn\n    expect(f.shippingAddress.postalCode().pending()).toBe(true);\n    await new Promise((r) => setTimeout(r, 20));\n    TestBed.tick();\n    expect(f.shippingAddress.postalCode().pending()).toBe(false);\n    expect(kinds(f.shippingAddress.postalCode().errors())).toContain('notDeliverable');\n  });\n\n  it('is typed: unknown fields do not compile', () => {\n    const { f } = make();\n    // @ts-expect-error  `cardNumbr` is not a field of the model\n    f.payment.cardNumbr;\n    expect(true).toBe(true);\n  });\n});\n\ndescribe('Signal Forms: component', () => {\n  beforeEach(setup);\n\n  it('shows errors only after touch; typing updates the model', async () => {\n    const fixture = TestBed.createComponent(SignalCheckout);\n    await settle(fixture);\n    const el = fixture.nativeElement as HTMLElement;\n    expect(el.querySelector('[data-testid=fullName-error] small')).toBeNull();\n    typeInto(el, 'input:not([data-testid])', 'Jo', false); // first plain input = full name\n    expect(fixture.componentInstance.model().shippingAddress.fullName).toBe('Jo');\n    typeInto(el, 'input:not([data-testid])', '', true);\n    await settle(fixture);\n    expect(el.querySelector('[data-testid=fullName-error]')?.textContent).toContain('required');\n  });\n\n  it('custom control: user sees groups of four, the model stores digits only', async () => {\n    const fixture = TestBed.createComponent(SignalCheckout);\n    await settle(fixture);\n    const el = fixture.nativeElement as HTMLElement;\n    typeInto(el, 'app-card-number-control input', '4242424242424242');\n    await settle(fixture);\n    expect(fixture.componentInstance.model().payment.cardNumber).toBe('4242424242424242');\n    expect(el.querySelector<HTMLInputElement>('app-card-number-control input')!.value).toBe(\n      '4242 4242 4242 4242',\n    );\n  });\n\n  it('invalid submit: nothing is sent, message shown, every field touched', async () => {\n    const fixture = TestBed.createComponent(SignalCheckout);\n    const http = TestBed.inject(HttpTestingController);\n    await settle(fixture);\n    const el = fixture.nativeElement as HTMLElement;\n    el.querySelector('form')!.dispatchEvent(new Event('submit'));\n    await settle(fixture, 5);\n    http.expectNone(`${API_URL}/orders`);\n    expect(el.querySelector('[data-testid=status]')?.textContent).toContain('fix the errors');\n    expect(el.querySelector('[data-testid=card-error]')?.textContent).toContain('required');\n  });\n\n  async function fillValid(\n    fixture: ReturnType<typeof TestBed.createComponent<SignalCheckout>>,\n    card = '4242424242424242',\n  ) {\n    fixture.componentInstance.model.set({ ...demoCheckout(card), promoCodes: [] });\n    await settle(fixture, 20);\n    await settle(fixture);\n  }\n\n  it('valid submit POSTs exactly the API shape and resets', async () => {\n    const fixture = TestBed.createComponent(SignalCheckout);\n    const http = TestBed.inject(HttpTestingController);\n    await settle(fixture);\n    await fillValid(fixture);\n    expect(fixture.componentInstance.f().valid()).toBe(true);\n    (fixture.nativeElement as HTMLElement)\n      .querySelector('form')!\n      .dispatchEvent(new Event('submit'));\n    await settle(fixture);\n    const req = http.expectOne(`${API_URL}/orders`);\n    expect(req.request.body).toEqual(demoCheckout()); // promoCodes is NOT sent\n    req.flush({ id: 9, status: 'paid', total: 1 });\n    await settle(fixture, 5);\n    expect(fixture.componentInstance.message()).toBe('Order #9 placed');\n    expect(fixture.componentInstance.model().shippingAddress.fullName).toBe('');\n  });\n\n  it('server 402 comes back as a `declined` error on the card field', async () => {\n    const fixture = TestBed.createComponent(SignalCheckout);\n    const http = TestBed.inject(HttpTestingController);\n    await settle(fixture);\n    await fillValid(fixture, '4000000000000002');\n    (fixture.nativeElement as HTMLElement)\n      .querySelector('form')!\n      .dispatchEvent(new Event('submit'));\n    await settle(fixture);\n    http\n      .expectOne(`${API_URL}/orders`)\n      .flush({ message: 'declined' }, { status: 402, statusText: 'Payment Required' });\n    await settle(fixture, 5);\n    const errs = fixture.componentInstance.f.payment.cardNumber().errors();\n    expect(errs.map((e) => e.kind)).toContain('declined');\n    expect(\n      (fixture.nativeElement as HTMLElement).querySelector('[data-testid=card-error]')?.textContent,\n    ).toContain('declined');\n  });\n\n  it('adds and removes promo inputs', async () => {\n    const fixture = TestBed.createComponent(SignalCheckout);\n    await settle(fixture);\n    fixture.componentInstance.addPromo();\n    fixture.componentInstance.addPromo();\n    await settle(fixture);\n    const el = fixture.nativeElement as HTMLElement;\n    expect(el.querySelectorAll('input[aria-label^=\"Promo code\"]').length).toBe(2);\n    fixture.componentInstance.removePromo(0);\n    await settle(fixture);\n    expect(el.querySelectorAll('input[aria-label^=\"Promo code\"]').length).toBe(1);\n  });\n});\n\ndescribe('Signal Forms compat', () => {\n  it('a legacy FormControl inside compatForm feeds validity and value', async () => {\n    const fixture = TestBed.createComponent(CompatCheckout);\n    await settle(fixture);\n    const c = fixture.componentInstance;\n    expect(c.f().valid()).toBe(false);\n    c.f.fullName().value.set('Demo');\n    c.model().card.setValue('4242424242424242');\n    await settle(fixture);\n    expect(c.f().valid()).toBe(true);\n    expect(c.f.card().control().valid).toBe(true);\n  });\n});\n"],"file":"/projects/forms/src/app/15-signal-forms/signal-checkout.spec.ts"}

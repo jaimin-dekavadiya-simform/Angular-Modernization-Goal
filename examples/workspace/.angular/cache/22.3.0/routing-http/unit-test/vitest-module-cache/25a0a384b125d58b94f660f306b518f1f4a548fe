@@ -1,0 +1,683 @@
+__vite_ssr_exportName__("RoutingShell", () => { try { return RoutingShell } catch {} });
+__vite_ssr_exportName__("ProductList", () => { try { return ProductList } catch {} });
+__vite_ssr_exportName__("ProductDetail", () => { try { return ProductDetail } catch {} });
+__vite_ssr_exportName__("CategoryProduct", () => { try { return CategoryProduct } catch {} });
+__vite_ssr_exportName__("CategoryLayout", () => { try { return CategoryLayout } catch {} });
+__vite_ssr_exportName__("LoginPage", () => { try { return LoginPage } catch {} });
+__vite_ssr_exportName__("ForbiddenPage", () => { try { return ForbiddenPage } catch {} });
+__vite_ssr_exportName__("NotFoundPage", () => { try { return NotFoundPage } catch {} });
+__vite_ssr_exportName__("ProductEdit", () => { try { return ProductEdit } catch {} });
+__vite_ssr_exportName__("BoomPage", () => { try { return BoomPage } catch {} });
+__vite_ssr_exportName__("RouteErrorPage", () => { try { return RouteErrorPage } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-JSC5LSA3.js", {"importedNames":["PRODUCTS"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-QJCJOAD5.js", {"importedNames":["SessionStore"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","computed","inject","input","numberAttribute","signal"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/rxjs-interop.mjs", {"importedNames":["toSignal"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["ActivatedRoute","Router","RouterLink","RouterLinkActive","RouterOutlet"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["map"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","inject","signal"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/rxjs-interop.mjs", {"importedNames":["takeUntilDestroyed"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["EventType","Router"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+
+// projects/routing-http/src/app/13-routing/pages.ts
+
+
+
+
+
+// projects/routing-http/src/app/13-routing/router-event-log.ts
+
+
+
+
+function describeRouterEvent(e) {
+  const name = __vite_ssr_import_9__.EventType[e.type];
+  return "url" in e ? `${name} ${e.url}` : name;
+}
+var RouterEventLog = class _RouterEventLog {
+  router = (0,__vite_ssr_import_7__.inject)((0,__vite_ssr_import_9__.Router));
+  lines = (0,__vite_ssr_import_7__.signal)(
+    [],
+    ...ngDevMode ? [{ debugName: "lines" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  constructor() {
+    this.router.events.pipe((0,__vite_ssr_import_8__.takeUntilDestroyed)()).subscribe((e) => {
+      if (e.type === __vite_ssr_import_9__.EventType.NavigationStart)
+        this.lines.set([]);
+      this.lines.update((l) => [...l, describeRouterEvent(e)]);
+    });
+  }
+  static \u0275fac = function RouterEventLog_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _RouterEventLog)();
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_10__.\u0275\u0275defineInjectable({ token: _RouterEventLog, factory: _RouterEventLog.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_10__.\u0275setClassMetadata(RouterEventLog, [{
+    type: __vite_ssr_import_7__.Injectable,
+    args: [{ providedIn: "root" }]
+  }], () => [], null);
+})();
+
+// projects/routing-http/src/app/13-routing/pages.ts
+
+var _c0 = () => ({ category: "bags" });
+var _c1 = () => ({ exact: true });
+function RoutingShell_For_39_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_11__.\u0275\u0275elementStart(0, "li")(1, "code");
+    __vite_ssr_import_11__.\u0275\u0275text(2);
+    __vite_ssr_import_11__.\u0275\u0275elementEnd()();
+  };
+  if (rf & 2) {
+    const line_r1 = ctx.$implicit;
+    __vite_ssr_import_11__.\u0275\u0275advance(2);
+    __vite_ssr_import_11__.\u0275\u0275textInterpolate(line_r1);
+  }
+}
+var _c2 = (a0) => ["..", "products", a0];
+var _forTrack0 = ($index, $item) => $item.id;
+function ProductList_For_4_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_11__.\u0275\u0275elementStart(0, "li")(1, "a", 1);
+    __vite_ssr_import_11__.\u0275\u0275text(2);
+    __vite_ssr_import_11__.\u0275\u0275elementEnd()();
+  };
+  if (rf & 2) {
+    const p_r1 = ctx.$implicit;
+    __vite_ssr_import_11__.\u0275\u0275advance();
+    __vite_ssr_import_11__.\u0275\u0275property("routerLink", __vite_ssr_import_11__.\u0275\u0275pureFunction1(2, _c2, p_r1.id));
+    __vite_ssr_import_11__.\u0275\u0275advance();
+    __vite_ssr_import_11__.\u0275\u0275textInterpolate(p_r1.name);
+  }
+}
+var RoutingShell = class _RoutingShell {
+  session = (0,__vite_ssr_import_3__.inject)((0,__vite_ssr_import_1__.SessionStore));
+  log = (0,__vite_ssr_import_3__.inject)(RouterEventLog);
+  static \u0275fac = function RoutingShell_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _RoutingShell)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_11__.\u0275\u0275defineComponent({ type: _RoutingShell, selectors: [["app-routing-shell"]], decls: 40, vars: 5, consts: [[1, "subnav"], ["routerLink", "products", "routerLinkActive", "active"], ["routerLink", "products", "routerLinkActive", "active", 3, "queryParams", "routerLinkActiveOptions"], ["routerLink", "products/1"], ["routerLink", "products/999"], ["routerLink", "old-products/2"], ["routerLink", "categories/bags/4"], ["routerLink", "account"], ["routerLink", "admin"], ["routerLink", "legacy"], ["routerLink", "edit/1"], ["routerLink", "boom"], ["routerLink", "nope"], [3, "click"], ["open", ""]], template: function RoutingShell_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_11__.\u0275\u0275elementStart(0, "nav", 0)(1, "a", 1);
+      __vite_ssr_import_11__.\u0275\u0275text(2, "Products");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(3, "a", 2);
+      __vite_ssr_import_11__.\u0275\u0275text(4, "Bags only");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(5, "a", 3);
+      __vite_ssr_import_11__.\u0275\u0275text(6, "Product 1 (resolver)");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(7, "a", 4);
+      __vite_ssr_import_11__.\u0275\u0275text(8, "Product 999 (RedirectCommand)");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(9, "a", 5);
+      __vite_ssr_import_11__.\u0275\u0275text(10, "Old URL (redirect fn)");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(11, "a", 6);
+      __vite_ssr_import_11__.\u0275\u0275text(12, "Category \u203A product (param inheritance)");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(13, "a", 7);
+      __vite_ssr_import_11__.\u0275\u0275text(14, "Account (authGuard)");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(15, "a", 8);
+      __vite_ssr_import_11__.\u0275\u0275text(16, "Admin (canMatch)");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(17, "a", 9);
+      __vite_ssr_import_11__.\u0275\u0275text(18, "Legacy NgModule");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(19, "a", 10);
+      __vite_ssr_import_11__.\u0275\u0275text(20, "Edit (canDeactivate)");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(21, "a", 11);
+      __vite_ssr_import_11__.\u0275\u0275text(22, "Boom (error boundary)");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(23, "a", 12);
+      __vite_ssr_import_11__.\u0275\u0275text(24, "Wildcard");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(25, "p");
+      __vite_ssr_import_11__.\u0275\u0275text(26);
+      __vite_ssr_import_11__.\u0275\u0275elementStart(27, "button", 13);
+      __vite_ssr_import_11__.\u0275\u0275listener("click", function RoutingShell_Template_button_click_27_listener() {
+        return ctx.session.logIn("customer");
+      });
+      __vite_ssr_import_11__.\u0275\u0275text(28, "Log in as customer");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(29, "button", 13);
+      __vite_ssr_import_11__.\u0275\u0275listener("click", function RoutingShell_Template_button_click_29_listener() {
+        return ctx.session.logIn("admin");
+      });
+      __vite_ssr_import_11__.\u0275\u0275text(30, "Log in as admin");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(31, "button", 13);
+      __vite_ssr_import_11__.\u0275\u0275listener("click", function RoutingShell_Template_button_click_31_listener() {
+        return ctx.session.logOut();
+      });
+      __vite_ssr_import_11__.\u0275\u0275text(32, "Log out");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_11__.\u0275\u0275element(33, "router-outlet");
+      __vite_ssr_import_11__.\u0275\u0275elementStart(34, "details", 14)(35, "summary");
+      __vite_ssr_import_11__.\u0275\u0275text(36, "Router events of the last navigation");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(37, "ol");
+      __vite_ssr_import_11__.\u0275\u0275repeaterCreate(38, RoutingShell_For_39_Template, 3, 1, "li", null, __vite_ssr_import_11__.\u0275\u0275repeaterTrackByIndex);
+      __vite_ssr_import_11__.\u0275\u0275elementEnd()();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_11__.\u0275\u0275advance(3);
+      __vite_ssr_import_11__.\u0275\u0275property("queryParams", __vite_ssr_import_11__.\u0275\u0275pureFunction0(3, _c0))("routerLinkActiveOptions", __vite_ssr_import_11__.\u0275\u0275pureFunction0(4, _c1));
+      __vite_ssr_import_11__.\u0275\u0275advance(23);
+      __vite_ssr_import_11__.\u0275\u0275textInterpolate1(" Session: ", ctx.session.role() ?? "anonymous", " ");
+      __vite_ssr_import_11__.\u0275\u0275advance(12);
+      __vite_ssr_import_11__.\u0275\u0275repeater(ctx.log.lines());
+    }
+  }, dependencies: [__vite_ssr_import_5__.RouterLink, __vite_ssr_import_5__.RouterLinkActive, __vite_ssr_import_5__.RouterOutlet], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassMetadata(RoutingShell, [{
+    type: __vite_ssr_import_3__.Component,
+    args: [{
+      selector: "app-routing-shell",
+      imports: [__vite_ssr_import_5__.RouterLink, __vite_ssr_import_5__.RouterLinkActive, __vite_ssr_import_5__.RouterOutlet],
+      template: `
+    <nav class="subnav">
+      <a routerLink="products" routerLinkActive="active">Products</a>
+      <a routerLink="products" [queryParams]="{ category: 'bags' }" routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">Bags only</a>
+      <a routerLink="products/1">Product 1 (resolver)</a>
+      <a routerLink="products/999">Product 999 (RedirectCommand)</a>
+      <a routerLink="old-products/2">Old URL (redirect fn)</a>
+      <a routerLink="categories/bags/4">Category \u203A product (param inheritance)</a>
+      <a routerLink="account">Account (authGuard)</a>
+      <a routerLink="admin">Admin (canMatch)</a>
+      <a routerLink="legacy">Legacy NgModule</a>
+      <a routerLink="edit/1">Edit (canDeactivate)</a>
+      <a routerLink="boom">Boom (error boundary)</a>
+      <a routerLink="nope">Wildcard</a>
+    </nav>
+    <p>
+      Session: {{ session.role() ?? 'anonymous' }}
+      <button (click)="session.logIn('customer')">Log in as customer</button>
+      <button (click)="session.logIn('admin')">Log in as admin</button>
+      <button (click)="session.logOut()">Log out</button>
+    </p>
+    <router-outlet />
+    <details open>
+      <summary>Router events of the last navigation</summary>
+      <ol>
+        @for (line of log.lines(); track $index) { <li><code>{{ line }}</code></li> }
+      </ol>
+    </details>
+  `
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassDebugInfo(RoutingShell, { className: "RoutingShell", filePath: "projects/routing-http/src/app/13-routing/pages.ts", lineNumber: 46 });
+})();
+var ProductList = class _ProductList {
+  category = (0,__vite_ssr_import_3__.input)(
+    ...ngDevMode ? [void 0, { debugName: "category" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  page = (0,__vite_ssr_import_3__.input)(1, (0,__vite_ssr_import_2__.__spreadProps)((0,__vite_ssr_import_2__.__spreadValues)({}, ngDevMode ? { debugName: "page" } : (
+    /* istanbul ignore next */
+    {}
+  )), { transform: (v) => (0,__vite_ssr_import_3__.numberAttribute)(v, 1) }));
+  router = (0,__vite_ssr_import_3__.inject)((0,__vite_ssr_import_5__.Router));
+  route = (0,__vite_ssr_import_3__.inject)((0,__vite_ssr_import_5__.ActivatedRoute));
+  products = (0,__vite_ssr_import_3__.computed)(
+    () => __vite_ssr_import_0__.PRODUCTS.filter((p) => !this.category() || p.category.slug === this.category()),
+    ...ngDevMode ? [{ debugName: "products" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  nextPage() {
+    return this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { page: this.page() + 1 },
+      queryParamsHandling: "merge"
+    });
+  }
+  static \u0275fac = function ProductList_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ProductList)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_11__.\u0275\u0275defineComponent({ type: _ProductList, selectors: [["app-product-list"]], inputs: { category: [1, "category"], page: [1, "page"] }, decls: 7, vars: 2, consts: [[3, "click"], [3, "routerLink"]], template: function ProductList_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_11__.\u0275\u0275elementStart(0, "h2");
+      __vite_ssr_import_11__.\u0275\u0275text(1);
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(2, "ul");
+      __vite_ssr_import_11__.\u0275\u0275repeaterCreate(3, ProductList_For_4_Template, 3, 4, "li", null, _forTrack0);
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275elementStart(5, "button", 0);
+      __vite_ssr_import_11__.\u0275\u0275listener("click", function ProductList_Template_button_click_5_listener() {
+        return ctx.nextPage();
+      });
+      __vite_ssr_import_11__.\u0275\u0275text(6, "Next page (Router.navigate)");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_11__.\u0275\u0275advance();
+      __vite_ssr_import_11__.\u0275\u0275textInterpolate2("Products ", ctx.category() ? "(" + ctx.category() + ")" : "", " \xB7 page ", ctx.page());
+      __vite_ssr_import_11__.\u0275\u0275advance(2);
+      __vite_ssr_import_11__.\u0275\u0275repeater(ctx.products());
+    }
+  }, dependencies: [__vite_ssr_import_5__.RouterLink], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassMetadata(ProductList, [{
+    type: __vite_ssr_import_3__.Component,
+    args: [{
+      selector: "app-product-list",
+      imports: [__vite_ssr_import_5__.RouterLink],
+      template: `
+    <h2>Products {{ category() ? '(' + category() + ')' : '' }} \xB7 page {{ page() }}</h2>
+    <ul>
+      @for (p of products(); track p.id) {
+        <li><a [routerLink]="['..', 'products', p.id]">{{ p.name }}</a></li>
+      }
+    </ul>
+    <button (click)="nextPage()">Next page (Router.navigate)</button>
+  `
+    }]
+  }], null, { category: [{ type: __vite_ssr_import_11__.Input, args: [{ isSignal: true, alias: "category", required: false }] }], page: [{ type: __vite_ssr_import_11__.Input, args: [{ isSignal: true, alias: "page", required: false }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassDebugInfo(ProductList, { className: "ProductList", filePath: "projects/routing-http/src/app/13-routing/pages.ts", lineNumber: 69 });
+})();
+var ProductDetail = class _ProductDetail {
+  id = __vite_ssr_import_3__.input.required(
+    ...ngDevMode ? [{ debugName: "id" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  // path params are always strings
+  product = __vite_ssr_import_3__.input.required(
+    ...ngDevMode ? [{ debugName: "product" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function ProductDetail_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ProductDetail)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_11__.\u0275\u0275defineComponent({ type: _ProductDetail, selectors: [["app-product-detail"]], inputs: { id: [1, "id"], product: [1, "product"] }, decls: 4, vars: 4, template: function ProductDetail_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_11__.\u0275\u0275domElementStart(0, "h2");
+      __vite_ssr_import_11__.\u0275\u0275text(1);
+      __vite_ssr_import_11__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_11__.\u0275\u0275domElementStart(2, "p");
+      __vite_ssr_import_11__.\u0275\u0275text(3);
+      __vite_ssr_import_11__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_11__.\u0275\u0275advance();
+      __vite_ssr_import_11__.\u0275\u0275textInterpolate(ctx.product().name);
+      __vite_ssr_import_11__.\u0275\u0275advance(2);
+      __vite_ssr_import_11__.\u0275\u0275textInterpolate3("Route param id = ", ctx.id(), " \xB7 ", ctx.product().price, " \u20AC \xB7 ", ctx.product().stock, " in stock");
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassMetadata(ProductDetail, [{
+    type: __vite_ssr_import_3__.Component,
+    args: [{
+      selector: "app-product-detail",
+      template: `
+    <h2>{{ product().name }}</h2>
+    <p>Route param id = {{ id() }} \xB7 {{ product().price }} \u20AC \xB7 {{ product().stock }} in stock</p>
+  `
+    }]
+  }], null, { id: [{ type: __vite_ssr_import_11__.Input, args: [{ isSignal: true, alias: "id", required: true }] }], product: [{ type: __vite_ssr_import_11__.Input, args: [{ isSignal: true, alias: "product", required: true }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassDebugInfo(ProductDetail, { className: "ProductDetail", filePath: "projects/routing-http/src/app/13-routing/pages.ts", lineNumber: 98 });
+})();
+var ProductDetailObservable = class _ProductDetailObservable {
+  route = (0,__vite_ssr_import_3__.inject)((0,__vite_ssr_import_5__.ActivatedRoute));
+  id = (0,__vite_ssr_import_4__.toSignal)(this.route.paramMap.pipe((0,__vite_ssr_import_6__.map)((p) => p.get("id"))));
+  product = (0,__vite_ssr_import_4__.toSignal)(this.route.data.pipe((0,__vite_ssr_import_6__.map)((d) => d["product"])));
+  static \u0275fac = function ProductDetailObservable_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ProductDetailObservable)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_11__.\u0275\u0275defineComponent({ type: _ProductDetailObservable, selectors: [["app-product-detail-observable"]], decls: 4, vars: 2, template: function ProductDetailObservable_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_11__.\u0275\u0275domElementStart(0, "h2");
+      __vite_ssr_import_11__.\u0275\u0275text(1);
+      __vite_ssr_import_11__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_11__.\u0275\u0275domElementStart(2, "p");
+      __vite_ssr_import_11__.\u0275\u0275text(3);
+      __vite_ssr_import_11__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_11__.\u0275\u0275advance();
+      __vite_ssr_import_11__.\u0275\u0275textInterpolate(ctx.product()?.name);
+      __vite_ssr_import_11__.\u0275\u0275advance(2);
+      __vite_ssr_import_11__.\u0275\u0275textInterpolate1("id from paramMap = ", ctx.id());
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassMetadata(ProductDetailObservable, [{
+    type: __vite_ssr_import_3__.Component,
+    args: [{
+      selector: "app-product-detail-observable",
+      template: `<h2>{{ product()?.name }}</h2>
+    <p>id from paramMap = {{ id() }}</p>`
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassDebugInfo(ProductDetailObservable, { className: "ProductDetailObservable", filePath: "projects/routing-http/src/app/13-routing/pages.ts", lineNumber: 112 });
+})();
+var CategoryProduct = class _CategoryProduct {
+  slug = (0,__vite_ssr_import_3__.input)(
+    ...ngDevMode ? [void 0, { debugName: "slug" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  productId = (0,__vite_ssr_import_3__.input)(
+    ...ngDevMode ? [void 0, { debugName: "productId" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function CategoryProduct_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _CategoryProduct)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_11__.\u0275\u0275defineComponent({ type: _CategoryProduct, selectors: [["app-category-product"]], inputs: { slug: [1, "slug"], productId: [1, "productId"] }, decls: 2, vars: 2, template: function CategoryProduct_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_11__.\u0275\u0275domElementStart(0, "p");
+      __vite_ssr_import_11__.\u0275\u0275text(1);
+      __vite_ssr_import_11__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_11__.\u0275\u0275advance();
+      __vite_ssr_import_11__.\u0275\u0275textInterpolate2("slug = ", ctx.slug() ?? "(not inherited)", " \xB7 productId = ", ctx.productId());
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassMetadata(CategoryProduct, [{
+    type: __vite_ssr_import_3__.Component,
+    args: [{
+      selector: "app-category-product",
+      template: `<p>slug = {{ slug() ?? '(not inherited)' }} \xB7 productId = {{ productId() }}</p>`
+    }]
+  }], null, { slug: [{ type: __vite_ssr_import_11__.Input, args: [{ isSignal: true, alias: "slug", required: false }] }], productId: [{ type: __vite_ssr_import_11__.Input, args: [{ isSignal: true, alias: "productId", required: false }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassDebugInfo(CategoryProduct, { className: "CategoryProduct", filePath: "projects/routing-http/src/app/13-routing/pages.ts", lineNumber: 129 });
+})();
+var CategoryLayout = class _CategoryLayout {
+  static \u0275fac = function CategoryLayout_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _CategoryLayout)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_11__.\u0275\u0275defineComponent({ type: _CategoryLayout, selectors: [["app-category-layout"]], decls: 3, vars: 0, template: function CategoryLayout_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_11__.\u0275\u0275elementStart(0, "h2");
+      __vite_ssr_import_11__.\u0275\u0275text(1, "Category layout");
+      __vite_ssr_import_11__.\u0275\u0275elementEnd();
+      __vite_ssr_import_11__.\u0275\u0275element(2, "router-outlet");
+    }
+  }, dependencies: [__vite_ssr_import_5__.RouterOutlet], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassMetadata(CategoryLayout, [{
+    type: __vite_ssr_import_3__.Component,
+    args: [{
+      selector: "app-category-layout",
+      imports: [__vite_ssr_import_5__.RouterOutlet],
+      template: `<h2>Category layout</h2>
+    <router-outlet />`
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassDebugInfo(CategoryLayout, { className: "CategoryLayout", filePath: "projects/routing-http/src/app/13-routing/pages.ts", lineNumber: 140 });
+})();
+var LoginPage = class _LoginPage {
+  returnUrl = (0,__vite_ssr_import_3__.input)(
+    "/routing",
+    ...ngDevMode ? [{ debugName: "returnUrl" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  session = (0,__vite_ssr_import_3__.inject)((0,__vite_ssr_import_1__.SessionStore));
+  router = (0,__vite_ssr_import_3__.inject)((0,__vite_ssr_import_5__.Router));
+  logIn() {
+    this.session.logIn("customer");
+    void this.router.navigateByUrl(this.returnUrl() ?? "/routing");
+  }
+  static \u0275fac = function LoginPage_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _LoginPage)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_11__.\u0275\u0275defineComponent({ type: _LoginPage, selectors: [["app-login"]], inputs: { returnUrl: [1, "returnUrl"] }, decls: 6, vars: 1, consts: [[3, "click"]], template: function LoginPage_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_11__.\u0275\u0275domElementStart(0, "h2");
+      __vite_ssr_import_11__.\u0275\u0275text(1, "Login");
+      __vite_ssr_import_11__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_11__.\u0275\u0275domElementStart(2, "p");
+      __vite_ssr_import_11__.\u0275\u0275text(3);
+      __vite_ssr_import_11__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_11__.\u0275\u0275domElementStart(4, "button", 0);
+      __vite_ssr_import_11__.\u0275\u0275domListener("click", function LoginPage_Template_button_click_4_listener() {
+        return ctx.logIn();
+      });
+      __vite_ssr_import_11__.\u0275\u0275text(5, "Log in and go back");
+      __vite_ssr_import_11__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_11__.\u0275\u0275advance(3);
+      __vite_ssr_import_11__.\u0275\u0275textInterpolate1("You were sent here by authGuard. returnUrl = ", ctx.returnUrl());
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassMetadata(LoginPage, [{
+    type: __vite_ssr_import_3__.Component,
+    args: [{
+      selector: "app-login",
+      template: `<h2>Login</h2>
+    <p>You were sent here by authGuard. returnUrl = {{ returnUrl() }}</p>
+    <button (click)="logIn()">Log in and go back</button>`
+    }]
+  }], null, { returnUrl: [{ type: __vite_ssr_import_11__.Input, args: [{ isSignal: true, alias: "returnUrl", required: false }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassDebugInfo(LoginPage, { className: "LoginPage", filePath: "projects/routing-http/src/app/13-routing/pages.ts", lineNumber: 148 });
+})();
+var ForbiddenPage = class _ForbiddenPage {
+  static \u0275fac = function ForbiddenPage_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ForbiddenPage)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_11__.\u0275\u0275defineComponent({ type: _ForbiddenPage, selectors: [["app-forbidden"]], decls: 2, vars: 0, template: function ForbiddenPage_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_11__.\u0275\u0275domElementStart(0, "h2");
+      __vite_ssr_import_11__.\u0275\u0275text(1, "Admins only");
+      __vite_ssr_import_11__.\u0275\u0275domElementEnd();
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassMetadata(ForbiddenPage, [{
+    type: __vite_ssr_import_3__.Component,
+    args: [{ selector: "app-forbidden", template: `<h2>Admins only</h2>` }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassDebugInfo(ForbiddenPage, { className: "ForbiddenPage", filePath: "projects/routing-http/src/app/13-routing/pages.ts", lineNumber: 160 });
+})();
+var NotFoundPage = class _NotFoundPage {
+  static \u0275fac = function NotFoundPage_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _NotFoundPage)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_11__.\u0275\u0275defineComponent({ type: _NotFoundPage, selectors: [["app-not-found"]], decls: 2, vars: 0, template: function NotFoundPage_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_11__.\u0275\u0275domElementStart(0, "h2");
+      __vite_ssr_import_11__.\u0275\u0275text(1, "404 \xB7 Page not found");
+      __vite_ssr_import_11__.\u0275\u0275domElementEnd();
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassMetadata(NotFoundPage, [{
+    type: __vite_ssr_import_3__.Component,
+    args: [{ selector: "app-not-found", template: `<h2>404 \xB7 Page not found</h2>` }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassDebugInfo(NotFoundPage, { className: "NotFoundPage", filePath: "projects/routing-http/src/app/13-routing/pages.ts", lineNumber: 163 });
+})();
+var ProductEdit = class _ProductEdit {
+  id = (0,__vite_ssr_import_3__.input)(
+    ...ngDevMode ? [void 0, { debugName: "id" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  dirty = (0,__vite_ssr_import_3__.signal)(
+    false,
+    ...ngDevMode ? [{ debugName: "dirty" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  hasUnsavedChanges() {
+    return this.dirty();
+  }
+  static \u0275fac = function ProductEdit_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ProductEdit)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_11__.\u0275\u0275defineComponent({ type: _ProductEdit, selectors: [["app-product-edit"]], inputs: { id: [1, "id"] }, decls: 5, vars: 1, consts: [["aria-label", "Name", 3, "input"], [3, "click"]], template: function ProductEdit_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_11__.\u0275\u0275domElementStart(0, "h2");
+      __vite_ssr_import_11__.\u0275\u0275text(1);
+      __vite_ssr_import_11__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_11__.\u0275\u0275domElementStart(2, "input", 0);
+      __vite_ssr_import_11__.\u0275\u0275domListener("input", function ProductEdit_Template_input_input_2_listener() {
+        return ctx.dirty.set(true);
+      });
+      __vite_ssr_import_11__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_11__.\u0275\u0275domElementStart(3, "button", 1);
+      __vite_ssr_import_11__.\u0275\u0275domListener("click", function ProductEdit_Template_button_click_3_listener() {
+        return ctx.dirty.set(false);
+      });
+      __vite_ssr_import_11__.\u0275\u0275text(4, "Save");
+      __vite_ssr_import_11__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_11__.\u0275\u0275advance();
+      __vite_ssr_import_11__.\u0275\u0275textInterpolate1("Edit product ", ctx.id());
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassMetadata(ProductEdit, [{
+    type: __vite_ssr_import_3__.Component,
+    args: [{
+      selector: "app-product-edit",
+      template: `<h2>Edit product {{ id() }}</h2>
+    <input aria-label="Name" (input)="dirty.set(true)" />
+    <button (click)="dirty.set(false)">Save</button>`
+    }]
+  }], null, { id: [{ type: __vite_ssr_import_11__.Input, args: [{ isSignal: true, alias: "id", required: false }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassDebugInfo(ProductEdit, { className: "ProductEdit", filePath: "projects/routing-http/src/app/13-routing/pages.ts", lineNumber: 172 });
+})();
+var BoomPage = class _BoomPage {
+  ngOnInit() {
+    throw new Error("Boom: failed to initialise");
+  }
+  static \u0275fac = function BoomPage_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _BoomPage)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_11__.\u0275\u0275defineComponent({ type: _BoomPage, selectors: [["app-boom"]], decls: 2, vars: 0, template: function BoomPage_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_11__.\u0275\u0275domElementStart(0, "p");
+      __vite_ssr_import_11__.\u0275\u0275text(1, "You will never see this.");
+      __vite_ssr_import_11__.\u0275\u0275domElementEnd();
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassMetadata(BoomPage, [{
+    type: __vite_ssr_import_3__.Component,
+    args: [{ selector: "app-boom", template: `<p>You will never see this.</p>` }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassDebugInfo(BoomPage, { className: "BoomPage", filePath: "projects/routing-http/src/app/13-routing/pages.ts", lineNumber: 182 });
+})();
+var RouteErrorPage = class _RouteErrorPage {
+  error = (0,__vite_ssr_import_3__.input)(
+    ...ngDevMode ? [void 0, { debugName: "error" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  message = (0,__vite_ssr_import_3__.computed)(
+    () => {
+      const e = this.error();
+      return e instanceof Error ? e.message : String(e);
+    },
+    ...ngDevMode ? [{ debugName: "message" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  static \u0275fac = function RouteErrorPage_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _RouteErrorPage)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_11__.\u0275\u0275defineComponent({ type: _RouteErrorPage, selectors: [["app-route-error"]], inputs: { error: [1, "error"] }, decls: 4, vars: 1, consts: [[1, "error"]], template: function RouteErrorPage_Template(rf, ctx) {
+    if (rf & 1) {
+      __vite_ssr_import_11__.\u0275\u0275domElementStart(0, "h2");
+      __vite_ssr_import_11__.\u0275\u0275text(1, "Something went wrong on this page");
+      __vite_ssr_import_11__.\u0275\u0275domElementEnd();
+      __vite_ssr_import_11__.\u0275\u0275domElementStart(2, "p", 0);
+      __vite_ssr_import_11__.\u0275\u0275text(3);
+      __vite_ssr_import_11__.\u0275\u0275domElementEnd();
+    };
+    if (rf & 2) {
+      __vite_ssr_import_11__.\u0275\u0275advance(3);
+      __vite_ssr_import_11__.\u0275\u0275textInterpolate(ctx.message());
+    }
+  }, encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassMetadata(RouteErrorPage, [{
+    type: __vite_ssr_import_3__.Component,
+    args: [{
+      selector: "app-route-error",
+      template: `<h2>Something went wrong on this page</h2>
+    <p class="error">{{ message() }}</p>`
+    }]
+  }], null, { error: [{ type: __vite_ssr_import_11__.Input, args: [{ isSignal: true, alias: "error", required: false }] }] });
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.\u0275setClassDebugInfo(RouteErrorPage, { className: "RouteErrorPage", filePath: "projects/routing-http/src/app/13-routing/pages.ts", lineNumber: 194 });
+})();
+
+
+//# debugId=f024bdfc-0435-5e98-81e0-797fccaf5878
+//# sourceMappingURL=chunk-XSDT7IDL.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLVhTRFQ3SURMLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiXSxbXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiIsIjEzIl0se30sIi9jaHVuay1KU0M1TFNBMy5qcyIsIi9jaHVuay1RSkNKT0FENS5qcyIsIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9yeGpzLWludGVyb3AubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9yb3V0ZXIvZmVzbTIwMjIvcm91dGVyLm1qcyIsIi9ub2RlX21vZHVsZXMvcnhqcy9kaXN0L2Nqcy9pbmRleC5qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":["inject","Router","signal"],"ignoreList":[],"sources":["projects/routing-http/src/app/13-routing/pages.ts","projects/routing-http/src/app/13-routing/router-event-log.ts"],"sourcesContent":["import { Component, OnInit, computed, inject, input, numberAttribute, signal } from '@angular/core';\nimport { toSignal } from '@angular/core/rxjs-interop';\nimport { ActivatedRoute, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';\nimport { map } from 'rxjs';\nimport { PRODUCTS } from '../shared/fake-data';\nimport { Product } from '../shared/shoplab.models';\nimport { SessionStore } from '../shared/session.store';\nimport { HasUnsavedChanges } from './guards';\nimport { RouterEventLog } from './router-event-log';\n\n/** Shell for the routing demo: nav with routerLinkActive + child outlet + live router events. */\n@Component({\n  selector: 'app-routing-shell',\n  imports: [RouterLink, RouterLinkActive, RouterOutlet],\n  template: `\n    <nav class=\"subnav\">\n      <a routerLink=\"products\" routerLinkActive=\"active\">Products</a>\n      <a routerLink=\"products\" [queryParams]=\"{ category: 'bags' }\" routerLinkActive=\"active\"\n         [routerLinkActiveOptions]=\"{ exact: true }\">Bags only</a>\n      <a routerLink=\"products/1\">Product 1 (resolver)</a>\n      <a routerLink=\"products/999\">Product 999 (RedirectCommand)</a>\n      <a routerLink=\"old-products/2\">Old URL (redirect fn)</a>\n      <a routerLink=\"categories/bags/4\">Category › product (param inheritance)</a>\n      <a routerLink=\"account\">Account (authGuard)</a>\n      <a routerLink=\"admin\">Admin (canMatch)</a>\n      <a routerLink=\"legacy\">Legacy NgModule</a>\n      <a routerLink=\"edit/1\">Edit (canDeactivate)</a>\n      <a routerLink=\"boom\">Boom (error boundary)</a>\n      <a routerLink=\"nope\">Wildcard</a>\n    </nav>\n    <p>\n      Session: {{ session.role() ?? 'anonymous' }}\n      <button (click)=\"session.logIn('customer')\">Log in as customer</button>\n      <button (click)=\"session.logIn('admin')\">Log in as admin</button>\n      <button (click)=\"session.logOut()\">Log out</button>\n    </p>\n    <router-outlet />\n    <details open>\n      <summary>Router events of the last navigation</summary>\n      <ol>\n        @for (line of log.lines(); track $index) { <li><code>{{ line }}</code></li> }\n      </ol>\n    </details>\n  `,\n})\nexport class RoutingShell {\n  protected readonly session = inject(SessionStore);\n  protected readonly log = inject(RouterEventLog);\n}\n\n/**\n * Query params arrive as inputs thanks to withComponentInputBinding().\n * /routing/products?category=bags&page=2 → category() === 'bags', page() === 2.\n * When a query param disappears from the URL, its input is set to undefined (not kept).\n */\n@Component({\n  selector: 'app-product-list',\n  imports: [RouterLink],\n  template: `\n    <h2>Products {{ category() ? '(' + category() + ')' : '' }} · page {{ page() }}</h2>\n    <ul>\n      @for (p of products(); track p.id) {\n        <li><a [routerLink]=\"['..', 'products', p.id]\">{{ p.name }}</a></li>\n      }\n    </ul>\n    <button (click)=\"nextPage()\">Next page (Router.navigate)</button>\n  `,\n})\nexport class ProductList {\n  readonly category = input<string>();\n  readonly page = input(1, { transform: (v: unknown) => numberAttribute(v, 1) });\n\n  private readonly router = inject(Router);\n  private readonly route = inject(ActivatedRoute);\n\n  protected readonly products = computed(() =>\n    PRODUCTS.filter((p) => !this.category() || p.category.slug === this.category()),\n  );\n\n  nextPage(): Promise<boolean> {\n    // relativeTo + queryParamsHandling: 'merge' keeps ?category while changing ?page.\n    return this.router.navigate([], {\n      relativeTo: this.route,\n      queryParams: { page: this.page() + 1 },\n      queryParamsHandling: 'merge',\n    });\n  }\n}\n\n/** Resolved data also binds to inputs: the `product` resolver key → the `product` input. */\n@Component({\n  selector: 'app-product-detail',\n  template: `\n    <h2>{{ product().name }}</h2>\n    <p>Route param id = {{ id() }} · {{ product().price }} € · {{ product().stock }} in stock</p>\n  `,\n})\nexport class ProductDetail {\n  readonly id = input.required<string>(); // path params are always strings\n  readonly product = input.required<Product>();\n}\n\n/**\n * The OLD way to read params, still common in legacy code: ActivatedRoute observables.\n * Shown here converted to signals with toSignal so the template stays signal-based.\n */\n@Component({\n  selector: 'app-product-detail-observable',\n  template: `<h2>{{ product()?.name }}</h2>\n    <p>id from paramMap = {{ id() }}</p>`,\n})\nexport class ProductDetailObservable {\n  private readonly route = inject(ActivatedRoute);\n  protected readonly id = toSignal(this.route.paramMap.pipe(map((p) => p.get('id'))));\n  protected readonly product = toSignal(\n    this.route.data.pipe(map((d) => d['product'] as Product | undefined)),\n  );\n}\n\n/**\n * Child of `categories/:slug`. With paramsInheritanceStrategy 'always' (the v22 default) the\n * child sees its parent's `slug` param. Under the old default 'emptyOnly' it would NOT, because\n * the parent has a component and the child has a non-empty path.\n */\n@Component({\n  selector: 'app-category-product',\n  template: `<p>slug = {{ slug() ?? '(not inherited)' }} · productId = {{ productId() }}</p>`,\n})\nexport class CategoryProduct {\n  readonly slug = input<string>();\n  readonly productId = input<string>();\n}\n\n@Component({\n  selector: 'app-category-layout',\n  imports: [RouterOutlet],\n  template: `<h2>Category layout</h2>\n    <router-outlet />`,\n})\nexport class CategoryLayout {}\n\n@Component({\n  selector: 'app-login',\n  template: `<h2>Login</h2>\n    <p>You were sent here by authGuard. returnUrl = {{ returnUrl() }}</p>\n    <button (click)=\"logIn()\">Log in and go back</button>`,\n})\nexport class LoginPage {\n  readonly returnUrl = input<string>('/routing');\n  private readonly session = inject(SessionStore);\n  private readonly router = inject(Router);\n\n  logIn(): void {\n    this.session.logIn('customer');\n    void this.router.navigateByUrl(this.returnUrl() ?? '/routing');\n  }\n}\n\n@Component({ selector: 'app-forbidden', template: `<h2>Admins only</h2>` })\nexport class ForbiddenPage {}\n\n@Component({ selector: 'app-not-found', template: `<h2>404 · Page not found</h2>` })\nexport class NotFoundPage {}\n\n/** canDeactivate demo: typing makes the form dirty; leaving asks for confirmation. */\n@Component({\n  selector: 'app-product-edit',\n  template: `<h2>Edit product {{ id() }}</h2>\n    <input aria-label=\"Name\" (input)=\"dirty.set(true)\" />\n    <button (click)=\"dirty.set(false)\">Save</button>`,\n})\nexport class ProductEdit implements HasUnsavedChanges {\n  readonly id = input<string>();\n  readonly dirty = signal(false);\n  hasUnsavedChanges(): boolean {\n    return this.dirty();\n  }\n}\n\n/** Throws during ngOnInit. With withErrorBoundaries the outlet renders `errorComponent` instead. */\n@Component({ selector: 'app-boom', template: `<p>You will never see this.</p>` })\nexport class BoomPage implements OnInit {\n  ngOnInit(): void {\n    throw new Error('Boom: failed to initialise');\n  }\n}\n\n/** Route-level error component. The router passes the caught error through the `error` input. */\n@Component({\n  selector: 'app-route-error',\n  template: `<h2>Something went wrong on this page</h2>\n    <p class=\"error\">{{ message() }}</p>`,\n})\nexport class RouteErrorPage {\n  readonly error = input<unknown>();\n  protected readonly message = computed(() => {\n    const e = this.error();\n    return e instanceof Error ? e.message : String(e);\n  });\n}\n","import { Injectable, inject, signal } from '@angular/core';\nimport { takeUntilDestroyed } from '@angular/core/rxjs-interop';\nimport { Event, EventType, Router } from '@angular/router';\n\n/** Turns a router event into a short readable line, e.g. \"NavigationStart /routing/products\". */\nexport function describeRouterEvent(e: Event): string {\n  const name = EventType[e.type];\n  return 'url' in e ? `${name} ${e.url}` : name;\n}\n\n/**\n * Records every router event into a signal so the demo page can show the navigation pipeline.\n * Same idea as `withDebugTracing()`, which logs them to the console instead.\n */\n@Injectable({ providedIn: 'root' })\nexport class RouterEventLog {\n  private readonly router = inject(Router);\n  readonly lines = signal<string[]>([]);\n\n  constructor() {\n    this.router.events.pipe(takeUntilDestroyed()).subscribe((e) => {\n      if (e.type === EventType.NavigationStart) this.lines.set([]);\n      this.lines.update((l) => [...l, describeRouterEvent(e)]);\n    });\n  }\n}\n"],"file":"/chunk-XSDT7IDL.js"}

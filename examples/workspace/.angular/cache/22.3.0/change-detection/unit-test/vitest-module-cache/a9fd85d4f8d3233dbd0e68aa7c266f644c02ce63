@@ -1,0 +1,550 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs", {"importedNames":["By"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","afterEveryRender","inject"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectorRef","Component","inject","input","signal","viewChild"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","computed","signal"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/change-detection/src/app/19-change-detection/2-modern-tree/tree.spec.ts
+
+
+// projects/change-detection/src/app/19-change-detection/1-render-log/render-log.ts
+
+
+var RenderLog = class _RenderLog {
+	hits = [];
+	sealed = false;
+	/** Called from templates. Always returns '' so it never changes a binding. */
+	hit(name) {
+		if (!this.sealed) this.hits.push(name);
+		return "";
+	}
+	reset() {
+		this.hits = [];
+		this.sealed = false;
+	}
+	seal() {
+		this.sealed = true;
+	}
+	static ɵfac = function RenderLog_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _RenderLog)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_4__.ɵɵdefineInjectable({
+		token: _RenderLog,
+		factory: _RenderLog.ɵfac
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassMetadata(RenderLog, [{ type: __vite_ssr_import_3__.Injectable }], null, null);
+})();
+function sealRenderLogAfterEveryRender() {
+	const log = (0,__vite_ssr_import_3__.inject)(RenderLog);
+	(0,__vite_ssr_import_3__.afterEveryRender)(() => log.seal());
+}
+// projects/change-detection/src/app/19-change-detection/2-modern-tree/tree.ts
+
+// projects/change-detection/src/app/19-change-detection/2-modern-tree/cart.store.ts
+
+
+var CartStore = class _CartStore {
+	items = (0,__vite_ssr_import_6__.signal)([{
+		productId: 1,
+		name: "Mug",
+		qty: 1
+	}, {
+		productId: 2,
+		name: "T-shirt",
+		qty: 2
+	}], ...ngDevMode ? [{ debugName: "items" }] : 
+	/* istanbul ignore next */
+	[]);
+	count = (0,__vite_ssr_import_6__.computed)(() => this.items().reduce((n, l) => n + l.qty, 0), ...ngDevMode ? [{ debugName: "count" }] : 
+	/* istanbul ignore next */
+	[]);
+	/** Immutable update: only line #1 gets a NEW object; line #2 keeps its reference. */
+	bumpFirstLine() {
+		this.items.update(([first, ...rest]) => [(0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, first), { qty: first.qty + 1 }), ...rest]);
+	}
+	static ɵfac = function CartStore_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _CartStore)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_7__.ɵɵdefineInjectable({
+		token: _CartStore,
+		factory: _CartStore.ɵfac
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassMetadata(CartStore, [{ type: __vite_ssr_import_6__.Injectable }], null, null);
+})();
+var INITIAL_PRODUCTS = [
+	{
+		id: 1,
+		name: "Mug",
+		price: 12
+	},
+	{
+		id: 2,
+		name: "T-shirt",
+		price: 20
+	},
+	{
+		id: 3,
+		name: "Cap",
+		price: 15
+	}
+];
+// projects/change-detection/src/app/19-change-detection/2-modern-tree/tree.ts
+
+var _forTrack0 = ($index, $item) => $item.id;
+function ProductList_For_2_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_8__.ɵɵelement(0, "app-product-card", 0);
+	};
+	if (rf & 2) {
+		const p_r1 = ctx.$implicit;
+		__vite_ssr_import_8__.ɵɵproperty("product", p_r1);
+	}
+}
+var _forTrack1 = ($index, $item) => $item.productId;
+function CartPanel_For_3_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_8__.ɵɵelement(0, "app-cart-line", 0);
+	};
+	if (rf & 2) {
+		const l_r1 = ctx.$implicit;
+		__vite_ssr_import_8__.ɵɵproperty("line", l_r1);
+	}
+}
+var TreeHeader = class _TreeHeader {
+	log = (0,__vite_ssr_import_5__.inject)(RenderLog);
+	static ɵfac = function TreeHeader_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _TreeHeader)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineComponent({
+		type: _TreeHeader,
+		selectors: [["app-tree-header"]],
+		decls: 2,
+		vars: 1,
+		template: function TreeHeader_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_8__.ɵɵdomElementStart(0, "header");
+				__vite_ssr_import_8__.ɵɵtext(1);
+				__vite_ssr_import_8__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_8__.ɵɵadvance();
+				__vite_ssr_import_8__.ɵɵtextInterpolate1("", ctx.log.hit("Header"), "ShopLab");
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(TreeHeader, [{
+		type: __vite_ssr_import_5__.Component,
+		args: [{
+			selector: "app-tree-header",
+			template: `<header>{{ log.hit('Header') }}ShopLab</header>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassDebugInfo(TreeHeader, {
+		className: "TreeHeader",
+		filePath: "projects/change-detection/src/app/19-change-detection/2-modern-tree/tree.ts",
+		lineNumber: 20
+	});
+})();
+var ProductCard = class _ProductCard {
+	log = (0,__vite_ssr_import_5__.inject)(RenderLog);
+	product = __vite_ssr_import_5__.input.required(...ngDevMode ? [{ debugName: "product" }] : 
+	/* istanbul ignore next */
+	[]);
+	/** A plain field. Safe here only because it changes inside this component's own template event. */
+	clicks = 0;
+	static ɵfac = function ProductCard_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _ProductCard)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineComponent({
+		type: _ProductCard,
+		selectors: [["app-product-card"]],
+		inputs: { product: [1, "product"] },
+		decls: 3,
+		vars: 4,
+		consts: [[
+			"type",
+			"button",
+			1,
+			"buy",
+			3,
+			"click"
+		]],
+		template: function ProductCard_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_8__.ɵɵtext(0);
+				__vite_ssr_import_8__.ɵɵdomElementStart(1, "button", 0);
+				__vite_ssr_import_8__.ɵɵdomListener("click", function ProductCard_Template_button_click_1_listener() {
+					return ctx.clicks = ctx.clicks + 1;
+				});
+				__vite_ssr_import_8__.ɵɵtext(2);
+				__vite_ssr_import_8__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_8__.ɵɵtextInterpolate1(" ", ctx.log.hit("ProductCard#" + ctx.product().id), " ");
+				__vite_ssr_import_8__.ɵɵadvance(2);
+				__vite_ssr_import_8__.ɵɵtextInterpolate3(" ", ctx.product().name, " (", ctx.product().price, ") clicked ", ctx.clicks, "x ");
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(ProductCard, [{
+		type: __vite_ssr_import_5__.Component,
+		args: [{
+			selector: "app-product-card",
+			template: `
+    {{ log.hit('ProductCard#' + product().id) }}
+    <button type="button" class="buy" (click)="clicks = clicks + 1">
+      {{ product().name }} ({{ product().price }}) clicked {{ clicks }}x
+    </button>
+  `
+		}]
+	}], null, { product: [{
+		type: __vite_ssr_import_8__.Input,
+		args: [{
+			isSignal: true,
+			alias: "product",
+			required: true
+		}]
+	}] });
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassDebugInfo(ProductCard, {
+		className: "ProductCard",
+		filePath: "projects/change-detection/src/app/19-change-detection/2-modern-tree/tree.ts",
+		lineNumber: 33
+	});
+})();
+var ProductList = class _ProductList {
+	log = (0,__vite_ssr_import_5__.inject)(RenderLog);
+	cdr = (0,__vite_ssr_import_5__.inject)((0,__vite_ssr_import_5__.ChangeDetectorRef));
+	products = INITIAL_PRODUCTS.map((p) => (0,__vite_ssr_import_0__.__spreadValues)({}, p));
+	/** BUG pattern: same object reference, new content. */
+	mutateInPlace(index) {
+		this.products[index].price += 1;
+		this.cdr.markForCheck();
+	}
+	/** Correct pattern: a new object for the changed row; the other rows keep their reference. */
+	replaceImmutably(index) {
+		this.products = this.products.map((p, i) => i === index ? (0,__vite_ssr_import_0__.__spreadProps)((0,__vite_ssr_import_0__.__spreadValues)({}, p), { price: p.price + 1 }) : p);
+		this.cdr.markForCheck();
+	}
+	static ɵfac = function ProductList_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _ProductList)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineComponent({
+		type: _ProductList,
+		selectors: [["app-product-list"]],
+		decls: 3,
+		vars: 1,
+		consts: [[3, "product"]],
+		template: function ProductList_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_8__.ɵɵtext(0);
+				__vite_ssr_import_8__.ɵɵrepeaterCreate(1, ProductList_For_2_Template, 1, 1, "app-product-card", 0, _forTrack0);
+			};
+			if (rf & 2) {
+				__vite_ssr_import_8__.ɵɵtextInterpolate1(" ", ctx.log.hit("ProductList"), " ");
+				__vite_ssr_import_8__.ɵɵadvance();
+				__vite_ssr_import_8__.ɵɵrepeater(ctx.products);
+			}
+		},
+		dependencies: [ProductCard],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(ProductList, [{
+		type: __vite_ssr_import_5__.Component,
+		args: [{
+			selector: "app-product-list",
+			imports: [ProductCard],
+			template: `
+    {{ log.hit('ProductList') }}
+    @for (p of products; track p.id) {
+      <app-product-card [product]="p" />
+    }
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassDebugInfo(ProductList, {
+		className: "ProductList",
+		filePath: "projects/change-detection/src/app/19-change-detection/2-modern-tree/tree.ts",
+		lineNumber: 50
+	});
+})();
+var CartLineRow = class _CartLineRow {
+	log = (0,__vite_ssr_import_5__.inject)(RenderLog);
+	line = __vite_ssr_import_5__.input.required(...ngDevMode ? [{ debugName: "line" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function CartLineRow_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _CartLineRow)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineComponent({
+		type: _CartLineRow,
+		selectors: [["app-cart-line"]],
+		inputs: { line: [1, "line"] },
+		decls: 3,
+		vars: 3,
+		template: function CartLineRow_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_8__.ɵɵtext(0);
+				__vite_ssr_import_8__.ɵɵdomElementStart(1, "li");
+				__vite_ssr_import_8__.ɵɵtext(2);
+				__vite_ssr_import_8__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_8__.ɵɵtextInterpolate(ctx.log.hit("CartLine#" + ctx.line().productId));
+				__vite_ssr_import_8__.ɵɵadvance(2);
+				__vite_ssr_import_8__.ɵɵtextInterpolate2("", ctx.line().name, " x", ctx.line().qty);
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(CartLineRow, [{
+		type: __vite_ssr_import_5__.Component,
+		args: [{
+			selector: "app-cart-line",
+			template: `{{ log.hit('CartLine#' + line().productId) }}<li>{{ line().name }} x{{ line().qty }}</li>`
+		}]
+	}], null, { line: [{
+		type: __vite_ssr_import_8__.Input,
+		args: [{
+			isSignal: true,
+			alias: "line",
+			required: true
+		}]
+	}] });
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassDebugInfo(CartLineRow, {
+		className: "CartLineRow",
+		filePath: "projects/change-detection/src/app/19-change-detection/2-modern-tree/tree.ts",
+		lineNumber: 72
+	});
+})();
+var CartPanel = class _CartPanel {
+	log = (0,__vite_ssr_import_5__.inject)(RenderLog);
+	store = (0,__vite_ssr_import_5__.inject)(CartStore);
+	static ɵfac = function CartPanel_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _CartPanel)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineComponent({
+		type: _CartPanel,
+		selectors: [["app-cart-panel"]],
+		decls: 4,
+		vars: 1,
+		consts: [[3, "line"]],
+		template: function CartPanel_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_8__.ɵɵtext(0);
+				__vite_ssr_import_8__.ɵɵelementStart(1, "ul");
+				__vite_ssr_import_8__.ɵɵrepeaterCreate(2, CartPanel_For_3_Template, 1, 1, "app-cart-line", 0, _forTrack1);
+				__vite_ssr_import_8__.ɵɵelementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_8__.ɵɵtextInterpolate1(" ", ctx.log.hit("Cart"), " ");
+				__vite_ssr_import_8__.ɵɵadvance(2);
+				__vite_ssr_import_8__.ɵɵrepeater(ctx.store.items());
+			}
+		},
+		dependencies: [CartLineRow],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(CartPanel, [{
+		type: __vite_ssr_import_5__.Component,
+		args: [{
+			selector: "app-cart-panel",
+			imports: [CartLineRow],
+			template: `
+    {{ log.hit('Cart') }}
+    <ul>
+      @for (l of store.items(); track l.productId) {
+        <app-cart-line [line]="l" />
+      }
+    </ul>
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassDebugInfo(CartPanel, {
+		className: "CartPanel",
+		filePath: "projects/change-detection/src/app/19-change-detection/2-modern-tree/tree.ts",
+		lineNumber: 89
+	});
+})();
+var TreeRoot = class _TreeRoot {
+	log = (0,__vite_ssr_import_5__.inject)(RenderLog);
+	store = (0,__vite_ssr_import_5__.inject)(CartStore);
+	list = __vite_ssr_import_5__.viewChild.required(ProductList, ...ngDevMode ? [{ debugName: "list" }] : 
+	/* istanbul ignore next */
+	[]);
+	rootTicks = (0,__vite_ssr_import_5__.signal)(0, ...ngDevMode ? [{ debugName: "rootTicks" }] : 
+	/* istanbul ignore next */
+	[]);
+	constructor() {
+		sealRenderLogAfterEveryRender();
+	}
+	static ɵfac = function TreeRoot_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _TreeRoot)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_8__.ɵɵdefineComponent({
+		type: _TreeRoot,
+		selectors: [["app-tree-root"]],
+		viewQuery: function TreeRoot_Query(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_8__.ɵɵviewQuerySignal(ctx.list, ProductList, 5);
+			};
+			if (rf & 2) {
+				__vite_ssr_import_8__.ɵɵqueryAdvance();
+			}
+		},
+		features: [__vite_ssr_import_8__.ɵɵProvidersFeature([RenderLog, CartStore])],
+		decls: 6,
+		vars: 2,
+		consts: [[1, "tick"]],
+		template: function TreeRoot_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_8__.ɵɵtext(0);
+				__vite_ssr_import_8__.ɵɵelement(1, "app-tree-header")(2, "app-product-list")(3, "app-cart-panel");
+				__vite_ssr_import_8__.ɵɵelementStart(4, "p", 0);
+				__vite_ssr_import_8__.ɵɵtext(5);
+				__vite_ssr_import_8__.ɵɵelementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_8__.ɵɵtextInterpolate1(" ", ctx.log.hit("Root"), " ");
+				__vite_ssr_import_8__.ɵɵadvance(5);
+				__vite_ssr_import_8__.ɵɵtextInterpolate1("root ticks: ", ctx.rootTicks());
+			}
+		},
+		dependencies: [
+			TreeHeader,
+			ProductList,
+			CartPanel
+		],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassMetadata(TreeRoot, [{
+		type: __vite_ssr_import_5__.Component,
+		args: [{
+			selector: "app-tree-root",
+			imports: [
+				TreeHeader,
+				ProductList,
+				CartPanel
+			],
+			providers: [RenderLog, CartStore],
+			template: `
+    {{ log.hit('Root') }}
+    <app-tree-header />
+    <app-product-list />
+    <app-cart-panel />
+    <p class="tick">root ticks: {{ rootTicks() }}</p>
+  `
+		}]
+	}], () => [], { list: [{
+		type: __vite_ssr_import_8__.ViewChild,
+		args: [__vite_ssr_import_8__.forwardRef(() => ProductList), { isSignal: true }]
+	}] });
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_8__.ɵsetClassDebugInfo(TreeRoot, {
+		className: "TreeRoot",
+		filePath: "projects/change-detection/src/app/19-change-detection/2-modern-tree/tree.ts",
+		lineNumber: 106
+	});
+})();
+// projects/change-detection/src/app/19-change-detection/2-modern-tree/tree.spec.ts
+describe("19 change detection: the v22 default tree (OnPush + signals + zoneless)", () => {
+	let fixture;
+	let log;
+	async function refreshedBy(action) {
+		log.reset();
+		action();
+		await fixture.whenStable();
+		return [...log.hits];
+	}
+	beforeEach(async () => {
+		fixture = __vite_ssr_import_1__.TestBed.createComponent(TreeRoot);
+		log = fixture.debugElement.injector.get(RenderLog);
+		await fixture.whenStable();
+	});
+	it("first pass creates and refreshes every view", () => {
+		expect(new Set(log.hits)).toEqual(/* @__PURE__ */ new Set([
+			"Root",
+			"Header",
+			"ProductList",
+			"ProductCard#1",
+			"ProductCard#2",
+			"ProductCard#3",
+			"Cart",
+			"CartLine#1",
+			"CartLine#2"
+		]));
+	});
+	it("with nothing dirty, a pass refreshes nothing", async () => {
+		expect(await refreshedBy(() => {})).toEqual([]);
+	});
+	it("template event in a card refreshes the card and its ancestors, skips siblings and other branches", async () => {
+		const card2 = fixture.debugElement.queryAll(__vite_ssr_import_2__.By.css("button.buy"))[1];
+		const hits = await refreshedBy(() => card2.nativeElement.click());
+		expect(hits.sort()).toEqual([
+			"ProductCard#2",
+			"ProductList",
+			"Root"
+		]);
+		expect(card2.nativeElement.textContent).toContain("clicked 1x");
+	});
+	it("signal update (cart.items): only the reading view and changed child refresh; OnPush ancestors are traversed but NOT refreshed", async () => {
+		const root = fixture.componentInstance;
+		const hits = await refreshedBy(() => root.store.bumpFirstLine());
+		expect(hits.sort()).toEqual(["Cart", "CartLine#1"]);
+		expect(fixture.nativeElement.textContent).toContain("Mug x2");
+	});
+	it("in-place mutation of an input object is NOT rendered by the OnPush child", async () => {
+		const list = fixture.debugElement.query(__vite_ssr_import_2__.By.directive(ProductList)).componentInstance;
+		const hits = await refreshedBy(() => list.mutateInPlace(0));
+		expect(hits.sort()).toEqual(["ProductList", "Root"]);
+		expect(fixture.nativeElement.textContent).toContain("Mug (12)");
+		expect(list.products[0].price).toBe(13);
+	});
+	it("replacing the object with a new reference refreshes only that card", async () => {
+		const list = fixture.debugElement.query(__vite_ssr_import_2__.By.directive(ProductList)).componentInstance;
+		const hits = await refreshedBy(() => list.replaceImmutably(0));
+		expect(hits.sort()).toEqual([
+			"ProductCard#1",
+			"ProductList",
+			"Root"
+		]);
+		expect(fixture.nativeElement.textContent).toContain("Mug (13)");
+	});
+});
+//# debugId=8ad68dfa-5d20-5760-990e-25d275c4eaff
+//# sourceMappingURL=spec-app-19-change-detection-2-modern-tree-tree.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2NoYW5nZS1kZXRlY3Rpb24vc3JjL2FwcC8xOS1jaGFuZ2UtZGV0ZWN0aW9uLzItbW9kZXJuLXRyZWUvdHJlZS5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiXSxbXSxbIjciLCI4IiwiOSIsIjEwIl0se30sIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcGxhdGZvcm0tYnJvd3Nlci9mZXNtMjAyMi9wbGF0Zm9ybS1icm93c2VyLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275fac","Injectable","\\u0275\\u0275element","\\u0275\\u0275property","inject","\\u0275\\u0275domElementStart","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate1","\\u0275\\u0275domListener","\\u0275\\u0275textInterpolate3","\\u0275\\u0275repeaterCreate","\\u0275\\u0275repeater","\\u0275\\u0275textInterpolate","\\u0275\\u0275textInterpolate2","\\u0275\\u0275elementStart","\\u0275\\u0275elementEnd","signal"],"ignoreList":[],"sources":["tree.spec.ts","../1-render-log/render-log.ts","tree.ts","cart.store.ts"],"sourcesContent":["import { ComponentFixture, TestBed } from '@angular/core/testing';\nimport { By } from '@angular/platform-browser';\nimport { RenderLog } from '../1-render-log/render-log';\nimport { ProductList, TreeRoot } from './tree';\n\ndescribe('19 change detection: the v22 default tree (OnPush + signals + zoneless)', () => {\n  let fixture: ComponentFixture<TreeRoot>;\n  let log: RenderLog;\n\n  /** Reset the probe, run `action`, wait for the scheduled CD pass, return the refreshed view names. */\n  async function refreshedBy(action: () => void): Promise<string[]> {\n    log.reset();\n    action();\n    await fixture.whenStable();\n    return [...log.hits];\n  }\n\n  beforeEach(async () => {\n    fixture = TestBed.createComponent(TreeRoot);\n    log = fixture.debugElement.injector.get(RenderLog);\n    await fixture.whenStable();\n  });\n\n  it('first pass creates and refreshes every view', () => {\n    expect(new Set(log.hits)).toEqual(\n      new Set(['Root', 'Header', 'ProductList', 'ProductCard#1', 'ProductCard#2', 'ProductCard#3', 'Cart', 'CartLine#1', 'CartLine#2']),\n    );\n  });\n\n  it('with nothing dirty, a pass refreshes nothing', async () => {\n    expect(await refreshedBy(() => {})).toEqual([]);\n  });\n\n  it('template event in a card refreshes the card and its ancestors, skips siblings and other branches', async () => {\n    const card2 = fixture.debugElement.queryAll(By.css('button.buy'))[1];\n    const hits = await refreshedBy(() => card2.nativeElement.click());\n    expect(hits.sort()).toEqual(['ProductCard#2', 'ProductList', 'Root']);\n    expect(card2.nativeElement.textContent).toContain('clicked 1x');\n  });\n\n  it('signal update (cart.items): only the reading view and changed child refresh; OnPush ancestors are traversed but NOT refreshed', async () => {\n    const root = fixture.componentInstance;\n    const hits = await refreshedBy(() => root.store.bumpFirstLine());\n    // Root and Header/ProductList are absent. Cart re-ran (it reads items()),\n    // CartLine#1 got a new object, CartLine#2 kept its reference.\n    expect(hits.sort()).toEqual(['Cart', 'CartLine#1']);\n    expect(fixture.nativeElement.textContent).toContain('Mug x2');\n  });\n\n  it('in-place mutation of an input object is NOT rendered by the OnPush child', async () => {\n    const list = fixture.debugElement.query(By.directive(ProductList)).componentInstance as ProductList;\n    const hits = await refreshedBy(() => list.mutateInPlace(0));\n    // markForCheck marks the list AND its ancestors (Root) dirty. The card is skipped: same input reference.\n    expect(hits.sort()).toEqual(['ProductList', 'Root']);\n    expect(fixture.nativeElement.textContent).toContain('Mug (12)'); // stale!\n    expect(list.products[0].price).toBe(13); // data is already 13\n  });\n\n  it('replacing the object with a new reference refreshes only that card', async () => {\n    const list = fixture.debugElement.query(By.directive(ProductList)).componentInstance as ProductList;\n    const hits = await refreshedBy(() => list.replaceImmutably(0));\n    expect(hits.sort()).toEqual(['ProductCard#1', 'ProductList', 'Root']);\n    expect(fixture.nativeElement.textContent).toContain('Mug (13)');\n  });\n});\n\n","import { Injectable, afterEveryRender, inject } from '@angular/core';\n\n/**\n * RenderLog: a tiny probe that records WHICH component templates were\n * re-executed (\"refreshed\") during one change-detection pass.\n *\n * Each probed template contains `{{ log.hit('Name') }}`. That expression runs only\n * when Angular refreshes that component's view, so the list of names is the list\n * of refreshed views.\n *\n * Why `seal()`? In dev mode, every `ApplicationRef.tick()` runs a SECOND pass\n * (`checkNoChanges`) that re-reads bindings to detect ExpressionChanged errors. That pass\n * would log extra names. `afterEveryRender` callbacks run after the real refresh pass\n * and before the dev-only check, so sealing there keeps only the real pass.\n *\n * Usage in a test or demo: `log.reset()`, then trigger something, then await stability,\n * then read `log.hits`.\n */\n@Injectable()\nexport class RenderLog {\n  hits: string[] = [];\n  private sealed = false;\n\n  /** Called from templates. Always returns '' so it never changes a binding. */\n  hit(name: string): string {\n    if (!this.sealed) this.hits.push(name);\n    return '';\n  }\n\n  reset(): void {\n    this.hits = [];\n    this.sealed = false;\n  }\n\n  seal(): void {\n    this.sealed = true;\n  }\n}\n\n/** Call once in the root component of a probed tree (injection context). */\nexport function sealRenderLogAfterEveryRender(): void {\n  const log = inject(RenderLog);\n  afterEveryRender(() => log.seal());\n}\n","import { ChangeDetectorRef, Component, inject, input, signal, viewChild } from '@angular/core';\nimport { RenderLog, sealRenderLogAfterEveryRender } from '../1-render-log/render-log';\nimport { CartLine, CartStore, INITIAL_PRODUCTS, Product } from './cart.store';\n\n/**\n * The tree the visual (visuals/change-detection.html) draws:\n *\n *   TreeRoot ─┬─ TreeHeader\n *             ├─ ProductList ── ProductCard x3\n *             └─ CartPanel ──── CartLineRow x2\n *\n * No `changeDetection` is set anywhere: in v22 that means OnPush. Every template calls\n * `log.hit('Name')`, so RenderLog records which views were actually refreshed.\n */\n\n@Component({\n  selector: 'app-tree-header',\n  template: `<header>{{ log.hit('Header') }}ShopLab</header>`,\n})\nexport class TreeHeader {\n  protected readonly log = inject(RenderLog);\n}\n\n@Component({\n  selector: 'app-product-card',\n  template: `\n    {{ log.hit('ProductCard#' + product().id) }}\n    <button type=\"button\" class=\"buy\" (click)=\"clicks = clicks + 1\">\n      {{ product().name }} ({{ product().price }}) clicked {{ clicks }}x\n    </button>\n  `,\n})\nexport class ProductCard {\n  protected readonly log = inject(RenderLog);\n  readonly product = input.required<Product>();\n  /** A plain field. Safe here only because it changes inside this component's own template event. */\n  clicks = 0;\n}\n\n@Component({\n  selector: 'app-product-list',\n  imports: [ProductCard],\n  template: `\n    {{ log.hit('ProductList') }}\n    @for (p of products; track p.id) {\n      <app-product-card [product]=\"p\" />\n    }\n  `,\n})\nexport class ProductList {\n  protected readonly log = inject(RenderLog);\n  private readonly cdr = inject(ChangeDetectorRef);\n  products: Product[] = INITIAL_PRODUCTS.map((p) => ({ ...p }));\n\n  /** BUG pattern: same object reference, new content. */\n  mutateInPlace(index: number): void {\n    this.products[index].price += 1;\n    this.cdr.markForCheck(); // the list is dirty, but the card's INPUT reference is unchanged\n  }\n\n  /** Correct pattern: a new object for the changed row; the other rows keep their reference. */\n  replaceImmutably(index: number): void {\n    this.products = this.products.map((p, i) => (i === index ? { ...p, price: p.price + 1 } : p));\n    this.cdr.markForCheck();\n  }\n}\n\n@Component({\n  selector: 'app-cart-line',\n  template: `{{ log.hit('CartLine#' + line().productId) }}<li>{{ line().name }} x{{ line().qty }}</li>`,\n})\nexport class CartLineRow {\n  protected readonly log = inject(RenderLog);\n  readonly line = input.required<CartLine>();\n}\n\n@Component({\n  selector: 'app-cart-panel',\n  imports: [CartLineRow],\n  template: `\n    {{ log.hit('Cart') }}\n    <ul>\n      @for (l of store.items(); track l.productId) {\n        <app-cart-line [line]=\"l\" />\n      }\n    </ul>\n  `,\n})\nexport class CartPanel {\n  protected readonly log = inject(RenderLog);\n  protected readonly store = inject(CartStore);\n}\n\n@Component({\n  selector: 'app-tree-root',\n  imports: [TreeHeader, ProductList, CartPanel],\n  providers: [RenderLog, CartStore],\n  template: `\n    {{ log.hit('Root') }}\n    <app-tree-header />\n    <app-product-list />\n    <app-cart-panel />\n    <p class=\"tick\">root ticks: {{ rootTicks() }}</p>\n  `,\n})\nexport class TreeRoot {\n  readonly log = inject(RenderLog);\n  readonly store = inject(CartStore);\n  readonly list = viewChild.required(ProductList);\n  readonly rootTicks = signal(0);\n  constructor() {\n    sealRenderLogAfterEveryRender();\n  }\n}\n","import { Injectable, computed, signal } from '@angular/core';\n\nexport interface Product {\n  id: number;\n  name: string;\n  price: number;\n}\n\nexport interface CartLine {\n  productId: number;\n  name: string;\n  qty: number;\n}\n\n/** Signal-based cart store. Provided per demo tree so trees stay isolated. */\n@Injectable()\nexport class CartStore {\n  readonly items = signal<CartLine[]>([\n    { productId: 1, name: 'Mug', qty: 1 },\n    { productId: 2, name: 'T-shirt', qty: 2 },\n  ]);\n  readonly count = computed(() => this.items().reduce((n, l) => n + l.qty, 0));\n\n  /** Immutable update: only line #1 gets a NEW object; line #2 keeps its reference. */\n  bumpFirstLine(): void {\n    this.items.update(([first, ...rest]) => [{ ...first, qty: first.qty + 1 }, ...rest]);\n  }\n}\n\nexport const INITIAL_PRODUCTS: readonly Product[] = [\n  { id: 1, name: 'Mug', price: 12 },\n  { id: 2, name: 'T-shirt', price: 20 },\n  { id: 3, name: 'Cap', price: 15 },\n];\n"],"file":"/projects/change-detection/src/app/19-change-detection/2-modern-tree/tree.spec.ts"}

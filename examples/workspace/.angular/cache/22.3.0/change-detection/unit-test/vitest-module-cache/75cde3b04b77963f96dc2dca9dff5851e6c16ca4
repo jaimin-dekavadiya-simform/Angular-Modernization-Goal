@@ -1,0 +1,174 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["provideCheckNoChangesConfig"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["ChangeDetectionStrategy","Component","signal"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+// projects/change-detection/src/app/19-change-detection/6-expression-changed/bad-after-checked.spec.ts
+
+
+// projects/change-detection/src/app/19-change-detection/6-expression-changed/bad-after-checked.ts
+
+
+var BadAfterChecked = class _BadAfterChecked {
+	label = "before";
+	ngAfterViewInit() {
+		this.label = "after";
+	}
+	static ɵfac = function BadAfterChecked_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _BadAfterChecked)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_4__.ɵɵdefineComponent({
+		type: _BadAfterChecked,
+		selectors: [["app-bad-after-checked"]],
+		decls: 2,
+		vars: 1,
+		consts: [[1, "v"]],
+		template: function BadAfterChecked_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_4__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_4__.ɵɵtext(1);
+				__vite_ssr_import_4__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_4__.ɵɵadvance();
+				__vite_ssr_import_4__.ɵɵtextInterpolate(ctx.label);
+			}
+		},
+		encapsulation: 2,
+		changeDetection: 1
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassMetadata(BadAfterChecked, [{
+		type: __vite_ssr_import_3__.Component,
+		args: [{
+			selector: "app-bad-after-checked",
+			changeDetection: __vite_ssr_import_3__.ChangeDetectionStrategy.Eager,
+			template: `<span class="v">{{ label }}</span>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassDebugInfo(BadAfterChecked, {
+		className: "BadAfterChecked",
+		filePath: "projects/change-detection/src/app/19-change-detection/6-expression-changed/bad-after-checked.ts",
+		lineNumber: 9
+	});
+})();
+var HiddenBad = class _HiddenBad {
+	label = "before";
+	ngAfterViewInit() {
+		this.label = "after";
+	}
+	static ɵfac = function HiddenBad_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _HiddenBad)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_4__.ɵɵdefineComponent({
+		type: _HiddenBad,
+		selectors: [["app-hidden-bad"]],
+		decls: 2,
+		vars: 1,
+		consts: [[1, "v"]],
+		template: function HiddenBad_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_4__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_4__.ɵɵtext(1);
+				__vite_ssr_import_4__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_4__.ɵɵadvance();
+				__vite_ssr_import_4__.ɵɵtextInterpolate(ctx.label);
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassMetadata(HiddenBad, [{
+		type: __vite_ssr_import_3__.Component,
+		args: [{
+			selector: "app-hidden-bad",
+			template: `<span class="v">{{ label }}</span>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassDebugInfo(HiddenBad, {
+		className: "HiddenBad",
+		filePath: "projects/change-detection/src/app/19-change-detection/6-expression-changed/bad-after-checked.ts",
+		lineNumber: 21
+	});
+})();
+var GoodAfterChecked = class _GoodAfterChecked {
+	label = (0,__vite_ssr_import_3__.signal)("before", ...ngDevMode ? [{ debugName: "label" }] : 
+	/* istanbul ignore next */
+	[]);
+	ngAfterViewInit() {
+		this.label.set("after");
+	}
+	static ɵfac = function GoodAfterChecked_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _GoodAfterChecked)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_4__.ɵɵdefineComponent({
+		type: _GoodAfterChecked,
+		selectors: [["app-good-after-checked"]],
+		decls: 2,
+		vars: 1,
+		consts: [[1, "v"]],
+		template: function GoodAfterChecked_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_4__.ɵɵdomElementStart(0, "span", 0);
+				__vite_ssr_import_4__.ɵɵtext(1);
+				__vite_ssr_import_4__.ɵɵdomElementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_4__.ɵɵadvance();
+				__vite_ssr_import_4__.ɵɵtextInterpolate(ctx.label());
+			}
+		},
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassMetadata(GoodAfterChecked, [{
+		type: __vite_ssr_import_3__.Component,
+		args: [{
+			selector: "app-good-after-checked",
+			template: `<span class="v">{{ label() }}</span>`
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_4__.ɵsetClassDebugInfo(GoodAfterChecked, {
+		className: "GoodAfterChecked",
+		filePath: "projects/change-detection/src/app/19-change-detection/6-expression-changed/bad-after-checked.ts",
+		lineNumber: 33
+	});
+})();
+// projects/change-detection/src/app/19-change-detection/6-expression-changed/bad-after-checked.spec.ts
+describe("19 change detection: ExpressionChangedAfterItHasBeenChecked (NG0100)", () => {
+	it("Eager component: plain field changed in ngAfterViewInit throws NG0100 in dev mode", () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent(BadAfterChecked);
+		expect(() => fixture.detectChanges()).toThrowError(/NG0100/);
+	});
+	it("same bug in an OnPush component is NOT caught by the default check", () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent(HiddenBad);
+		expect(() => fixture.detectChanges()).not.toThrow();
+	});
+	it("provideCheckNoChangesConfig({ exhaustive: true }) surfaces the hidden bug", () => {
+		__vite_ssr_import_2__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_1__.provideCheckNoChangesConfig)({ exhaustive: true })] });
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent(HiddenBad);
+		expect(() => fixture.detectChanges()).toThrowError(/NG0100/);
+	});
+	it("the same change through a signal is fine and ends up rendered", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent(GoodAfterChecked);
+		await fixture.whenStable();
+		expect(fixture.nativeElement.querySelector(".v").textContent).toBe("after");
+	});
+});
+//# debugId=64fb5e88-ff31-54a8-9563-53753dc32502
+//# sourceMappingURL=spec-app-19-change-detection-6-expression-changed-bad-after-checked.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL2NoYW5nZS1kZXRlY3Rpb24vc3JjL2FwcC8xOS1jaGFuZ2UtZGV0ZWN0aW9uLzYtZXhwcmVzc2lvbi1jaGFuZ2VkL2JhZC1hZnRlci1jaGVja2VkLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiXSxbXSxbIjciLCI4IiwiOSJdLHt9LCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvY29yZS5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;AAAA;AACA;ACDA;;;;;;;;;AAQM,IAAO,kBAAP,MAAO,iBAAwC;CACnD,QAAQ;CACR,kBAAuB;EACrB,KAAK,QAAQ;CACf;;mCAJW,kBAAe;CAAA;;QAAf;EAAe;EAAA;EAAA;EAAA;EAAA;GAAA;IAFf,sBAAAA,kBAAA;IAAgB,sBAAAC,OAAA;IAAW,sBAAAC,gBAAA;;;IAAX,sBAAAC,UAAA;IAAA,sBAAAC,kBAAA;;;;;;;;4FAEhB,iBAAe;QAL3B;SAAU;GACT,UAAU;GACV,iBAAiB,8CAAwB;GACzC,UAAU;GACX;;;;6FACY,iBAAe;EAAA;EAAA;EAAA;CAAA;AAAA;AAYtB,IAAO,YAAP,MAAO,WAAkC;CAC7C,QAAQ;CACR,kBAAuB;EACrB,KAAK,QAAQ;CACf;;mCAJW,YAAS;CAAA;;QAAT;EAAS;EAAA;EAAA;EAAA;EAAA;GAAA;IAFT,sBAAAJ,kBAAA;IAAgB,sBAAAC,OAAA;IAAW,sBAAAC,gBAAA;;;IAAX,sBAAAC,UAAA;IAAA,sBAAAC,kBAAA;;;;;;;4FAEhB,WAAS;QAJrB;SAAU;GACT,UAAU;GACV,UAAU;GACX;;;;6FACY,WAAS;EAAA;EAAA;EAAA;CAAA;AAAA;AAYhB,IAAO,mBAAP,MAAO,kBAAyC;CAC3C,QAAQ,iCAAO;;;CACxB,kBAAuB;EACrB,KAAK,MAAM,IAAI,OAAO;CACxB;;mCAJW,mBAAgB;CAAA;;QAAhB;EAAgB;EAAA;EAAA;EAAA;EAAA;GAAA;IAFhB,sBAAAJ,kBAAA;IAAgB,sBAAAC,OAAA;IAAa,sBAAAC,gBAAA;;;IAAb,sBAAAC,UAAA;IAAA,sBAAAC,kBAAA;;;;;;;4FAEhB,kBAAgB;QAJ5B;SAAU;GACT,UAAU;GACV,UAAU;GACX;;;;6FACY,kBAAgB;EAAA;EAAA;EAAA;CAAA;AAAA;;AD5B7B,SAAS,8EAA8E;CACrF,GAAG,2FAA2F;EAC5F,MAAM,UAAU,8BAAQ,gBAAgB,eAAe;EACvD,aAAa,QAAQ,cAAc,CAAC,EAAE,aAAa,QAAQ;CAC7D,CAAC;CAED,GAAG,4EAA4E;EAC7E,MAAM,UAAU,8BAAQ,gBAAgB,SAAS;EACjD,aAAa,QAAQ,cAAc,CAAC,EAAE,IAAI,QAAQ;CACpD,CAAC;CAED,GAAG,mFAAmF;EACpF,8BAAQ,uBAAuB,EAAE,WAAW,CAAC,sDAA4B,EAAE,YAAY,KAAK,CAAC,CAAC,EAAE,CAAC;EACjG,MAAM,UAAU,8BAAQ,gBAAgB,SAAS;EACjD,aAAa,QAAQ,cAAc,CAAC,EAAE,aAAa,QAAQ;CAC7D,CAAC;CAED,GAAG,iEAAiE,YAAY;EAC9E,MAAM,UAAU,8BAAQ,gBAAgB,gBAAgB;EACxD,MAAM,QAAQ,WAAW;EACzB,OAAQ,QAAQ,cAA8B,cAAc,IAAI,EAAG,WAAW,EAAE,KAAK,OAAO;CAC9F,CAAC;AACH,CAAC","names":["\\u0275\\u0275domElementStart","\\u0275\\u0275text","\\u0275\\u0275domElementEnd","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate"],"ignoreList":[],"sources":["bad-after-checked.spec.ts","bad-after-checked.ts"],"sourcesContent":["import { provideCheckNoChangesConfig } from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport { BadAfterChecked, GoodAfterChecked, HiddenBad } from './bad-after-checked';\n\ndescribe('19 change detection: ExpressionChangedAfterItHasBeenChecked (NG0100)', () => {\n  it('Eager component: plain field changed in ngAfterViewInit throws NG0100 in dev mode', () => {\n    const fixture = TestBed.createComponent(BadAfterChecked);\n    expect(() => fixture.detectChanges()).toThrowError(/NG0100/);\n  });\n\n  it('same bug in an OnPush component is NOT caught by the default check', () => {\n    const fixture = TestBed.createComponent(HiddenBad);\n    expect(() => fixture.detectChanges()).not.toThrow();\n  });\n\n  it('provideCheckNoChangesConfig({ exhaustive: true }) surfaces the hidden bug', () => {\n    TestBed.configureTestingModule({ providers: [provideCheckNoChangesConfig({ exhaustive: true })] });\n    const fixture = TestBed.createComponent(HiddenBad);\n    expect(() => fixture.detectChanges()).toThrowError(/NG0100/);\n  });\n\n  it('the same change through a signal is fine and ends up rendered', async () => {\n    const fixture = TestBed.createComponent(GoodAfterChecked);\n    await fixture.whenStable();\n    expect((fixture.nativeElement as HTMLElement).querySelector('.v')!.textContent).toBe('after');\n  });\n});\n","import { AfterViewInit, ChangeDetectionStrategy, Component, signal } from '@angular/core';\n\n/** NG0100: a binding's value changes AFTER Angular has checked it, in the same pass. (Eager = legacy.) */\n@Component({\n  selector: 'app-bad-after-checked',\n  changeDetection: ChangeDetectionStrategy.Eager,\n  template: `<span class=\"v\">{{ label }}</span>`,\n})\nexport class BadAfterChecked implements AfterViewInit {\n  label = 'before';\n  ngAfterViewInit(): void {\n    this.label = 'after'; // view was already checked with 'before'\n  }\n}\n\n/** The SAME bug in a default (OnPush) component: the standard dev-mode check skips it, so it stays hidden. */\n@Component({\n  selector: 'app-hidden-bad',\n  template: `<span class=\"v\">{{ label }}</span>`,\n})\nexport class HiddenBad implements AfterViewInit {\n  label = 'before';\n  ngAfterViewInit(): void {\n    this.label = 'after';\n  }\n}\n\n/** Fix: state in a signal. The write notifies Angular, which simply runs another pass. */\n@Component({\n  selector: 'app-good-after-checked',\n  template: `<span class=\"v\">{{ label() }}</span>`,\n})\nexport class GoodAfterChecked implements AfterViewInit {\n  readonly label = signal('before');\n  ngAfterViewInit(): void {\n    this.label.set('after');\n  }\n}\n"],"file":"/projects/change-detection/src/app/19-change-detection/6-expression-changed/bad-after-checked.spec.ts"}

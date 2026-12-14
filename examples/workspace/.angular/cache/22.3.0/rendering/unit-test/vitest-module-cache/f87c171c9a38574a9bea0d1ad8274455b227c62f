@@ -1,0 +1,13 @@
+__vite_ssr_exportName__("shoplabImageLoader", () => { try { return shoplabImageLoader } catch {} });
+// projects/rendering/src/app/shared/image-loader.ts
+var shoplabImageLoader = (config) => {
+  const width = (config.width ?? 400) > 400 ? 800 : 400;
+  return `/images/${config.src}-${width}.svg`;
+};
+
+
+//# debugId=cbc3900e-6e80-5b6f-ae84-f96fb72b4819
+//# sourceMappingURL=chunk-E4DIHDEF.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUU0RElIREVGLmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFtdLFtdLFtdLHt9XQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAOO,IAAM,qBAAqB,CAAC,WAAsC;AACvE,QAAM,SAAS,OAAO,SAAS,OAAO,MAAM,MAAM;AAClD,SAAO,WAAW,OAAO,GAAG,IAAI,KAAK;AACvC","names":[],"ignoreList":[],"sources":["projects/rendering/src/app/shared/image-loader.ts"],"sourcesContent":["import { ImageLoaderConfig } from '@angular/common';\n\n/**\n * ShopLab serves every product image at two widths: `<slug>-400.svg` and `<slug>-800.svg`.\n * This loader maps the width NgOptimizedImage asks for onto one of those two files, so\n * `ngSrc=\"trail-runner-shoe\"` becomes a real `srcset=\"… 400w, … 800w\"`.\n */\nexport const shoplabImageLoader = (config: ImageLoaderConfig): string => {\n  const width = (config.width ?? 400) > 400 ? 800 : 400;\n  return `/images/${config.src}-${width}.svg`;\n};\n"],"file":"/chunk-E4DIHDEF.js"}

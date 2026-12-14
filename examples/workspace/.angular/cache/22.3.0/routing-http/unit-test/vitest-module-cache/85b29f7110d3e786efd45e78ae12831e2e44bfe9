@@ -1,0 +1,133 @@
+__vite_ssr_exportName__("sleep", () => { try { return sleep } catch {} });
+__vite_ssr_exportName__("ProductResources", () => { try { return ProductResources } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-TNHX2WMH.js", {"importedNames":["ProductApi"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["HttpClient","httpResource"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","debounced","inject","resource","resourceFromSnapshots","signal"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/rxjs-interop.mjs", {"importedNames":["rxResource"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+
+// projects/routing-http/src/app/17-resource/product-resources.ts
+
+
+
+
+function mapSnapshot(s, fn) {
+  return s.status === "error" ? s : { status: s.status, value: fn(s.value) };
+}
+function sleep(ms, signal2) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => resolve(ms), ms);
+    signal2.addEventListener("abort", () => {
+      clearTimeout(timer);
+      reject(new DOMException("aborted", "AbortError"));
+    });
+  });
+}
+var ProductResources = class _ProductResources {
+  api = (0,__vite_ssr_import_3__.inject)((0,__vite_ssr_import_0__.ProductApi));
+  http = (0,__vite_ssr_import_3__.inject)((0,__vite_ssr_import_2__.HttpClient));
+  // ---- inputs (plain signals) ----
+  search = (0,__vite_ssr_import_3__.signal)(
+    "",
+    ...ngDevMode ? [{ debugName: "search" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  selectedId = (0,__vite_ssr_import_3__.signal)(
+    void 0,
+    ...ngDevMode ? [{ debugName: "selectedId" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  delayMs = (0,__vite_ssr_import_3__.signal)(
+    50,
+    ...ngDevMode ? [{ debugName: "delayMs" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  /** debounced(): a Resource that follows `search` only after it stayed unchanged for 300 ms (experimental). */
+  debouncedSearch = (0,__vite_ssr_import_3__.debounced)(this.search, 300);
+  /** httpResource with a request object. Re-fetches whenever the debounced term changes. */
+  products = (0,__vite_ssr_import_2__.httpResource)(() => ({ url: "/api/products", params: { search: this.debouncedSearch.value() } }), (0,__vite_ssr_import_1__.__spreadProps)((0,__vite_ssr_import_1__.__spreadValues)({}, ngDevMode ? { debugName: "products" } : (
+    /* istanbul ignore next */
+    {}
+  )), { defaultValue: { data: [], meta: { page: 1, limit: 20, total: 0 } } }));
+  /** URL-function form. Returning `undefined` keeps the resource `idle` (no request is sent). */
+  product = (0,__vite_ssr_import_2__.httpResource)(
+    () => {
+      const id = this.selectedId();
+      return id === void 0 ? void 0 : `/api/products/${id}`;
+    },
+    ...ngDevMode ? [{ debugName: "product" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  /** `parse` validates / reshapes the raw JSON (this is where Zod or Valibot would go). */
+  productName = (0,__vite_ssr_import_2__.httpResource)(() => {
+    const id = this.selectedId();
+    return id === void 0 ? void 0 : `/api/products/${id}`;
+  }, (0,__vite_ssr_import_1__.__spreadProps)((0,__vite_ssr_import_1__.__spreadValues)({}, ngDevMode ? { debugName: "productName" } : (
+    /* istanbul ignore next */
+    {}
+  )), {
+    parse: (raw) => {
+      const p = raw;
+      if (typeof p.name !== "string")
+        throw new Error("Bad product payload");
+      return p.name;
+    },
+    defaultValue: ""
+  }));
+  /** rxResource: same shape, but the loader (`stream`) returns an Observable. Good for existing RxJS services. */
+  reviews = (0,__vite_ssr_import_4__.rxResource)({
+    params: () => this.selectedId(),
+    stream: ({ params }) => this.api.reviews(params),
+    defaultValue: []
+  });
+  /** Plain resource(): ANY Promise. `abortSignal` fires when params change mid-flight. */
+  slow = (0,__vite_ssr_import_3__.resource)((0,__vite_ssr_import_1__.__spreadProps)((0,__vite_ssr_import_1__.__spreadValues)({}, ngDevMode ? { debugName: "slow" } : (
+    /* istanbul ignore next */
+    {}
+  )), {
+    params: () => this.delayMs(),
+    loader: ({ params, abortSignal }) => sleep(params, abortSignal)
+  }));
+  /** A promise-based resource that uses HttpClient through firstValueFrom is NOT abortable; prefer httpResource. */
+  /** Composition: a Resource derived from another one's snapshot (experimental API). */
+  productLabel = (0,__vite_ssr_import_3__.resourceFromSnapshots)(() => mapSnapshot(this.product.snapshot(), (p) => p ? `${p.name} (${p.price} \u20AC)` : void 0));
+  /** Mutations are NOT resources: use HttpClient and then update/reload the resource. */
+  rename(name) {
+    const current = this.product.value();
+    if (!current)
+      return;
+    this.http.post(`/api/products/${current.id}`, { name }).subscribe({
+      next: (saved) => this.product.set(saved),
+      // optimistic local value, status becomes 'local'
+      error: () => this.product.reload()
+      // go back to the server truth
+    });
+  }
+  static \u0275fac = function ProductResources_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _ProductResources)();
+  };
+  static \u0275prov = /* @__PURE__ */ __vite_ssr_import_5__.\u0275\u0275defineInjectable({ token: _ProductResources, factory: _ProductResources.\u0275fac });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_5__.\u0275setClassMetadata(ProductResources, [{
+    type: __vite_ssr_import_3__.Injectable
+  }], null, null);
+})();
+
+
+//# debugId=6f8b7829-6f34-5060-af63-529d2e8e3478
+//# sourceMappingURL=chunk-5XE7DGQH.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLTVYRTdER1FILmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSJdLHt9LCIvY2h1bmstVE5IWDJXTUguanMiLCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9odHRwLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9yeGpzLWludGVyb3AubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;;AAAA;AACA;AACA;;;;;;;;;;AAKM,SAAU,YAAkB,GAAwB,IAAqC;AAC7F,SAAO,EAAE,WAAW,UAAU,IAAK,EAAE,QAAQ,EAAE,QAAQ,OAAO,GAAG,EAAE,KAAK,EAAC;AAC3E;AAGM,SAAU,MAAM,IAAYA,SAAqC;AACrE,SAAO,IAAI,QAAgB,CAAC,SAAS,WAAU;AAC7C,UAAM,QAAQ,WAAW,MAAM,QAAQ,EAAE,GAAG,EAAE;AAC9C,IAAAA,QAAO,iBAAiB,SAAS,MAAK;AACpC,mBAAa,KAAK;AAClB,aAAO,IAAI,aAAa,WAAW,YAAY,CAAC;IAClD,CAAC;EACH,CAAC;AACH;AAOM,IAAO,mBAAP,MAAO,kBAAgB;EACV,MAAM,oCAAO,iCAAU;EACvB,OAAO,oCAAO,iCAAU;;EAGhC,SAAS;AAAA,IAAO;;;;;;EAChB,aAAa;AAAA,IAA2B;;;;;;EACxC,UAAU;AAAA,IAAO;;;;;;;EAGjB,kBAAkB,oCAAU,KAAK,QAAQ,GAAG;;EAG5C,WAAW,uCAClB,OAAO,EAAE,KAAK,iBAAiB,QAAQ,EAAE,QAAQ,KAAK,gBAAgB,MAAK,EAAE,EAAE,IAAG;;IAAA;MAAA,EAChF,cAAc,EAAE,MAAM,IAAI,MAAM,EAAE,MAAM,GAAG,OAAO,IAAI,OAAO,EAAC,EAAE,EAAE;;EAI7D,UAAU;AAAA,IAAsB,MAAK;AAC5C,YAAM,KAAK,KAAK,WAAU;AAC1B,aAAO,OAAO,SAAY,SAAY,iBAAiB,EAAE;IAC3D;;;;;;;EAGS,cAAc,uCACrB,MAAK;AACH,UAAM,KAAK,KAAK,WAAU;AAC1B,WAAO,OAAO,SAAY,SAAY,iBAAiB,EAAE;EAC3D,GAAC;;IAAA;MAAA;IAEC,OAAO,CAAC,QAAO;AACb,YAAM,IAAI;AACV,UAAI,OAAO,EAAE,SAAS;AAAU,cAAM,IAAI,MAAM,qBAAqB;AACrE,aAAO,EAAE;IACX;IACA,cAAc;EAAE;;EAKX,UAAU,qCAAyC;IAC1D,QAAQ,MAAM,KAAK,WAAU;IAC7B,QAAQ,CAAC,EAAE,OAAM,MAAO,KAAK,IAAI,QAAQ,MAAM;IAC/C,cAAc;GACf;;EAGQ,OAAO,mCAAQ;;IAAA;MAAA;IACtB,QAAQ,MAAM,KAAK,QAAO;IAC1B,QAAQ,CAAC,EAAE,QAAQ,YAAW,MAAO,MAAM,QAAQ,WAAW;EAAC;;;EAMxD,eAAe,gDAA0C,MAChE,YAAY,KAAK,QAAQ,SAAQ,GAAI,CAAC,MAAO,IAAI,GAAG,EAAE,IAAI,KAAK,EAAE,KAAK,aAAQ,MAAU,CAAC;;EAI3F,OAAO,MAAmB;AACxB,UAAM,UAAU,KAAK,QAAQ,MAAK;AAClC,QAAI,CAAC;AAAS;AACd,SAAK,KAAK,KAAc,iBAAiB,QAAQ,EAAE,IAAI,EAAE,KAAI,CAAE,EAAE,UAAU;MACzE,MAAM,CAAC,UAAU,KAAK,QAAQ,IAAI,KAAK;;MACvC,OAAO,MAAM,KAAK,QAAQ,OAAM;;KACjC;EACH;;qCApEW,mBAAgB;EAAA;kGAAhB,mBAAgB,SAAhB,kBAAgB;;;kGAAhB,kBAAgB;UAD5B","names":["signal"],"ignoreList":[],"sources":["projects/routing-http/src/app/17-resource/product-resources.ts"],"sourcesContent":["import { HttpClient, httpResource } from '@angular/common/http';\nimport { Injectable, ResourceSnapshot, debounced, inject, resource, resourceFromSnapshots, signal } from '@angular/core';\nimport { rxResource } from '@angular/core/rxjs-interop';\nimport { ProductApi } from '../16-http/product-api.service';\nimport { Product, ProductPage, Review } from '../shared/shoplab.models';\n\n/** Turns a Resource's snapshot into another one: the building block of resourceFromSnapshots. */\nexport function mapSnapshot<T, U>(s: ResourceSnapshot<T>, fn: (v: T) => U): ResourceSnapshot<U> {\n  return s.status === 'error' ? s : ({ status: s.status, value: fn(s.value) } as ResourceSnapshot<U>);\n}\n\n/** Abortable sleep: the shape of a real `fetch(url, { signal })` loader. */\nexport function sleep(ms: number, signal: AbortSignal): Promise<number> {\n  return new Promise<number>((resolve, reject) => {\n    const timer = setTimeout(() => resolve(ms), ms);\n    signal.addEventListener('abort', () => {\n      clearTimeout(timer);\n      reject(new DOMException('aborted', 'AbortError'));\n    });\n  });\n}\n\n/**\n * Every resource flavour in one injectable. All are created in the injection context of the\n * service (field initialisers), so they are destroyed with it.\n */\n@Injectable()\nexport class ProductResources {\n  private readonly api = inject(ProductApi);\n  private readonly http = inject(HttpClient);\n\n  // ---- inputs (plain signals) ----\n  readonly search = signal('');\n  readonly selectedId = signal<number | undefined>(undefined);\n  readonly delayMs = signal(50);\n\n  /** debounced(): a Resource that follows `search` only after it stayed unchanged for 300 ms (experimental). */\n  readonly debouncedSearch = debounced(this.search, 300);\n\n  /** httpResource with a request object. Re-fetches whenever the debounced term changes. */\n  readonly products = httpResource<ProductPage>(\n    () => ({ url: '/api/products', params: { search: this.debouncedSearch.value() } }),\n    { defaultValue: { data: [], meta: { page: 1, limit: 20, total: 0 } } },\n  );\n\n  /** URL-function form. Returning `undefined` keeps the resource `idle` (no request is sent). */\n  readonly product = httpResource<Product>(() => {\n    const id = this.selectedId();\n    return id === undefined ? undefined : `/api/products/${id}`;\n  });\n\n  /** `parse` validates / reshapes the raw JSON (this is where Zod or Valibot would go). */\n  readonly productName = httpResource<string>(\n    () => {\n      const id = this.selectedId();\n      return id === undefined ? undefined : `/api/products/${id}`;\n    },\n    {\n      parse: (raw) => {\n        const p = raw as Partial<Product>;\n        if (typeof p.name !== 'string') throw new Error('Bad product payload');\n        return p.name;\n      },\n      defaultValue: '',\n    },\n  );\n\n  /** rxResource: same shape, but the loader (`stream`) returns an Observable. Good for existing RxJS services. */\n  readonly reviews = rxResource<Review[], number | undefined>({\n    params: () => this.selectedId(),\n    stream: ({ params }) => this.api.reviews(params),\n    defaultValue: [],\n  });\n\n  /** Plain resource(): ANY Promise. `abortSignal` fires when params change mid-flight. */\n  readonly slow = resource({\n    params: () => this.delayMs(),\n    loader: ({ params, abortSignal }) => sleep(params, abortSignal),\n  });\n\n  /** A promise-based resource that uses HttpClient through firstValueFrom is NOT abortable; prefer httpResource. */\n\n  /** Composition: a Resource derived from another one's snapshot (experimental API). */\n  readonly productLabel = resourceFromSnapshots<string | undefined>(() =>\n    mapSnapshot(this.product.snapshot(), (p) => (p ? `${p.name} (${p.price} €)` : undefined)),\n  );\n\n  /** Mutations are NOT resources: use HttpClient and then update/reload the resource. */\n  rename(name: string): void {\n    const current = this.product.value();\n    if (!current) return;\n    this.http.post<Product>(`/api/products/${current.id}`, { name }).subscribe({\n      next: (saved) => this.product.set(saved), // optimistic local value, status becomes 'local'\n      error: () => this.product.reload(), // go back to the server truth\n    });\n  }\n}\n"],"file":"/chunk-5XE7DGQH.js"}

@@ -1,0 +1,348 @@
+__vite_ssr_exportName__("TemplateCheckout", () => { try { return TemplateCheckout } catch {} });
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-4LNB2WEF.js", {"importedNames":["CheckoutApi","emptyCheckout"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","inject","signal"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/forms.mjs", {"importedNames":["FormsModule"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/forms/fesm2022/forms.mjs");
+
+
+// projects/forms/src/app/14-forms-template-and-reactive/template-checkout.ts
+
+
+
+
+var _c0 = () => ({ updateOn: "change" });
+function TemplateCheckout_Conditional_11_Conditional_1_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275text(0, " Full name is required. ");
+  }
+}
+function TemplateCheckout_Conditional_11_Conditional_2_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275text(0, " At least 2 characters. ");
+  }
+}
+function TemplateCheckout_Conditional_11_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275elementStart(0, "small", 7);
+    __vite_ssr_import_3__.\u0275\u0275conditionalCreate(1, TemplateCheckout_Conditional_11_Conditional_1_Template, 1, 0)(2, TemplateCheckout_Conditional_11_Conditional_2_Template, 1, 0);
+    __vite_ssr_import_3__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    __vite_ssr_import_3__.\u0275\u0275nextContext();
+    const fullName_r3 = __vite_ssr_import_3__.\u0275\u0275reference(10);
+    __vite_ssr_import_3__.\u0275\u0275advance();
+    __vite_ssr_import_3__.\u0275\u0275conditional(fullName_r3.hasError("required") ? 1 : fullName_r3.hasError("minlength") ? 2 : -1);
+  }
+}
+function TemplateCheckout_Conditional_22_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275elementStart(0, "small", 11);
+    __vite_ssr_import_3__.\u0275\u0275text(1, "3\u201310 letters, digits, spaces or dashes.");
+    __vite_ssr_import_3__.\u0275\u0275elementEnd();
+  }
+}
+function TemplateCheckout_Conditional_33_Conditional_1_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275text(0);
+  };
+  if (rf & 2) {
+    __vite_ssr_import_3__.\u0275\u0275nextContext(2);
+    const card_r4 = __vite_ssr_import_3__.\u0275\u0275reference(32);
+    __vite_ssr_import_3__.\u0275\u0275textInterpolate1(" ", card_r4.getError("declined"), " ");
+  }
+}
+function TemplateCheckout_Conditional_33_Conditional_2_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275text(0, " Card number must be 16 digits. ");
+  }
+}
+function TemplateCheckout_Conditional_33_Template(rf, ctx) {
+  if (rf & 1) {
+    __vite_ssr_import_3__.\u0275\u0275elementStart(0, "small", 15);
+    __vite_ssr_import_3__.\u0275\u0275conditionalCreate(1, TemplateCheckout_Conditional_33_Conditional_1_Template, 1, 1)(2, TemplateCheckout_Conditional_33_Conditional_2_Template, 1, 0);
+    __vite_ssr_import_3__.\u0275\u0275elementEnd();
+  };
+  if (rf & 2) {
+    __vite_ssr_import_3__.\u0275\u0275nextContext();
+    const card_r4 = __vite_ssr_import_3__.\u0275\u0275reference(32);
+    __vite_ssr_import_3__.\u0275\u0275advance();
+    __vite_ssr_import_3__.\u0275\u0275conditional(card_r4.hasError("declined") ? 1 : 2);
+  }
+}
+var TemplateCheckout = class _TemplateCheckout {
+  api = (0,__vite_ssr_import_1__.inject)((0,__vite_ssr_import_0__.CheckoutApi));
+  /** A plain mutable object. ngModel writes into it (two-way binding). */
+  model = (0,__vite_ssr_import_0__.emptyCheckout)();
+  busy = (0,__vite_ssr_import_1__.signal)(
+    false,
+    ...ngDevMode ? [{ debugName: "busy" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  status = (0,__vite_ssr_import_1__.signal)(
+    "",
+    ...ngDevMode ? [{ debugName: "status" }] : (
+      /* istanbul ignore next */
+      []
+    )
+  );
+  async placeOrder(f) {
+    if (f.invalid) {
+      f.form.markAllAsTouched();
+      this.status.set("Please fix the errors above.");
+      return;
+    };
+    this.busy.set(true);
+    const result = await this.api.placeOrder(f.value);
+    this.busy.set(false);
+    if (result.ok) {
+      this.status.set(`Order #${result.order.id} placed`);
+    } else if (result.status === 402) {
+      f.form.get("payment.cardNumber")?.setErrors({ declined: "Card declined by the bank." });
+      this.status.set("Payment failed.");
+    } else {
+      this.status.set(result.message);
+    }
+  }
+  static \u0275fac = function TemplateCheckout_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _TemplateCheckout)();
+  };
+  static \u0275cmp = /* @__PURE__ */ __vite_ssr_import_3__.\u0275\u0275defineComponent({ type: _TemplateCheckout, selectors: [["app-template-checkout"]], decls: 44, vars: 15, consts: [["f", "ngForm"], ["fullName", "ngModel"], ["postal", "ngModel"], ["card", "ngModel"], [3, "ngSubmit", "ngFormOptions"], ["ngModelGroup", "shippingAddress"], ["name", "fullName", "required", "", "minlength", "2", "maxlength", "80", 3, "ngModelChange", "ngModel"], ["data-testid", "fullName-error", 1, "error"], ["name", "line1", "required", "", "minlength", "3", 3, "ngModelChange", "ngModel"], ["name", "city", "required", "", "minlength", "2", 3, "ngModelChange", "ngModel"], ["name", "postalCode", "required", "", "pattern", "[A-Za-z0-9 \\-]{3,10}", 3, "ngModelChange", "ngModel"], [1, "error"], ["name", "country", "required", "", 3, "ngModelChange", "ngModel"], ["ngModelGroup", "payment"], ["name", "cardNumber", "required", "", "pattern", "\\d{16}", "inputmode", "numeric", 3, "ngModelChange", "ngModel"], ["data-testid", "card-error", 1, "error"], ["name", "expiry", "required", "", "pattern", "(0[1-9]|1[0-2])/\\d{2}", 3, "ngModelChange", "ngModel"], ["name", "cvc", "required", "", "pattern", "\\d{3,4}", 3, "ngModelChange", "ngModel"], ["type", "submit", 3, "disabled"], ["data-testid", "status"]], template: function TemplateCheckout_Template(rf, ctx) {
+    if (rf & 1) {
+      const _r1 = __vite_ssr_import_3__.\u0275\u0275getCurrentView();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(0, "h2");
+      __vite_ssr_import_3__.\u0275\u0275text(1, "Template-driven checkout");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(2, "form", 4, 0);
+      __vite_ssr_import_3__.\u0275\u0275listener("ngSubmit", function TemplateCheckout_Template_form_ngSubmit_2_listener() {
+        __vite_ssr_import_3__.\u0275\u0275restoreView(_r1);
+        const f_r2 = __vite_ssr_import_3__.\u0275\u0275reference(3);
+        return __vite_ssr_import_3__.\u0275\u0275resetView(ctx.placeOrder(f_r2));
+      });
+      __vite_ssr_import_3__.\u0275\u0275elementStart(4, "fieldset", 5)(5, "legend");
+      __vite_ssr_import_3__.\u0275\u0275text(6, "Shipping address");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(7, "label");
+      __vite_ssr_import_3__.\u0275\u0275text(8, " Full name ");
+      __vite_ssr_import_3__.\u0275\u0275elementStart(9, "input", 6, 1);
+      __vite_ssr_import_3__.\u0275\u0275controlCreate();
+      __vite_ssr_import_3__.\u0275\u0275twoWayListener("ngModelChange", function TemplateCheckout_Template_input_ngModelChange_9_listener($event) {
+        __vite_ssr_import_3__.\u0275\u0275restoreView(_r1);
+        __vite_ssr_import_3__.\u0275\u0275twoWayBindingSet(ctx.model.shippingAddress.fullName, $event) || (ctx.model.shippingAddress.fullName = $event);
+        return __vite_ssr_import_3__.\u0275\u0275resetView($event);
+      });
+      __vite_ssr_import_3__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_3__.\u0275\u0275conditionalCreate(11, TemplateCheckout_Conditional_11_Template, 3, 1, "small", 7);
+      __vite_ssr_import_3__.\u0275\u0275elementStart(12, "label");
+      __vite_ssr_import_3__.\u0275\u0275text(13, " Address line 1 ");
+      __vite_ssr_import_3__.\u0275\u0275elementStart(14, "input", 8);
+      __vite_ssr_import_3__.\u0275\u0275controlCreate();
+      __vite_ssr_import_3__.\u0275\u0275twoWayListener("ngModelChange", function TemplateCheckout_Template_input_ngModelChange_14_listener($event) {
+        __vite_ssr_import_3__.\u0275\u0275restoreView(_r1);
+        __vite_ssr_import_3__.\u0275\u0275twoWayBindingSet(ctx.model.shippingAddress.line1, $event) || (ctx.model.shippingAddress.line1 = $event);
+        return __vite_ssr_import_3__.\u0275\u0275resetView($event);
+      });
+      __vite_ssr_import_3__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(15, "label");
+      __vite_ssr_import_3__.\u0275\u0275text(16, " City ");
+      __vite_ssr_import_3__.\u0275\u0275elementStart(17, "input", 9);
+      __vite_ssr_import_3__.\u0275\u0275controlCreate();
+      __vite_ssr_import_3__.\u0275\u0275twoWayListener("ngModelChange", function TemplateCheckout_Template_input_ngModelChange_17_listener($event) {
+        __vite_ssr_import_3__.\u0275\u0275restoreView(_r1);
+        __vite_ssr_import_3__.\u0275\u0275twoWayBindingSet(ctx.model.shippingAddress.city, $event) || (ctx.model.shippingAddress.city = $event);
+        return __vite_ssr_import_3__.\u0275\u0275resetView($event);
+      });
+      __vite_ssr_import_3__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(18, "label");
+      __vite_ssr_import_3__.\u0275\u0275text(19, " Postal code ");
+      __vite_ssr_import_3__.\u0275\u0275elementStart(20, "input", 10, 2);
+      __vite_ssr_import_3__.\u0275\u0275controlCreate();
+      __vite_ssr_import_3__.\u0275\u0275twoWayListener("ngModelChange", function TemplateCheckout_Template_input_ngModelChange_20_listener($event) {
+        __vite_ssr_import_3__.\u0275\u0275restoreView(_r1);
+        __vite_ssr_import_3__.\u0275\u0275twoWayBindingSet(ctx.model.shippingAddress.postalCode, $event) || (ctx.model.shippingAddress.postalCode = $event);
+        return __vite_ssr_import_3__.\u0275\u0275resetView($event);
+      });
+      __vite_ssr_import_3__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_3__.\u0275\u0275conditionalCreate(22, TemplateCheckout_Conditional_22_Template, 2, 0, "small", 11);
+      __vite_ssr_import_3__.\u0275\u0275elementStart(23, "label");
+      __vite_ssr_import_3__.\u0275\u0275text(24, " Country ");
+      __vite_ssr_import_3__.\u0275\u0275elementStart(25, "input", 12);
+      __vite_ssr_import_3__.\u0275\u0275controlCreate();
+      __vite_ssr_import_3__.\u0275\u0275twoWayListener("ngModelChange", function TemplateCheckout_Template_input_ngModelChange_25_listener($event) {
+        __vite_ssr_import_3__.\u0275\u0275restoreView(_r1);
+        __vite_ssr_import_3__.\u0275\u0275twoWayBindingSet(ctx.model.shippingAddress.country, $event) || (ctx.model.shippingAddress.country = $event);
+        return __vite_ssr_import_3__.\u0275\u0275resetView($event);
+      });
+      __vite_ssr_import_3__.\u0275\u0275elementEnd()()();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(26, "fieldset", 13)(27, "legend");
+      __vite_ssr_import_3__.\u0275\u0275text(28, "Payment");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(29, "label");
+      __vite_ssr_import_3__.\u0275\u0275text(30, " Card number ");
+      __vite_ssr_import_3__.\u0275\u0275elementStart(31, "input", 14, 3);
+      __vite_ssr_import_3__.\u0275\u0275controlCreate();
+      __vite_ssr_import_3__.\u0275\u0275twoWayListener("ngModelChange", function TemplateCheckout_Template_input_ngModelChange_31_listener($event) {
+        __vite_ssr_import_3__.\u0275\u0275restoreView(_r1);
+        __vite_ssr_import_3__.\u0275\u0275twoWayBindingSet(ctx.model.payment.cardNumber, $event) || (ctx.model.payment.cardNumber = $event);
+        return __vite_ssr_import_3__.\u0275\u0275resetView($event);
+      });
+      __vite_ssr_import_3__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_3__.\u0275\u0275conditionalCreate(33, TemplateCheckout_Conditional_33_Template, 3, 1, "small", 15);
+      __vite_ssr_import_3__.\u0275\u0275elementStart(34, "label");
+      __vite_ssr_import_3__.\u0275\u0275text(35, " Expiry (MM/YY) ");
+      __vite_ssr_import_3__.\u0275\u0275elementStart(36, "input", 16);
+      __vite_ssr_import_3__.\u0275\u0275controlCreate();
+      __vite_ssr_import_3__.\u0275\u0275twoWayListener("ngModelChange", function TemplateCheckout_Template_input_ngModelChange_36_listener($event) {
+        __vite_ssr_import_3__.\u0275\u0275restoreView(_r1);
+        __vite_ssr_import_3__.\u0275\u0275twoWayBindingSet(ctx.model.payment.expiry, $event) || (ctx.model.payment.expiry = $event);
+        return __vite_ssr_import_3__.\u0275\u0275resetView($event);
+      });
+      __vite_ssr_import_3__.\u0275\u0275elementEnd()();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(37, "label");
+      __vite_ssr_import_3__.\u0275\u0275text(38, " CVC ");
+      __vite_ssr_import_3__.\u0275\u0275elementStart(39, "input", 17);
+      __vite_ssr_import_3__.\u0275\u0275controlCreate();
+      __vite_ssr_import_3__.\u0275\u0275twoWayListener("ngModelChange", function TemplateCheckout_Template_input_ngModelChange_39_listener($event) {
+        __vite_ssr_import_3__.\u0275\u0275restoreView(_r1);
+        __vite_ssr_import_3__.\u0275\u0275twoWayBindingSet(ctx.model.payment.cvc, $event) || (ctx.model.payment.cvc = $event);
+        return __vite_ssr_import_3__.\u0275\u0275resetView($event);
+      });
+      __vite_ssr_import_3__.\u0275\u0275elementEnd()()();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(40, "button", 18);
+      __vite_ssr_import_3__.\u0275\u0275text(41, "Place order");
+      __vite_ssr_import_3__.\u0275\u0275elementEnd();
+      __vite_ssr_import_3__.\u0275\u0275elementStart(42, "p", 19);
+      __vite_ssr_import_3__.\u0275\u0275text(43);
+      __vite_ssr_import_3__.\u0275\u0275elementEnd()();
+    };
+    if (rf & 2) {
+      const f_r2 = __vite_ssr_import_3__.\u0275\u0275reference(3);
+      const fullName_r3 = __vite_ssr_import_3__.\u0275\u0275reference(10);
+      const postal_r5 = __vite_ssr_import_3__.\u0275\u0275reference(21);
+      const card_r4 = __vite_ssr_import_3__.\u0275\u0275reference(32);
+      __vite_ssr_import_3__.\u0275\u0275advance(2);
+      __vite_ssr_import_3__.\u0275\u0275property("ngFormOptions", __vite_ssr_import_3__.\u0275\u0275pureFunction0(14, _c0));
+      __vite_ssr_import_3__.\u0275\u0275advance(7);
+      __vite_ssr_import_3__.\u0275\u0275twoWayProperty("ngModel", ctx.model.shippingAddress.fullName);
+      __vite_ssr_import_3__.\u0275\u0275control();
+      __vite_ssr_import_3__.\u0275\u0275advance(2);
+      __vite_ssr_import_3__.\u0275\u0275conditional(fullName_r3.invalid && (fullName_r3.touched || f_r2.submitted) ? 11 : -1);
+      __vite_ssr_import_3__.\u0275\u0275advance(3);
+      __vite_ssr_import_3__.\u0275\u0275twoWayProperty("ngModel", ctx.model.shippingAddress.line1);
+      __vite_ssr_import_3__.\u0275\u0275control();
+      __vite_ssr_import_3__.\u0275\u0275advance(3);
+      __vite_ssr_import_3__.\u0275\u0275twoWayProperty("ngModel", ctx.model.shippingAddress.city);
+      __vite_ssr_import_3__.\u0275\u0275control();
+      __vite_ssr_import_3__.\u0275\u0275advance(3);
+      __vite_ssr_import_3__.\u0275\u0275twoWayProperty("ngModel", ctx.model.shippingAddress.postalCode);
+      __vite_ssr_import_3__.\u0275\u0275control();
+      __vite_ssr_import_3__.\u0275\u0275advance(2);
+      __vite_ssr_import_3__.\u0275\u0275conditional(postal_r5.hasError("pattern") && postal_r5.touched ? 22 : -1);
+      __vite_ssr_import_3__.\u0275\u0275advance(3);
+      __vite_ssr_import_3__.\u0275\u0275twoWayProperty("ngModel", ctx.model.shippingAddress.country);
+      __vite_ssr_import_3__.\u0275\u0275control();
+      __vite_ssr_import_3__.\u0275\u0275advance(6);
+      __vite_ssr_import_3__.\u0275\u0275twoWayProperty("ngModel", ctx.model.payment.cardNumber);
+      __vite_ssr_import_3__.\u0275\u0275control();
+      __vite_ssr_import_3__.\u0275\u0275advance(2);
+      __vite_ssr_import_3__.\u0275\u0275conditional(card_r4.invalid && (card_r4.touched || f_r2.submitted) ? 33 : -1);
+      __vite_ssr_import_3__.\u0275\u0275advance(3);
+      __vite_ssr_import_3__.\u0275\u0275twoWayProperty("ngModel", ctx.model.payment.expiry);
+      __vite_ssr_import_3__.\u0275\u0275control();
+      __vite_ssr_import_3__.\u0275\u0275advance(3);
+      __vite_ssr_import_3__.\u0275\u0275twoWayProperty("ngModel", ctx.model.payment.cvc);
+      __vite_ssr_import_3__.\u0275\u0275control();
+      __vite_ssr_import_3__.\u0275\u0275advance();
+      __vite_ssr_import_3__.\u0275\u0275property("disabled", ctx.busy());
+      __vite_ssr_import_3__.\u0275\u0275advance(3);
+      __vite_ssr_import_3__.\u0275\u0275textInterpolate(ctx.status());
+    }
+  }, dependencies: [__vite_ssr_import_2__.FormsModule, __vite_ssr_import_4__.\u0275NgNoValidate, __vite_ssr_import_4__.DefaultValueAccessor, __vite_ssr_import_4__.NgControlStatus, __vite_ssr_import_4__.NgControlStatusGroup, __vite_ssr_import_4__.RequiredValidator, __vite_ssr_import_4__.MinLengthValidator, __vite_ssr_import_4__.MaxLengthValidator, __vite_ssr_import_4__.PatternValidator, __vite_ssr_import_4__.NgModel, __vite_ssr_import_4__.NgModelGroup, __vite_ssr_import_4__.NgForm], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassMetadata(TemplateCheckout, [{
+    type: __vite_ssr_import_1__.Component,
+    args: [{
+      selector: "app-template-checkout",
+      imports: [__vite_ssr_import_2__.FormsModule],
+      template: `
+    <h2>Template-driven checkout</h2>
+    <form #f="ngForm" (ngSubmit)="placeOrder(f)" [ngFormOptions]="{ updateOn: 'change' }">
+      <fieldset ngModelGroup="shippingAddress">
+        <legend>Shipping address</legend>
+        <label>
+          Full name
+          <input name="fullName" [(ngModel)]="model.shippingAddress.fullName"
+                 #fullName="ngModel" required minlength="2" maxlength="80" />
+        </label>
+        @if (fullName.invalid && (fullName.touched || f.submitted)) {
+          <small class="error" data-testid="fullName-error">
+            @if (fullName.hasError('required')) { Full name is required. }
+            @else if (fullName.hasError('minlength')) { At least 2 characters. }
+          </small>
+        }
+        <label>
+          Address line 1
+          <input name="line1" [(ngModel)]="model.shippingAddress.line1" required minlength="3" />
+        </label>
+        <label>
+          City
+          <input name="city" [(ngModel)]="model.shippingAddress.city" required minlength="2" />
+        </label>
+        <label>
+          Postal code
+          <input name="postalCode" [(ngModel)]="model.shippingAddress.postalCode"
+                 #postal="ngModel" required pattern="[A-Za-z0-9 \\-]{3,10}" />
+        </label>
+        @if (postal.hasError('pattern') && postal.touched) {
+          <small class="error">3\u201310 letters, digits, spaces or dashes.</small>
+        }
+        <label>
+          Country
+          <input name="country" [(ngModel)]="model.shippingAddress.country" required />
+        </label>
+      </fieldset>
+
+      <fieldset ngModelGroup="payment">
+        <legend>Payment</legend>
+        <label>
+          Card number
+          <input name="cardNumber" [(ngModel)]="model.payment.cardNumber" #card="ngModel"
+                 required pattern="\\d{16}" inputmode="numeric" />
+        </label>
+        @if (card.invalid && (card.touched || f.submitted)) {
+          <small class="error" data-testid="card-error">
+            @if (card.hasError('declined')) { {{ card.getError('declined') }} }
+            @else { Card number must be 16 digits. }
+          </small>
+        }
+        <label>
+          Expiry (MM/YY)
+          <input name="expiry" [(ngModel)]="model.payment.expiry"
+                 required pattern="(0[1-9]|1[0-2])/\\d{2}" />
+        </label>
+        <label>
+          CVC
+          <input name="cvc" [(ngModel)]="model.payment.cvc" required pattern="\\d{3,4}" />
+        </label>
+      </fieldset>
+
+      <button type="submit" [disabled]="busy()">Place order</button>
+      <p data-testid="status">{{ status() }}</p>
+    </form>
+  `
+    }]
+  }], null, null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_3__.\u0275setClassDebugInfo(TemplateCheckout, { className: "TemplateCheckout", filePath: "projects/forms/src/app/14-forms-template-and-reactive/template-checkout.ts", lineNumber: 84 });
+})();
+
+
+//# debugId=4a7e9d71-f133-5dc2-a584-1420b2a02e96
+//# sourceMappingURL=chunk-BRNVSCA7.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL2NodW5rLUJSTlZTQ0E3LmpzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5Il0sW10sWyI3IiwiOCIsIjkiXSx7fSwiL2NodW5rLTRMTkIyV0VGLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9mb3Jtcy9mZXNtMjAyMi9mb3Jtcy5tanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;AACA;;;;;;;;;;;;;AA2BkD;;;;;AACM;;;;;AAF9C;AACE,yHAAqC;AAEvC;;;;;AAFE;AAAA;;;;;AAkBF;AAAqB;AAAuC;;;;;AAiBxB;;;;;AAAA;;;;;AAC1B;;;;;AAFV;AACE,yHAAiC;AAEnC;;;;;AAFE;AAAA;;;AAoBN,IAAO,mBAAP,MAAO,kBAAgB;EACV,MAAM,oCAAO,kCAAW;;EAGzC,QAAQ,yCAAa;EACZ,OAAO;AAAA,IAAO;;;;;;EACd,SAAS;AAAA,IAAO;;;;;;EAEzB,MAAM,WAAW,GAAS;AACxB,QAAI,EAAE,SAAS;AACb,QAAE,KAAK,iBAAgB;AACvB,WAAK,OAAO,IAAI,8BAA8B;AAC9C;IACF;AACA,SAAK,KAAK,IAAI,IAAI;AAElB,UAAM,SAAS,MAAM,KAAK,IAAI,WAAW,EAAE,KAAK;AAChD,SAAK,KAAK,IAAI,KAAK;AACnB,QAAI,OAAO,IAAI;AACb,WAAK,OAAO,IAAI,UAAU,OAAO,MAAM,EAAE,SAAS;IACpD,WAAW,OAAO,WAAW,KAAK;AAEhC,QAAE,KAAK,IAAI,oBAAoB,GAAG,UAAU,EAAE,UAAU,6BAA4B,CAAE;AACtF,WAAK,OAAO,IAAI,iBAAiB;IACnC,OAAO;AACL,WAAK,OAAO,IAAI,OAAO,OAAO;IAChC;EACF;;qCA3BW,mBAAgB;EAAA;+FAAhB,mBAAgB;AAAA;;AAlEzB;AAAI;AAAwB;AAC5B;AAAkB;AAAA;AAAA;AAAA,2DAAY,oBAAa;MAAA;AACzC,uEAAyC;AAC/B;AAAgB;AACxB;AACE;AACA;AAAuB;AAAA;AAAA;AAAA;AAAA;MAAA;AAAvB,qDACmE;AAErE;AAMA;AACE;AACA;AAAoB;AAAA;AAAA;AAAA;AAAA;MAAA;AAApB,qDAAuF;AAEzF;AACE;AACA;AAAmB;AAAA;AAAA;AAAA;AAAA;MAAA;AAAnB,qDAAqF;AAEvF;AACE;AACA;AAAyB;AAAA;AAAA;AAAA;AAAA;MAAA;AAAzB,qDACoE;AAEtE;AAGA;AACE;AACA;AAAsB;AAAA;AAAA;AAAA;AAAA;MAAA;AAAtB,qDAA6E,EACvE;AAGV,yEAAiC;AACvB;AAAO;AACf;AACE;AACA;AAAyB;AAAA;AAAA;AAAA;AAAA;MAAA;AAAzB,qDACwD;AAE1D;AAMA;AACE;AACA;AAAqB;AAAA;AAAA;AAAA;AAAA;MAAA;AAArB,qDACmD;AAErD;AACE;AACA;AAAkB;AAAA;AAAA;AAAA;AAAA;MAAA;AAAlB,qDAAgF,EAC1E;AAGV;AAA0C;AAAW;AACrD;AAAwB;AAAc,qDAAI;;;;;;;AA7DC;AAAA;AAKhB;AAAA;AAAA;AAGzB;AAAA;AAQsB;AAAA;AAAA;AAID;AAAA;AAAA;AAIM;AAAA;AAAA;AAG3B;AAAA;AAKwB;AAAA;AAAA;AAQG;AAAA;AAAA;AAG3B;AAAA;AAQuB;AAAA;AAAA;AAKH;AAAA;AAAA;AAIA;AAAA;AACE;AAAA;;oBAhElB,mCAAW;;;kGAoEV,kBAAgB;UAtE5B;WAAU;MACT,UAAU;MACV,SAAS,CAAC,iCAAW;MACrB,UAAU;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;KAkEX;;;;mGACY,kBAAgB;AAAA","names":[],"ignoreList":[],"sources":["projects/forms/src/app/14-forms-template-and-reactive/template-checkout.ts"],"sourcesContent":["import { Component, inject, signal } from '@angular/core';\nimport { FormsModule, NgForm } from '@angular/forms';\nimport { CheckoutApi } from '../shared/checkout-api';\nimport { emptyCheckout } from '../shared/checkout.model';\n\n/**\n * Template-driven checkout: the TEMPLATE creates the FormControls.\n * - `ngModel` + `name` registers a FormControl inside the nearest `ngForm`/`ngModelGroup`.\n * - Validation comes from HTML attributes (required, minlength, pattern...), each one is a\n *   directive from FormsModule that adds a validator function.\n * - `#f=\"ngForm\"` and `#card=\"ngModel\"` are template reference variables exported by the\n *   directives, so the template can read `.invalid`, `.touched`, `.errors`.\n */\n@Component({\n  selector: 'app-template-checkout',\n  imports: [FormsModule],\n  template: `\n    <h2>Template-driven checkout</h2>\n    <form #f=\"ngForm\" (ngSubmit)=\"placeOrder(f)\" [ngFormOptions]=\"{ updateOn: 'change' }\">\n      <fieldset ngModelGroup=\"shippingAddress\">\n        <legend>Shipping address</legend>\n        <label>\n          Full name\n          <input name=\"fullName\" [(ngModel)]=\"model.shippingAddress.fullName\"\n                 #fullName=\"ngModel\" required minlength=\"2\" maxlength=\"80\" />\n        </label>\n        @if (fullName.invalid && (fullName.touched || f.submitted)) {\n          <small class=\"error\" data-testid=\"fullName-error\">\n            @if (fullName.hasError('required')) { Full name is required. }\n            @else if (fullName.hasError('minlength')) { At least 2 characters. }\n          </small>\n        }\n        <label>\n          Address line 1\n          <input name=\"line1\" [(ngModel)]=\"model.shippingAddress.line1\" required minlength=\"3\" />\n        </label>\n        <label>\n          City\n          <input name=\"city\" [(ngModel)]=\"model.shippingAddress.city\" required minlength=\"2\" />\n        </label>\n        <label>\n          Postal code\n          <input name=\"postalCode\" [(ngModel)]=\"model.shippingAddress.postalCode\"\n                 #postal=\"ngModel\" required pattern=\"[A-Za-z0-9 \\\\-]{3,10}\" />\n        </label>\n        @if (postal.hasError('pattern') && postal.touched) {\n          <small class=\"error\">3–10 letters, digits, spaces or dashes.</small>\n        }\n        <label>\n          Country\n          <input name=\"country\" [(ngModel)]=\"model.shippingAddress.country\" required />\n        </label>\n      </fieldset>\n\n      <fieldset ngModelGroup=\"payment\">\n        <legend>Payment</legend>\n        <label>\n          Card number\n          <input name=\"cardNumber\" [(ngModel)]=\"model.payment.cardNumber\" #card=\"ngModel\"\n                 required pattern=\"\\\\d{16}\" inputmode=\"numeric\" />\n        </label>\n        @if (card.invalid && (card.touched || f.submitted)) {\n          <small class=\"error\" data-testid=\"card-error\">\n            @if (card.hasError('declined')) { {{ card.getError('declined') }} }\n            @else { Card number must be 16 digits. }\n          </small>\n        }\n        <label>\n          Expiry (MM/YY)\n          <input name=\"expiry\" [(ngModel)]=\"model.payment.expiry\"\n                 required pattern=\"(0[1-9]|1[0-2])/\\\\d{2}\" />\n        </label>\n        <label>\n          CVC\n          <input name=\"cvc\" [(ngModel)]=\"model.payment.cvc\" required pattern=\"\\\\d{3,4}\" />\n        </label>\n      </fieldset>\n\n      <button type=\"submit\" [disabled]=\"busy()\">Place order</button>\n      <p data-testid=\"status\">{{ status() }}</p>\n    </form>\n  `,\n})\nexport class TemplateCheckout {\n  private readonly api = inject(CheckoutApi);\n\n  /** A plain mutable object. ngModel writes into it (two-way binding). */\n  model = emptyCheckout();\n  readonly busy = signal(false);\n  readonly status = signal('');\n\n  async placeOrder(f: NgForm) {\n    if (f.invalid) {\n      f.form.markAllAsTouched();\n      this.status.set('Please fix the errors above.');\n      return;\n    }\n    this.busy.set(true);\n    // f.value has the same shape as the ngModelGroup tree: { shippingAddress, payment }.\n    const result = await this.api.placeOrder(f.value);\n    this.busy.set(false);\n    if (result.ok) {\n      this.status.set(`Order #${result.order.id} placed`);\n    } else if (result.status === 402) {\n      // Put the server error on the control so the field shows it.\n      f.form.get('payment.cardNumber')?.setErrors({ declined: 'Card declined by the bank.' });\n      this.status.set('Payment failed.');\n    } else {\n      this.status.set(result.message);\n    }\n  }\n}\n"],"file":"/chunk-BRNVSCA7.js"}

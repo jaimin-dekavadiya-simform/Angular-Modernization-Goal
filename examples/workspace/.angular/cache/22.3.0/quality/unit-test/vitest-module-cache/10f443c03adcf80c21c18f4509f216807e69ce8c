@@ -1,0 +1,82 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-BB67RLIR.js", {"importedNames":["DEMO_PRODUCTS"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["provideHttpClient"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http-testing.mjs", {"importedNames":["HttpTestingController","provideHttpClientTesting"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["firstValueFrom"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/http.mjs", {"importedNames":["HttpClient","HttpParams"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Injectable","inject"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/rxjs/dist/cjs/index.js", {"importedNames":["map"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/quality/src/app/23-testing/product-api.spec.ts
+
+
+
+
+// projects/quality/src/app/23-testing/product-api.ts
+
+
+
+
+var ProductApi = class _ProductApi {
+	http = (0,__vite_ssr_import_7__.inject)((0,__vite_ssr_import_6__.HttpClient));
+	baseUrl = "/api/products";
+	search(term) {
+		const params = new __vite_ssr_import_6__.HttpParams().set("q", term.trim());
+		return this.http.get(this.baseUrl, { params });
+	}
+	/** Returns only the names: a small transformation worth unit testing. */
+	names(term) {
+		return this.search(term).pipe((0,__vite_ssr_import_8__.map)((list) => list.map((p) => p.name)));
+	}
+	static ɵfac = function ProductApi_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _ProductApi)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_9__.ɵɵdefineInjectable({
+		token: _ProductApi,
+		factory: _ProductApi.ɵfac,
+		providedIn: "root"
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_9__.ɵsetClassMetadata(ProductApi, [{
+		type: __vite_ssr_import_7__.Injectable,
+		args: [{ providedIn: "root" }]
+	}], null, null);
+})();
+// projects/quality/src/app/23-testing/product-api.spec.ts
+describe("ProductApi (HTTP with provideHttpClientTesting)", () => {
+	let api;
+	let http;
+	beforeEach(() => {
+		__vite_ssr_import_4__.TestBed.configureTestingModule({ 
+		// Order matters: provideHttpClient() first, then the testing backend that replaces it.
+providers: [(0,__vite_ssr_import_2__.provideHttpClient)(), (0,__vite_ssr_import_3__.provideHttpClientTesting)()] });
+		api = __vite_ssr_import_4__.TestBed.inject(ProductApi);
+		http = __vite_ssr_import_4__.TestBed.inject((0,__vite_ssr_import_3__.HttpTestingController));
+	});
+	afterEach(() => http.verify());
+	it("sends GET /api/products?q=<trimmed term> and maps to names", async () => {
+		const names = (0,__vite_ssr_import_5__.firstValueFrom)(api.names("  mug "));
+		const req = http.expectOne((r) => r.url === "/api/products");
+		expect(req.request.method).toBe("GET");
+		expect(req.request.params.get("q")).toBe("mug");
+		req.flush(__vite_ssr_import_0__.DEMO_PRODUCTS.slice(0, 2));
+		expect(await names).toEqual(["Ceramic Mug", "Travel Mug"]);
+	});
+	it("surfaces server errors to the caller", async () => {
+		const result = (0,__vite_ssr_import_5__.firstValueFrom)(api.search("x"));
+		http.expectOne("/api/products?q=x").flush("boom", {
+			status: 500,
+			statusText: "Server Error"
+		});
+		await expect(result).rejects.toMatchObject({ status: 500 });
+	});
+});
+//# debugId=a5801c0f-fc8e-5005-8f62-c136cfde013e
+//# sourceMappingURL=spec-app-23-testing-product-api.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3F1YWxpdHkvc3JjL2FwcC8yMy10ZXN0aW5nL3Byb2R1Y3QtYXBpLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiLCIxMyJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSIsIjEyIiwiMTMiXSx7fSwiL2NodW5rLUJCNjdSTElSLmpzIiwiL2NodW5rLVJTVFdTTk9SLmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb21tb24vZmVzbTIwMjIvaHR0cC5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvbW1vbi9mZXNtMjAyMi9odHRwLXRlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9yeGpzL2Rpc3QvY2pzL2luZGV4LmpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;AACA;AACA;AACA;ACHA;AACA;AACA;;;;;;;;;;;;;;AAKM,IAAO,aAAP,MAAO,YAAU;CACJ,OAAO,oCAAO,iCAAU;CACxB,UAAU;CAE3B,OAAO,MAAoC;EACzC,MAAM,SAAS,IAAI,iCAAU,EAAG,IAAI,KAAK,KAAK,KAAI,CAAE;EACpD,OAAO,KAAK,KAAK,IAAe,KAAK,SAAS,EAAE,OAAM,CAAE;CAC1D;;CAGA,MAAM,MAAmC;EACvC,OAAO,KAAK,OAAO,IAAI,EAAE,KAAK,+BAAK,SAAS,KAAK,KAAK,MAAM,EAAE,IAAI,CAAC,CAAC;CACtE;;mCAZW,aAAU;CAAA;;SAAV;EAAU,SAAV,YAAUA;EAAA,YADG;CAAM;;;4FACnB,YAAU;QADtB;SAAW,EAAE,YAAY,OAAM,CAAE;;;;ADClC,SAAS,yDAAyD;CAChE,IAAI;CACJ,IAAI;CAEJ,iBAAiB;EACf,8BAAQ,uBAAuB;;AAE7B,WAAW,CAAC,6CAAkB,EAAG,oDAA0B,EAC7D,CAAC;EACD,MAAM,8BAAQ,OAAO,UAAU;EAC/B,OAAO,8BAAQ,UAAO,4CAAqB;CAC7C,CAAC;CAED,gBAAgB,KAAK,OAAO,CAAC;CAE7B,GAAG,8DAA8D,YAAY;EAC3E,MAAM,QAAQ,yCAAe,IAAI,MAAM,QAAQ,CAAC;EAEhD,MAAM,MAAM,KAAK,WAAW,MAAM,EAAE,QAAQ,eAAe;EAC3D,OAAO,IAAI,QAAQ,MAAM,EAAE,KAAK,KAAK;EACrC,OAAO,IAAI,QAAQ,OAAO,IAAI,GAAG,CAAC,EAAE,KAAK,KAAK;EAC9C,IAAI,MAAM,oCAAc,MAAM,GAAG,CAAC,CAAC;EAEnC,OAAO,MAAM,KAAK,EAAE,QAAQ,CAAC,eAAe,YAAY,CAAC;CAC3D,CAAC;CAED,GAAG,wCAAwC,YAAY;EACrD,MAAM,SAAS,yCAAe,IAAI,OAAO,GAAG,CAAC;EAC7C,KAAK,UAAU,mBAAmB,EAAE,MAAM,QAAQ;GAAE,QAAQ;GAAK,YAAY;EAAe,CAAC;EAE7F,MAAM,OAAO,MAAM,EAAE,QAAQ,cAAc,EAAE,QAAQ,IAAI,CAAC;CAC5D,CAAC;AACH,CAAC","names":["\\u0275fac"],"ignoreList":[],"sources":["product-api.spec.ts","product-api.ts"],"sourcesContent":["import { provideHttpClient } from '@angular/common/http';\nimport { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';\nimport { TestBed } from '@angular/core/testing';\nimport { firstValueFrom } from 'rxjs';\nimport { DEMO_PRODUCTS } from './product';\nimport { ProductApi } from './product-api';\n\ndescribe('ProductApi (HTTP with provideHttpClientTesting)', () => {\n  let api: ProductApi;\n  let http: HttpTestingController;\n\n  beforeEach(() => {\n    TestBed.configureTestingModule({\n      // Order matters: provideHttpClient() first, then the testing backend that replaces it.\n      providers: [provideHttpClient(), provideHttpClientTesting()],\n    });\n    api = TestBed.inject(ProductApi);\n    http = TestBed.inject(HttpTestingController);\n  });\n\n  afterEach(() => http.verify()); // fails the test if an unexpected request was made\n\n  it('sends GET /api/products?q=<trimmed term> and maps to names', async () => {\n    const names = firstValueFrom(api.names('  mug '));\n\n    const req = http.expectOne((r) => r.url === '/api/products');\n    expect(req.request.method).toBe('GET');\n    expect(req.request.params.get('q')).toBe('mug');\n    req.flush(DEMO_PRODUCTS.slice(0, 2));\n\n    expect(await names).toEqual(['Ceramic Mug', 'Travel Mug']);\n  });\n\n  it('surfaces server errors to the caller', async () => {\n    const result = firstValueFrom(api.search('x'));\n    http.expectOne('/api/products?q=x').flush('boom', { status: 500, statusText: 'Server Error' });\n\n    await expect(result).rejects.toMatchObject({ status: 500 });\n  });\n});\n","import { HttpClient, HttpParams } from '@angular/common/http';\nimport { Injectable, inject } from '@angular/core';\nimport { Observable, map } from 'rxjs';\nimport { Product } from './product';\n\n/** Talks to shoplab-api. Unit tests replace the network with provideHttpClientTesting(). */\n@Injectable({ providedIn: 'root' })\nexport class ProductApi {\n  private readonly http = inject(HttpClient);\n  private readonly baseUrl = '/api/products';\n\n  search(term: string): Observable<Product[]> {\n    const params = new HttpParams().set('q', term.trim());\n    return this.http.get<Product[]>(this.baseUrl, { params });\n  }\n\n  /** Returns only the names: a small transformation worth unit testing. */\n  names(term: string): Observable<string[]> {\n    return this.search(term).pipe(map((list) => list.map((p) => p.name)));\n  }\n}\n"],"file":"/projects/quality/src/app/23-testing/product-api.spec.ts"}

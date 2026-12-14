@@ -1,0 +1,33 @@
+{
+  "name": "change-detection",
+  "root": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace",
+  "modules": {
+    "client": {
+      "/init-compiler.js": "1576dfef29fac130aedda7df5631b3c018dbf4f8",
+      "/init-testbed.js": "cb4ff1b6e03e64cbdc06e5e397ac412d7d61b001",
+      "/chunk-RSTWSNOR.js": "282a0ed0a20447b562c2120c26797b195662c0c9",
+      "/vitest-mock-patch.js": "a9b8739c70d4042001b9469a6bbfa381ca9b56a2",
+      "/projects/change-detection/src/app/19-change-detection/2-modern-tree/tree.spec.ts": "a9fd85d4f8d3233dbd0e68aa7c266f644c02ce63",
+      "/projects/change-detection/src/app/app.spec.ts": "55080d69db93eb67b4affd6733c7ec9fe6fa810c",
+      "/projects/change-detection/src/app/19-change-detection/5-cdr/cdr-demo.spec.ts": "308c92a330bbf0a8770fce78b4dfead4c8d6c697",
+      "/projects/change-detection/src/app/19-change-detection/7-legacy-vs-modern/price.spec.ts": "26a6b2f2b69d23e6df61cdad188de55451be63f0",
+      "/projects/change-detection/src/app/19-change-detection/4-zoneless-pitfalls/timers.spec.ts": "12e2f2d73059610f96994774edfa8a0506801ebc",
+      "/projects/change-detection/src/app/19-change-detection/6-expression-changed/bad-after-checked.spec.ts": "75cde3b04b77963f96dc2dca9dff5851e6c16ca4",
+      "/projects/change-detection/src/app/19-change-detection/3-onpush-input/badges.spec.ts": "26f12124d8043efe8f5ce089c465bd966a224046"
+    }
+  },
+  "externalized": {
+    "client": {
+      "/node_modules/@angular/compiler/fesm2022/compiler.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/compiler/fesm2022/compiler.mjs",
+      "/node_modules/@angular/localize/fesm2022/init.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/localize/fesm2022/init.mjs",
+      "/node_modules/@angular/core/fesm2022/core.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/core.mjs",
+      "/node_modules/@angular/core/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/testing.mjs",
+      "/node_modules/@angular/platform-browser/fesm2022/testing.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/platform-browser/fesm2022/testing.mjs",
+      "/node_modules/@angular/common/fesm2022/common.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/common/fesm2022/common.mjs",
+      "/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "/node_modules/@angular/router/fesm2022/router.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/router/fesm2022/router.mjs",
+      "/node_modules/rxjs/dist/cjs/index.js": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/rxjs/dist/cjs/index.js",
+      "/node_modules/@angular/core/fesm2022/rxjs-interop.mjs": "C:/Users/jashd/Desktop/Angular-Modernization-Goal/examples/workspace/node_modules/@angular/core/fesm2022/rxjs-interop.mjs"
+    }
+  }
+}

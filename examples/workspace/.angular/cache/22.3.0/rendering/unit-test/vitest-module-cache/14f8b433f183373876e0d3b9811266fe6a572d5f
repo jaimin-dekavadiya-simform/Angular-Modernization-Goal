@@ -1,0 +1,120 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-CZ3HFWH4.js", {"importedNames":["routes"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink","RouterOutlet"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/rendering/src/app/app.spec.ts
+
+
+// projects/rendering/src/app/app.ts
+
+
+
+var App = class _App {
+	static ɵfac = function App_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _App)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_6__.ɵɵdefineComponent({
+		type: _App,
+		selectors: [["app-root"]],
+		decls: 23,
+		vars: 0,
+		consts: [
+			["aria-label", "Examples"],
+			["routerLink", "/"],
+			["routerLink", "/defer"],
+			["routerLink", "/legacy-dynamic"],
+			["routerLink", "/admin"],
+			["routerLink", "/ssr/product/1"],
+			["routerLink", "/ssr/browser-only"],
+			["routerLink", "/ssr/hydration"],
+			["routerLink", "/ssr/transfer"],
+			["routerLink", "/perf/images"],
+			["routerLink", "/perf/virtual-scroll"]
+		],
+		template: function App_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_6__.ɵɵelementStart(0, "nav", 0)(1, "a", 1);
+				__vite_ssr_import_6__.ɵɵtext(2, "Home");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+				__vite_ssr_import_6__.ɵɵelementStart(3, "a", 2);
+				__vite_ssr_import_6__.ɵɵtext(4, "20 · @defer");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+				__vite_ssr_import_6__.ɵɵelementStart(5, "a", 3);
+				__vite_ssr_import_6__.ɵɵtext(6, "20 · legacy lazy");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+				__vite_ssr_import_6__.ɵɵelementStart(7, "a", 4);
+				__vite_ssr_import_6__.ɵɵtext(8, "20 · lazy route");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+				__vite_ssr_import_6__.ɵɵelementStart(9, "a", 5);
+				__vite_ssr_import_6__.ɵɵtext(10, "21 · prerendered product");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+				__vite_ssr_import_6__.ɵɵelementStart(11, "a", 6);
+				__vite_ssr_import_6__.ɵɵtext(12, "21 · browser-only");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+				__vite_ssr_import_6__.ɵɵelementStart(13, "a", 7);
+				__vite_ssr_import_6__.ɵɵtext(14, "21 · hydration");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+				__vite_ssr_import_6__.ɵɵelementStart(15, "a", 8);
+				__vite_ssr_import_6__.ɵɵtext(16, "21 · HTTP transfer cache");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+				__vite_ssr_import_6__.ɵɵelementStart(17, "a", 9);
+				__vite_ssr_import_6__.ɵɵtext(18, "22 · images");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+				__vite_ssr_import_6__.ɵɵelementStart(19, "a", 10);
+				__vite_ssr_import_6__.ɵɵtext(20, "22 · virtual scroll");
+				__vite_ssr_import_6__.ɵɵelementEnd()();
+				__vite_ssr_import_6__.ɵɵelementStart(21, "main");
+				__vite_ssr_import_6__.ɵɵelement(22, "router-outlet");
+				__vite_ssr_import_6__.ɵɵelementEnd();
+			}
+		},
+		dependencies: [__vite_ssr_import_5__.RouterOutlet, __vite_ssr_import_5__.RouterLink],
+		styles: ["\nnav[_ngcontent-%COMP%] {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.5rem 1rem;\n  padding: 0.75rem 1rem;\n  border-bottom: 1px solid #d9dde3;\n}\nmain[_ngcontent-%COMP%] {\n  padding: 0 1rem 2rem;\n  max-width: 60rem;\n}"]
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassMetadata(App, [{
+		type: __vite_ssr_import_4__.Component,
+		args: [{
+			imports: [__vite_ssr_import_5__.RouterOutlet, __vite_ssr_import_5__.RouterLink],
+			selector: "app-root",
+			template: "<nav aria-label=\"Examples\">\n  <a routerLink=\"/\">Home</a>\n  <a routerLink=\"/defer\">20 · &#64;defer</a>\n  <a routerLink=\"/legacy-dynamic\">20 · legacy lazy</a>\n  <a routerLink=\"/admin\">20 · lazy route</a>\n  <a routerLink=\"/ssr/product/1\">21 · prerendered product</a>\n  <a routerLink=\"/ssr/browser-only\">21 · browser-only</a>\n  <a routerLink=\"/ssr/hydration\">21 · hydration</a>\n  <a routerLink=\"/ssr/transfer\">21 · HTTP transfer cache</a>\n  <a routerLink=\"/perf/images\">22 · images</a>\n  <a routerLink=\"/perf/virtual-scroll\">22 · virtual scroll</a>\n</nav>\n<main>\n  <router-outlet />\n</main>\n",
+			styles: ["/* projects/rendering/src/app/app.css */\nnav {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.5rem 1rem;\n  padding: 0.75rem 1rem;\n  border-bottom: 1px solid #d9dde3;\n}\nmain {\n  padding: 0 1rem 2rem;\n  max-width: 60rem;\n}\n"]
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_6__.ɵsetClassDebugInfo(App, {
+		className: "App",
+		filePath: "projects/rendering/src/app/app.ts",
+		lineNumber: 10
+	});
+})();
+// projects/rendering/src/app/app.spec.ts
+describe("App", () => {
+	beforeEach(async () => {
+		await __vite_ssr_import_2__.TestBed.configureTestingModule({
+			imports: [App],
+			providers: [(0,__vite_ssr_import_3__.provideRouter)((0,__vite_ssr_import_0__.routes))]
+		}).compileComponents();
+	});
+	it("should create the app", () => {
+		expect(__vite_ssr_import_2__.TestBed.createComponent(App).componentInstance).toBeTruthy();
+	});
+	it("renders the navigation", async () => {
+		const fixture = __vite_ssr_import_2__.TestBed.createComponent(App);
+		await fixture.whenStable();
+		const links = fixture.nativeElement.querySelectorAll("nav a");
+		expect(links.length).toBeGreaterThan(5);
+	});
+});
+//# debugId=08f4384b-b4a6-5bec-aa2a-52ddbcb33691
+//# sourceMappingURL=spec-app-app.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3JlbmRlcmluZy9zcmMvYXBwL2FwcC5zcGVjLnRzIix7InVybHMiOiI1IiwiaWRzIjoiNiJ9LFsiNyIsIjgiLCI5IiwiMTAiLCIxMSJdLFtdLFsiNyIsIjgiLCI5IiwiMTAiLCIxMSJdLHt9LCIvY2h1bmstQ1ozSEZXSDQuanMiLCIvY2h1bmstUlNUV1NOT1IuanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL2NvcmUvZmVzbTIwMjIvdGVzdGluZy5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL3JvdXRlci9mZXNtMjAyMi9yb3V0ZXIubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jb3JlL2Zlc20yMDIyL2NvcmUubWpzIl0=
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;AAAA;AACA;ACDA;AACA;;;;;;;;;;;AAQM,IAAO,MAAP,MAAO,KAAG;;mCAAH,MAAG;CAAA;;QAAH;EAAG;EAAA;EAAA;EAAA;GAAA;GAAA;GAAA;GAAA;GAAA;GAAA;GAAA;GAAA;GAAA;GAAA;GAAA;EAAA;EAAA;GAAA;ICThB,sBAAAA,eAAA,aAA2B;IACP,sBAAAC,OAAA;IAAI,sBAAAC,aAAA;IACtB,sBAAAF,eAAA;IAAuB,sBAAAC,OAAA;IAAe,sBAAAC,aAAA;IACtC,sBAAAF,eAAA;IAAgC,sBAAAC,OAAA;IAAgB,sBAAAC,aAAA;IAChD,sBAAAF,eAAA;IAAuB,sBAAAC,OAAA;IAAe,sBAAAC,aAAA;IACtC,sBAAAF,eAAA;IAA+B,sBAAAC,OAAA;IAAwB,sBAAAC,aAAA;IACvD,sBAAAF,eAAA;IAAkC,sBAAAC,OAAA;IAAiB,sBAAAC,aAAA;IACnD,sBAAAF,eAAA;IAA+B,sBAAAC,OAAA;IAAc,sBAAAC,aAAA;IAC7C,sBAAAF,eAAA;IAA8B,sBAAAC,OAAA;IAAwB,sBAAAC,aAAA;IACtD,sBAAAF,eAAA;IAA6B,sBAAAC,OAAA;IAAW,sBAAAC,aAAA;IACxC,sBAAAF,eAAA;IAAqC,sBAAAC,OAAA;IAAmB,sBAAAC,aAAA,EAAI;IAE9D,sBAAAF,eAAA;IACE,sBAAAG,UAAA;IACF,sBAAAD,aAAA;;;iBDVY,oCAAc,gCAAU;EAAA;CAAA;;;4FAKvB,KAAG;QANf;;YACU,CAAC,oCAAc,gCAAU;GAAC,UACzB;GAAU;GAAA;EAAA;;;;6FAIT,KAAG;EAAA;EAAA;EAAA;CAAA;AAAA;;ADJhB,SAAS,aAAa;CACpB,WAAW,YAAY;EACrB,MAAM,8BAAQ,uBAAuB;GACnC,SAAS,CAAC,GAAG;GACb,WAAW,CAAC,2CAAc,6BAAM,CAAC;EACnC,CAAC,EAAE,kBAAkB;CACvB,CAAC;CAED,GAAG,+BAA+B;EAChC,OAAO,8BAAQ,gBAAgB,GAAG,EAAE,iBAAiB,EAAE,WAAW;CACpE,CAAC;CAED,GAAG,0BAA0B,YAAY;EACvC,MAAM,UAAU,8BAAQ,gBAAgB,GAAG;EAC3C,MAAM,QAAQ,WAAW;EACzB,MAAM,QAAS,QAAQ,cAA8B,iBAAiB,OAAO;EAC7E,OAAO,MAAM,MAAM,EAAE,gBAAgB,CAAC;CACxC,CAAC;AACH,CAAC","names":["\\u0275\\u0275elementStart","\\u0275\\u0275text","\\u0275\\u0275elementEnd","\\u0275\\u0275element"],"ignoreList":[],"sources":["app.spec.ts","app.ts","app.html"],"sourcesContent":["import { TestBed } from '@angular/core/testing';\nimport { provideRouter } from '@angular/router';\nimport { App } from './app';\nimport { routes } from './app.routes';\n\ndescribe('App', () => {\n  beforeEach(async () => {\n    await TestBed.configureTestingModule({\n      imports: [App],\n      providers: [provideRouter(routes)],\n    }).compileComponents();\n  });\n\n  it('should create the app', () => {\n    expect(TestBed.createComponent(App).componentInstance).toBeTruthy();\n  });\n\n  it('renders the navigation', async () => {\n    const fixture = TestBed.createComponent(App);\n    await fixture.whenStable();\n    const links = (fixture.nativeElement as HTMLElement).querySelectorAll('nav a');\n    expect(links.length).toBeGreaterThan(5);\n  });\n});\n","import { Component } from '@angular/core';\nimport { RouterLink, RouterOutlet } from '@angular/router';\n\n@Component({\n  imports: [RouterOutlet, RouterLink],\n  selector: 'app-root',\n  styleUrl: './app.css',\n  templateUrl: './app.html',\n})\nexport class App {}\n","<nav aria-label=\"Examples\">\n  <a routerLink=\"/\">Home</a>\n  <a routerLink=\"/defer\">20 · &#64;defer</a>\n  <a routerLink=\"/legacy-dynamic\">20 · legacy lazy</a>\n  <a routerLink=\"/admin\">20 · lazy route</a>\n  <a routerLink=\"/ssr/product/1\">21 · prerendered product</a>\n  <a routerLink=\"/ssr/browser-only\">21 · browser-only</a>\n  <a routerLink=\"/ssr/hydration\">21 · hydration</a>\n  <a routerLink=\"/ssr/transfer\">21 · HTTP transfer cache</a>\n  <a routerLink=\"/perf/images\">22 · images</a>\n  <a routerLink=\"/perf/virtual-scroll\">22 · virtual scroll</a>\n</nav>\n<main>\n  <router-outlet />\n</main>\n"],"file":"/projects/rendering/src/app/app.spec.ts"}

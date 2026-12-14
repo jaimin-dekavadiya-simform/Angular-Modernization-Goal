@@ -1,0 +1,700 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-STWLQVH5.js", {"importedNames":["PRODUCTS","PricePipe"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js", {"importedNames":["__spreadProps","__spreadValues"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","importProvidersFrom","inject","Injector"]});
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter","Router"]});
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/testing.mjs", {"importedNames":["RouterTestingHarness"]});
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["inject","Injectable","InjectionToken","NgModule"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs", {"importedNames":["CommonModule"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["NgModule"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Pipe"]});
+const __vite_ssr_import_11__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_12__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","Input"]});
+const __vite_ssr_import_13__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_14__ = await __vite_ssr_import__("/node_modules/@angular/common/fesm2022/common.mjs");
+const __vite_ssr_import_15__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_16__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["inject","Injectable","InjectionToken","makeEnvironmentProviders","provideEnvironmentInitializer","signal"]});
+const __vite_ssr_import_17__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_18__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","importProvidersFrom"]});
+const __vite_ssr_import_19__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink","RouterOutlet"]});
+const __vite_ssr_import_20__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","inject"]});
+const __vite_ssr_import_21__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs", {"importedNames":["Component","input"]});
+const __vite_ssr_import_22__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["RouterLink"]});
+const __vite_ssr_import_23__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_24__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_25__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+const __vite_ssr_import_26__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/core.mjs");
+
+
+// projects/modernization/src/app/02-standalone/standalone.spec.ts
+
+
+
+
+// projects/modernization/src/app/02-standalone/legacy/analytics.module.ts
+
+
+var ANALYTICS_CONFIG = new __vite_ssr_import_6__.InjectionToken("ANALYTICS_CONFIG");
+var AnalyticsService = class _AnalyticsService {
+	config = (0,__vite_ssr_import_6__.inject)(ANALYTICS_CONFIG);
+	events = [];
+	track(event) {
+		this.events.push(`[${this.config.appName}] ${event}`);
+	}
+	static ɵfac = function AnalyticsService_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _AnalyticsService)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_7__.ɵɵdefineInjectable({
+		token: _AnalyticsService,
+		factory: _AnalyticsService.ɵfac
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassMetadata(AnalyticsService, [{ type: __vite_ssr_import_6__.Injectable }], null, null);
+})();
+var AnalyticsModule = class _AnalyticsModule {
+	static forRoot(config) {
+		return {
+			ngModule: _AnalyticsModule,
+			providers: [{
+				provide: ANALYTICS_CONFIG,
+				useValue: config
+			}, AnalyticsService]
+		};
+	}
+	static ɵfac = function AnalyticsModule_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _AnalyticsModule)();
+	};
+	static ɵmod = /* @__PURE__ */ __vite_ssr_import_7__.ɵɵdefineNgModule({ type: _AnalyticsModule });
+	static ɵinj = /* @__PURE__ */ __vite_ssr_import_7__.ɵɵdefineInjector({});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_7__.ɵsetClassMetadata(AnalyticsModule, [{
+		type: __vite_ssr_import_6__.NgModule,
+		args: [{}]
+	}], null, null);
+})();
+// projects/modernization/src/app/02-standalone/legacy/legacy-catalog.module.ts
+
+
+// projects/modernization/src/app/02-standalone/legacy/legacy-price.pipe.ts
+
+
+var LegacyPricePipe = class _LegacyPricePipe {
+	transform(cents) {
+		return `$${(cents / 100).toFixed(2)}`;
+	}
+	static ɵfac = function LegacyPricePipe_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _LegacyPricePipe)();
+	};
+	static ɵpipe = /* @__PURE__ */ __vite_ssr_import_11__.ɵɵdefinePipe({
+		name: "legacyPrice",
+		type: _LegacyPricePipe,
+		pure: true,
+		standalone: false
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_11__.ɵsetClassMetadata(LegacyPricePipe, [{
+		type: __vite_ssr_import_10__.Pipe,
+		args: [{
+			name: "legacyPrice",
+			standalone: false
+		}]
+	}], null, null);
+})();
+// projects/modernization/src/app/02-standalone/legacy/legacy-product-card.component.ts
+
+
+
+function LegacyProductCardComponent_p_8_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_13__.ɵɵelementStart(0, "p", 2);
+		__vite_ssr_import_13__.ɵɵtext(1, "Out of stock");
+		__vite_ssr_import_13__.ɵɵelementEnd();
+	}
+}
+var LegacyProductCardComponent = class _LegacyProductCardComponent {
+	product;
+	static ɵfac = function LegacyProductCardComponent_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _LegacyProductCardComponent)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_13__.ɵɵdefineComponent({
+		type: _LegacyProductCardComponent,
+		selectors: [["app-legacy-product-card"]],
+		inputs: { product: "product" },
+		standalone: false,
+		decls: 9,
+		vars: 5,
+		consts: [
+			[
+				1,
+				"card",
+				"legacy"
+			],
+			[
+				"class",
+				"oos",
+				4,
+				"ngIf"
+			],
+			[1, "oos"]
+		],
+		template: function LegacyProductCardComponent_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_13__.ɵɵelementStart(0, "article", 0)(1, "h3");
+				__vite_ssr_import_13__.ɵɵtext(2);
+				__vite_ssr_import_13__.ɵɵelementStart(3, "small");
+				__vite_ssr_import_13__.ɵɵtext(4, "(NgModule)");
+				__vite_ssr_import_13__.ɵɵelementEnd()();
+				__vite_ssr_import_13__.ɵɵelementStart(5, "p");
+				__vite_ssr_import_13__.ɵɵtext(6);
+				__vite_ssr_import_13__.ɵɵpipe(7, "legacyPrice");
+				__vite_ssr_import_13__.ɵɵelementEnd();
+				__vite_ssr_import_13__.ɵɵtemplate(8, LegacyProductCardComponent_p_8_Template, 2, 0, "p", 1);
+				__vite_ssr_import_13__.ɵɵelementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_13__.ɵɵadvance(2);
+				__vite_ssr_import_13__.ɵɵtextInterpolate1("", ctx.product.name, " ");
+				__vite_ssr_import_13__.ɵɵadvance(4);
+				__vite_ssr_import_13__.ɵɵtextInterpolate(__vite_ssr_import_13__.ɵɵpipeBind1(7, 3, ctx.product.priceCents));
+				__vite_ssr_import_13__.ɵɵadvance(2);
+				__vite_ssr_import_13__.ɵɵproperty("ngIf", !ctx.product.inStock);
+			}
+		},
+		dependencies: [__vite_ssr_import_14__.NgIf, LegacyPricePipe],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_13__.ɵsetClassMetadata(LegacyProductCardComponent, [{
+		type: __vite_ssr_import_12__.Component,
+		args: [{
+			selector: "app-legacy-product-card",
+			standalone: false,
+			template: `
+    <article class="card legacy">
+      <h3>{{ product.name }} <small>(NgModule)</small></h3>
+      <p>{{ product.priceCents | legacyPrice }}</p>
+      <p *ngIf="!product.inStock" class="oos">Out of stock</p>
+    </article>
+  `
+		}]
+	}], null, { product: [{
+		type: __vite_ssr_import_12__.Input,
+		args: [{ required: true }]
+	}] });
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_13__.ɵsetClassDebugInfo(LegacyProductCardComponent, {
+		className: "LegacyProductCardComponent",
+		filePath: "projects/modernization/src/app/02-standalone/legacy/legacy-product-card.component.ts",
+		lineNumber: 22
+	});
+})();
+// projects/modernization/src/app/02-standalone/legacy/legacy-catalog.module.ts
+
+var LegacyCatalogModule = class _LegacyCatalogModule {
+	static ɵfac = function LegacyCatalogModule_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _LegacyCatalogModule)();
+	};
+	static ɵmod = /* @__PURE__ */ __vite_ssr_import_15__.ɵɵdefineNgModule({ type: _LegacyCatalogModule });
+	static ɵinj = /* @__PURE__ */ __vite_ssr_import_15__.ɵɵdefineInjector({ imports: [__vite_ssr_import_8__.CommonModule] });
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_15__.ɵsetClassMetadata(LegacyCatalogModule, [{
+		type: __vite_ssr_import_9__.NgModule,
+		args: [{
+			declarations: [LegacyProductCardComponent, LegacyPricePipe],
+			imports: [__vite_ssr_import_8__.CommonModule],
+			exports: [LegacyProductCardComponent]
+		}]
+	}], null, null);
+})();
+// projects/modernization/src/app/02-standalone/modern/cart.providers.ts
+
+
+var CART_OPTIONS = new __vite_ssr_import_16__.InjectionToken("CART_OPTIONS");
+var CartStore = class _CartStore {
+	options = (0,__vite_ssr_import_16__.inject)(CART_OPTIONS);
+	lines = (0,__vite_ssr_import_16__.signal)([], ...ngDevMode ? [{ debugName: "lines" }] : 
+	/* istanbul ignore next */
+	[]);
+	initLog = [];
+	add(productId) {
+		this.lines.update((lines) => {
+			const hit = lines.find((l) => l.productId === productId);
+			return hit ? lines.map((l) => l.productId === productId ? (0,__vite_ssr_import_1__.__spreadProps)((0,__vite_ssr_import_1__.__spreadValues)({}, l), { qty: l.qty + 1 }) : l) : [...lines, {
+				productId,
+				qty: 1
+			}];
+		});
+	}
+	static ɵfac = function CartStore_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _CartStore)();
+	};
+	static ɵprov = /* @__PURE__ */ __vite_ssr_import_17__.ɵɵdefineInjectable({
+		token: _CartStore,
+		factory: _CartStore.ɵfac
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_17__.ɵsetClassMetadata(CartStore, [{ type: __vite_ssr_import_16__.Injectable }], null, null);
+})();
+function provideCart(options) {
+	return (0,__vite_ssr_import_16__.makeEnvironmentProviders)([
+		{
+			provide: CART_OPTIONS,
+			useValue: options
+		},
+		CartStore,
+		(0,__vite_ssr_import_16__.provideEnvironmentInitializer)(() => {
+			(0,__vite_ssr_import_16__.inject)(CartStore).initLog.push(`cart ready (${options.currency})`);
+		})
+	]);
+}
+// projects/modernization/src/app/02-standalone/standalone.routes.ts
+
+
+// projects/modernization/src/app/02-standalone/modern/catalog-page.ts
+
+// projects/modernization/src/app/02-standalone/modern/product-card.ts
+
+
+
+var _c0 = (a0) => ["product", a0];
+function ProductCard_Conditional_9_Template(rf, ctx) {
+	if (rf & 1) {
+		__vite_ssr_import_23__.ɵɵelementStart(0, "p", 2);
+		__vite_ssr_import_23__.ɵɵtext(1, "Out of stock");
+		__vite_ssr_import_23__.ɵɵelementEnd();
+	}
+}
+var ProductCard = class _ProductCard {
+	product = __vite_ssr_import_21__.input.required(...ngDevMode ? [{ debugName: "product" }] : 
+	/* istanbul ignore next */
+	[]);
+	currency = (0,__vite_ssr_import_21__.input)("USD", ...ngDevMode ? [{ debugName: "currency" }] : 
+	/* istanbul ignore next */
+	[]);
+	static ɵfac = function ProductCard_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _ProductCard)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_23__.ɵɵdefineComponent({
+		type: _ProductCard,
+		selectors: [["app-product-card"]],
+		inputs: {
+			product: [1, "product"],
+			currency: [1, "currency"]
+		},
+		decls: 10,
+		vars: 9,
+		consts: [
+			[1, "card"],
+			[3, "routerLink"],
+			[1, "oos"]
+		],
+		template: function ProductCard_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_23__.ɵɵelementStart(0, "article", 0)(1, "h3")(2, "a", 1);
+				__vite_ssr_import_23__.ɵɵtext(3);
+				__vite_ssr_import_23__.ɵɵelementEnd();
+				__vite_ssr_import_23__.ɵɵelementStart(4, "small");
+				__vite_ssr_import_23__.ɵɵtext(5, "(standalone)");
+				__vite_ssr_import_23__.ɵɵelementEnd()();
+				__vite_ssr_import_23__.ɵɵelementStart(6, "p");
+				__vite_ssr_import_23__.ɵɵtext(7);
+				__vite_ssr_import_23__.ɵɵpipe(8, "price");
+				__vite_ssr_import_23__.ɵɵelementEnd();
+				__vite_ssr_import_23__.ɵɵconditionalCreate(9, ProductCard_Conditional_9_Template, 2, 0, "p", 2);
+				__vite_ssr_import_23__.ɵɵelementEnd();
+			};
+			if (rf & 2) {
+				__vite_ssr_import_23__.ɵɵadvance(2);
+				__vite_ssr_import_23__.ɵɵproperty("routerLink", __vite_ssr_import_23__.ɵɵpureFunction1(7, _c0, ctx.product().id));
+				__vite_ssr_import_23__.ɵɵadvance();
+				__vite_ssr_import_23__.ɵɵtextInterpolate(ctx.product().name);
+				__vite_ssr_import_23__.ɵɵadvance(4);
+				__vite_ssr_import_23__.ɵɵtextInterpolate(__vite_ssr_import_23__.ɵɵpipeBind2(8, 4, ctx.product().priceCents, ctx.currency()));
+				__vite_ssr_import_23__.ɵɵadvance(2);
+				__vite_ssr_import_23__.ɵɵconditional(!ctx.product().inStock ? 9 : -1);
+			}
+		},
+		dependencies: [__vite_ssr_import_22__.RouterLink, __vite_ssr_import_0__.PricePipe],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_23__.ɵsetClassMetadata(ProductCard, [{
+		type: __vite_ssr_import_21__.Component,
+		args: [{
+			selector: "app-product-card",
+			imports: [__vite_ssr_import_0__.PricePipe, __vite_ssr_import_22__.RouterLink],
+			template: `
+    <article class="card">
+      <h3>
+        <a [routerLink]="['product', product().id]">{{ product().name }}</a>
+        <small>(standalone)</small>
+      </h3>
+      <p>{{ product().priceCents | price: currency() }}</p>
+      @if (!product().inStock) {
+        <p class="oos">Out of stock</p>
+      }
+    </article>
+  `
+		}]
+	}], null, {
+		product: [{
+			type: __vite_ssr_import_23__.Input,
+			args: [{
+				isSignal: true,
+				alias: "product",
+				required: true
+			}]
+		}],
+		currency: [{
+			type: __vite_ssr_import_23__.Input,
+			args: [{
+				isSignal: true,
+				alias: "currency",
+				required: false
+			}]
+		}]
+	});
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_23__.ɵsetClassDebugInfo(ProductCard, {
+		className: "ProductCard",
+		filePath: "projects/modernization/src/app/02-standalone/modern/product-card.ts",
+		lineNumber: 26
+	});
+})();
+// projects/modernization/src/app/02-standalone/modern/catalog-page.ts
+
+var _forTrack0 = ($index, $item) => $item.id;
+function CatalogPage_For_6_Template(rf, ctx) {
+	if (rf & 1) {
+		const _r1 = __vite_ssr_import_24__.ɵɵgetCurrentView();
+		__vite_ssr_import_24__.ɵɵelement(0, "app-product-card", 2);
+		__vite_ssr_import_24__.ɵɵelementStart(1, "button", 3);
+		__vite_ssr_import_24__.ɵɵlistener("click", function CatalogPage_For_6_Template_button_click_1_listener() {
+			const p_r2 = __vite_ssr_import_24__.ɵɵrestoreView(_r1).$implicit;
+			const ctx_r2 = __vite_ssr_import_24__.ɵɵnextContext();
+			return __vite_ssr_import_24__.ɵɵresetView(ctx_r2.addToCart(p_r2.id));
+		});
+		__vite_ssr_import_24__.ɵɵtext(2);
+		__vite_ssr_import_24__.ɵɵelementEnd();
+	};
+	if (rf & 2) {
+		const p_r2 = ctx.$implicit;
+		const ctx_r2 = __vite_ssr_import_24__.ɵɵnextContext();
+		__vite_ssr_import_24__.ɵɵproperty("product", p_r2)("currency", ctx_r2.cart.options.currency);
+		__vite_ssr_import_24__.ɵɵadvance(2);
+		__vite_ssr_import_24__.ɵɵtextInterpolate1("Add ", p_r2.name);
+	}
+}
+var CatalogPage = class _CatalogPage {
+	products = __vite_ssr_import_0__.PRODUCTS;
+	cart = (0,__vite_ssr_import_20__.inject)(CartStore);
+	analytics = (0,__vite_ssr_import_20__.inject)(AnalyticsService);
+	addToCart(id) {
+		this.cart.add(id);
+		this.analytics.track(`add-to-cart ${id}`);
+	}
+	static ɵfac = function CatalogPage_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _CatalogPage)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_24__.ɵɵdefineComponent({
+		type: _CatalogPage,
+		selectors: [["app-catalog-page"]],
+		decls: 10,
+		vars: 3,
+		consts: [
+			[1, "grid"],
+			[3, "product"],
+			[
+				3,
+				"product",
+				"currency"
+			],
+			[
+				"type",
+				"button",
+				3,
+				"click"
+			]
+		],
+		template: function CatalogPage_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_24__.ɵɵelementStart(0, "h2");
+				__vite_ssr_import_24__.ɵɵtext(1, "Catalog");
+				__vite_ssr_import_24__.ɵɵelementEnd();
+				__vite_ssr_import_24__.ɵɵelementStart(2, "p");
+				__vite_ssr_import_24__.ɵɵtext(3);
+				__vite_ssr_import_24__.ɵɵelementEnd();
+				__vite_ssr_import_24__.ɵɵelementStart(4, "div", 0);
+				__vite_ssr_import_24__.ɵɵrepeaterCreate(5, CatalogPage_For_6_Template, 3, 3, null, null, _forTrack0);
+				__vite_ssr_import_24__.ɵɵelementEnd();
+				__vite_ssr_import_24__.ɵɵelementStart(7, "h3");
+				__vite_ssr_import_24__.ɵɵtext(8, "Same data, legacy NgModule component");
+				__vite_ssr_import_24__.ɵɵelementEnd();
+				__vite_ssr_import_24__.ɵɵelement(9, "app-legacy-product-card", 1);
+			};
+			if (rf & 2) {
+				__vite_ssr_import_24__.ɵɵadvance(3);
+				__vite_ssr_import_24__.ɵɵtextInterpolate2("Cart currency: ", ctx.cart.options.currency, " · items: ", ctx.cart.lines().length);
+				__vite_ssr_import_24__.ɵɵadvance(2);
+				__vite_ssr_import_24__.ɵɵrepeater(ctx.products);
+				__vite_ssr_import_24__.ɵɵadvance(4);
+				__vite_ssr_import_24__.ɵɵproperty("product", ctx.products[0]);
+			}
+		},
+		dependencies: [
+			ProductCard,
+			LegacyCatalogModule,
+			LegacyProductCardComponent
+		],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_24__.ɵsetClassMetadata(CatalogPage, [{
+		type: __vite_ssr_import_20__.Component,
+		args: [{
+			selector: "app-catalog-page",
+			imports: [ProductCard, LegacyCatalogModule],
+			template: `
+    <h2>Catalog</h2>
+    <p>Cart currency: {{ cart.options.currency }} \xB7 items: {{ cart.lines().length }}</p>
+    <div class="grid">
+      @for (p of products; track p.id) {
+        <app-product-card [product]="p" [currency]="cart.options.currency" />
+        <button type="button" (click)="addToCart(p.id)">Add {{ p.name }}</button>
+      }
+    </div>
+    <h3>Same data, legacy NgModule component</h3>
+    <app-legacy-product-card [product]="products[0]" />
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_24__.ɵsetClassDebugInfo(CatalogPage, {
+		className: "CatalogPage",
+		filePath: "projects/modernization/src/app/02-standalone/modern/catalog-page.ts",
+		lineNumber: 29
+	});
+})();
+// projects/modernization/src/app/02-standalone/standalone.routes.ts
+
+var StandaloneShell = class _StandaloneShell {
+	static ɵfac = function StandaloneShell_Factory(__ngFactoryType__) {
+		return new (__ngFactoryType__ || _StandaloneShell)();
+	};
+	static ɵcmp = /* @__PURE__ */ __vite_ssr_import_25__.ɵɵdefineComponent({
+		type: _StandaloneShell,
+		selectors: [["app-standalone-shell"]],
+		decls: 13,
+		vars: 0,
+		consts: [
+			["aria-label", "Standalone era examples"],
+			["routerLink", "./"],
+			["routerLink", "product/2"],
+			["routerLink", "admin"],
+			["routerLink", "v22-defaults"]
+		],
+		template: function StandaloneShell_Template(rf, ctx) {
+			if (rf & 1) {
+				__vite_ssr_import_25__.ɵɵelementStart(0, "nav", 0)(1, "a", 1);
+				__vite_ssr_import_25__.ɵɵtext(2, "Catalog");
+				__vite_ssr_import_25__.ɵɵelementEnd();
+				__vite_ssr_import_25__.ɵɵtext(3, " · ");
+				__vite_ssr_import_25__.ɵɵelementStart(4, "a", 2);
+				__vite_ssr_import_25__.ɵɵtext(5, "Product 2 (loadComponent)");
+				__vite_ssr_import_25__.ɵɵelementEnd();
+				__vite_ssr_import_25__.ɵɵtext(6, " · ");
+				__vite_ssr_import_25__.ɵɵelementStart(7, "a", 3);
+				__vite_ssr_import_25__.ɵɵtext(8, "Admin (loadChildren)");
+				__vite_ssr_import_25__.ɵɵelementEnd();
+				__vite_ssr_import_25__.ɵɵtext(9, " · ");
+				__vite_ssr_import_25__.ɵɵelementStart(10, "a", 4);
+				__vite_ssr_import_25__.ɵɵtext(11, "v22 defaults");
+				__vite_ssr_import_25__.ɵɵelementEnd()();
+				__vite_ssr_import_25__.ɵɵelement(12, "router-outlet");
+			}
+		},
+		dependencies: [__vite_ssr_import_19__.RouterOutlet, __vite_ssr_import_19__.RouterLink],
+		encapsulation: 2
+	});
+};
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_25__.ɵsetClassMetadata(StandaloneShell, [{
+		type: __vite_ssr_import_18__.Component,
+		args: [{
+			selector: "app-standalone-shell",
+			imports: [__vite_ssr_import_19__.RouterOutlet, __vite_ssr_import_19__.RouterLink],
+			template: `
+    <nav aria-label="Standalone era examples">
+      <a routerLink="./">Catalog</a> \xB7
+      <a routerLink="product/2">Product 2 (loadComponent)</a> \xB7
+      <a routerLink="admin">Admin (loadChildren)</a> \xB7
+      <a routerLink="v22-defaults">v22 defaults</a>
+    </nav>
+    <router-outlet />
+  `
+		}]
+	}], null, null);
+})();
+(() => {
+	(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_25__.ɵsetClassDebugInfo(StandaloneShell, {
+		className: "StandaloneShell",
+		filePath: "projects/modernization/src/app/02-standalone/standalone.routes.ts",
+		lineNumber: 21
+	});
+})();
+var STANDALONE_ROUTES = [{
+	path: "",
+	component: StandaloneShell,
+	providers: [provideCart({ currency: "USD" }), (0,__vite_ssr_import_18__.importProvidersFrom)(AnalyticsModule.forRoot({ appName: "ShopLab" }))],
+	children: [
+		{
+			path: "",
+			component: CatalogPage
+		},
+		{
+			path: "product/:id",
+			loadComponent: () => __vite_ssr_dynamic_import__("/chunk-GPP47HT2.js")
+		},
+		{
+			path: "admin",
+			loadChildren: () => __vite_ssr_dynamic_import__("/chunk-BY3KMCFG.js")
+		},
+		{
+			path: "v22-defaults",
+			loadComponent: () => __vite_ssr_dynamic_import__("/chunk-46NRZZ3W.js").then((m) => m.DefaultsDemo)
+		}
+	]
+}];
+// projects/modernization/src/app/02-standalone/standalone.spec.ts
+
+describe("02-standalone: NgModule interop", () => {
+	it("a standalone host can import an NgModule and use what it exports", async () => {
+		class Host {
+			p = __vite_ssr_import_0__.PRODUCTS[2];
+			// out of stock
+			static ɵfac = function Host_Factory(__ngFactoryType__) {
+				return new (__ngFactoryType__ || Host)();
+			};
+			static ɵcmp = /* @__PURE__ */ __vite_ssr_import_26__.ɵɵdefineComponent({
+				type: Host,
+				selectors: [["app-host"]],
+				decls: 1,
+				vars: 1,
+				consts: [[3, "product"]],
+				template: function Host_Template(rf, ctx) {
+					if (rf & 1) {
+						__vite_ssr_import_26__.ɵɵelement(0, "app-legacy-product-card", 0);
+					};
+					if (rf & 2) {
+						__vite_ssr_import_26__.ɵɵproperty("product", ctx.p);
+					}
+				},
+				dependencies: [LegacyCatalogModule, LegacyProductCardComponent],
+				encapsulation: 2
+			});
+		}
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_26__.ɵsetClassMetadata(Host, [{
+				type: __vite_ssr_import_2__.Component,
+				args: [{
+					selector: "app-host",
+					imports: [LegacyCatalogModule],
+					template: `<app-legacy-product-card [product]="p" />`
+				}]
+			}], null, null);
+		})();
+		(() => {
+			(typeof ngDevMode === "undefined" || ngDevMode) && __vite_ssr_import_26__.ɵsetClassDebugInfo(Host, {
+				className: "Host",
+				filePath: "projects/modernization/src/app/02-standalone/standalone.spec.ts",
+				lineNumber: 18
+			});
+		})();
+		const fixture = __vite_ssr_import_3__.TestBed.createComponent(Host);
+		await fixture.whenStable();
+		const text = fixture.nativeElement.textContent ?? "";
+		expect(text).toContain("4K Monitor");
+		expect(text).toContain("$329.00");
+		expect(text).toContain("Out of stock");
+	});
+});
+describe("02-standalone: providers without NgModules", () => {
+	it("provideCart() registers the store and runs its environment initializer", () => {
+		__vite_ssr_import_3__.TestBed.configureTestingModule({ providers: [provideCart({ currency: "EUR" })] });
+		const cart = __vite_ssr_import_3__.TestBed.inject(CartStore);
+		expect(cart.options.currency).toBe("EUR");
+		expect(cart.initLog).toEqual(["cart ready (EUR)"]);
+		cart.add(1);
+		cart.add(1);
+		expect(cart.lines()).toEqual([{
+			productId: 1,
+			qty: 2
+		}]);
+	});
+	it("importProvidersFrom(Module.forRoot()) bridges a legacy forRoot module", () => {
+		__vite_ssr_import_3__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_2__.importProvidersFrom)(AnalyticsModule.forRoot({ appName: "Test" }))] });
+		expect(__vite_ssr_import_3__.TestBed.inject(ANALYTICS_CONFIG)).toEqual({ appName: "Test" });
+		const analytics = __vite_ssr_import_3__.TestBed.inject(AnalyticsService);
+		analytics.track("x");
+		expect(analytics.events).toEqual(["[Test] x"]);
+	});
+});
+describe("02-standalone: routes, lazy loading and route-scoped injectors", () => {
+	beforeEach(() => {
+		__vite_ssr_import_3__.TestBed.configureTestingModule({ providers: [(0,__vite_ssr_import_4__.provideRouter)(STANDALONE_ROUTES)] });
+	});
+	it("renders the catalog (standalone + legacy cards) with route-level providers", async () => {
+		const harness = await __vite_ssr_import_5__.RouterTestingHarness.create("/");
+		const el = harness.routeNativeElement;
+		const root = harness.fixture.nativeElement;
+		expect(el).toBeTruthy();
+		expect(root.querySelectorAll("app-product-card").length).toBe(3);
+		expect(root.querySelector("app-legacy-product-card")?.textContent).toContain("(NgModule)");
+		expect(root.textContent).toContain("Cart currency: USD");
+	});
+	it("route providers are NOT visible from the root injector (scoping)", async () => {
+		await __vite_ssr_import_5__.RouterTestingHarness.create("/");
+		expect(__vite_ssr_import_3__.TestBed.inject(CartStore, null)).toBeNull();
+	});
+	it("clicking \"Add\" updates the signal-based cart and the view (zoneless)", async () => {
+		const harness = await __vite_ssr_import_5__.RouterTestingHarness.create("/");
+		const root = harness.fixture.nativeElement;
+		root.querySelector(".grid button").click();
+		await harness.fixture.whenStable();
+		expect(root.textContent).toContain("items: 1");
+	});
+	it("loadComponent lazy-loads the product detail (default export)", async () => {
+		const harness = await __vite_ssr_import_5__.RouterTestingHarness.create("/product/2");
+		expect(harness.fixture.nativeElement.textContent).toContain("USB-C Hub");
+	});
+	it("loadChildren lazy-loads a Routes array with its own providers", async () => {
+		const harness = await __vite_ssr_import_5__.RouterTestingHarness.create("/admin");
+		expect(harness.fixture.nativeElement.textContent).toContain("Audit service from: admin-route-injector");
+		expect(__vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_4__.Router)).url).toBe("/admin");
+		expect(__vite_ssr_import_3__.TestBed.inject((0,__vite_ssr_import_2__.Injector))).toBeTruthy();
+	});
+});
+describe("02-standalone: functional provider check with inject()", () => {
+	it("a provideX function composes with other environment providers", () => {
+		__vite_ssr_import_3__.TestBed.configureTestingModule({ providers: [provideCart({ currency: "GBP" }), (0,__vite_ssr_import_2__.importProvidersFrom)(AnalyticsModule.forRoot({ appName: "Mix" }))] });
+		const both = __vite_ssr_import_3__.TestBed.runInInjectionContext(() => [(0,__vite_ssr_import_2__.inject)(CartStore), (0,__vite_ssr_import_2__.inject)(AnalyticsService)]);
+		expect(both.every(Boolean)).toBe(true);
+	});
+});
+//# debugId=c68d2e96-d9e9-5ad4-a728-02be519fc55f
+//# sourceMappingURL=spec-app-02-standalone-standalone.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL21vZGVybml6YXRpb24vc3JjL2FwcC8wMi1zdGFuZGFsb25lL3N0YW5kYWxvbmUuc3BlYy50cyIseyJ1cmxzIjoiNSIsImlkcyI6IjYifSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiIsIjEzIl0sWyIxNCIsIjE1IiwiMTYiXSxbIjciLCI4IiwiOSIsIjEwIiwiMTEiLCIxMiIsIjEzIiwiMTQiLCIxNSIsIjE2Il0se30sIi9jaHVuay1TVFdMUVZINS5qcyIsIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi9jb3JlLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvcm91dGVyL2Zlc20yMDIyL3JvdXRlci5tanMiLCIvbm9kZV9tb2R1bGVzL0Bhbmd1bGFyL3JvdXRlci9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29tbW9uL2Zlc20yMDIyL2NvbW1vbi5tanMiLCIvY2h1bmstR1BQNDdIVDIuanMiLCIvY2h1bmstQlkzS01DRkcuanMiLCIvY2h1bmstNDZOUlpaM1cuanMiXQ==
+//# vitestSourceMap={"version":3,"mappings":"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","names":["\\u0275fac","\\u0275\\u0275elementStart","\\u0275\\u0275text","\\u0275\\u0275elementEnd","\\u0275\\u0275template","\\u0275\\u0275advance","\\u0275\\u0275textInterpolate1","\\u0275\\u0275textInterpolate","\\u0275\\u0275pipeBind1","\\u0275\\u0275property","NgModule","InjectionToken","inject","Injectable","\\u0275\\u0275conditionalCreate","\\u0275\\u0275pureFunction1","\\u0275\\u0275pipeBind2","\\u0275\\u0275conditional","Component","\\u0275\\u0275element","\\u0275\\u0275listener","\\u0275\\u0275restoreView","\\u0275\\u0275nextContext","\\u0275\\u0275resetView","\\u0275\\u0275repeaterCreate","\\u0275\\u0275textInterpolate2","\\u0275\\u0275repeater","RouterLink","importProvidersFrom"],"ignoreList":[],"sources":["standalone.spec.ts","legacy/analytics.module.ts","legacy/legacy-catalog.module.ts","legacy/legacy-price.pipe.ts","legacy/legacy-product-card.component.ts","modern/cart.providers.ts","standalone.routes.ts","modern/catalog-page.ts","modern/product-card.ts"],"sourcesContent":["import { Component, importProvidersFrom, inject, Injector } from '@angular/core';\nimport { TestBed } from '@angular/core/testing';\nimport { provideRouter, Router } from '@angular/router';\nimport { RouterTestingHarness } from '@angular/router/testing';\nimport { AnalyticsModule, AnalyticsService, ANALYTICS_CONFIG } from './legacy/analytics.module';\nimport { LegacyCatalogModule } from './legacy/legacy-catalog.module';\nimport { PRODUCTS } from './models';\nimport { CartStore, provideCart } from './modern/cart.providers';\nimport { STANDALONE_ROUTES } from './standalone.routes';\n\ndescribe('02-standalone: NgModule interop', () => {\n  it('a standalone host can import an NgModule and use what it exports', async () => {\n    @Component({\n      selector: 'app-host',\n      imports: [LegacyCatalogModule],\n      template: `<app-legacy-product-card [product]=\"p\" />`,\n    })\n    class Host {\n      p = PRODUCTS[2]; // out of stock\n    }\n    const fixture = TestBed.createComponent(Host);\n    await fixture.whenStable();\n    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';\n    expect(text).toContain('4K Monitor');\n    expect(text).toContain('$329.00'); // private legacyPrice pipe works inside the module scope\n    expect(text).toContain('Out of stock'); // *ngIf from CommonModule in the module scope\n  });\n});\n\ndescribe('02-standalone: providers without NgModules', () => {\n  it('provideCart() registers the store and runs its environment initializer', () => {\n    TestBed.configureTestingModule({ providers: [provideCart({ currency: 'EUR' })] });\n    const cart = TestBed.inject(CartStore);\n    expect(cart.options.currency).toBe('EUR');\n    expect(cart.initLog).toEqual(['cart ready (EUR)']);\n    cart.add(1);\n    cart.add(1);\n    expect(cart.lines()).toEqual([{ productId: 1, qty: 2 }]);\n  });\n\n  it('importProvidersFrom(Module.forRoot()) bridges a legacy forRoot module', () => {\n    TestBed.configureTestingModule({\n      providers: [importProvidersFrom(AnalyticsModule.forRoot({ appName: 'Test' }))],\n    });\n    expect(TestBed.inject(ANALYTICS_CONFIG)).toEqual({ appName: 'Test' });\n    const analytics = TestBed.inject(AnalyticsService);\n    analytics.track('x');\n    expect(analytics.events).toEqual(['[Test] x']);\n  });\n});\n\ndescribe('02-standalone: routes, lazy loading and route-scoped injectors', () => {\n  beforeEach(() => {\n    TestBed.configureTestingModule({ providers: [provideRouter(STANDALONE_ROUTES)] });\n  });\n\n  it('renders the catalog (standalone + legacy cards) with route-level providers', async () => {\n    const harness = await RouterTestingHarness.create('/');\n    const el = harness.routeNativeElement!;\n    // The shell is the routed component; the catalog is inside its outlet.\n    const root = harness.fixture.nativeElement as HTMLElement;\n    expect(el).toBeTruthy();\n    expect(root.querySelectorAll('app-product-card').length).toBe(3);\n    expect(root.querySelector('app-legacy-product-card')?.textContent).toContain('(NgModule)');\n    expect(root.textContent).toContain('Cart currency: USD');\n  });\n\n  it('route providers are NOT visible from the root injector (scoping)', async () => {\n    await RouterTestingHarness.create('/');\n    // CartStore lives in the route's child EnvironmentInjector, not in root.\n    expect(TestBed.inject(CartStore, null)).toBeNull();\n  });\n\n  it('clicking \"Add\" updates the signal-based cart and the view (zoneless)', async () => {\n    const harness = await RouterTestingHarness.create('/');\n    const root = harness.fixture.nativeElement as HTMLElement;\n    root.querySelector<HTMLButtonElement>('.grid button')!.click();\n    await harness.fixture.whenStable();\n    expect(root.textContent).toContain('items: 1');\n  });\n\n  it('loadComponent lazy-loads the product detail (default export)', async () => {\n    const harness = await RouterTestingHarness.create('/product/2');\n    expect((harness.fixture.nativeElement as HTMLElement).textContent).toContain('USB-C Hub');\n  });\n\n  it('loadChildren lazy-loads a Routes array with its own providers', async () => {\n    const harness = await RouterTestingHarness.create('/admin');\n    expect((harness.fixture.nativeElement as HTMLElement).textContent).toContain(\n      'Audit service from: admin-route-injector',\n    );\n    expect(TestBed.inject(Router).url).toBe('/admin');\n    // The parent route's providers are still visible inside the lazy child.\n    expect(TestBed.inject(Injector)).toBeTruthy();\n  });\n});\n\ndescribe('02-standalone: functional provider check with inject()', () => {\n  it('a provideX function composes with other environment providers', () => {\n    TestBed.configureTestingModule({\n      providers: [\n        provideCart({ currency: 'GBP' }),\n        importProvidersFrom(AnalyticsModule.forRoot({ appName: 'Mix' })),\n      ],\n    });\n    const both = TestBed.runInInjectionContext(() => [inject(CartStore), inject(AnalyticsService)]);\n    expect(both.every(Boolean)).toBe(true);\n  });\n});\n","import { inject, Injectable, InjectionToken, ModuleWithProviders, NgModule } from '@angular/core';\n\nexport interface AnalyticsConfig {\n  appName: string;\n}\n\nexport const ANALYTICS_CONFIG = new InjectionToken<AnalyticsConfig>('ANALYTICS_CONFIG');\n\n@Injectable()\nexport class AnalyticsService {\n  private readonly config = inject(ANALYTICS_CONFIG);\n  readonly events: string[] = [];\n\n  track(event: string): void {\n    this.events.push(`[${this.config.appName}] ${event}`);\n  }\n}\n\n/**\n * LEGACY STYLE: the forRoot() pattern.\n * forRoot() returns ModuleWithProviders so the providers are registered ONCE (root);\n * importing the bare module (no forRoot) gives you no providers at all.\n * In a standalone app you consume it with importProvidersFrom(AnalyticsModule.forRoot(...)).\n */\n@NgModule({})\nexport class AnalyticsModule {\n  static forRoot(config: AnalyticsConfig): ModuleWithProviders<AnalyticsModule> {\n    return {\n      ngModule: AnalyticsModule,\n      providers: [{ provide: ANALYTICS_CONFIG, useValue: config }, AnalyticsService],\n    };\n  }\n}\n","import { CommonModule } from '@angular/common';\nimport { NgModule } from '@angular/core';\nimport { LegacyPricePipe } from './legacy-price.pipe';\nimport { LegacyProductCardComponent } from './legacy-product-card.component';\n\n/**\n * LEGACY STYLE: the NgModule is the compilation scope.\n * - declarations: what this module OWNS (each class may be declared in exactly one module)\n * - imports:      what its declarations may USE in templates (CommonModule gives *ngIf)\n * - exports:      what importers of this module may USE\n *\n * LegacyPricePipe is declared but NOT exported, so it is private to this module.\n */\n@NgModule({\n  declarations: [LegacyProductCardComponent, LegacyPricePipe],\n  imports: [CommonModule],\n  exports: [LegacyProductCardComponent],\n})\nexport class LegacyCatalogModule {}\n","import { Pipe, PipeTransform } from '@angular/core';\n\n/**\n * LEGACY STYLE: a pipe that belongs to an NgModule.\n * Since v19 the decorator default is `standalone: true`, so NgModule members must opt out.\n */\n@Pipe({ name: 'legacyPrice', standalone: false })\nexport class LegacyPricePipe implements PipeTransform {\n  transform(cents: number): string {\n    return `$${(cents / 100).toFixed(2)}`;\n  }\n}\n","import { Component, Input } from '@angular/core';\nimport { Product } from '../models';\n\n/**\n * LEGACY STYLE: a component declared in an NgModule.\n * - `standalone: false` (required since v19 to be declarable)\n * - decorator `@Input`\n * - `*ngIf` (NgIf is @deprecated 20.0) and `legacyPrice` come from the\n *   *module's* compilation scope, not from this file.\n */\n@Component({\n  selector: 'app-legacy-product-card',\n  standalone: false,\n  template: `\n    <article class=\"card legacy\">\n      <h3>{{ product.name }} <small>(NgModule)</small></h3>\n      <p>{{ product.priceCents | legacyPrice }}</p>\n      <p *ngIf=\"!product.inStock\" class=\"oos\">Out of stock</p>\n    </article>\n  `,\n})\nexport class LegacyProductCardComponent {\n  @Input({ required: true }) product!: Product;\n}\n","import {\n  EnvironmentProviders,\n  inject,\n  Injectable,\n  InjectionToken,\n  makeEnvironmentProviders,\n  provideEnvironmentInitializer,\n  signal,\n} from '@angular/core';\n\nexport interface CartOptions {\n  currency: string;\n}\n\nexport const CART_OPTIONS = new InjectionToken<CartOptions>('CART_OPTIONS');\n\n/** Not providedIn: 'root' on purpose: it only exists where provideCart() is used. */\n@Injectable()\nexport class CartStore {\n  readonly options = inject(CART_OPTIONS);\n  readonly lines = signal<{ productId: number; qty: number }[]>([]);\n  readonly initLog: string[] = [];\n\n  add(productId: number): void {\n    this.lines.update((lines) => {\n      const hit = lines.find((l) => l.productId === productId);\n      return hit\n        ? lines.map((l) => (l.productId === productId ? { ...l, qty: l.qty + 1 } : l))\n        : [...lines, { productId, qty: 1 }];\n    });\n  }\n}\n\n/**\n * MODERN: a provideX() function, the standalone replacement for `CartModule.forRoot()`.\n * Returns EnvironmentProviders, so the type system forbids putting it in a component's\n * `providers` (it is only valid in bootstrapApplication/ApplicationConfig, route\n * `providers`, or createEnvironmentInjector).\n */\nexport function provideCart(options: CartOptions): EnvironmentProviders {\n  return makeEnvironmentProviders([\n    { provide: CART_OPTIONS, useValue: options },\n    CartStore,\n    // Replaces the old \"inject a service in the NgModule constructor to run setup code\" trick.\n    provideEnvironmentInitializer(() => {\n      inject(CartStore).initLog.push(`cart ready (${options.currency})`);\n    }),\n  ]);\n}\n","import { Component, importProvidersFrom } from '@angular/core';\nimport { RouterLink, RouterOutlet, Routes } from '@angular/router';\nimport { AnalyticsModule } from './legacy/analytics.module';\nimport { provideCart } from './modern/cart.providers';\nimport { CatalogPage } from './modern/catalog-page';\n\n/** Shell for the 02-standalone examples (doc: 02-angular-history-and-why/04-standalone-era.md). */\n@Component({\n  selector: 'app-standalone-shell',\n  imports: [RouterOutlet, RouterLink],\n  template: `\n    <nav aria-label=\"Standalone era examples\">\n      <a routerLink=\"./\">Catalog</a> ·\n      <a routerLink=\"product/2\">Product 2 (loadComponent)</a> ·\n      <a routerLink=\"admin\">Admin (loadChildren)</a> ·\n      <a routerLink=\"v22-defaults\">v22 defaults</a>\n    </nav>\n    <router-outlet />\n  `,\n})\nexport class StandaloneShell {}\n\n/**\n * Everything an AppModule + feature modules used to do, expressed as data:\n * - providers       -> route `providers` (a child EnvironmentInjector)\n * - Module.forRoot  -> importProvidersFrom(Module.forRoot(...)) or a provideX() function\n * - lazy NgModule   -> loadChildren returning a Routes array\n * - lazy component  -> loadComponent\n */\nexport const STANDALONE_ROUTES: Routes = [\n  {\n    path: '',\n    component: StandaloneShell,\n    providers: [\n      provideCart({ currency: 'USD' }),\n      importProvidersFrom(AnalyticsModule.forRoot({ appName: 'ShopLab' })),\n    ],\n    children: [\n      { path: '', component: CatalogPage },\n      { path: 'product/:id', loadComponent: () => import('./modern/product-detail') },\n      { path: 'admin', loadChildren: () => import('./modern/admin/admin.routes') },\n      {\n        path: 'v22-defaults',\n        loadComponent: () => import('./v22-defaults/defaults-demo').then((m) => m.DefaultsDemo),\n      },\n    ],\n  },\n];\n","import { Component, inject } from '@angular/core';\nimport { LegacyCatalogModule } from '../legacy/legacy-catalog.module';\nimport { AnalyticsService } from '../legacy/analytics.module';\nimport { PRODUCTS } from '../models';\nimport { CartStore } from './cart.providers';\nimport { ProductCard } from './product-card';\n\n/**\n * MODERN page that also shows INTEROP: a standalone component can import an\n * NgModule and use whatever it exports (here, the legacy card). This is what\n * makes incremental migration possible.\n */\n@Component({\n  selector: 'app-catalog-page',\n  imports: [ProductCard, LegacyCatalogModule],\n  template: `\n    <h2>Catalog</h2>\n    <p>Cart currency: {{ cart.options.currency }} · items: {{ cart.lines().length }}</p>\n    <div class=\"grid\">\n      @for (p of products; track p.id) {\n        <app-product-card [product]=\"p\" [currency]=\"cart.options.currency\" />\n        <button type=\"button\" (click)=\"addToCart(p.id)\">Add {{ p.name }}</button>\n      }\n    </div>\n    <h3>Same data, legacy NgModule component</h3>\n    <app-legacy-product-card [product]=\"products[0]\" />\n  `,\n})\nexport class CatalogPage {\n  protected readonly products = PRODUCTS;\n  protected readonly cart = inject(CartStore);\n  private readonly analytics = inject(AnalyticsService);\n\n  addToCart(id: number): void {\n    this.cart.add(id);\n    this.analytics.track(`add-to-cart ${id}`);\n  }\n}\n","import { Component, input } from '@angular/core';\nimport { RouterLink } from '@angular/router';\nimport { Product } from '../models';\nimport { PricePipe } from './price.pipe';\n\n/**\n * MODERN: a standalone component. Its own `imports` array IS its compilation scope:\n * reading this one file tells you every component/directive/pipe the template can use.\n */\n@Component({\n  selector: 'app-product-card',\n  imports: [PricePipe, RouterLink],\n  template: `\n    <article class=\"card\">\n      <h3>\n        <a [routerLink]=\"['product', product().id]\">{{ product().name }}</a>\n        <small>(standalone)</small>\n      </h3>\n      <p>{{ product().priceCents | price: currency() }}</p>\n      @if (!product().inStock) {\n        <p class=\"oos\">Out of stock</p>\n      }\n    </article>\n  `,\n})\nexport class ProductCard {\n  readonly product = input.required<Product>();\n  readonly currency = input('USD');\n}\n"],"file":"/projects/modernization/src/app/02-standalone/standalone.spec.ts"}

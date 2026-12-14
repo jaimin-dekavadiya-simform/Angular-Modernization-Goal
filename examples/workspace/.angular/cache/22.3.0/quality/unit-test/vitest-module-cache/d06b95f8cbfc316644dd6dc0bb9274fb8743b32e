@@ -1,0 +1,67 @@
+const __vite_ssr_import_0__ = await __vite_ssr_import__("/chunk-AQJDO6DL.js", {"importedNames":["TestingDemo"]});
+const __vite_ssr_import_1__ = await __vite_ssr_import__("/chunk-SXKY2JSX.js", {"importedNames":["CART_STORAGE"]});
+const __vite_ssr_import_2__ = await __vite_ssr_import__("/chunk-FGH4X2WI.js");
+const __vite_ssr_import_3__ = await __vite_ssr_import__("/chunk-BB67RLIR.js");
+const __vite_ssr_import_4__ = await __vite_ssr_import__("/chunk-4R77QJYA.js");
+const __vite_ssr_import_5__ = await __vite_ssr_import__("/chunk-RSTWSNOR.js");
+const __vite_ssr_import_6__ = await __vite_ssr_import__("/node_modules/@angular/cdk/fesm2022/testing.mjs", {"importedNames":["ComponentHarness"]});
+const __vite_ssr_import_7__ = await __vite_ssr_import__("/node_modules/@angular/cdk/fesm2022/testing-testbed.mjs", {"importedNames":["TestbedHarnessEnvironment"]});
+const __vite_ssr_import_8__ = await __vite_ssr_import__("/node_modules/@angular/core/fesm2022/testing.mjs", {"importedNames":["TestBed"]});
+const __vite_ssr_import_9__ = await __vite_ssr_import__("/node_modules/@angular/material/fesm2022/button-testing.mjs", {"importedNames":["MatButtonHarness"]});
+const __vite_ssr_import_10__ = await __vite_ssr_import__("/node_modules/@angular/router/fesm2022/router.mjs", {"importedNames":["provideRouter"]});
+
+
+
+
+
+
+// projects/quality/src/app/23-testing/testing-demo.harness.spec.ts
+
+
+
+
+
+var PriceTagHarness = class extends __vite_ssr_import_6__.ComponentHarness {
+	static hostSelector = "app-price-tag";
+	span = this.locatorFor(".price");
+	async text() {
+		return (await this.span()).text();
+	}
+	async isOnSale() {
+		return (await this.span()).hasClass("sale");
+	}
+};
+describe("TestingDemo (component harnesses)", () => {
+	let loader;
+	beforeEach(async () => {
+		__vite_ssr_import_8__.TestBed.configureTestingModule({
+			imports: [__vite_ssr_import_0__.TestingDemo],
+			providers: [(0,__vite_ssr_import_10__.provideRouter)([]), {
+				provide: __vite_ssr_import_1__.CART_STORAGE,
+				useValue: { setItem: () => {} }
+			}]
+		});
+		const fixture = __vite_ssr_import_8__.TestBed.createComponent((0,__vite_ssr_import_0__.TestingDemo));
+		loader = __vite_ssr_import_7__.TestbedHarnessEnvironment.loader(fixture);
+	});
+	it("reads prices through a custom harness", async () => {
+		const tags = await loader.getAllHarnesses(PriceTagHarness);
+		expect(tags).toHaveLength(4);
+		expect(await tags[0].text()).toBe("$12.00");
+		expect(await tags[0].isOnSale()).toBe(true);
+		expect(await tags[3].isOnSale()).toBe(false);
+	});
+	it("clicks a Material button through MatButtonHarness", async () => {
+		const addLamp = await loader.getHarness(__vite_ssr_import_9__.MatButtonHarness.with({ text: "Add to cart" }));
+		await addLamp.click();
+		const host = await (await loader.getHarness(PriceTagHarness)).host();
+		expect(await host.text()).toBe("$12.00");
+		const doc = __vite_ssr_import_8__.TestBed.getLastFixture().nativeElement;
+		expect(doc.querySelector("[data-testid=\"cart-summary\"]")?.textContent).toContain("1 item(s)");
+	});
+});
+//# debugId=700cc333-febf-5666-ad4a-3f56d09d9547
+//# sourceMappingURL=spec-app-23-testing-testing-demo.harness.js.map
+
+//# vitestCache=W3siZmlsZSI6IjEiLCJpZCI6IjEiLCJpbXBvcnRzIjoiMiIsIm1hcHBpbmdzIjpmYWxzZSwiZGVwcyI6IjMiLCJkeW5hbWljRGVwcyI6IjQiLCJzdGF0aWNNb2NrcyI6bnVsbCwiaGFzQ292ZXJhZ2VEYXRhIjpmYWxzZX0sIkM6L1VzZXJzL2phc2hkL0Rlc2t0b3AvQW5ndWxhci1Nb2Rlcm5pemF0aW9uLUdvYWwvZXhhbXBsZXMvd29ya3NwYWNlL3Byb2plY3RzL3F1YWxpdHkvc3JjL2FwcC8yMy10ZXN0aW5nL3Rlc3RpbmctZGVtby5oYXJuZXNzLnNwZWMudHMiLHsidXJscyI6IjUiLCJpZHMiOiI2In0sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiLCIxMyIsIjE0IiwiMTUiLCIxNiIsIjE3Il0sW10sWyI3IiwiOCIsIjkiLCIxMCIsIjExIiwiMTIiLCIxMyIsIjE0IiwiMTUiLCIxNiIsIjE3Il0se30sIi9jaHVuay1BUUpETzZETC5qcyIsIi9jaHVuay1TWEtZMkpTWC5qcyIsIi9jaHVuay1GR0g0WDJXSS5qcyIsIi9jaHVuay1CQjY3UkxJUi5qcyIsIi9jaHVuay00Ujc3UUpZQS5qcyIsIi9jaHVuay1SU1RXU05PUi5qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY2RrL2Zlc20yMDIyL3Rlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9jZGsvZmVzbTIwMjIvdGVzdGluZy10ZXN0YmVkLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvY29yZS9mZXNtMjAyMi90ZXN0aW5nLm1qcyIsIi9ub2RlX21vZHVsZXMvQGFuZ3VsYXIvbWF0ZXJpYWwvZmVzbTIwMjIvYnV0dG9uLXRlc3RpbmcubWpzIiwiL25vZGVfbW9kdWxlcy9AYW5ndWxhci9yb3V0ZXIvZmVzbTIwMjIvcm91dGVyLm1qcyJd
+//# vitestSourceMap={"version":3,"mappings":"AAAA,CAAA;;;;;;AAAA;AACA;AACA;AACA;AACA;;;;;;;;;;;;;AAKA,IAAM,kBAAN,cAA8B,uCAAiB;CAC7C,OAAO,eAAe;CACL,OAAO,KAAK,WAAW,QAAQ;CAChD,MAAM,OAAwB;EAC5B,QAAQ,MAAM,KAAK,KAAK,GAAG,KAAK;CAClC;CACA,MAAM,WAA6B;EACjC,QAAQ,MAAM,KAAK,KAAK,GAAG,SAAS,MAAM;CAC5C;AACF;AAEA,SAAS,2CAA2C;CAClD,IAAI;CAEJ,WAAW,YAAY;EACrB,8BAAQ,uBAAuB;GAC7B,SAAS,CAAC,iCAAW;GACrB,WAAW,CAAC,yCAAc,CAAC,CAAC,GAAG;IAAE,SAAS;IAAc,UAAU,EAAE,eAAe,CAAC,EAAE;GAAE,CAAC;EAC3F,CAAC;EACD,MAAM,UAAU,8BAAQ,mBAAgB,kCAAW;EACnD,SAAS,gDAA0B,OAAO,OAAO;CACnD,CAAC;CAED,GAAG,yCAAyC,YAAY;EACtD,MAAM,OAAO,MAAM,OAAO,gBAAgB,eAAe;EACzD,OAAO,IAAI,EAAE,aAAa,CAAC;EAC3B,OAAO,MAAM,KAAK,EAAC,CAAE,KAAK,CAAC,EAAE,KAAK,QAAQ;EAC1C,OAAO,MAAM,KAAK,EAAC,CAAE,SAAS,CAAC,EAAE,KAAK,IAAI;EAC1C,OAAO,MAAM,KAAK,EAAC,CAAE,SAAS,CAAC,EAAE,KAAK,KAAK;CAC7C,CAAC;CAED,GAAG,qDAAqD,YAAY;EAElE,MAAM,UAAU,MAAM,OAAO,WAAW,uCAAiB,KAAK,EAAE,MAAM,cAAc,CAAC,CAAC;EACtF,MAAM,QAAQ,MAAM;EACpB,MAAM,OAAO,OAAO,MAAM,OAAO,WAAW,eAAe,GAAG,KAAK;EACnE,OAAO,MAAM,KAAK,KAAK,CAAC,EAAE,KAAK,QAAQ;EACvC,MAAM,MAAM,8BAAQ,eAAe,EAAE;EACrC,OAAO,IAAI,cAAc,gCAA8B,GAAG,WAAW,EAAE,UAAU,WAAW;CAC9F,CAAC;AACH,CAAC","names":[],"ignoreList":[],"sources":["testing-demo.harness.spec.ts"],"sourcesContent":["import { ComponentHarness, HarnessLoader } from '@angular/cdk/testing';\nimport { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';\nimport { TestBed } from '@angular/core/testing';\nimport { MatButtonHarness } from '@angular/material/button/testing';\nimport { provideRouter } from '@angular/router';\nimport { CART_STORAGE } from './cart-store';\nimport { TestingDemo } from './testing-demo';\n\n/** A custom harness: tests talk to \"a price tag\", not to CSS selectors inside it. */\nclass PriceTagHarness extends ComponentHarness {\n  static hostSelector = 'app-price-tag';\n  private readonly span = this.locatorFor('.price');\n  async text(): Promise<string> {\n    return (await this.span()).text();\n  }\n  async isOnSale(): Promise<boolean> {\n    return (await this.span()).hasClass('sale');\n  }\n}\n\ndescribe('TestingDemo (component harnesses)', () => {\n  let loader: HarnessLoader;\n\n  beforeEach(async () => {\n    TestBed.configureTestingModule({\n      imports: [TestingDemo],\n      providers: [provideRouter([]), { provide: CART_STORAGE, useValue: { setItem: () => {} } }],\n    });\n    const fixture = TestBed.createComponent(TestingDemo);\n    loader = TestbedHarnessEnvironment.loader(fixture);\n  });\n\n  it('reads prices through a custom harness', async () => {\n    const tags = await loader.getAllHarnesses(PriceTagHarness);\n    expect(tags).toHaveLength(4);\n    expect(await tags[0].text()).toBe('$12.00');\n    expect(await tags[0].isOnSale()).toBe(true);\n    expect(await tags[3].isOnSale()).toBe(false);\n  });\n\n  it('clicks a Material button through MatButtonHarness', async () => {\n    // Harnesses wait for the fixture to be stable after every action: no manual whenStable().\n    const addLamp = await loader.getHarness(MatButtonHarness.with({ text: 'Add to cart' }));\n    await addLamp.click();\n    const host = await (await loader.getHarness(PriceTagHarness)).host();\n    expect(await host.text()).toBe('$12.00');\n    const doc = TestBed.getLastFixture().nativeElement as HTMLElement;\n    expect(doc.querySelector('[data-testid=\"cart-summary\"]')?.textContent).toContain('1 item(s)');\n  });\n});\n"],"file":"/projects/quality/src/app/23-testing/testing-demo.harness.spec.ts"}
